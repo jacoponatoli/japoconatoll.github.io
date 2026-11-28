@@ -1549,7 +1549,7 @@ const EMO_VOCAL={
 };
 const EMO_EN={laughter:'laughter',crying:'crying',scream:'a scream',whisper:'whispers',sigh:'a sigh'};
 async function emotionDeck(){
-  await sleep(rr(420,1000)*1000);
+  await sleep(rr(180,360)*1000);
   while(true){
     await hush();
     const wgt={laughter:1+3*EM.w.aria,crying:.8+3*EM.w.nostalgia,scream:.5+2.5*EM.w.terra,whisper:1+3*EM.w.mistica,sigh:.6+2*EM.w.nostalgia};
@@ -1574,7 +1574,7 @@ async function emotionDeck(){
     const line=log('EMOTION',`${EMO_EN[kind]} · ${who} · ${fx}${rate<1?' · slowed':''}${rev?' · reversed':''}`,play+2);
     await sleep((play+(fx==='echo'?3:1.5))*1000);voiceDone('emotion');
     setTimeout(()=>{try{g.disconnect();pan.disconnect()}catch(e){}},8000);
-    await sleep(rr(720,1800)*AX(1.2,1,.7)*1000);
+    await sleep(rr(480,1080)*AX(1.2,1,.7)*1000);
   }
 }
 
@@ -1644,7 +1644,7 @@ const MINIMAL={
       return until})}}
 };
 async function minimalDeck(){
-  await sleep(rr(300,720)*1000);
+  await sleep(rr(120,240)*1000);
   minBus=ctx.createGain();minBus.gain.value=.85;minBus.connect(master);const ms=ctx.createGain();ms.gain.value=.4;minBus.connect(ms);ms.connect(reverb);
   let lastS='';
   while(true){
@@ -1653,7 +1653,7 @@ async function minimalDeck(){
     const line=log('MINIMAL',MINIMAL[k].label,-1);
     try{await MINIMAL[k].run()}catch(e){console.warn(e)}
     if(line)unlive(line);
-    await sleep(rr(600,1200)*AX(1.1,1,.8)*1000);
+    await sleep(rr(360,720)*AX(1.1,1,.8)*1000);
   }
 }
 async function spokenLoop(){

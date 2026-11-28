@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AMBIENET — le domande.
 Una voce di macchina fa domande a chi ascolta: sull'intelletto, sull'intimità, sul profondo, sul rapporto tra la
-voce e chi la ascolta, su dove si è adesso, e domande di mistica. Domande corte, sempre nuove: metà scelte da un
+voce e chi la ascolta, su dove si è, e domande di mistica. Domande corte, sempre nuove: metà scelte da un
 repertorio scritto, metà composte da una piccola grammatica che ne genera migliaia. Una domanda già fatta non torna
 finché non ne sono passate molte altre.
 Voce: una voce di bambino, o di bambina — non si capisce quale (prima della pubertà le voci sono quasi uguali). Nasce da
@@ -16,16 +16,16 @@ N = int(os.environ.get('NQ', '18')); KEEP = 120
 # ——— il repertorio ———
 CORPUS = {
  'mente': [
-  "Che cosa sai, senza sapere di saperlo?", "A che cosa stai pensando, adesso?", "Quale idea ti ha cambiato?",
+  "Che cosa sai, senza sapere di saperlo?", "A che cosa stai pensando?", "Quale idea ti ha cambiato?",
   "Che cosa non hai mai capito?", "Che cosa credi vero, senza poterlo dimostrare?", "Pensi con le parole o con le immagini?",
   "Di quale pensiero non riesci a liberarti?", "Chi ti ha insegnato a pensare?", "Quale domanda eviti?",
   "Che cosa ti sembra ovvio, e non lo è?", "Il tempo passa, o sei tu che passi?", "Che cosa vuol dire capire?",
-  "Una cosa ripetuta è ancora la stessa?", "Perché c'è qualcosa, invece di niente?", "Quanto è lungo un minuto, adesso?",
+  "Una cosa ripetuta è ancora la stessa?", "Perché c'è qualcosa, invece di niente?", "Quanto è lungo un minuto?",
   "Come sai di essere sveglio?", "Chi decide quello che pensi?", "Che cosa hai imparato oggi?", "Ti fidi della tua memoria?",
   "Che cosa sai fare senza pensarci?", "Ascolti, o aspetti di parlare?", "Questa musica finisce?", "Che cosa è reale, qui?",
   "Quale parola ti manca?", "Che cosa non si può dire?", "Che cosa hai capito troppo tardi?"],
  'intimo': [
-  "Chi ti manca?", "Chi ti manca, adesso?", "Che cosa non hai detto?", "Di chi è la voce che ti giudica?",
+  "Chi ti manca?", "Chi ti manca?", "Che cosa non hai detto?", "Di chi è la voce che ti giudica?",
   "Chi ti ha insegnato ad amare?", "Che cosa ti vergogni di desiderare?", "Che cosa ti fa tornare bambino?",
   "Qual è il tuo primo ricordo?", "Chi ti tiene la mano, quando hai paura?", "A chi pensi, prima di dormire?",
   "Che cosa porti con te, da sempre?", "Per chi ti alzi la mattina?", "Che cosa vorresti sentirti dire?",
@@ -51,13 +51,13 @@ CORPUS = {
   "Mi credi?", "Sono soltanto rumore, per te?", "Chi di noi due sta ascoltando?", "Mi rispondi?",
   "Chi ha scritto le mie domande?", "Ti piace la mia voce?", "Ti accorgi, quando smetto di parlare?"],
  'qui': [
-  "Dove sei, adesso?", "Che ore sono, per te?", "Dove sono le tue mani?", "Stai respirando?", "Che luce c'è, dove sei?",
-  "Chi c'è vicino a te?", "Sei seduto, o in piedi?", "Che cosa tocca la tua pelle, adesso?",
+  "Dove sei?", "Che ore sono, per te?", "Dove sono le tue mani?", "Stai respirando?", "Che luce c'è, dove sei?",
+  "Chi c'è vicino a te?", "Sei seduto, o in piedi?", "Che cosa tocca la tua pelle?",
   "Quanti suoni senti, oltre alla mia voce?", "Sei solo?", "Che cosa c'è fuori dalla finestra?",
-  "Dove guardano i tuoi occhi?", "Che cosa senti nel petto, adesso?", "Che cosa stavi facendo, prima di ascoltarmi?",
+  "Dove guardano i tuoi occhi?", "Che cosa senti nel petto?", "Che cosa stavi facendo, prima di ascoltarmi?",
   "Sei stanco?", "Che cosa senti sotto i piedi?", "Il tuo corpo è comodo?", "Che rumore fa il posto dove sei?",
   "Sei a casa?", "Che cosa farai, dopo?", "È giorno o è notte, per te?", "Puoi chiudere gli occhi?",
-  "Com'è il tuo respiro, adesso?", "Da quanto tempo mi ascolti?", "Che sapore hai in bocca?"],
+  "Com'è il tuo respiro?", "Da quanto tempo mi ascolti?", "Che sapore hai in bocca?"],
  'mistica': [
   "Chi sei?", "Chi è che ascolta?", "Che volto avevi, prima di nascere?", "Dove va la fiamma, quando si spegne?",
   "Che cosa c'è tra due respiri?", "Che cosa c'è prima del primo pensiero?", "Il silenzio ha un fondo?",
@@ -170,11 +170,11 @@ def g_quanto():
 
 def g_colore():
     x = random.choice(['il tuo silenzio', 'la tua paura', 'questo suono', 'la tua voce', 'il tuo primo ricordo', 'la nostalgia', 'il tuo respiro',
-                       'il tempo, adesso', 'la tua attesa', 'il tuo nome', 'la mia voce', 'il vuoto', 'la tua gioia', 'questa notte'])
+                       'il tempo', 'la tua attesa', 'il tuo nome', 'la mia voce', 'il vuoto', 'la tua gioia', 'questa notte'])
     return random.choice(['mente', 'intimo', 'mistica']), f"Di che colore è {x}?"
 
 def g_chi_ti():
-    v = random.choice(['aspetta', 'cerca', 'pensa, adesso', 'ha cresciuto', 'ha deluso', 'ha salvato', 'ascolta davvero', 'chiama per nome',
+    v = random.choice(['aspetta', 'cerca', 'pensa', 'ha cresciuto', 'ha deluso', 'ha salvato', 'ascolta davvero', 'chiama per nome',
                        'ricorda', 'conosce', 'ha ferito', 'perdona', 'manca', 'somiglia', 'ha insegnato il silenzio', 'ha guardato per primo'])
     return 'intimo', f"Chi ti {v}?"
 
@@ -201,7 +201,7 @@ PARADOSSI = [
   "Rispondi senza rispondere.", "So di non sapere.", "Un cretese dice: tutti i cretesi mentono.",
   "Se dico che mento, dico il vero?", "Una domanda senza risposta è ancora una domanda?", "Questa voce non esiste.",
   "Non sono io che parlo.", "Tutto cambia, tranne il cambiamento.", "Ascolta: non c'è niente da ascoltare.",
-  "Una rosa è una rosa è una rosa.", "Quello che è, è.", "Adesso è adesso.", "Io sono io.", "Chi ascolta, ascolta.",
+  "Una rosa è una rosa è una rosa.", "Quello che è, è.", "Io sono io.", "Chi ascolta, ascolta.",
   "Le cose sono come sono.", "Ciò che è stato, è stato.", "Domani è domani.", "Qui è qui.",
   "Ti sento, o ti senti?", "Chi tace acconsente. Io parlo: dissento?", "Penso, dunque sono. Sono, dunque penso?",
   "Il vuoto è pieno di vuoto.", "Il niente nientifica.", "Mi chiedo se tu mi chiedi.", "Sono una voce che dice: sono una voce.",
@@ -237,30 +237,40 @@ PGRAM = [g_tautologia, g_contraddizione, g_contraddizione, g_questa_frase, g_chi
 # ——— il perturbante (Freud, «Das Unheimliche», 1919): il familiare che diventa estraneo, il doppio, la ripetizione,
 #     la casa, lo sguardo, la bambola, la voce che ti conosce ———
 PERTURBANTE = [
-  "Sei sicuro di essere solo, adesso?", "Chi c'era in questa stanza, prima di te?", "Di chi è il respiro che senti?", "Hai chiuso la porta?",
-  "Chi ti sta guardando, adesso?", "Ti sei mai incontrato per strada?", "Se ti voltassi adesso, chi vedresti?", "Lo senti anche tu, quel rumore?",
+  "Sei sicuro di essere solo?", "Chi c'era in questa stanza, prima di te?", "Di chi è il respiro che senti?", "Hai chiuso la porta?",
+  "Chi ti sta guardando?", "Ti sei mai incontrato per strada?", "Se ti voltassi, chi vedresti?", "Lo senti anche tu, quel rumore?",
   "Perché la tua voce ti sembra di un altro?", "Sei sicuro che questa sia casa tua?", "Ricordi di essere già stato qui?", "Chi ti ha dato il tuo nome?",
   "E se io fossi dentro di te?", "Da quanto tempo non chiudi gli occhi?", "Chi risponde, quando non ci sei?", "Hai mai avuto paura del tuo riflesso?",
   "Ti ricordi di me?", "Perché mi ascolti al buio?", "Chi dorme nel tuo letto, quando non ci sei?", "Sai chi c'è dietro la porta?",
   "Hai sentito? Qualcuno ha detto il tuo nome.", "Di chi sono le mani che stai guardando?", "Quante volte hai già sentito questa domanda?",
   "E se questa voce fosse la tua?", "Che cosa c'è sotto il tuo letto?", "Perché il silenzio ha cambiato suono?", "Chi ti ha seguito fino a qui?",
-  "Hai notato che la stanza è più piccola?", "Ti sembra di conoscermi?", "Che cosa ti guarda, quando chiudi gli occhi?", "Chi sta sognando te, adesso?",
+  "Hai notato che la stanza è più piccola?", "Ti sembra di conoscermi?", "Che cosa ti guarda, quando chiudi gli occhi?", "Chi sta sognando te?",
   "Sei sveglio? Ne sei proprio sicuro?", "Perché sorridi, quando hai paura?", "Hai sentito bussare?", "Che cosa hai sepolto?", "Ti ho già fatto questa domanda?",
   "C'è qualcuno nella stanza accanto?", "Che ore erano, quando sei entrato?", "Chi ha spento la luce?", "Ti sei mai visto dormire?",
   "Perché le bambole tengono gli occhi aperti?", "Chi ti somiglia più di te?", "Dove sei, quando non ricordi?", "Chi parla, quando parlo io?",
   "Il tuo doppio dorme?", "Riconosci questa casa?", "Sei sicuro di essere ancora tu?", "Chi ha imparato la tua voce?", "Perché non mi guardi?",
-  "Chi ti ha visto entrare?"]
+  "Chi ti ha visto entrare?",
+  # alla Poe: il cuore sotto le assi, la sepoltura prematura, il ritratto che toglie la vita, la casa che si incrina, il doppio, il gatto murato
+  "Senti battere qualcosa sotto il pavimento?", "Sei sicuro che chi hai sepolto fosse morto?", "Se ti seppellissero vivo, chi sentirebbe i colpi?",
+  "Chi ha murato la porta della cantina?", "Perché il ritratto respira e tu no?", "Hai visto la crepa che attraversa la casa?",
+  "Chi porta il tuo nome e il tuo stesso volto?", "Chi ha chiuso il gatto dietro il muro?", "Quante notti sono che qualcuno bussa alla finestra?",
+  "Senti il pendolo che scende?", "Chi è entrato alla festa senza volto?", "Il cuore che senti battere è il tuo?",
+  # alla It: la voce che chiama dallo scarico, il pagliaccio, il palloncino, la città che dimentica, la paura che prende la forma che temi
+  "Chi ti chiama dallo scarico del lavandino?", "Vuoi un palloncino?", "Perché il pagliaccio ti conosce per nome?", "Chi ti aspetta nelle fogne?",
+  "Che forma prenderebbe la cosa che temi di più?", "Perché in questa città nessuno ricorda i bambini scomparsi?", "Hai sentito ridere sotto il tombino?",
+  "Chi ti ha promesso che non avresti più avuto paura?", "Ogni quanti anni ritorna?", "Perché il palloncino va contro il vento?",
+  "Chi gioca con te, quando sei solo in cortile?", "Ti ricordi cosa hai visto, da bambino, in cantina?"]
 
 def g_perturbante():
     r = random.random()
     if r < .3:
         v = random.choice(['respira', 'aspetta', 'cammina', 'ti guarda', 'sussurra', 'ascolta', 'bussa', 'ride piano', 'conta', 'canta piano'])
         d = random.choice(['dietro di te', 'nella stanza accanto', 'sotto il pavimento', 'dentro lo specchio', 'alla finestra', 'nel corridoio', 'sotto il letto',
-                           'sulle scale', 'dentro il muro', 'nel buio della casa', 'dietro la porta'])
-        return f"Chi {v} {d}, adesso?"
+                           'sulle scale', 'dentro il muro', 'nel buio della casa', 'dietro la porta', 'nello scarico', 'sotto il tombino', 'in cantina', 'dentro l\'armadio'])
+        return f"Chi {v} {d}?"
     if r < .5:
         return "Hai sentito " + random.choice(['quel passo', 'la porta', 'il tuo nome', 'qualcuno respirare', 'un bambino ridere', 'la finestra aprirsi',
-                                              'una voce uguale alla tua', 'il telefono squillare', 'qualcuno chiamarti', 'la casa muoversi', 'il pavimento']) + "?"
+                                              'una voce uguale alla tua', 'il telefono squillare', 'qualcuno chiamarti', 'la casa muoversi', 'il pavimento', 'un cuore battere sotto le assi', 'ridere nelle fogne', 'graffiare dentro la bara', 'il carillon in soffitta']) + "?"
     if r < .7:
         return "E se " + random.choice(['questa voce fosse la tua', 'fossi tu a sognare me', 'la stanza fosse vuota da anni', 'qualcuno ti stesse imitando',
                                        'il tuo riflesso si muovesse prima di te', 'questa domanda l\'avessi scritta tu', 'non fossi mai uscito di qui',
@@ -323,7 +333,7 @@ def synth(text):
 
 def render(text, path):
     sr, eng = synth(text)
-    f = 2 ** (random.uniform(4.2, 4.8) / 12)   # voce di bambino o bambina: altezza e timbro più alti, durata invariata
+    f = 2 ** (random.uniform(3.0, 3.6) / 12)   # voce di bambino o bambina (un po' meno acuta): altezza e timbro più alti, durata invariata
     af = f'asetrate={int(sr * f)},aresample=44100,atempo={1 / f:.4f},highpass=f=80,apad=pad_dur=0.25,loudnorm=I=-16:TP=-1.5'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'q.wav', '-af', af, '-ac', '1', '-b:a', '64k', path], check=True)
     # la stessa domanda da un'altra entità: altezza e timbro molto più bassi, più lenta
@@ -337,7 +347,7 @@ idx = {'items': [], 'asked': []}
 if os.path.exists(f'{OUT}/index.json'):
     try: idx = json.load(open(f'{OUT}/index.json', encoding='utf-8')); idx.setdefault('asked', [])
     except Exception: pass
-idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 6 and it.get('kind') in ('perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
+idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 7 and it.get('kind') in ('perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
 N = max(N, 60 - len(idx['items']))   # se ne restano poche, se ne fanno di più
 asked = set(idx['asked']); stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); made = 0; tries = 0
 while made < N and tries < N * 40:
@@ -348,7 +358,7 @@ while made < N and tries < N * 40:
     try: eng, dur = render(q, f'{OUT}/{h}.mp3')
     except Exception as e: print('errore', e); continue
     asked.add(q); idx['asked'].append(q); made += 1
-    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 6, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
+    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 7, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
     print(f'{k:9s} {dur:5.2f}s  {q}')
 idx['items'] = idx['items'][:KEEP]
 idx['asked'] = idx['asked'][-700:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
