@@ -157,7 +157,7 @@ function setup(){
   mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
   mk('netdry',0,0,1);mk('netdelay',.25,.9,.5);mk('netverb',2.2,0,.04); // internet sounds: dry, delayed or reflected
-  mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.8,.4,.3);mk('sloganbase',1.8,.4,.3);L.sloganbase.gain.value=.3;
+  mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.4,.3);mk('sloganbase',1.1,.4,.3);L.sloganbase.gain.value=.3;
   mk('earth',.35,0,1);L.earth.gain.value=.9; /* sensors: outside the scenes, never faded by the leveller */ mk('binaural',.12,0,1);mk('live',1.2,.2,.6);mk('cosmos',.9,.1);mk('gen2',.9,.25);mk('static',.35,0,1);mk('song',1.2,.1,.55); /* women singing: from another room */ mk('mantra',1.1,.15);L.live.gain.value=.7;mk('remnant',.9,.1);{const g=ctx.createGain();g.gain.value=.9;const ng=ctx.createGain();g.connect(ng);ng.connect(postBus);const sv=ctx.createGain();sv.gain.value=.22;ng.connect(sv);sv.connect(reverb);
    L.spoken=g;T.spoken=0;LN.spoken=ng;LNv.spoken=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA.spoken=an} // spoken: its own path, in front
   /* slogans: a far demonstration, mostly reverb (also outside the scenes) · classical: almost all reverb, far away ·
@@ -1132,9 +1132,12 @@ async function animalsLoop(){
    sometimes repeated, sometimes as a small robotic crowd. Until the voices exist, the browser's own voice reads them. */
 const VOICE_BASE='https://raw.githubusercontent.com/jacoponatoli/japoconatoll.github.io/ambienet-voice/';
 let sloganIdx=null,sloganText=[];const sloganSeen=new Set(),sloganBuf=new Map();
+/* only the slogans of the marches: the real political ones, read in the streets and the classic ones (the 'letti'
+   blocks without a type or of classic slogans) — not the invented ones, not headlines, claims or texts */
 async function loadSlogans(){
-  try{const j=await fetchJSON(VOICE_BASE+'index.json?'+Date.now());if(j.items&&j.items.length)sloganIdx=j.items}catch(e){}
-  try{const c=await fetchJSON('../slogan/corpo.json?'+Date.now());sloganText=[].concat(...(c.slogan||[]).map(g=>g.t||[]),...(c.letti||[]).map(g=>g.t||[]))}catch(e){}
+  let real=null;
+  try{const c=await fetchJSON('../slogan/corpo.json?'+Date.now());const bl=(c.letti||[]).filter(g=>!g.tipo||/slogan classici/i.test(g.tipo));real=new Set([].concat(...bl.map(g=>g.t||[])));sloganText=[...real]}catch(e){}
+  try{const j=await fetchJSON(VOICE_BASE+'index.json?'+Date.now());if(j.items&&j.items.length){const f=real?j.items.filter(x=>real.has(x.t)):j.items;sloganIdx=f.length?f:j.items}}catch(e){}
 }
 function shaper(k){const sh=ctx.createWaveShaper(),c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.tanh(k*x)/Math.tanh(k)}sh.curve=c;return sh}
 const filt=(type,f,q=.7)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;return b};
@@ -1292,19 +1295,26 @@ async function poesiaDeck(){
     const it=R()<.6?pool[0]:pick(pool);poemSeen.add(it.f); /* mostly the newest */
     let buf;try{const r=await fetch(POEM_BASE+it.f);if(!r.ok)throw 0;buf=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){await sleep(60000);continue}
     await voiceTurn('poem');
-    const kids=/bambin/.test(it.voice),choir=/bambini/.test(it.voice)||(kids&&R()<.35),glide=/tra i registri/.test(it.voice),
-      rate=R()<.3?pick([.9,.86,.82]):1,lvl=rangeDb(buf,0,Math.min(buf.duration,30)),gain=Math.max(.05,Math.min(8,Math.pow(10,(-23-lvl)/20))),t=ctx.currentTime+.3,play=buf.duration/rate;
+    const kids=/bambin/.test(it.voice),choir=/bambini/.test(it.voice)||(kids&&R()<.15),glide=/tra i registri/.test(it.voice),
+      rate=(R()<.3?pick([.92,.88,.85]):1)*rr(.96,1.04),lvl=rangeDb(buf,0,Math.min(buf.duration,30)),gain=Math.max(.05,Math.min(8,Math.pow(10,(-23-lvl)/20))),t=ctx.currentTime+.3,play=buf.duration/rate;
     const out=ctx.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.5);out.gain.setValueAtTime(1,t+play-1);out.gain.linearRampToValueAtTime(0,t+play+.5);
-    const hp=filt('highpass',110),lp=filt('lowpass',rr(5000,8000)),w=ctx.createGain();w.gain.value=rr(.25,.6);
-    out.connect(hp);hp.connect(lp);lp.connect(L.spoken);lp.connect(w);w.connect(reverb);
+    /* clear above all: little reverb, and each time one gentle treatment that suits a speaking voice */
+    const fx=pick(['clean','warm','radio','tape','near','small room']),hp=filt('highpass',fx==='radio'?280:100),lp=filt('lowpass',fx==='radio'?4200:fx==='tape'?6500:rr(7000,9500)),w=ctx.createGain();w.gain.value=fx==='near'?.03:rr(.06,.16);
+    out.connect(hp);let nd2=hp;
+    if(fx==='warm'){const ls=filt('lowshelf',220);ls.gain.value=3;nd2.connect(ls);nd2=ls}
+    if(fx==='radio'){const pk=filt('peaking',1800,.8);pk.gain.value=3;nd2.connect(pk);nd2=pk}
+    if(fx==='near'){const sh=shaper(1.15);nd2.connect(sh);nd2=sh}
+    if(fx==='small room'){const dl=ctx.createDelay(.2),fb=ctx.createGain();dl.delayTime.value=rr(.018,.035);fb.gain.value=.22;nd2.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(lp);setTimeout(()=>{try{fb.disconnect()}catch(e){}},(play+4)*1000)}
+    nd2.connect(lp);lp.connect(L.spoken);lp.connect(w);w.connect(reverb);
     const copies=choir?ri(3,5):1;
     for(let c=0;c<copies;c++){const s=ctx.createBufferSource();s.buffer=buf;const r0=rate*(c?1+rr(-.05,.06):1);s.playbackRate.value=r0;
+      if(fx==='tape'&&!c&&!glide){const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=rr(.4,.9);og.gain.value=r0*.003;o.connect(og);og.connect(s.playbackRate);o.start(t);o.stop(t+play+1)}
       if(glide&&!c){const n=64,cy=rr(1.5,2.5),curve=new Float32Array(n);for(let i=0;i<n;i++)curve[i]=r0*(1+.09*Math.sin(i/n*Math.PI*2*cy));s.playbackRate.setValueCurveAtTime(curve,t,play)}
       const g=ctx.createGain();g.gain.value=gain*(c?.45:1)/(choir?1.4:1);let nd=g;
       if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=c?rr(-.8,.8):rr(-.2,.2);g.connect(pn);nd=pn}
       s.connect(g);nd.connect(out);s.start(t+(c?rr(.05,.45):0));s.stop(t+play+1)}
     speaking=true;master.gain.setTargetAtTime(.65,ctx.currentTime,2);
-    log('POESIA',`${it.form} · ${it.voice}${choir&&!/bambini/.test(it.voice)?' in coro':''}${slowTag(rate)}`,3);
+    log('POESIA',`${it.form} · ${it.voice}${choir&&!/bambini/.test(it.voice)?' in coro':''} · ${fx}${slowTag(rate<.95?rate:1)}`,3);
     (it.times||[]).forEach((tt,i)=>{const nx=(it.times[i+1]??it.dur)-tt;setTimeout(()=>log('POESIA',it.lines[i],Math.max(2,nx/rate+.4)),(.3+tt/rate)*1000)}); /* each verse while it is read */
     await sleep((play+1)*1000);
     speaking=false;voiceDone('poem');master.gain.setTargetAtTime(.8,ctx.currentTime,3);setTimeout(()=>{try{out.disconnect()}catch(e){}},2000);
