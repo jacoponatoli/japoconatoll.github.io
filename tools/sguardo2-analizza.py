@@ -224,7 +224,7 @@ def discover():
             yr = None
             try: yr = int(b['date']['value'][:5].lstrip('+')) if 'date' in b else None
             except Exception: pass
-            out.append((f, yr, qq))
+            out.append((f, yr, qq, ty))
         print('tipo', ty, '->', len(out))
         time.sleep(2)
     return out
@@ -279,8 +279,15 @@ if __name__ == '__main__':
         have = {e.get('q') for e in atlas.values() if e.get('q')}
         found = [t for t in discover() if t[0] not in atlas and t[0] not in scartati and t[0] not in esclusi
                  and t[0] not in curated and t[2] not in have]
-        random.shuffle(found)
-        found = found[:budget * 2]
+        # un po' di ogni tipo di opera, a turno, perché la gamma resti larga
+        by = {}
+        for t in found: by.setdefault(t[3], []).append(t)
+        for v in by.values(): random.shuffle(v)
+        mix = []
+        while any(by.values()) and len(mix) < budget * 2:
+            for k in list(by):
+                if by[k]: mix.append(by[k].pop())
+        found = mix[:budget * 2]
         meta = {t[0]: t for t in found}
         info = imageinfo([t[0] for t in found])
         for f in meta:

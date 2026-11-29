@@ -32,7 +32,7 @@ const pickOf = a => a[(R() * a.length) | 0];
 const CROP = 0.02, STEPS = [960, 1280, 1920, 3840];
 const SMALL = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 800 || (navigator.deviceMemory || 8) <= 4;
 const MAX_W = SMALL ? 1920 : 3840;
-const DIRECT = 0.55, MAYBE = 0.3;               // quando uno sguardo "ci guarda"
+const DIRECT = 0.5, MAYBE = 0.28;              // quando uno sguardo "ci guarda"
 
 /* ---------- dati ---------- */
 const okOrig = ii => /jpeg|png/.test(ii.mime) && ii.size < 25e6;
