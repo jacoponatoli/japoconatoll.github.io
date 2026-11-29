@@ -274,7 +274,7 @@ def g_perturbante():
     if r < .7:
         return "E se " + random.choice(['questa voce fosse la tua', 'fossi tu a sognare me', 'la stanza fosse vuota da anni', 'qualcuno ti stesse imitando',
                                        'il tuo riflesso si muovesse prima di te', 'questa domanda l\'avessi scritta tu', 'non fossi mai uscito di qui',
-                                       'chi ami avesse un\'altra faccia', 'io fossi già dentro casa', 'domani fosse uguale a oggi, per sempre',
+                                       'chi ami avesse un\'altra faccia', 'io fossi già dentro casa', 'ogni giorno fosse uguale al precedente, per sempre',
                                        'la tua ombra restasse qui quando te ne vai']) + "?"
     if r < .85:
         return "Perché " + random.choice(['la tua ombra è in ritardo', 'lo specchio è appannato', 'la porta è socchiusa', 'il ritratto ti guarda',
@@ -291,7 +291,7 @@ LUOGHI = ['sotto il letto', 'dietro la porta', 'nel pozzo', 'in cantina', 'nell\
           'in fondo al corridoio', 'dentro il muro', 'sotto il pavimento', 'nel giardino', 'sulle scale', 'dietro di te', 'nella vasca']
 def g_oggetto():
     o = random.choice(OGGETTI); r = random.random(); f = o.split(' ')[0] in ('la', "l'") or o.startswith("l'")
-    if r < .2: return f"Dov'è {o}, ora?"
+    if r < .2: return f"Dov'è finito {o}?" if not f else f"Dov'è finita {o}?"
     if r < .32: return f"Chi ha spostato {o}?"
     if r < .44: return f"Perché {o} è {random.choice(['ancora calda' if o.startswith('la') else 'ancora caldo', 'bagnata' if o.startswith('la') else 'bagnato', 'girata verso il muro' if o.startswith('la') else 'girato verso il muro', 'aperta' if o.startswith('la') else 'aperto'])}?"
     if r < .56: return f"Chi ha messo {o} {random.choice(LUOGHI)}?"
@@ -300,7 +300,48 @@ def g_oggetto():
     if r < .86: return f"Di chi è {o}?"
     return f"Quante volte hai contato i {random.choice(['denti', 'passi', 'gradini', 'bottoni', 'chiodi', 'nomi', 'colpi'])}?"
 
+# ——— la terra: domande che nel viaggio ti risvegliano e ti riportano giù — il corpo, la terra, i morti, la casa, le mani,
+#     il sangue, i nomi. Profonde e inquiete insieme, senza orologi: niente «ora», niente «adesso» ———
+TERRA = [
+  "Di che cosa è fatta la terra sotto i tuoi piedi?", "Chi ha scavato le fondamenta della casa in cui dormi?", "Quante persone sono morte dove sei seduto?",
+  "Di chi sono le ossa sotto la tua città?", "Che cosa sanno le tue mani che tu non sai?", "Chi ti ha insegnato a respirare?",
+  "Quanto pesa il tuo corpo, quando nessuno lo tiene?", "Ricordi l'odore della terra dopo la pioggia?", "Chi laverà il tuo corpo, alla fine?",
+  "Che cosa resterà di te nella terra?", "Hai mai toccato un morto?", "Chi ti ha visto nascere?", "Dove eri, prima di avere un nome?",
+  "Senti il sangue che gira, senza che tu glielo chieda?", "Che cosa mangia la terra?", "Chi ha impastato il pane che mangi?",
+  "Di che colore è il buio dentro la tua bocca?", "Quanti anni ha la pietra più vicina a te?", "Chi abitava qui, prima delle case?",
+  "Che cosa ti tiene in piedi?", "Hai mai ascoltato il tuo cuore con l'orecchio sul cuscino?", "Chi ti chiamerà per nome, l'ultima volta?",
+  "Dove andrà il calore delle tue mani?", "Che cosa hai sepolto, senza dirlo a nessuno?", "Di chi è la faccia che hai ereditato?",
+  "Che cosa ti hanno lasciato i morti?", "Quale animale sei, quando hai paura?", "Che cosa c'è sotto la tua pelle, che non hai mai visto?",
+  "Riconosceresti la tua voce, se la sentissi da fuori?", "Ti sei mai svegliato senza sapere chi eri?", "Dove si nasconde il tuo corpo, quando sogni?",
+  "Che cosa c'è dietro i tuoi occhi chiusi?", "Quante volte sei morto, nei sogni?", "Chi ti ha insegnato a dimenticare?",
+  "Perché la terra ti tira verso il basso?", "Con quale terra sono impastati i tuoi sogni?", "Chi ti aspetta sotto la terra?",
+  "Hai le mani di tuo padre o di tua madre?", "Che cosa ti sveglierà?", "Sei sveglio, o qualcuno ti sta ricordando?", "Ti ricordi il primo morto che hai visto?",
+  "Quanto è profondo il pozzo dentro di te?", "Dove sono finiti i denti che hai perso da bambino?", "Chi ti porterebbe in braccio, se non potessi camminare?",
+  "Che cosa ti resta, se ti tolgono la casa?", "Riconosci il tuo odore?", "Chi custodisce i tuoi nomi segreti?", "Da quale fiume viene l'acqua del tuo corpo?",
+  "Dove finisce la tua pelle e comincia l'aria?", "Che cosa stai trattenendo con le mani strette?", "Di quale terra è fatto il tuo nome?",
+  "Chi raccoglierà le tue cose?", "Che cosa vuole da te la notte?", "Chi ti ha messo al mondo, e perché qui?", "Su quante ossa stai camminando?",
+  "Che cosa ti dice il dolore, quando smetti di scappare?", "Chi ha chiuso gli occhi dei tuoi nonni?", "Quale albero crescerà sopra di te?"]
+
+def g_terra():
+    r = random.random()
+    if r < .4:
+        v = random.choice(['sanno', 'ricordano', 'nascondono', 'vogliono', 'aspettano', 'temono'])
+        x = random.choice(['le tue mani', 'le tue ossa', 'i tuoi piedi', 'la tua pelle', 'i tuoi denti', 'le pietre della casa', 'i morti della tua famiglia',
+                           'le radici sotto la strada', 'le tue cicatrici', 'le tue unghie', 'i tuoi polmoni', 'le fondamenta della casa'])
+        return f"Che cosa {v} {x}?"
+    if r < .6:
+        return "Dove andrà " + random.choice(['il calore delle tue mani', 'il suono del tuo nome', 'la forma del tuo corpo nel letto', 'il tuo odore',
+                                             'il colore dei tuoi occhi', 'la tua ombra', 'il peso dei tuoi passi']) + ", quando non ci sarai?"
+    if r < .8:
+        return "Di chi è " + random.choice(['la voce che ti sveglia', 'la faccia che hai ereditato', 'la terra sotto la tua casa', 'il sangue nelle tue vene',
+                                           'il sonno che ti prende', 'la mano che ti tocca nei sogni', 'il respiro che ti tiene in vita']) + "?"
+    return "Chi ha " + random.choice(['costruito i muri che ti chiudono', 'piantato l\'albero sotto la tua finestra', 'scavato la terra dove dormono i tuoi',
+                                      'cucito i vestiti che porti', 'tagliato la pietra della tua soglia', 'acceso il primo fuoco della tua famiglia',
+                                      'scelto il tuo nome', 'chiuso gli occhi ai tuoi morti']) + "?"
+
 def one():
+    if random.random() < .5:   # la terra, una volta su due
+        return 'terra', (random.choice(TERRA) if random.random() < .55 else g_terra()), 'terra'
     # solo il perturbante: domande concrete e inquietanti; ogni tanto un paradosso. Niente sogni, niente anime, niente consolazioni.
     if random.random() < .1:
         return 'paradosso', (random.choice(PARADOSSI) if random.random() < .5 else random.choice(PGRAM)()), 'paradosso'
@@ -347,7 +388,7 @@ idx = {'items': [], 'asked': []}
 if os.path.exists(f'{OUT}/index.json'):
     try: idx = json.load(open(f'{OUT}/index.json', encoding='utf-8')); idx.setdefault('asked', [])
     except Exception: pass
-idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 7 and it.get('kind') in ('perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
+idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 8 and it.get('kind') in ('terra', 'perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
 N = max(N, 60 - len(idx['items']))   # se ne restano poche, se ne fanno di più
 asked = set(idx['asked']); stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); made = 0; tries = 0
 while made < N and tries < N * 40:
@@ -358,7 +399,7 @@ while made < N and tries < N * 40:
     try: eng, dur = render(q, f'{OUT}/{h}.mp3')
     except Exception as e: print('errore', e); continue
     asked.add(q); idx['asked'].append(q); made += 1
-    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 7, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
+    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 8, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
     print(f'{k:9s} {dur:5.2f}s  {q}')
 idx['items'] = idx['items'][:KEEP]
 idx['asked'] = idx['asked'][-700:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
