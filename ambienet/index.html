@@ -79,7 +79,7 @@ const ACCENTS=['net','city','airwaves','hum','slogan'];
 const RHYTHMIC=['arp','phase'];
 
 const EMBED=/embed/.test(location.search);if(EMBED)document.documentElement.classList.add('embed');
-let postBus,speaking=false,ctx,master,reverb,delayIn,noiseBuf,rider,masterAn,preAn,meterSink,running=false;const LA={},LN={},LNv={};const L={},T={};
+let UNI=null,postBus,speaking=false,ctx,master,reverb,delayIn,noiseBuf,rider,masterAn,preAn,meterSink,running=false;const LA={},LN={},LNv={};const L={},T={};
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* what is sounding right now, in red, as large as possible: one line per sound (like SLOGAN).
@@ -93,7 +93,7 @@ const live=new Map();let liveId=0,flash=null;
    blue   — recordings from the archives (music, field recordings, classical, voices)
    lilac  — spoken inserts (philosophers, dreams, poems)
    white  — the words of SLOGAN */
-const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA)$/],
+const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA|ONE BODY)$/],
   ['organ','#d9a066',/^PIPE ORGAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
@@ -137,8 +137,15 @@ function setup(){
   master.connect(emoLow);emoLow.connect(shelf);shelf.connect(ear);ear.connect(top);top.connect(comp);
   // brickwall limiter + meter at the very end
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.15;
-  rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(lim);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(ctx.destination);
-  postBus=ctx.createGain();postBus.gain.value=1;postBus.connect(lim); // after the leveller: what goes here is never pushed down with the music
+  /* the common filter: everything — music and voices — passes through it before the limiter. Transparent most of the
+     time; now and then (see uniDeck) it closes, thins, sweeps or turns, and all sounds become one body */
+  UNI={hp:filt('highpass',10,.5),lp:filt('lowpass',20000,.5),pk:filt('peaking',900,1.2),pk2:filt('peaking',2200,1.5),wet:ctx.createGain(),dry:ctx.createGain(),aps:[],lfo:ctx.createOscillator(),lfoG:ctx.createGain(),out:ctx.createGain(),inp:ctx.createGain()};
+  UNI.pk.gain.value=0;UNI.pk2.gain.value=0;UNI.wet.gain.value=0;UNI.dry.gain.value=1;UNI.lfo.frequency.value=.03;UNI.lfoG.gain.value=0;UNI.lfo.connect(UNI.lfoG);UNI.lfo.start();
+  UNI.inp.connect(UNI.hp);UNI.hp.connect(UNI.lp);UNI.lp.connect(UNI.pk);UNI.pk.connect(UNI.pk2);UNI.pk2.connect(UNI.dry);UNI.dry.connect(UNI.out);
+  {let n=UNI.pk2;for(let i=0;i<4;i++){const a=filt('allpass',[400,900,1600,2800][i],.7);UNI.lfoG.connect(a.frequency);n.connect(a);n=a;UNI.aps.push(a)}n.connect(UNI.wet);UNI.wet.connect(UNI.out)}
+  UNI.out.connect(lim);
+  rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(UNI.inp);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(ctx.destination);
+  postBus=ctx.createGain();postBus.gain.value=1;postBus.connect(UNI.inp); // after the leveller: what goes here is never pushed down with the music
   preAn=ctx.createAnalyser();preAn.fftSize=2048;comp.connect(preAn);
   masterAn=ctx.createAnalyser();masterAn.fftSize=2048;lim.connect(masterAn);
   meterSink=ctx.createGain();meterSink.gain.value=0;meterSink.connect(ctx.destination);masterAn.connect(meterSink);preAn.connect(meterSink);
@@ -159,7 +166,12 @@ function setup(){
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
   mk('netdry',0,0,1);mk('netdelay',.25,.9,.5);mk('netverb',2.2,0,.04); // internet sounds: dry, delayed or reflected
   mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.4,.3);mk('sloganbase',1.1,.4,.3);L.sloganbase.gain.value=.3;
-  mk('earth',.35,0,1);L.earth.gain.value=.9; /* sensors: outside the scenes, never faded by the leveller */ mk('binaural',.12,0,1);mk('live',1.2,.2,.6);mk('cosmos',.9,.1);mk('gen2',.9,.25);mk('static',.35,0,1);mk('song',1.2,.1,.55); /* women singing: from another room */ mk('mantra',1.1,.15);L.live.gain.value=.7;mk('remnant',.9,.1);{const g=ctx.createGain();g.gain.value=.9;const ng=ctx.createGain();g.connect(ng);ng.connect(postBus);const sv=ctx.createGain();sv.gain.value=.22;ng.connect(sv);sv.connect(reverb);
+  mk('earth',.35,0,1);L.earth.gain.value=.9; /* sensors: outside the scenes, never faded by the leveller */ mk('binaural',.12,0,1);mk('live',1.2,.2,.6);mk('cosmos',.9,.1);mk('gen2',.9,.25);mk('static',.35,0,1);mk('song',1.2,.1,.55); /* women singing: from another room */ mk('mantra',1.1,.15);L.live.gain.value=.7;mk('remnant',.9,.1);{const g=ctx.createGain();g.gain.value=.82;const ng=ctx.createGain();g.connect(ng);
+   /* the voices are glued to the rest: no rumble, the sharp consonants and the 3 kHz bite softened, peaks held by a
+      gentle compressor, and a little more of the shared room */
+   const vh=filt('highpass',130,.6),vs=filt('highshelf',5200);vs.gain.value=-5;const vp=filt('peaking',3000,1);vp.gain.value=-3;const vw=filt('lowshelf',260);vw.gain.value=1.5;
+   const vc=ctx.createDynamicsCompressor();vc.threshold.value=-22;vc.knee.value=10;vc.ratio.value=3;vc.attack.value=.01;vc.release.value=.3;
+   ng.connect(vh);vh.connect(vw);vw.connect(vp);vp.connect(vs);vs.connect(vc);vc.connect(postBus);const sv=ctx.createGain();sv.gain.value=.3;vs.connect(sv);sv.connect(reverb);
    L.spoken=g;T.spoken=0;LN.spoken=ng;LNv.spoken=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA.spoken=an} // spoken: its own path, in front
   /* slogans: a far demonstration, mostly reverb (also outside the scenes) · classical: almost all reverb, far away ·
      binaural beats: almost dry, left and right must stay apart · spoken: rare, outside the scenes, nearly dry */
@@ -1364,6 +1376,39 @@ async function wearOut(buf,end,rate,gain){
 const POEM_BASE='https://raw.githubusercontent.com/jacoponatoli/japoconatoll.github.io/ambienet-poesia/';
 let poemIdx=[];const poemSeen=new Set();
 async function loadPoems(){try{const j=await fetchJSON(POEM_BASE+'index.json?'+Date.now());if(j.items&&j.items.length)poemIdx=j.items}catch(e){}}
+/* ============ ONE BODY: now and then a common filter takes all the sounds together ============
+   music and voices pass through the same filters at the very end. Most of the time they are open and do nothing;
+   every 6–14 minutes (sooner in disorder, rarer in order) one or two of them close in, slowly — 15–35 s to enter,
+   one to three minutes held, half a minute to leave — so that sounds that have nothing in common become one body:
+   VEIL (all behind a curtain, low-passed), THIN (the low end goes, as from a small loudspeaker far away), SWEEP (a
+   soft resonance that wanders slowly up and down through everything), BREATH (the curtain opens and closes),
+   VOWEL (everything says the same vowel), PHASE (all of it turns slowly on itself). The emotion leans the choice. */
+const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel',phase:'phase'};
+async function uniDeck(){
+  await sleep(rr(240,480)*1000);
+  while(true){
+    const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1)};
+    const a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(a==='veil'&&k==='thin')&&!(a==='thin'&&k==='veil'))));ks.push(b)}
+    const now=ctx.currentTime,att=rr(15,35)/3,hold=rr(60,180),rel=rr(25,40)/3,U=UNI;
+    for(const k of ks){
+      if(k==='veil')U.lp.frequency.setTargetAtTime(rr(650,1800),now,att);
+      if(k==='thin'){U.hp.frequency.setTargetAtTime(rr(220,520),now,att);U.lp.frequency.setTargetAtTime(rr(5000,7500),now,att)}
+      if(k==='breath'){U.lp.frequency.setTargetAtTime(rr(1600,2600),now,att);U.lfo.frequency.setTargetAtTime(rr(.02,.06),now,1);U.lfoG.gain.setTargetAtTime(0,now,1)}
+      if(k==='sweep'){U.pk.Q.value=rr(1.5,3);U.pk.gain.setTargetAtTime(rr(5,8),now,att);const f0=U.pk.frequency.value;U.pk.frequency.cancelScheduledValues(now);U.pk.frequency.setValueAtTime(f0,now);
+        let t=now;for(let i=0;i<hold/8;i++){t+=rr(6,12);U.pk.frequency.exponentialRampToValueAtTime(rr(300,2200),t)}}
+      if(k==='vowel'){const v=pick(Object.values(VOWELS));U.pk.Q.value=4;U.pk2.Q.value=5;U.pk.frequency.setTargetAtTime(v[0],now,2);U.pk2.frequency.setTargetAtTime(v[1],now,2);U.pk.gain.setTargetAtTime(rr(6,9),now,att);U.pk2.gain.setTargetAtTime(rr(4,7),now,att)}
+      if(k==='phase'){U.lfo.frequency.setTargetAtTime(rr(.03,.12),now,1);U.lfoG.gain.setTargetAtTime(rr(150,320),now,att);U.wet.gain.setTargetAtTime(.5,now,att);U.dry.gain.setTargetAtTime(.7,now,att)}
+    }
+    /* the breath: the curtain opens and closes, slowly, around where it was led */
+    let br=null;if(ks.includes('breath')){br=setInterval(()=>{U.lp.frequency.setTargetAtTime(R()<.5?rr(900,1600):rr(3000,6000),ctx.currentTime,rr(3,6))},rr(9000,15000))}
+    log('ONE BODY',`all the sounds through one filter · ${ks.map(k=>UNI_EN[k]).join(' + ')} · ${Math.round(hold)} s`,hold+att*3);
+    await sleep((att*3+hold)*1000);if(br)clearInterval(br);
+    const t2=ctx.currentTime;U.lp.frequency.setTargetAtTime(20000,t2,rel);U.hp.frequency.setTargetAtTime(10,t2,rel);U.pk.gain.setTargetAtTime(0,t2,rel);U.pk2.gain.setTargetAtTime(0,t2,rel);
+    U.pk.frequency.cancelScheduledValues(t2);U.pk.frequency.setValueAtTime(U.pk.frequency.value,t2);U.wet.gain.setTargetAtTime(0,t2,rel);U.dry.gain.setTargetAtTime(1,t2,rel);U.lfoG.gain.setTargetAtTime(0,t2,rel);
+    await sleep(rel*4*1000);
+    await sleep(rr(360,840)*AX(1.4,1,.7)*1000);
+  }
+}
 /* ============ AURA: the voices inside the trip ============
    every voice — poems, questions, the dark entity, films, the archive, the emotions — stays clear in front, but it is
    never alone: around it, each time, two or three halos chosen among six, deeper in order, wider in disorder, more
@@ -1430,7 +1475,7 @@ async function poesiaDeck(){
       if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=c?rr(-.8,.8):rr(-.2,.2);g.connect(pn);nd=pn}
       s.connect(g);nd.connect(out);s.start(t+(c?rr(.05,.45):0));s.stop(t+play+1)}
     const au=aura({buf,rate,t,play,input:lp});
-    speaking=true;master.gain.setTargetAtTime(.65,ctx.currentTime,2);
+    speaking=true;master.gain.setTargetAtTime(.72,ctx.currentTime,3);
     log('POESIA',`${it.form} · ${it.voice}${choir&&!/bambini/.test(it.voice)?' in coro':''} · ${fx} · ${au}${slowTag(rate<.95?rate:1)}`,3);
     (it.times||[]).forEach((tt,i)=>{const nx=(it.times[i+1]??it.dur)-tt;setTimeout(()=>log('POESIA',it.lines[i],Math.max(2,nx/rate+.4)),(.3+tt/rate)*1000)}); /* each verse while it is read */
     await sleep((play+1)*1000);
@@ -1447,7 +1492,7 @@ async function poesiaDeck(){
 let qIdx=[];const qSeen=new Set();
 async function loadQuestions(){try{const j=await fetchJSON(POEM_BASE+'q/index.json?'+Date.now());if(j.items&&j.items.length)qIdx=j.items}catch(e){}}
 async function askOnce(buf,it,rate,again){
-  const lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-17-lvl)/20))),t=ctx.currentTime+.4,play=buf.duration/rate;
+  const lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-20-lvl)/20))),t=ctx.currentTime+.4,play=buf.duration/rate;
   const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;
   s.connect(g);g.connect(L.spoken); /* close and dry in front; around it an aura that blooms after the words */s.start(t);s.stop(t+play+.2);
   aura({buf,rate,t,play,input:g,amt:.8,not:['echo','swirl','shadow']});
@@ -1457,7 +1502,7 @@ async function askOnce(buf,it,rate,again){
    more frightening entity — prepared by the Action (pitch and formants down, slowed; q.d), or, for older questions,
    the same voice slowed down here. Dark low-passed, a doubled shadow an octave under, much reverb, a low swell. */
 async function askDark(buf,fallback){
-  const rate=fallback?.7:1,lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-18-lvl)/20))),t=ctx.currentTime+.3,play=buf.duration/rate;
+  const rate=fallback?.7:1,lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-20.5-lvl)/20))),t=ctx.currentTime+.3,play=buf.duration/rate;
   const lp=filt('lowpass',rr(2200,3200)),g=ctx.createGain();g.gain.value=gain;lp.connect(g);g.connect(L.spoken);
   const w=ctx.createGain();w.gain.value=.55;g.connect(w);w.connect(reverb);
   const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(lp);s.start(t);s.stop(t+play+.2);
@@ -1505,13 +1550,13 @@ async function domandeDeck(){
     let buf;try{const r=await fetch(POEM_BASE+q.f);if(!r.ok)throw 0;buf=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){await sleep(30000);continue}
     let dbuf=null;if(q.d)try{const r=await fetch(POEM_BASE+q.d);if(r.ok)dbuf=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){}
     await voiceTurn('question');
-    speaking=true;master.gain.setTargetAtTime(.42,ctx.currentTime,.8);
+    speaking=true;master.gain.setTargetAtTime(.56,ctx.currentTime,1.5);
     qSeenLast=q.q; /* written like everything else on screen, with the same weight — no longer a wall over the whole page */
     await askOnce(buf,q,1,false);
-    master.gain.setTargetAtTime(.32,ctx.currentTime,1.2);
+    master.gain.setTargetAtTime(.48,ctx.currentTime,2);
     await sleep(rr(1.8,3.5)*1000);
     await askDark(dbuf||buf,!dbuf);                                         /* the same question, from another entity */
-    master.gain.setTargetAtTime(.28,ctx.currentTime,1.5);                 /* the space for the answer */
+    master.gain.setTargetAtTime(.42,ctx.currentTime,2.5);                 /* the space for the answer */
     await sleep(rr(5,9)*AX(1.4,1,.7)*1000);
     speaking=false;voiceDone('question');master.gain.setTargetAtTime(.8,ctx.currentTime,4);
     await sleep(rr(200,420)*AX(1.3,1,.75)*1000);
@@ -1566,7 +1611,7 @@ async function filmDeck(){
     if(kind==='answering machine'){const o=ctx.createOscillator();o.frequency.value=rr(.5,1.2);const og=ctx.createGain();og.gain.value=.006;o.connect(og);og.connect(src.playbackRate);o.start(t);o.stop(t+play+.5)}   /* the wow of the cassette */
     src.connect(transmission(kind,t,play,out,fx));src.start(t);src.stop(t+play+.2);
     const au=aura({buf,rate,t,play,input:out,amt:.8,not:['shadow']});
-    speaking=true;master.gain.setTargetAtTime(.6,ctx.currentTime,1.2);
+    speaking=true;master.gain.setTargetAtTime(.68,ctx.currentTime,2);
     const line=log('FILM',`${it.title}${it.year?' ('+it.year+')':''} · ${LANG_EN[it.lang]||it.lang} · ${kind} · ${au}${slowTag(rate)}`);
     await sleep((play+1)*1000);unlive(line);speaking=false;voiceDone('film');master.gain.setTargetAtTime(.8,ctx.currentTime,3);
     setTimeout(()=>{try{out.disconnect();fx.disconnect()}catch(e){}},2000);
@@ -1819,7 +1864,7 @@ async function spokenLoop(){
       [[f,.09],[f*1.5,.04],[f*2,.03]].forEach(([fr,a])=>{const o=ctx.createOscillator();o.frequency.value=fr;o.detune.value=rr(-6,6);const og=ctx.createGain();og.gain.value=a;o.connect(og);og.connect(bed);o.start(t);o.stop(t+play+9)});
       setTimeout(()=>{try{bed.disconnect()}catch(e){}},(play+10)*1000)}
     const au=aura({buf,st,len,rate,t,play,input:g,amt:.7,not:['shadow']});
-    speaking=true;master.gain.setTargetAtTime(.62,ctx.currentTime,2);
+    speaking=true;master.gain.setTargetAtTime(.7,ctx.currentTime,3);
     const line=log('SPOKEN',`${it.title}${it.creator?' — '+it.creator:''} · ${kind==='moon'?'from the moon':kind} · ${au}${slowTag(rate)}`);
     await sleep((play+.3)*1000);
     if(R()<.6)await wearOut(buf,st+len,rate,gain);
@@ -2150,7 +2195,7 @@ setInterval(guardian,100);setInterval(lorenzTick,1000);setInterval(emoTick,1000)
 
 /* ============ legend: what each colour means (hover on a computer, tap on a phone) ============ */
 const LEGEND={
-  gen:['#ff2a1a','Generated','Sounds computed here, live, by the code — nothing is recorded: drones and drone carpets, low binaural beats, Eno-style loops, tanpura and raga lines, shakuhachi, koto, shō, gamelan, singing bowls and Tibetan chant, rain, wind, water, the hum of appliances, animals. Now and then a musical cellular automaton, after Peter Beyls (Generative Art 2003): a row of twelve cells whose rule drifts from one climate to another, breeds, and is selected by the order or chaos of the moment; its living row is written on screen. And now and then an imitation of the classics of minimal music, played here with melodies of its own: the processes of In C by Riley, the phasing and Clapping Music of Reich, the additive figures of Glass, the tintinnabuli of Pärt, the just intonation of La Monte Young.'],
+  gen:['#ff2a1a','Generated','Sounds computed here, live, by the code — nothing is recorded: drones and drone carpets, low binaural beats, Eno-style loops, tanpura and raga lines, shakuhachi, koto, shō, gamelan, singing bowls and Tibetan chant, rain, wind, water, the hum of appliances, animals. Now and then a musical cellular automaton, after Peter Beyls (Generative Art 2003): a row of twelve cells whose rule drifts from one climate to another, breeds, and is selected by the order or chaos of the moment; its living row is written on screen. And now and then an imitation of the classics of minimal music, played here with melodies of its own: the processes of In C by Riley, the phasing and Clapping Music of Reich, the additive figures of Glass, the tintinnabuli of Pärt, the just intonation of La Monte Young. And now and then ONE BODY: a common filter slowly takes all the sounds together, music and voices — a veil, a thin far loudspeaker, a wandering resonance, a breath, a vowel, a slow turning — and for a few minutes everything is one thing.'],
   mix:['#ffcf1a','Remixed from the archive','Recordings taken from the Internet Archive and transformed here: phrases cut and repeated like tape loops (sometimes drifting out of phase), clouds of tiny grains tuned to the scene, and remnants of classical piano — muffled, slowed, wavering like an old tape.'],
   poem:['#f2e3b8','Poetry','Poems composed from today\u2019s newspaper headlines by POESIA LA NOTIZIA, in forms from the single hendecasyllable to terza rima, always new, read by synthetic voices that are always different: men, women, androgynous voices between registers, girls and boys, sometimes a small choir of children, sometimes slowed. Each verse appears while it is read.'],
   question:['#cfe8ff','Questions','A voice asks whoever is listening: short questions, always new, on the intellect, on intimacy, on what is deep, on the relation between this voice and you, on where you are now, questions of mysticism. Now and then, instead of a question, a tautology, a contradiction, a paradox or a play on words (“I always lie”). Every question is also written on screen, like everything else that sounds. The voice of a child, boy or girl one cannot tell, clear and close; a few seconds later the same question returns from a darker, lower, slower entity; then the music withdraws and leaves a space for the answer. The emotion of the moment leans the choice; sometimes the same question comes back.'],
@@ -2198,7 +2243,7 @@ async function boot(){
   newArp();newPhase();startDrone();newLoops();newScene(true);
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
   setTimeout(pianoTick,3000);alapLoop();
-  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
+  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
 }
 boot();
 // double click (or the F key): full screen on / off
