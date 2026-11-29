@@ -112,9 +112,9 @@ function faceNear(x, y) {                               // c'è un volto sotto l
   for (const g of facesOf(p, true)) { const d = Math.hypot(g.x - x, g.y - y) / Math.max(g.s, 0.02); if (d < bd) { bd = d; best = g; } }
   return bd < 1.4 ? best : null;
 }
-function zMin(p) {                                      // non si stringe oltre ~5 volte i pixel dell'immagine
-  if (!p || !p.img) return 0.006;
-  return clamp(cv.height / (p.img.naturalHeight * (1 - 2 * CROP)) / 5, 0.006, 0.3);
+function zMin(p, up) {                                  // non si stringe oltre ~5 (o "up") volte i pixel dell'immagine
+  if (!p || !p.img) return 0.004;
+  return clamp(cv.height / (p.img.naturalHeight * (1 - 2 * CROP)) / (up || 5), 0.004, 0.3);
 }
 function placeNext() {
   nxt = chooseNext(cur); if (!nxt) return;
@@ -131,7 +131,7 @@ const E = {
 };
 function push(o) { segs.push(Object.assign({ dur: 1, ease: E.sine, hold: 0 }, o)); }
 function near(list, r) { return list.filter(q => Math.hypot(q.x - eye.x, q.y - eye.y) < r); }
-const eyesZ = (g, k) => Math.max(g.ed * k / aspect, g.ed * k * 0.5, zMin(cur));   // gli occhi riempiono lo schermo
+const eyesZ = (g, k, up) => Math.max(g.ed * k / aspect, zMin(cur, up));   // gli occhi riempiono lo schermo
 
 function approach(t, z) {
   const d = Math.hypot(t.x - eye.x, t.y - eye.y);
@@ -163,14 +163,14 @@ function plan() {
     const fz = clamp(t.s * rr(1.8, 2.6), zMin(cur), 0.6);     // tutto il volto
     approach(t, Math.max(fz, ZS()));
     if (t.sc >= DIRECT) {
-      // eccolo: si inchioda sul volto, poi stringe sugli occhi e resta, a lungo
-      push({ x: t.x, y: t.y, z: fz, dur: rr(1.2, 2.2), ease: E.halt, hold: rr(0.6, 1.4) });
-      const kz = eyesZ(t, rr(2.1, 3.0));
-      const hold = rr(7, 15) * (0.7 + 0.6 * t.sc);
-      push({ x: t.x, y: t.y, z: kz, dur: rr(3, 5.5), ease: E.slow, hold, creep: rr(0.04, 0.09) });
-      if (R() < 0.3) {                                        // ancora più dentro: un occhio solo
-        const o = pickOf(t.e), oz = Math.max(t.ed * rr(0.8, 1.1) / Math.min(aspect, 1.2), zMin(cur));
-        push({ x: o.x, y: o.y, z: oz, dur: rr(2.5, 4), ease: E.slow, hold: rr(3, 6), creep: 0.04 });
+      // eccolo: si inchioda sul volto, un istante, poi stringe deciso finché gli occhi riempiono tutto lo schermo
+      push({ x: t.x, y: t.y, z: fz, dur: rr(0.8, 1.4), ease: E.halt, hold: rr(0.3, 0.7) });
+      const kz = eyesZ(t, rr(1.45, 1.75), 8);          // da un angolo all'altro degli occhi: lo schermo intero
+      const hold = rr(8, 16) * (0.7 + 0.6 * t.sc);
+      push({ x: t.x, y: t.y, z: kz, dur: rr(1.4, 2.2), ease: E.sacc, hold, creep: rr(0.03, 0.06) });
+      if (R() < 0.25) {                                        // ancora più dentro: un occhio solo
+        const o = pickOf(t.e), oz = Math.max(t.ed * rr(0.75, 0.95) / aspect, zMin(cur, 8));
+        push({ x: o.x, y: o.y, z: oz, dur: rr(1.5, 2.5), ease: E.slow, hold: rr(3, 6), creep: 0.03 });
       }
       push({ x: t.x + rr(-1, 1) * fz, y: t.y + rr(-0.6, 0.6) * fz, z: ZS(), dur: rr(0.5, 1.1), ease: E.sacc });
     } else if (t.sc >= MAYBE) {
