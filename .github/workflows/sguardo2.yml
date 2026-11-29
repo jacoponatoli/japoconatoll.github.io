@@ -1,0 +1,43 @@
+name: SGUARDO 2 analisi
+# L'atlante degli sguardi che cresce: ogni notte analizza le opere scelte (sguardo-2/opere.json) e pesca
+# nuovi volti dipinti, scolpiti, fotografati da Wikidata/Commons; per ogni volto stima se guarda dritto
+# verso di noi (MediaPipe + CLIP + un secondo occhio che impara). Esito in sguardo-2/punti.json.
+on:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths: ["sguardo-2/opere.json", "sguardo-2/esclusi.json", "tools/sguardo2-analizza.py", ".github/workflows/sguardo2.yml"]
+permissions:
+  contents: write
+concurrency: sguardo2
+jobs:
+  analizza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Memoria dell'occhio
+        uses: actions/cache@v4
+        with:
+          path: /tmp/sguardo2-memoria
+          key: sguardo2-memoria-${{ github.run_id }}
+          restore-keys: sguardo2-memoria-
+      - name: Analisi
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q mediapipe pillow requests open_clip_torch scikit-learn numpy
+          python tools/sguardo2-analizza.py
+      - name: Salva
+        run: |
+          git config user.name "sguardo-bot"
+          git config user.email "sguardo-bot@users.noreply.github.com"
+          git add sguardo-2/punti.json sguardo-2/scartati.json
+          [ -f tools/sguardo2-occhio.json ] && git add tools/sguardo2-occhio.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "SGUARDO 2: sguardi aggiornati"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

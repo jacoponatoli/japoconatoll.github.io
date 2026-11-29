@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGUARDO 2</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+body.idle{cursor:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+{
+/* SGUARDO 2 (titolo provvisorio)
+   Lo stesso occhio di SGUARDO, ma cerca gli occhi: uno sguardo che guarda dritto verso chi guarda.
+   Una macchina che sta imparando a cercare lo sguardo delle opere d'arte dentro internet:
+   ritratti, autoritratti, icone, mosaici, affreschi, miniature, disegni, stampe, fotografie, di ogni epoca.
+   Nel vuoto è frenetico, a scatti; quando incontra un volto rallenta; se il volto guarda altrove
+   resta un attimo e se ne va; se è incerto si avvicina, esita, rinuncia; quando trova uno sguardo
+   diretto si inchioda, stringe sugli occhi e resta, a lungo, finché non ci si guarda davvero negli occhi.
+   Nessuna scritta, nessun effetto: solo l'occhio che si muove.
+   I volti e la direzione dei loro sguardi sono già stati trovati una volta sola (punti.json, calcolato
+   ogni notte da GitHub Actions con MediaPipe e CLIP); il browser carica solo due opere alla volta. */
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d', { alpha: false });
+const R = Math.random, rr = (a, b) => a + R() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pickOf = a => a[(R() * a.length) | 0];
+const CROP = 0.02, STEPS = [960, 1280, 1920, 3840];
+const SMALL = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 800 || (navigator.deviceMemory || 8) <= 4;
+const MAX_W = SMALL ? 1920 : 3840;
+const DIRECT = 0.55, MAYBE = 0.3;               // quando uno sguardo "ci guarda"
+
+/* ---------- dati ---------- */
+const okOrig = ii => /jpeg|png/.test(ii.mime) && ii.size < 25e6;
+function urlAt(ii, w) {
+  if (w >= ii.width) return okOrig(ii) ? ii.url : ii.thumb;
+  if (ii.thumb.includes('/1920px-')) return ii.thumb.replace('/1920px-', '/' + w + 'px-');
+  return ii.thumb;
+}
+function srcs(p) {
+  // per gli occhi servono pixel: se lo sguardo migliore è piccolo, si scarica più grande
+  const best = p.faces.filter(f => f.sc >= DIRECT).reduce((m, f) => Math.max(m, f.ed), 0);
+  const H = SMALL ? (best && best < 0.05 ? 2200 : 1500) : (best && best < 0.05 ? 4200 : 2800);
+  const step = Math.min(MAX_W, STEPS.find(s => s >= p.ii.width * H / p.ii.height) || 3840);
+  return [...new Set([urlAt(p.ii, step), p.ii.thumb].filter(Boolean))];
+}
+async function fromCommons(files) {             // riserva, se punti.json non c'è ancora
+  const out = [];
+  for (let i = 0; i < files.length; i += 40) {
+    const t = files.slice(i, i + 40).map(f => 'File:' + f).join('|');
+    try {
+      const j = await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=size|url|mime&iiurlwidth=1920&titles=' + encodeURIComponent(t))).json();
+      for (const p of Object.values((j.query && j.query.pages) || {})) {
+        const ii = p.imageinfo && p.imageinfo[0];
+        if (ii && ii.width && Math.min(ii.width, ii.height) >= 600)
+          out.push({ ii: { width: ii.width, height: ii.height, url: ii.url, thumb: ii.thumburl || '', mime: ii.mime || '', size: ii.size || 0 }, faces: [] });
+      }
+    } catch (e) {}
+  }
+  return out;
+}
+
+/* ---------- immagini: solo l'opera attuale, quella accanto e quella appena lasciata ---------- */
+let pool = [], recent = [];
+function prepare(p) {
+  if (p.st) return;
+  p.st = 1;
+  const list = srcs(p); let k = 0;
+  const img = new Image(); img.decoding = 'async';
+  img.onload = async () => {
+    try { if (img.decode) await img.decode(); } catch (e) {}
+    if (p.st !== 1) return;
+    p.img = img; p.st = 2;
+  };
+  img.onerror = () => { if (++k < list.length) img.src = list[k]; else p.st = 3; };
+  img.src = list[0];
+}
+function release(p) {
+  if (p.img) { p.img.onload = p.img.onerror = null; p.img.src = ''; p.img = null; }
+  p.st = 0; p.visited = [];
+}
+function chooseNext(cur) {
+  const c = pool.filter(p => p !== cur && p.st !== 3 && !recent.includes(p));
+  const list = c.length ? c : pool.filter(p => p !== cur && p.st !== 3);
+  const withG = list.filter(p => p.faces.some(f => f.sc >= DIRECT));
+  const withF = list.filter(p => p.faces.length);
+  const r = R();
+  const L = withG.length && r < 0.8 ? withG : withF.length && r < 0.95 ? withF : list;
+  return L[(R() * L.length) | 0] || null;
+}
+
+/* ---------- l'occhio ---------- */
+let cur = null, nxt = null, old = null, crossing = false, hops = 0;
+const eye = { x: 0, y: 0.5, z: 0.2 };
+let segs = [], seg = null, clock = 0, prev = performance.now(), aspect = 16 / 9;
+const ZS = () => rr(0.12, 0.24);                       // ampiezza della ricerca
+
+function world(p, u, v) { return { x: p.ox + u * p.ar, y: v }; }
+function facesOf(p, all) {
+  return p.faces.map((f, i) => Object.assign(world(p, f.u, f.v), {
+    id: i, sc: f.sc, s: f.s, ed: f.ed, e: f.e.map(([u, v]) => world(p, u, v)) }))
+    .filter(g => all || !(p.visited || []).includes(g.id));
+}
+function panelAt(x) { for (const p of [cur, nxt, old]) if (p && p.ox !== undefined && x >= p.ox && x < p.ox + p.ar) return p; return null; }
+function faceNear(x, y) {                               // c'è un volto sotto lo sguardo?
+  const p = panelAt(x); if (!p) return null;
+  let best = null, bd = 1e9;
+  for (const g of facesOf(p, true)) { const d = Math.hypot(g.x - x, g.y - y) / Math.max(g.s, 0.02); if (d < bd) { bd = d; best = g; } }
+  return bd < 1.4 ? best : null;
+}
+function zMin(p) {                                      // non si stringe oltre ~5 volte i pixel dell'immagine
+  if (!p || !p.img) return 0.006;
+  return clamp(cv.height / (p.img.naturalHeight * (1 - 2 * CROP)) / 5, 0.006, 0.3);
+}
+function placeNext() {
+  nxt = chooseNext(cur); if (!nxt) return;
+  nxt.side = old ? (old.ox < cur.ox ? 1 : -1) : (R() < 0.5 ? 1 : -1);
+  prepare(nxt);
+}
+function setOx() { if (nxt) nxt.ox = nxt.side > 0 ? cur.ox + cur.ar : cur.ox - nxt.ar; }
+
+const E = {
+  sine: t => 0.5 - 0.5 * Math.cos(Math.PI * t),
+  halt: t => 1 - Math.pow(1 - t, 4),
+  sacc: t => 1 - Math.pow(1 - t, 3),
+  slow: t => t * t * (3 - 2 * t)
+};
+function push(o) { segs.push(Object.assign({ dur: 1, ease: E.sine, hold: 0 }, o)); }
+function near(list, r) { return list.filter(q => Math.hypot(q.x - eye.x, q.y - eye.y) < r); }
+const eyesZ = (g, k) => Math.max(g.ed * k / aspect, g.ed * k * 0.5, zMin(cur));   // gli occhi riempiono lo schermo
+
+function approach(t, z) {
+  const d = Math.hypot(t.x - eye.x, t.y - eye.y);
+  if (d > z * 1.4) {
+    const k = 1 - z * 1.1 / d;
+    push({ x: eye.x + (t.x - eye.x) * k, y: eye.y + (t.y - eye.y) * k, z, dur: clamp(d * 0.9, 0.35, 1.5), ease: E.sacc });
+  }
+}
+function plan() {
+  if (!cur) return;
+  const g = facesOf(cur);
+  const ready = nxt && nxt.st === 2;
+  if (ready && (hops > 9 || (!g.length && hops > 3))) {
+    // passa sull'opera accanto, di corsa
+    setOx();
+    const gn = facesOf(nxt);
+    const t = gn.length && R() < 0.6 ? pickOf(gn) : world(nxt, rr(0.2, 0.8), rr(0.2, 0.8));
+    crossing = true;
+    push({ x: t.x + rr(-0.1, 0.1), y: t.y + rr(-0.1, 0.1), z: ZS(), dur: clamp(Math.abs(t.x - eye.x) * 1.5, 1.4, 4.2), ease: E.sine, arrive: true });
+    hops = 0;
+    return;
+  }
+  hops++;
+  const close = near(g, 0.5);
+  if (g.length && (R() < 0.35 || close.length)) {
+    const L = close.length ? close : g;
+    const t = L.sort((a, b) => Math.hypot(a.x - eye.x, a.y - eye.y) - Math.hypot(b.x - eye.x, b.y - eye.y))[0];
+    cur.visited = cur.visited || []; cur.visited.push(t.id);
+    const fz = clamp(t.s * rr(1.8, 2.6), zMin(cur), 0.6);     // tutto il volto
+    approach(t, Math.max(fz, ZS()));
+    if (t.sc >= DIRECT) {
+      // eccolo: si inchioda sul volto, poi stringe sugli occhi e resta, a lungo
+      push({ x: t.x, y: t.y, z: fz, dur: rr(1.2, 2.2), ease: E.halt, hold: rr(0.6, 1.4) });
+      const kz = eyesZ(t, rr(2.1, 3.0));
+      const hold = rr(7, 15) * (0.7 + 0.6 * t.sc);
+      push({ x: t.x, y: t.y, z: kz, dur: rr(3, 5.5), ease: E.slow, hold, creep: rr(0.04, 0.09) });
+      if (R() < 0.3) {                                        // ancora più dentro: un occhio solo
+        const o = pickOf(t.e), oz = Math.max(t.ed * rr(0.8, 1.1) / Math.min(aspect, 1.2), zMin(cur));
+        push({ x: o.x, y: o.y, z: oz, dur: rr(2.5, 4), ease: E.slow, hold: rr(3, 6), creep: 0.04 });
+      }
+      push({ x: t.x + rr(-1, 1) * fz, y: t.y + rr(-0.6, 0.6) * fz, z: ZS(), dur: rr(0.5, 1.1), ease: E.sacc });
+    } else if (t.sc >= MAYBE) {
+      // forse mi guarda: si avvicina agli occhi, esita, rinuncia
+      push({ x: t.x, y: t.y, z: fz, dur: rr(1, 1.8), ease: E.halt, hold: rr(0.4, 0.9) });
+      push({ x: t.x, y: t.y, z: eyesZ(t, rr(3.5, 5)), dur: rr(1.5, 2.5), ease: E.slow, hold: rr(0.6, 1.8) });
+      push({ x: t.x + rr(-1, 1) * fz, y: t.y + rr(-0.5, 0.5) * fz, z: ZS(), dur: rr(0.4, 0.8), ease: E.sacc });
+    } else {
+      // guarda altrove: un attimo, e via
+      push({ x: t.x, y: t.y, z: fz * rr(1, 1.4), dur: rr(0.7, 1.3), ease: E.halt, hold: rr(0.2, 0.8) });
+    }
+    return;
+  }
+  const f = faceNear(eye.x, eye.y);
+  if (f && R() < 0.6) {
+    // su un volto già visto: scorre piano, cerca ancora
+    push({ x: f.x + rr(-1, 1) * f.s, y: f.y + rr(-0.5, 1) * f.s, z: ZS() * 0.9, dur: rr(1.2, 2.4), ease: E.sine, hold: rr(0, 0.4) });
+    return;
+  }
+  // nel vuoto: frenetico, a scatti, finché non trova un volto
+  const all = facesOf(cur, true), n = 2 + ((R() * 4) | 0);
+  for (let i = 0; i < n; i++) {
+    const toFace = all.length && R() < 0.4;
+    const q = toFace ? pickOf(all) : null;
+    const t = q ? { x: q.x + rr(-1.5, 1.5) * q.s, y: q.y + rr(-1, 1.5) * q.s } : { x: eye.x + rr(-0.35, 0.35), y: eye.y + rr(-0.3, 0.3) };
+    push({ x: t.x, y: t.y, z: ZS(), dur: rr(0.16, 0.45), ease: E.sacc, hold: rr(0.03, 0.25) });
+    if (toFace) break;
+  }
+}
+function bounds(z) {
+  const vw = z * aspect;
+  let L = cur.ox, Rr = cur.ox + cur.ar;
+  if (crossing && nxt && nxt.ox !== undefined) { L = Math.min(L, nxt.ox); Rr = Math.max(Rr, nxt.ox + nxt.ar); }
+  if (old) { L = Math.min(L, old.ox); Rr = Math.max(Rr, old.ox + old.ar); }
+  return { L: L + vw / 2, R: Math.max(L + vw / 2, Rr - vw / 2) };
+}
+function stepEye() {
+  if (!seg) {
+    if (!segs.length) plan();
+    seg = segs.shift();
+    if (!seg) return;
+    seg.t0 = clock; seg.x0 = eye.x; seg.y0 = eye.y; seg.z0 = eye.z;
+  }
+  const t = (clock - seg.t0) / seg.dur;
+  if (t < 1) {
+    const e = seg.ease(t);
+    eye.x = seg.x0 + (seg.x - seg.x0) * e;
+    eye.y = seg.y0 + (seg.y - seg.y0) * e;
+    eye.z = Math.exp(Math.log(seg.z0) + (Math.log(seg.z) - Math.log(seg.z0)) * e);
+  } else if (clock - seg.t0 < seg.dur + seg.hold) {
+    const h = clock - seg.t0 - seg.dur;
+    eye.x = seg.x; eye.y = seg.y;
+    if (seg.creep) eye.z = seg.z * (1 - seg.creep * E.sine(Math.min(1, h / seg.hold)));
+  } else {
+    if (seg.arrive) {
+      old = cur; cur = nxt; nxt = null; crossing = false;
+      recent.push(cur); if (recent.length > Math.max(3, pool.length - 3)) recent.shift();
+    }
+    seg = null;
+  }
+  eye.z = clamp(eye.z, 0.004, 0.9);
+  const b = bounds(eye.z);
+  eye.x = clamp(eye.x, b.L, b.R); eye.y = clamp(eye.y, eye.z / 2, 1 - eye.z / 2);
+  if (old) {
+    const vw = eye.z * aspect;
+    if (old.ox + old.ar < eye.x - vw / 2 - 0.05 || old.ox > eye.x + vw / 2 + 0.05) { release(old); old = null; }
+  }
+}
+
+/* ---------- disegno ---------- */
+function resize() {
+  const d = Math.min(SMALL ? 1 : 1.25, window.devicePixelRatio || 1);
+  cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
+  aspect = cv.width / cv.height;
+}
+addEventListener('resize', resize); resize();
+function drawPanel(p, L, T, vw, z, s) {
+  const img = p && p.img; if (!img || p.ox === undefined) return;
+  const a = Math.max(L, p.ox), b = Math.min(L + vw, p.ox + p.ar), t = Math.max(T, 0), u = Math.min(T + z, 1);
+  if (b <= a || u <= t) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight, cx = iw * CROP, cy = ih * CROP, k = ih * (1 - 2 * CROP);
+  ctx.drawImage(img, cx + (a - p.ox) * k, cy + t * k, (b - a) * k, (u - t) * k,
+                Math.floor((a - L) * s), Math.floor((t - T) * s), Math.ceil((b - a) * s) + 1, Math.ceil((u - t) * s) + 1);
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, (now - prev) / 1000); prev = now; clock += dt;
+  if (!cur) {
+    const p = pool.find(q => q.st === 2);
+    if (p) {
+      cur = p; cur.ox = 0; recent.push(p);
+      eye.x = rr(0.2, 0.8) * p.ar; eye.y = rr(0.3, 0.7); eye.z = ZS();
+    }
+  } else {
+    if (!nxt) placeNext();
+    if (nxt && nxt.st === 3) nxt = null;
+    if (!crossing) setOx();
+    stepEye();
+  }
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (!cur) return;
+  const z = eye.z, vw = z * aspect, L = eye.x - vw / 2, T = eye.y - z / 2, s = H / z;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = SMALL ? 'medium' : 'high';
+  drawPanel(old, L, T, vw, z, s); drawPanel(cur, L, T, vw, z, s); drawPanel(nxt, L, T, vw, z, s);
+}
+
+(async () => {
+  let data = null;
+  try { const r = await fetch('punti.json', { cache: 'no-cache' }); if (r.ok) data = await r.json(); } catch (e) {}
+  if (data && data.length) {
+    pool = data.filter(d => d.ii).map(d => ({ ii: d.ii, faces: (d.faces || []).filter(f => f.e && f.ed) }));
+  } else {
+    try { const w = await (await fetch('opere.json')).json(); pool = await fromCommons(w.map(x => x.f[0])); } catch (e) {}
+  }
+  pool.forEach(p => { p.ar = p.ii.width / p.ii.height; p.st = 0; p.visited = []; });
+  if (!pool.length) return;
+  const first = pool.filter(p => p.faces.some(f => f.sc >= DIRECT));
+  prepare(pickOf(first.length ? first : pool));
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- schermo intero e cursore ---------- */
+let idleT;
+addEventListener('mousemove', () => {
+  document.body.classList.remove('idle'); clearTimeout(idleT);
+  idleT = setTimeout(() => document.body.classList.add('idle'), 1500);
+});
+function toggleFS() {
+  if (!document.fullscreenElement) { const r = document.documentElement.requestFullscreen; if (r) r.call(document.documentElement).catch(() => {}); }
+  else if (document.exitFullscreen) document.exitFullscreen();
+}
+addEventListener('click', toggleFS);
+addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') toggleFS(); });
+}
+</script>
+</body>
+</html>
