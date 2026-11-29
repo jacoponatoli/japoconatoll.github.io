@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-11-28",
+  "aggiornato": "2026-11-29",
   "parole": {
     "good": [
       "sanità:fs",
@@ -130,7 +130,9 @@
       "analogico:ms",
       "istruzione:fs",
       "umanità:fs",
-      "miele:ms"
+      "miele:ms",
+      "ravvedimento:ms",
+      "colabrodo:ms"
     ],
     "bad": [
       "riarmo:ms",
@@ -304,7 +306,14 @@
       "paradigma:ms",
       "agenti:mp",
       "pedagogia:fs",
-      "tasse:fp"
+      "tasse:fp",
+      "rateizzazione:fs",
+      "concessioni:fp",
+      "definanziamento:ms",
+      "arretrati:mp",
+      "catasto:ms",
+      "persuasione:fs",
+      "cortocircuito:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -368,7 +377,9 @@
       "disertori del clima:mp",
       "gilet gialli:mp",
       "fannulloni:mp",
-      "rider:mp"
+      "rider:mp",
+      "fenicotteri:mp",
+      "contribuenti:mp"
     ],
     "place": [
       "licei:mp",
@@ -415,7 +426,9 @@
       "divani:mp",
       "binari morti:mp",
       "prati:mp",
-      "terrazze:fp"
+      "terrazze:fp",
+      "commissioni:fp",
+      "cerchi di silenzio:mp"
     ]
   },
   "slogan": [
@@ -2123,6 +2136,50 @@
         "Basta aggredire il niente: è il nostro Natale",
         "Tre a tre tra lavoro e ozio: rigori a letto"
       ]
+    },
+    {
+      "d": "2026-11-29",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Da oggi, se lavori troppo, ti spegniamo la sveglia",
+        "Spegniamo l'auto, accendiamo il prato",
+        "Qualcuno fermi la sveglia",
+        "Arretrati di sonno: li vogliamo tutti, senza rate",
+        "Rateizziamo il lavoro, non il riposo",
+        "Le siestas vanno eseguite",
+        "I cuscini sostengono Piazza Ozio",
+        "Concessioni del gioco: gratis, a tutti, per sempre",
+        "Gratta e dormi",
+        "Il tentativo di ricucire il sonno",
+        "Poche ore per il sonno: faremo ricorso",
+        "Una politica che tace e si accuccia: si chiama siesta",
+        "Non siamo carne da algoritmo",
+        "Un colabrodo di pause nel muro del lavoro",
+        "Gettiamo sabbia negli occhi: è l'omino del sonno",
+        "Ravvedimento operoso? Ravvedimento ozioso",
+        "Definanziamo la fretta",
+        "Nessuno ce l'ha col privato: vogliamo il sonno pubblico",
+        "Cortocircuito: finalmente anche il server dorme",
+        "Visto che c'è crisi, dormiamo di più",
+        "Euro 7 per i motori, euro zero per i sogni",
+        "Metodo di persuasione: la ninna nanna",
+        "Il Natale si accende, noi ci spegniamo",
+        "Capitalism is waging war on sleep: let's nap it",
+        "Si vis pacem, para otium",
+        "Se non ci lasciate sognare, dormiremo in piazza",
+        "Rivoluzione dei fenicotteri: tutti su una gamba, a riposo",
+        "It's the ballot box, the streets, or the hammock",
+        "Cercle de silence autour du Capital",
+        "Manifestation de nuit: venez en pyjama",
+        "Les siestes non déclarées sont autorisées",
+        "Pour les salaires, les pensions et les siestes publiques",
+        "A scuola di finanza? Insegnateci la noia",
+        "Agentic commerce? Umanistic siesta",
+        "Domenica senza notifiche, lunedì senza padroni",
+        "Il capitale ha occupato la notte: riprendiamoci le stelle",
+        "Giardino di amici: zona senza pubblicità",
+        "La resilienza è il loro nome per la stanchezza"
+      ]
     }
   ],
   "letti": [
@@ -3427,6 +3484,43 @@
         "diserzione diffusa",
         "pedagogia di guerra",
         "dual use"
+      ]
+    },
+    {
+      "d": "2026-11-29",
+      "t": [
+        "Da oggi, se inquina troppo, la Ue ti può spegnere l'auto",
+        "Qualcuno la fermi",
+        "Arretrati dei magistrati, le rate: «Le sentenze vanno eseguite»",
+        "rateizzazione",
+        "I bilanci sostengono Piazza Affari",
+        "La manovra e il valore delle concessioni del gioco",
+        "Gratta e Vinci",
+        "Il tentativo di ricucire il dialogo",
+        "Pochi soldi per la sanità, farò ricorso",
+        "Ha stancato questa politica che urla e poi s'accuccia",
+        "carne da macello",
+        "colabrodo finanziario",
+        "getta fumo negli occhi",
+        "Spero possa esserci un ravvedimento",
+        "definanziamento",
+        "Nessuno ce l'ha con il privato",
+        "una sorta di cortocircuito",
+        "visto che c'è crisi",
+        "Euro 7: metodo di persuasione",
+        "accende il Natale",
+        "Capitalism is waging war on us: Let's topple it!",
+        "If you want peace prepare the revolution",
+        "Se non ci lasciate sognare, non vi lasceremo dormire",
+        "Flamingo Revolution: Gen Z Takes to the Streets Again",
+        "It's the Ballot Box or the Streets",
+        "cercle de silence place du Capitole",
+        "manifestation de nuit",
+        "rassemblements revendicatifs non déclarés sont interdits",
+        "pour les salaires, les pensions et les services publics",
+        "Pupils to learn about fake news and finance",
+        "agentic commerce",
+        "IL DISERTORE: nessun post nuovo"
       ]
     }
   ]
