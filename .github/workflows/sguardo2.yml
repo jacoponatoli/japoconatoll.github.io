@@ -29,6 +29,7 @@ jobs:
           restore-keys: sguardo2-memoria-
       - name: Analisi
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2 libgl1 >/dev/null
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q mediapipe pillow requests open_clip_torch scikit-learn numpy
           python tools/sguardo2-analizza.py
