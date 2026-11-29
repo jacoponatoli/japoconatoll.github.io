@@ -133,7 +133,8 @@ function setup(){
   const shelf=ctx.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=4500;shelf.gain.value=-6;
   const top=ctx.createBiquadFilter();top.type='lowpass';top.frequency.value=11000;top.Q.value=.5;
   emoLow=ctx.createBiquadFilter();emoLow.type='lowshelf';emoLow.frequency.value=160;emoLow.gain.value=0;emoHigh=shelf;
-  master.connect(emoLow);emoLow.connect(shelf);shelf.connect(top);top.connect(comp);
+  const ear=ctx.createBiquadFilter();ear.type='peaking';ear.frequency.value=3200;ear.Q.value=.9;ear.gain.value=-4; // the ear is most sensitive here: always a little softer
+  master.connect(emoLow);emoLow.connect(shelf);shelf.connect(ear);ear.connect(top);top.connect(comp);
   // brickwall limiter + meter at the very end
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.15;
   rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(lim);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(ctx.destination);
@@ -832,40 +833,43 @@ async function fieldDeck(cat,layer,label){
    a microtonal cluster, a deep sub with tremolo), its chord (octaves and fifths, a suspended chord, a minor
    seventh, whole-number ratios of just intonation, scattered degrees of the scale), its motion (the filter that
    opens and closes, that only opens, that breathes, that stays) and its width. Which bodies are possible changes
-   with the era (see EVO): the carpets of one hour are not those of the next. */
+   with the era (see EVO): the carpets of one hour are not those of the next.
+   Most of the time a carpet is kind to the ear: its filter stays low, its upper voices are quieter, noise bands and
+   FM are folded down, the high ratios of just intonation are left out. Only rarely (more in disorder) an excess:
+   bright, sharp, pushed — and the log says so. */
 const DRONE_MODES=['saw','organ','choir','shimmer','noise','fm','cluster','sub'];
-function droneChord(){const pa=paInt(),r=S.root-12;return pick([
+function droneChord(ex){const pa=paInt(),r=S.root-12;return pick([
   ()=>({n:[r,r+7,r+12,r+19,r+24],name:'octaves and fifths'}),()=>({n:[r,r+pa,r+12,r+12+pa],name:'the scene interval'}),
   ()=>({n:[r,r+5,r+7,r+12,r+17],name:'suspended'}),()=>({n:[r,r+3,r+7,r+10,r+15],name:'minor seventh'}),
-  ()=>({f:[1,3/2,2,7/4*2,9/4,3].map(x=>mtof(r)*x),name:'just intonation'}),()=>({n:[0,2,4,6,9].map(d=>deg(d+ri(-1,1),r)),name:'scattered degrees'}),
+  ()=>({f:(ex?[1,3/2,2,7/4*2,9/4,3]:[1,3/2,7/4,2,5/2]).map(x=>mtof(r)*x),name:'just intonation'}),()=>({n:[0,2,4,6,9].map(d=>deg(d+ri(-1,1),r)),name:'scattered degrees'}),
   ()=>({n:[r,r+12,r+24],name:'bare octaves'})])()}
 async function bigDroneLoop(){
   await sleep(rr(15,40)*1000);
   while(true){
     if(T.bigdrone<.01){await sleep(8000);continue}
-    const mode=pick(EVO.modes||DRONE_MODES),ch=droneChord(),fs=ch.f||ch.n.map(mtof),dur=rr(80,240),t=ctx.currentTime+.05,width=rr(.3,1);
-    const motion=pick(['arc','open','breath','still']),f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=rr(.7,4);
-    const lo=rr(90,220)*EVO.bright,hi=rr(450,2200)*EVO.bright;
+    const ex=R()<AX(.04,.08,.16)/* rarely, an excess: bright, sharp, pushed */,mode=pick(EVO.modes||DRONE_MODES),ch=droneChord(ex),fs=ch.f||ch.n.map(mtof),dur=rr(80,240),t=ctx.currentTime+.05,width=rr(.3,1);
+    const motion=pick(['arc','open','breath','still']),f=ctx.createBiquadFilter();f.type='lowpass';f.Q.value=ex?rr(.7,4):rr(.5,1.6);
+    const lo=rr(90,220)*EVO.bright,hi=ex?rr(450,2200)*EVO.bright:Math.min(1300,rr(400,1100)*EVO.bright);
     if(motion==='arc'){f.frequency.setValueAtTime(lo,t);f.frequency.linearRampToValueAtTime(hi,t+dur*rr(.3,.7));f.frequency.linearRampToValueAtTime(lo,t+dur)}
     else if(motion==='open'){f.frequency.setValueAtTime(lo,t);f.frequency.exponentialRampToValueAtTime(hi,t+dur)}
     else if(motion==='breath'){f.frequency.value=(lo+hi)/2;const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=rr(.02,.09);lg.gain.value=(hi-lo)/2;l.connect(lg);lg.connect(f.frequency);l.start(t);l.stop(t+dur)}
     else f.frequency.value=rr(lo,hi);
     const g=ctx.createGain(),peak=.085*(mode==='sub'?1.3:mode==='noise'?1.6:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+dur*rr(.2,.4));g.gain.setValueAtTime(peak,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);
     f.connect(g);g.connect(L.bigdrone);
-    const voice=(fr,i,j)=>{const pan=(j?1:-1)*rr(.2,1)*width,dt=rr(-1,1)*(6+EVO.detune),amp=.12/(1+i*.4);let src,end=[];
+    const voice=(fr,i,j)=>{const pan=(j?1:-1)*rr(.2,1)*width,dt=rr(-1,1)*(6+EVO.detune),amp=.12/(1+i*.4)*(ex||fr<350?1:Math.sqrt(350/fr));let src,end=[];
       const out=ctx.createGain();out.gain.value=amp;let p=out;if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=pan;out.connect(pn);p=pn}p.connect(f);
-      if(mode==='noise'){const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;const bp=filt('bandpass',fr,rr(25,60));const ng=ctx.createGain();ng.gain.value=8;n.connect(bp);bp.connect(ng);ng.connect(out);n.loopStart=rr(0,1);end.push(n)}
-      else if(mode==='fm'){const c=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain();c.frequency.value=fr;m.frequency.value=fr*pick([1,2,1.5,3.5]);mg.gain.setValueAtTime(fr*rr(.2,1),t);mg.gain.linearRampToValueAtTime(fr*rr(0,2),t+dur);m.connect(mg);mg.connect(c.frequency);c.detune.value=dt;c.connect(out);end.push(c,m)}
+      if(mode==='noise'){const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;let nf=fr;if(!ex)while(nf>700)nf/=2;const bp=filt('bandpass',nf,ex?rr(25,60):rr(10,22));const ng=ctx.createGain();ng.gain.value=ex?8:5;n.connect(bp);bp.connect(ng);ng.connect(out);n.loopStart=rr(0,1);end.push(n)}
+      else if(mode==='fm'){const c=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain();c.frequency.value=fr;m.frequency.value=fr*(ex?pick([1,2,1.5,3.5]):pick([1,2,.5]));mg.gain.setValueAtTime(fr*rr(.2,ex?1:.5),t);mg.gain.linearRampToValueAtTime(fr*rr(0,ex?2:.7),t+dur);m.connect(mg);mg.connect(c.frequency);c.detune.value=dt;c.connect(out);end.push(c,m)}
       else if(mode==='choir'){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.detune.value=dt;const v=pick(Object.values(VOWELS)),sum=ctx.createGain();sum.gain.value=.6;
         v.forEach((ff,k)=>{const b=filt('bandpass',ff*rr(.95,1.08),[8,11,13][k]);const bg=ctx.createGain();bg.gain.value=[3,1.6,.8][k];o.connect(b);b.connect(bg);bg.connect(sum)});sum.connect(out);
         const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=rr(4,5.5);vg.gain.value=rr(3,9);vib.connect(vg);vg.connect(o.detune);end.push(o,vib)}
       else{const o=ctx.createOscillator();o.type=mode==='organ'?'square':mode==='shimmer'||mode==='sub'?'sine':mode==='cluster'?pick(['sawtooth','triangle']):pick(['sawtooth','sawtooth','square']);
-        o.frequency.value=mode==='shimmer'?fr*pick([1,2,3,4]):mode==='sub'?fr/2:fr;o.detune.value=mode==='cluster'?rr(-60,60):dt;o.connect(out);end.push(o);
+        o.frequency.value=mode==='shimmer'?(()=>{let x=fr*pick(ex?[1,2,3,4]:[1,2,2,3]);if(!ex)while(x>1200)x/=2;return x})():mode==='sub'?fr/2:fr;o.detune.value=mode==='cluster'?rr(-60,60)*(ex?1:.5):dt;o.connect(out);end.push(o);
         if(mode==='sub'){const tr=ctx.createOscillator(),tg=ctx.createGain();tr.frequency.value=rr(.1,.6);tg.gain.value=amp*.6;tr.connect(tg);tg.connect(out.gain);end.push(tr)}}
       end.forEach(x=>{x.start(t);x.stop(t+dur+.2)})};
     fs.forEach((fr,i)=>{for(let j=0;j<2;j++)voice(fr,i,j)});
     tone(mtof(S.root-24),t,dur,{gain:mode==='sub'?.06:.12,attack:dur*.3,dest:g});
-    log('DRONE CARPET',`${NOTES[S.root%12]} · ${mode} · ${ch.name} · ${motion} · ${Math.round(dur)} s`,dur);
+    log('DRONE CARPET',`${NOTES[S.root%12]} · ${mode} · ${ch.name} · ${motion}${ex?' · excess':''} · ${Math.round(dur)} s`,dur);
     setTimeout(()=>{try{g.disconnect()}catch(e){}},(dur+2)*1000);
     await sleep(rr(dur*.5,dur+60)*1000);
   }
@@ -1724,7 +1728,7 @@ const MINIMAL={
   young:{label:'after La Monte Young · just intonation, held until it beats',async run(){
     const f=mtof(S.root-12),R7=[1,3/2,2,7/4,9/8,21/16,3,63/32,7/2,4],T0=ctx.currentTime+.3,total=rr(90,150);let k=0;
     await runWindow(total,tp=>{const until=tp+1.2;
-      while(k<R7.length&&T0+k*rr(6,11)<until){const t=Math.max(tp,T0+k*8),r=R7[k];for(const det of[0,rr(.3,1.2)])sus(f*r+det,t,T0+total-t+4,.012/Math.sqrt(r),'sine',4000,rr(-.6,.6));k++}
+      while(k<R7.length&&T0+k*rr(6,11)<until){const t=Math.max(tp,T0+k*8),r=R7[k];for(const det of[0,rr(.3,1.2)])sus(f*r+det,t,T0+total-t+4,.012/r,'sine',2400,rr(-.6,.6));k++}
       return until})}}
 };
 async function minimalDeck(){
