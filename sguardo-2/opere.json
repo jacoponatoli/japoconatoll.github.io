@@ -1,34 +1,199 @@
 [
- {"y": 100, "f": ["Fayum portrait of a young man (Metropolitan Museum).jpg", "Fayum-34.jpg"]},
- {"y": 150, "f": ["Mummy portrait of a woman MET DT1394.jpg", "Fayum-02.jpg"]},
- {"y": 547, "f": ["Meister von San Vitale in Ravenna 003.jpg"]},
- {"y": 550, "f": ["Spas vsederzhitel sinay.jpg"]},
- {"y": 1148, "f": ["Cefalù Pantocrator retouched.jpg"]},
- {"y": 1433, "f": ["Portrait of a Man in a Turban (Jan van Eyck) with frame.jpg", "Jan van Eyck - Portrait of a Man (Self Portrait?) - WGA7617.jpg"]},
- {"y": 1470, "f": ["Petrus Christus - Portrait of a Young Girl - Google Art Project.jpg"]},
- {"y": 1475, "f": ["Antonello da Messina - Portrait of a Man - National Gallery London.jpg", "Antonello da Messina 019.jpg"]},
- {"y": 1500, "f": ["Albrecht Dürer - 1500 self-portrait (High resolution and detail).jpg", "Durer self portrait 28.jpg"]},
- {"y": 1503, "f": ["Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg"]},
- {"y": 1515, "f": ["Baldassare Castiglione, by Raffaello Sanzio, from C2RMF retouched.jpg"]},
- {"y": 1510, "f": ["Titian - Portrait of a man with a quilted sleeve.jpg"]},
- {"y": 1533, "f": ["Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg"]},
- {"y": 1538, "f": ["Tiziano - Venere di Urbino - Google Art Project.jpg"]},
- {"y": 1596, "f": ["Bacchus-Caravaggio (c.1596).jpg", "Baco, por Caravaggio.jpg"]},
- {"y": 1624, "f": ["Frans Hals - The Laughing Cavalier - WGA11100.jpg", "The Laughing Cavalier.jpg"]},
- {"y": 1630, "f": ["Judith Leyster, Self-portrait, c. 1630, NGA 37003.jpg"]},
- {"y": 1650, "f": ["Pope Innocent X by Diego Velázquez.jpg", "Diego Velázquez - Retrato del Papa Inocencio X. Roma, Galería Doria Pamphili.jpg"]},
- {"y": 1656, "f": ["Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg"]},
- {"y": 1665, "f": ["Rembrandt Self-portrait (Kenwood).jpg", "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg"]},
- {"y": 1665, "f": ["Meisje met de parel.jpg"]},
- {"y": 1782, "f": ["Self-portrait in a Straw Hat by Elisabeth-Louise Vigée-Lebrun.jpg"]},
- {"y": 1783, "f": ["Joseph Ducreux (French) - Self-Portrait, Yawning - Google Art Project.jpg"]},
- {"y": 1796, "f": ["Gilbert Stuart Williamstown Portrait of George Washington.jpg"]},
- {"y": 1798, "f": ["Goya Maja naga2.jpg"]},
- {"y": 1814, "f": ["Jean Auguste Dominique Ingres, La Grande Odalisque, 1814.jpg"]},
- {"y": 1832, "f": ["Louis-François Bertin.jpg", "Jean Auguste Dominique Ingres - Portrait of Monsieur Bertin - Google Art Project.jpg"]},
- {"y": 1843, "f": ["Gustave Courbet - Le Désespéré.JPG", "Gustave Courbet - Le Désespéré (1843).jpg"]},
- {"y": 1863, "f": ["Edouard Manet - Olympia - Google Art Project 3.jpg"]},
- {"y": 1863, "f": ["Edouard Manet - Luncheon on the Grass - Google Art Project.jpg"]},
- {"y": 1882, "f": ["Edouard Manet, A Bar at the Folies-Bergère.jpg"]},
- {"y": 1887, "f": ["Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg"]}
+ {
+  "y": 100,
+  "f": [
+   "Fayum portrait of a young man (Metropolitan Museum).jpg",
+   "Fayum-34.jpg"
+  ]
+ },
+ {
+  "y": 150,
+  "f": [
+   "Mummy portrait of a woman MET DT1394.jpg",
+   "Fayum-02.jpg"
+  ]
+ },
+ {
+  "y": 550,
+  "f": [
+   "Spas vsederzhitel sinay.jpg"
+  ]
+ },
+ {
+  "y": 1148,
+  "f": [
+   "Cefalù Pantocrator retouched.jpg"
+  ]
+ },
+ {
+  "y": 1433,
+  "f": [
+   "Portrait of a Man in a Turban (Jan van Eyck) with frame.jpg",
+   "Jan van Eyck - Portrait of a Man (Self Portrait?) - WGA7617.jpg"
+  ]
+ },
+ {
+  "y": 1470,
+  "f": [
+   "Petrus Christus - Portrait of a Young Girl - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1475,
+  "f": [
+   "Antonello da Messina - Portrait of a Man - National Gallery London.jpg",
+   "Antonello da Messina 019.jpg"
+  ]
+ },
+ {
+  "y": 1500,
+  "f": [
+   "Albrecht Dürer - 1500 self-portrait (High resolution and detail).jpg",
+   "Durer self portrait 28.jpg"
+  ]
+ },
+ {
+  "y": 1503,
+  "f": [
+   "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg"
+  ]
+ },
+ {
+  "y": 1515,
+  "f": [
+   "Baldassare Castiglione, by Raffaello Sanzio, from C2RMF retouched.jpg"
+  ]
+ },
+ {
+  "y": 1510,
+  "f": [
+   "Titian - Portrait of a man with a quilted sleeve.jpg"
+  ]
+ },
+ {
+  "y": 1533,
+  "f": [
+   "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1538,
+  "f": [
+   "Tiziano - Venere di Urbino - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1596,
+  "f": [
+   "Bacchus-Caravaggio (c.1596).jpg",
+   "Baco, por Caravaggio.jpg"
+  ]
+ },
+ {
+  "y": 1624,
+  "f": [
+   "Frans Hals - The Laughing Cavalier - WGA11100.jpg",
+   "The Laughing Cavalier.jpg"
+  ]
+ },
+ {
+  "y": 1630,
+  "f": [
+   "Judith Leyster, Self-portrait, c. 1630, NGA 37003.jpg"
+  ]
+ },
+ {
+  "y": 1650,
+  "f": [
+   "Pope Innocent X by Diego Velázquez.jpg",
+   "Diego Velázquez - Retrato del Papa Inocencio X. Roma, Galería Doria Pamphili.jpg"
+  ]
+ },
+ {
+  "y": 1656,
+  "f": [
+   "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg"
+  ]
+ },
+ {
+  "y": 1665,
+  "f": [
+   "Rembrandt Self-portrait (Kenwood).jpg",
+   "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1665,
+  "f": [
+   "Meisje met de parel.jpg"
+  ]
+ },
+ {
+  "y": 1782,
+  "f": [
+   "Self-portrait in a Straw Hat by Elisabeth-Louise Vigée-Lebrun.jpg"
+  ]
+ },
+ {
+  "y": 1783,
+  "f": [
+   "Joseph Ducreux (French) - Self-Portrait, Yawning - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1796,
+  "f": [
+   "Gilbert Stuart Williamstown Portrait of George Washington.jpg"
+  ]
+ },
+ {
+  "y": 1798,
+  "f": [
+   "Goya Maja naga2.jpg"
+  ]
+ },
+ {
+  "y": 1814,
+  "f": [
+   "Jean Auguste Dominique Ingres, La Grande Odalisque, 1814.jpg"
+  ]
+ },
+ {
+  "y": 1832,
+  "f": [
+   "Louis-François Bertin.jpg",
+   "Jean Auguste Dominique Ingres - Portrait of Monsieur Bertin - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1843,
+  "f": [
+   "Gustave Courbet - Le Désespéré.JPG",
+   "Gustave Courbet - Le Désespéré (1843).jpg"
+  ]
+ },
+ {
+  "y": 1863,
+  "f": [
+   "Edouard Manet - Olympia - Google Art Project 3.jpg"
+  ]
+ },
+ {
+  "y": 1863,
+  "f": [
+   "Edouard Manet - Luncheon on the Grass - Google Art Project.jpg"
+  ]
+ },
+ {
+  "y": 1882,
+  "f": [
+   "Edouard Manet, A Bar at the Folies-Bergère.jpg"
+  ]
+ },
+ {
+  "y": 1887,
+  "f": [
+   "Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg"
+  ]
+ }
 ]

@@ -194,8 +194,8 @@ def imageinfo(files):
     return info
 
 # ---------- Wikidata: opere che hanno un volto, di ogni tipo ----------
-TYPES = ['Q3305213', 'Q134194', 'Q133067', 'Q132137', 'Q282129', 'Q93184', 'Q11060274', 'Q125191', 'Q860861', 'Q1043134']
-#        dipinto   affresco   mosaico   icona     miniatura  disegno  stampa      fotografia scultura  ritratto del Fayum
+# per ora solo pittura: dipinti, affreschi, icone, miniature, ritratti del Fayum
+TYPES = ['Q3305213', 'Q134194', 'Q132137', 'Q282129', 'Q1043134']
 GENRES = ['Q134307', 'Q192110', 'Q2864737']     # ritratto, autoritratto, tronie
 def sparql(q):
     for t in range(3):
@@ -269,7 +269,7 @@ if __name__ == '__main__':
             if e0.get('giro', 0) >= giro: break
             budget -= 1
             try:
-                atlas[e0['f']] = dict(analyse(e0['f'], e0['ii'], e0.get('y'), e0.get('src', 'pescato')), q=e0.get('q'))
+                atlas[e0['f']] = dict(analyse(e0['f'], e0['ii'], e0.get('y'), e0.get('src', 'pescato')), q=e0.get('q'), ty=e0.get('ty'))
                 print('riletto', e0['f'])
             except Exception as ex:
                 print('errore', e0['f'], ex)
@@ -295,7 +295,7 @@ if __name__ == '__main__':
             if f not in info: scartati.add(f); continue
             budget -= 1
             try:
-                e = analyse(f, info[f], meta[f][1], 'pescato'); e['q'] = meta[f][2]
+                e = analyse(f, info[f], meta[f][1], 'pescato'); e['q'] = meta[f][2]; e['ty'] = meta[f][3]
                 if not any(x['op'] > 0.1 for x in e['faces']):
                     scartati.add(f); print('nessuno sguardo:', f); continue
                 atlas[f] = e
@@ -305,6 +305,9 @@ if __name__ == '__main__':
             time.sleep(1)
 
     for f in esclusi: atlas.pop(f, None)
+    for f, e in list(atlas.items()):      # pescati da tipi che non sono pittura (o di cui non si sa il tipo): via
+        if e.get('src') != 'scelto' and e.get('ty') not in TYPES:
+            atlas.pop(f); print('non è pittura:', f)
     res = list(atlas.values())
     json.dump(res, open(DIR + '/punti.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(sorted(scartati), open(DIR + '/scartati.json', 'w'), ensure_ascii=False, indent=0)
