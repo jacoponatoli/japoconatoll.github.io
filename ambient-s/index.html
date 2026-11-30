@@ -452,7 +452,7 @@ async function magDeck(){
   while(true){
     if(T.mag<.01){await sleep(5000);continue}
     const [id,name]=pick(OBS);let v=null;
-    try{const st=new Date(Date.now()-24*3600e3);const j=await fetchJSON(`https://geomag.usgs.gov/ws/data/?id=${id}&elements=H&sampling_period=60&format=json&starttime=${iso(st)}Z`,30000);v=j.values[0].values.filter(x=>x!=null)}catch(e){}
+    try{const st=new Date(Date.now()-24*3600e3);const j=await fetchJSON(`https://geomag.usgs.gov/ws/data/?id=${id}&elements=H&sampling_period=60.0&format=json&starttime=${iso(st)}Z&endtime=${iso(new Date())}Z`,45000);v=j.values[0].values.filter(x=>x!=null)}catch(e){}
     if(!v||v.length<100){await sleep(15000);continue}
     /* a day of the Earth's magnetic field in a few minutes: it bends a deep drone and opens its filter */
     const lo=Math.min(...v),hi=Math.max(...v),dur=rr(100,200),t=ctx.currentTime+.1,n=Math.min(v.length,600),st=v.length/n,c=new Float32Array(n),fc=new Float32Array(n);
