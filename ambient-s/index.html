@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 <div id="tap">click anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div>
-<div id="foot">AMBIENT S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
+<div id="foot">AMBIENT S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
 <div id="pop" role="tooltip"></div>
 <script>
 'use strict';
@@ -65,8 +65,8 @@ const iso=d=>d.toISOString().slice(0,19);
 /* ============ the screen: what is sounding now, as large as possible, one line per sensor ============ */
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
 const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
-  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
-const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'};return{c:'sys',col:'#fff',big:false}};
+  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
+const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'||c==='mach'};return{c:'sys',col:'#fff',big:false}};
 const live=new Map();let liveId=0,flash=null;
 function log(k,t,liveSec){
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
@@ -109,7 +109,7 @@ function setup(){
   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}
   const mk=(n,wet,dry=1)=>{const g=ctx.createGain();g.gain.value=0;const d=ctx.createGain();d.gain.value=dry;g.connect(d);d.connect(master);const s=ctx.createGain();s.gain.value=wet;g.connect(s);s.connect(reverb);L[n]=g;T[n]=0};
   mk('chord',.5);mk('wind',.35);mk('rain',.3);mk('waves',.3);mk('tide',.6);mk('river',.35);mk('hydro',.25);mk('seismo',.5);
-  mk('sun',.7);mk('mag',.6);mk('iss',.8);mk('citizen',.8);mk('noise',.6);mk('mic',.2);
+  mk('sun',.7);mk('mag',.6);mk('iss',.8);mk('citizen',.8);mk('noise',.6);mk('mic',.2);mk('grid',.25);mk('power',.6);mk('net',.5);mk('coin',.6);mk('transit',.4);
   mk('quake',.6);L.quake.gain.value=.9; /* the earthquakes: outside the scenes, always */
   master.gain.setTargetAtTime(.85,ctx.currentTime,3);
 }
@@ -177,9 +177,10 @@ const SPHERES={
   earth:{label:'earth',w:{seismo:1,chord:.9,river:.5,mag:.45,mic:.3}},
   sky:{label:'sun and sky',w:{sun:1,mag:.9,iss:.8,chord:.8,wind:.25}},
   city:{label:'cities',w:{citizen:1,noise:.8,mic:.9,chord:.55,rain:.3}},
-  all:{label:'the whole planet',w:{chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5}}};
-const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','citizen','noise','mic'];
-const BASE={chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9};
+  machines:{label:'machines',w:{grid:1,power:.9,net:.9,coin:.6,transit:.7,chord:.4}},
+  all:{label:'the whole planet',w:{grid:.35,power:.3,net:.35,coin:.25,transit:.25,chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5}}};
+const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','citizen','noise','mic','grid','power','net','coin','transit'];
+const BASE={grid:.75,power:.7,net:.6,coin:.65,transit:.6,chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9};
 let lastSphere='';
 async function sceneLoop(){
   while(true){
@@ -189,7 +190,7 @@ async function sceneLoop(){
       LAYERS.forEach(k=>{T[k]=0;L[k].gain.setTargetAtTime(0,now,6)});
       const d=rr(40,100)*AX(1.3,1,.7);nowEl.textContent=`scene ${S.scene} · void · ${axis()}`;const id=log('VOID',`the sensors are listened to in silence · ${Math.round(d)} s`,d);await sleep(d*1000);continue}
     tuneToPlanet();
-    let sp;do{sp=wpick({air:1,sea:1.1,earth:.9,sky:.8,city:.8,all:.6})}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
+    let sp;do{sp=wpick({air:1,sea:1.1,earth:.9,sky:.8,city:.8,machines:.9,all:.6})}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
     const W=SPHERES[sp].w,on={};for(const k of LAYERS)on[k]=R()<(W[k]||0);
     const MAX=AX(3,4,6);let act=LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
     if(!LAYERS.some(k=>on[k]))on[Object.keys(W)[0]]=true;
@@ -209,7 +210,7 @@ async function chordDeck(){
     if(T.chord<.01){await sleep(5000);continue}
     const dur=rr(70,170),t=ctx.currentTime+.1,r=S.root-12,kp=DATA.kp??2,beat=2+kp*3;
     const shape=pick([[0,4,7,9,14],[0,7,9,11,16],[0,2,4,7,11],[0,4,9,14],[0,7,14,16,18]]);
-    const lp=filt('lowpass',rr(350,700)*(1+Math.min(1,DATA.windMean/40)),rr(.5,1.4));const g=ctx.createGain();env(g,t,dur,2.6,dur*.3,dur*.35);lp.connect(g);g.connect(L.chord);
+    const lp=filt('lowpass',rr(350,700)*(1+Math.min(1,DATA.windMean/40)),rr(.5,1.4));const g=ctx.createGain();env(g,t,dur,1.2,dur*.3,dur*.35);lp.connect(g);g.connect(L.chord);
     const br=ctx.createOscillator(),bg=ctx.createGain();br.frequency.value=.02+DATA.windMean/2000;bg.gain.value=200+DATA.windMean*8;br.connect(bg);bg.connect(lp.frequency);br.start(t);br.stop(t+dur);
     shape.forEach((d,i)=>{const f=mtof(deg(d,r));for(const s of[-1,1]){const o=ctx.createOscillator();o.type=i?'sawtooth':'triangle';o.frequency.value=f;o.detune.value=s*rr(2,beat);
       const og=ctx.createGain();og.gain.value=.07/(1+i*.5)*(f>400?Math.sqrt(400/f):1);const p=panNode(s*rr(.2,.8));o.connect(og);og.connect(p);p.connect(lp);o.start(t);o.stop(t+dur+.1)}});
@@ -546,7 +547,126 @@ async function micDeck(){
   }
 }
 
+/* ============ MACHINES: the sensors of technology ============
+   not only the planet: the instruments that watch the machines we built. The frequency of an electric grid (measured
+   every fifteen seconds), what the power stations are producing now, the probes that measure the internet, the
+   routers that tell each other where everything is, the computers that mine Bitcoin, the underground and the traffic
+   of two cities. The coolers of the AI data centres have no public sensor: what can be heard is what feeds them and
+   what runs through them, the grid and the internet. */
+async function gridDeck(){
+  await sleep(4000);
+  while(true){
+    if(T.grid<.01){await sleep(5000);continue}
+    let v=null;try{const to=new Date(),fr=new Date(to-2*3600e3);const j=await fetchJSON(`https://data.elexon.co.uk/bmrs/api/v1/system/frequency?format=json&from=${iso(fr)}Z&to=${iso(to)}Z`);v=j.data.map(d=>+d.frequency).filter(x=>x>45&&x<55)}catch(e){}
+    if(!v||v.length<20){await sleep(30000);continue}
+    /* the hum of the grid itself — 50 Hz and its harmonics, the sound of every transformer — moving with the real
+       frequency of the last two hours: every hundredth of a hertz becomes audible as a slow beating against a fixed 50 */
+    const dur=rr(90,170),t=ctx.currentTime+.1,n=Math.min(v.length,480),st=v.length/n,dev=new Float32Array(n);for(let i=0;i<n;i++)dev[i]=(v[Math.floor(i*st)]-50)*25;
+    const g=ctx.createGain();env(g,t,dur,.1,15,20);g.connect(L.grid);const lp=filt('lowpass',900,.6);lp.connect(g);
+    for(const [h,gn] of [[1,.22],[2,.3],[3,.12],[4,.09],[5,.05],[6,.03]]){const o=ctx.createOscillator();o.type='sine';o.frequency.setValueCurveAtTime(dev.map(d=>(50+d)*h),t,dur);const og=ctx.createGain();og.gain.value=gn;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1);
+      const ref=ctx.createOscillator();ref.frequency.value=50*h;const rg=ctx.createGain();rg.gain.value=gn*.6;ref.connect(rg);rg.connect(lp);ref.start(t);ref.stop(t+dur+.1)}
+    const buzz=noiseSrc(t,dur),bp=filt('bandpass',100,12),bg=ctx.createGain();bg.gain.value=.08;buzz.connect(bp);bp.connect(bg);bg.connect(lp);
+    const now=v[v.length-1];
+    log('MAINS HUM',`the grid of Great Britain · ${fmt(now,3)} Hz now · two hours of its frequency, from ${fmt(Math.min(...v),3)} to ${fmt(Math.max(...v),3)}`,dur);
+    await sleep(rr(dur*.6,dur+30)*1000);
+  }
+}
+const FUEL={nuclear:[0,'triangle'],nucleaire:[0,'triangle'],gas:[2,'sawtooth'],gaz:[2,'sawtooth'],coal:[1,'sawtooth'],charbon:[1,'sawtooth'],fioul:[1,'sawtooth'],wind:[4,'sine'],eolien:[4,'sine'],solar:[9,'sine'],solaire:[9,'sine'],
+  hydro:[5,'triangle'],hydraulique:[5,'triangle'],biomass:[3,'triangle'],bioenergies:[3,'triangle'],imports:[7,'sine'],other:[6,'sine']};
+const FUEL_EN={nucleaire:'nuclear',gaz:'gas',charbon:'coal',fioul:'oil',eolien:'wind',solaire:'solar',hydraulique:'hydro',bioenergies:'bioenergy'};
+async function powerDeck(){
+  await sleep(6000);
+  while(true){
+    if(T.power<.01){await sleep(5000);continue}
+    let mix=null,where='';
+    if(R()<.5){try{const j=await fetchJSON('https://api.carbonintensity.org.uk/generation');mix=Object.fromEntries(j.data.generationmix.filter(x=>x.perc>0).map(x=>[x.fuel,x.perc]));where='Great Britain'}catch(e){}}
+    else{try{const j=await fetchJSON("https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/records?limit=1&order_by=date_heure%20desc&where=nucleaire%20is%20not%20null");const r=j.results[0];
+      const ks=['nucleaire','eolien','solaire','hydraulique','gaz','charbon','fioul','bioenergies'],tot=ks.reduce((a,k)=>a+Math.max(0,+r[k]||0),0);if(tot>0){mix={};for(const k of ks){const x=Math.max(0,+r[k]||0)/tot*100;if(x>.3)mix[k]=x}where='France'}}catch(e){}}
+    if(!mix||!Object.keys(mix).length){await sleep(20000);continue}
+    /* the power stations as a chord: each source has its degree and its timbre (nuclear a low steady triangle, gas and
+       coal rough saws, wind and sun pure sines high up), and sounds as loud as its share of the electricity now */
+    const dur=rr(80,160),t=ctx.currentTime+.1,g=ctx.createGain();env(g,t,dur,.5,20,25);g.connect(L.power);const lp=filt('lowpass',1400,.7);lp.connect(g);
+    const parts=Object.entries(mix).sort((a,b)=>b[1]-a[1]);
+    for(const [k,pc] of parts){const [d,type]=FUEL[k]||[6,'sine'],f=mtof(deg(d,S.root-12)),a=Math.sqrt(pc/100)*.12;
+      for(const s of[-1,1]){const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=s*rr(2,7);const og=ctx.createGain();og.gain.value=a*(f>400?Math.sqrt(400/f):1);const p=panNode(s*rr(.1,.7));o.connect(og);og.connect(p);p.connect(lp);o.start(t);o.stop(t+dur+.1)}}
+    log('POWER',`${where} · ${parts.slice(0,5).map(([k,v])=>`${FUEL_EN[k]||k} ${fmt(v)}%`).join(' · ')}`,dur);
+    await sleep(rr(dur*.6,dur+30)*1000);
+  }
+}
+/* the internet: RIPE Atlas probes (small boxes in homes and offices of the whole world) ping a root server of the
+   DNS; each answer is a blip, higher the quicker it came back. And the routers: RIS Live streams every BGP update
+   seen by a route collector, the internet rearranging its own map; each one is a grain. */
+let ris=null,risCount=0,risLast=0;
+function risOpen(){if(ris)return;try{ris=new WebSocket('wss://ris-live.ripe.net/v1/ws/?client=ambient-s');ris.onopen=()=>ris.send(JSON.stringify({type:'ris_subscribe',data:{type:'UPDATE',host:'rrc00'}}));
+  ris.onmessage=()=>{risCount++;if(T.net>.01&&ctx){const now=ctx.currentTime;if(now-risLast>.035){risLast=now;tone(rr(1100,1900),now+.02,.025,{gain:rr(.01,.025),attack:.001,cutoff:2200,dest:L.net,pan:rr(-.9,.9)})}}};
+  ris.onclose=()=>{ris=null}}catch(e){ris=null}}
+function risClose(){if(ris){try{ris.close()}catch(e){}ris=null}}
+async function netDeck(){
+  await sleep(5000);
+  while(true){
+    if(T.net<.01){risClose();await sleep(5000);continue}
+    risOpen();
+    const ids=Array.from({length:90},()=>ri(1,30000)).join(',');let res=null;
+    try{res=await fetchJSON(`https://atlas.ripe.net/api/v2/measurements/1001/latest/?format=json&probe_ids=${ids}`,20000)}catch(e){}
+    const rtts=shuffle((res||[]).map(r=>r.avg).filter(x=>x>.5&&x<2000)).slice(0,60);
+    const dur=rr(60,120),t=ctx.currentTime+.1;
+    if(rtts.length){rtts.sort(()=>R()-.5);const step=dur/rtts.length;
+      rtts.forEach((x,i)=>{const d=Math.round(clamp(14-Math.log2(x)*1.6,0,14));tone(mtof(deg(d,S.root+12)),t+i*step+rr(0,step*.5),clamp(x/250,.05,1.2),{gain:.12,attack:.003,dest:L.net,pan:rr(-.8,.8),type:'triangle',cutoff:2400})});
+      log('INTERNET',`${rtts.length} RIPE Atlas probes ping the K root server · from ${fmt(Math.min(...rtts))} to ${fmt(Math.max(...rtts))} ms`,dur)}
+    risCount=0;const win=Math.min(20,dur/2);await sleep(win*1000);
+    if(ris&&risCount)log('ROUTING',`the routers of the internet · ${fmt(risCount/win,1)} BGP updates per second at one route collector, live`,dur-win);
+    await sleep(Math.max(5,dur-win)*1000);
+  }
+}
+/* Bitcoin: the transactions waiting are a low mass of noise, as heavy as the queue; every new block mined somewhere
+   by the machines of the world is a gong. */
+let mws=null;
+function coinSocket(){if(mws)return;try{mws=new WebSocket('wss://mempool.space/api/v1/ws');mws.onopen=()=>mws.send(JSON.stringify({action:'want',data:['blocks']}));
+  mws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.block&&T.coin>.01&&ctx){const b=m.block,t=ctx.currentTime+.05,f=mtof(S.root-12);
+    [1,2.41,3.77,5.1].forEach((h,i)=>tone(f*h,t,rr(10,18)/(1+i*.5),{gain:.12/(1+i),attack:.005,dest:L.coin,pan:rr(-.3,.3)}));
+    log('BITCOIN',`block ${fmt(b.height)} mined · ${fmt(b.tx_count)} transactions · a gong`,10)}}catch(x){}};mws.onclose=()=>{mws=null}}catch(e){mws=null}}
+async function coinDeck(){
+  await sleep(7000);
+  while(true){
+    if(T.coin<.01){if(mws){try{mws.close()}catch(e){}mws=null}await sleep(5000);continue}
+    coinSocket();let m=null;try{m=await fetchJSON('https://mempool.space/api/mempool')}catch(e){}
+    if(!m){await sleep(30000);continue}
+    const dur=rr(70,140),t=ctx.currentTime+.1,mb=m.vsize/1e6,lv=clamp(Math.log10(m.count+1)/6,0,1);
+    const n=noiseSrc(t,dur),lp=filt('lowpass',120+lv*500,1.2),g=ctx.createGain();env(g,t,dur,(.25+lv*.6)*.35,15,20);n.connect(lp);lp.connect(g);g.connect(L.coin);
+    const tick=Math.round(clamp(mb/4,2,30));for(let i=0;i<tick*dur/10;i++)tone(rr(300,700),t+R()*dur,.04,{gain:.025,attack:.002,cutoff:1200,dest:L.coin,pan:rr(-.6,.6)});
+    log('BITCOIN',`${fmt(m.count)} transactions waiting to be mined · ${fmt(mb,1)} MB of queue`,dur);
+    await sleep(rr(dur*.7,dur+30)*1000);
+  }
+}
+/* the machines of the cities: the London Underground, line by line (good service a consonant interval, delays a
+   dissonant one, a suspended line a long low note), and the traffic counters on the axes of Paris (vehicles per hour,
+   the occupancy of the road) as engines heard from far. */
+async function transitDeck(){
+  await sleep(9000);
+  while(true){
+    if(T.transit<.01){await sleep(5000);continue}
+    const dur=rr(70,140),t=ctx.currentTime+.1;
+    if(R()<.55){let lines=null;try{lines=await fetchJSON('https://api.tfl.gov.uk/Line/Mode/tube/Status')}catch(e){}
+      if(!lines||!lines.length){await sleep(20000);continue}
+      const g=ctx.createGain();env(g,t,dur,1,10,15);g.connect(L.transit);const bad=[];
+      lines.forEach((l,i)=>{const st=l.lineStatuses&&l.lineStatuses[0],sev=st?st.statusSeverity:10,desc=st?st.statusSeverityDescription:'';if(sev<10)bad.push(`${l.name} ${desc.toLowerCase()}`);
+        const f=mtof(deg(i,S.root)),iv=sev>=10?7:sev>=9?1:sev>=6?6:-12,tt=t+i*dur/lines.length*.8;
+        tone(f,tt,dur/lines.length*2.2,{gain:.05,attack:.4,dest:g,pan:rr(-.8,.8),type:'triangle',cutoff:1600});tone(f*Math.pow(2,iv/12),tt+.1,dur/lines.length*2,{gain:.035,attack:.6,dest:g,pan:rr(-.8,.8),cutoff:1600})});
+      log('UNDERGROUND',`London, ${lines.length} lines · ${bad.length?bad.join(' · '):'good service on every line'}`,dur)}
+    else{let r=null;try{r=(await fetchJSON("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-permanents/records?limit=40&order_by=t_1h%20desc&where=q%20is%20not%20null")).results}catch(e){}
+      if(!r||!r.length){await sleep(20000);continue}
+      const g=ctx.createGain();env(g,t,dur,1,12,15);g.connect(L.transit);
+      shuffle(r.slice()).slice(0,6).forEach((x,i)=>{const q=+x.q||0,k=+x.k||0,src=noiseSrc(t,dur),bp=filt('bandpass',60+Math.min(140,q/15),4),gg=ctx.createGain(),lvl=clamp(q/2500,.05,.6);gg.gain.value=lvl;
+        const am=ctx.createOscillator(),ag=ctx.createGain();am.frequency.value=rr(.05,.3)+k/40;ag.gain.value=lvl*.6;am.connect(ag);ag.connect(gg.gain);am.start(t);am.stop(t+dur+.1);
+        const p=panNode((i/5)*1.6-.8);src.connect(bp);bp.connect(gg);gg.connect(p);p.connect(g)});
+      const top=r.slice().sort((a,b)=>(+b.q||0)-(+a.q||0))[0];
+      log('TRAFFIC',`Paris · the road counters${r[0].t_1h?', '+r[0].t_1h.slice(0,10)+' '+r[0].t_1h.slice(11,16)+' UTC':''} · ${String(top.libelle||'').replace(/_/g,' ')} ${fmt(+top.q)} vehicles an hour`,dur)}
+    await sleep(rr(dur*.6,dur+30)*1000);
+  }
+}
+
 /* ============ legend ============ */
+
 const LEGEND={
   chord:['#ff2a1a',"The planet's chord",'The only generated sound, and it too is decided by the sensors: a slow chord in the key that the average temperature of fifty places gives, in the mode that their clouds give (clear skies lydian or major, overcast dorian, aeolian, phrygian). The magnetic agitation of the Earth (Kp) widens the beating between its voices, the average wind makes it breathe.'],
   air:['#d6ecff','Air','The anemometers and rain gauges of fifty places, from Svalbard to Antarctica, from the Sahara to the Amazon (Open-Meteo). WIND: each wind a band of air in its place of the stereo field, moving between the wind and its gusts as they are measured; above 18 km/h it makes the partials of the root sing, like an aeolian harp. RAIN: wherever it rains now, every millimetre becomes drops.'],
@@ -555,6 +675,7 @@ const LEGEND={
   sky:['#ff8a3d','Sun and sky','SOLAR WIND: measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears. SUN: the X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter. MAGNETIC FIELD: a day of the Earth’s field at a USGS observatory bends a deep drone. SPACE STATION: the ISS, live — its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.'],
   city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens put on balconies and roofs (Sensor.Community): temperature, humidity and fine dust of a city, one reading after another, a bell for each balcony. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
   mic:['#2ee6e6','Open microphones','Microphones left open, live, in gardens, forests, ponds, rooftops, harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.'],
+  mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. UNDERGROUND and TRAFFIC: the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
   sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, cities, or all of it.']};
 {const pop=document.getElementById('pop'),TOUCH=matchMedia('(pointer: coarse)').matches;let hideT;
  const show=k=>{const [c,t,x]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML='<b style="color:'+c+'">'+t+'</b>'+x;pop.classList.add('on');clearTimeout(hideT);if(TOUCH)hideT=setTimeout(()=>pop.classList.remove('on'),12000)};
@@ -569,7 +690,7 @@ async function start(){
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();sceneLoop();
-  chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();citizenDeck();noiseDeck();micDeck();
+  chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 addEventListener('pointerdown',()=>{if(!running)start();else if(ctx&&ctx.state!=='running')ctx.resume()});
 addEventListener('keydown',()=>{if(!running)start()});
