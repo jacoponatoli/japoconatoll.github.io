@@ -1,0 +1,17 @@
+name: sensor probe (temporaneo)
+on:
+  push:
+    branches: [main]
+    paths: ["tools/sensor-probe.sh", ".github/workflows/sensor-probe.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/sensor-probe.sh > /tmp/probe.txt 2>&1 || true
+      - run: |
+          cd /tmp && mkdir pr && cd pr && git init -q && cp /tmp/probe.txt . && git add . \
+          && git -c user.name=bot -c user.email=bot@x commit -qm probe \
+          && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:sensor-probe
