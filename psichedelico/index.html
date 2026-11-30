@@ -5753,7 +5753,7 @@ const MOVES = {
   lettera: [.6, () => letteraSecca()],
   forma: [.6, () => formaSecca()],
   astratto: [.75, () => astratto(vgMomento() && vgMomento().k === 'oceano' ? pick(QUIETI) : undefined)],
-  film: [.8, () => film()],
+  film: [1.2, () => film()],
   velo: [.9, () => film(null, false, true)],
   microscopio: [.45, () => microscopio()],
   cielo: [.45, () => cielo()],
@@ -6384,9 +6384,9 @@ function scenaDraw(dt) {
   vctx.drawImage(SC.cv, 0, 0, view.width, view.height); vctx.restore();
 }
 function veloDraw(dt) {   // lo spezzone come velo sopra il flusso che continua
-  const o = FI.velo; if (!o) return; o.t += dt; if (o.t > o.tin + o.hold + o.tout) { for (const c of o.clips) filmLibera(c.v); FI.velo = null; return; }
+  const o = FI.velo; if (!o) return; o.t += dt; if (o.t > o.tin + o.hold + o.tout) { filmArchivia(o.clips); FI.velo = null; return; }
   const cv = FI.vcv, g = cv.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
-  try { SCENE.film(g, cv.width, cv.height, o.t, dt, o); } catch (er) { console.warn(er); for (const c of o.clips) filmLibera(c.v); FI.velo = null; g.restore(); return; } g.restore();
+  try { SCENE.film(g, cv.width, cv.height, o.t, dt, o); } catch (er) { console.warn(er); filmArchivia(o.clips); FI.velo = null; g.restore(); return; } g.restore();
   if (o.maschera && o.mk) { g.save(); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingEnabled = false; g.drawImage(o.mk, 0, 0, cv.width, cv.height); g.restore(); }
   vctx.save(); vctx.globalCompositeOperation = o.blend; vctx.globalAlpha = o.alfa; vctx.imageSmoothingEnabled = true; vctx.drawImage(cv, 0, 0, view.width, view.height); vctx.restore();
 }
@@ -7204,8 +7204,11 @@ const FILM_TEMI = {
 };
 // niente parlato, niente animazioni, niente cronaca o guerra, niente fuochi d'artificio (lampeggiano)
 const FILM_NO = /animat|simulat|render|cgi|blender|unity|unreal|\b3d\b|diagram|graph|chart|\bmap\b|logo|lecture|interview|\btalk|speech|conference|presentation|tutorial|how to|news|press|parliament|senate|game|minecraft|screencast|screen ?record|trailer|music video|wiki|edit-?a-?thon|protest|riot|military|army|\bwar\b|missile|bomb|explos|rocket|police|accident|crash|victim|dead|death|kill|fatal|surgery|medical|hospital|slaughter|hunt|nude|naked|sex|porn|erotic|advert|promo|\btv\b|television|broadcast|podcast|vlog|selfie|firework|drone show|unboxing/i;
+const FILM_TINTE = { rosso: '#ff2414', blu: '#1438ff', verde: '#16ff5a', magenta: '#ff14d0', oro: '#ffb414', ciano: '#14eaff', viola: '#8a14ff' };
+const FILM_FILTRI = { termico: 'grayscale(1) contrast(1.7) sepia(1) saturate(9) hue-rotate(-35deg)', notte: 'invert(1) hue-rotate(90deg) saturate(3) contrast(1.2)', acido: 'saturate(7) contrast(1.35)', polvere: 'grayscale(1) contrast(2.2) brightness(1.1)', bruciato: 'sepia(1) saturate(4) contrast(1.6) brightness(.9)' };
+const FILM_FILTRI_K = [...Object.keys(FILM_TINTE), ...Object.keys(FILM_TINTE), ...Object.keys(FILM_FILTRI), 'palette', 'palette'];
 const FILM_GRADI = { naturale: 'contrast(1.06) saturate(.95)', seppia: 'sepia(.8) contrast(1.15) brightness(.95) saturate(1.1)', bianconero: 'grayscale(1) contrast(1.25) brightness(1.02)', freddo: 'saturate(.5) contrast(1.1) brightness(.95) sepia(.25) hue-rotate(150deg)' };
-const FI = { ok: !/senzafilm/.test(location.search), pronti: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, attivo: null, tick: 1, n: 0, locale: /filmlocale/.test(location.search),
+const FI = { ok: !/senzafilm/.test(location.search), archivio: [], pronti: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, attivo: null, tick: 1, n: 0, locale: /filmlocale/.test(location.search),
   vt: document.createElement('video'), tc: document.createElement('canvas') };
 FI.tc.width = FI.tc.height = 4; FI.tg = FI.tc.getContext('2d', { willReadFrequently: true });
 function filmSorgente(vi) {   // la versione ricodificata più adatta (480p o 720p), che questo browser sa leggere
@@ -7229,6 +7232,13 @@ async function filmCandidati(tema) {   // una ricerca su Commons per parole dell
   }
   return c.lista.filter(x => !FI.visti.has(x.titolo));
 }
+function filmArchivia(clips) {   // dopo l'uso lo spezzone torna in archivio: rivedrà la luce con altre sembianze
+  for (const c of clips) { try { c.v.pause(); c.v.loop = false; } catch (e) {} c.inUso = false; c.usi = (c.usi || 0) + 1; if (!FI.archivio.includes(c)) FI.archivio.push(c); }
+  const max = QUAL.liv >= 2 ? 3 : 7; while (FI.archivio.length > max) { const i = FI.archivio.findIndex(c => !c.inUso); if (i < 0) break; filmLibera(FI.archivio.splice(i, 1)[0].v); }
+}
+function filmAvvia(c) { const v = c.v; if (c.rev) { v.pause(); return; } try { v.playbackRate = Math.min(8, c.vel); } catch (e) { v.playbackRate = 1; } v.play().catch(() => {}); }
+function filmPasso(c, dt) {   // al contrario: il tempo si riavvolge fotogramma per fotogramma
+  const v = c.v; if (!c.rev || v.seeking) return; let t2 = v.currentTime - dt * Math.min(3, c.vel); if (t2 < .05) t2 = Math.max(.1, (v.duration || 1) - .1); v.currentTime = t2; }
 function filmLibera(v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
 function filmCarica(c) {
   return new Promise(res => {
@@ -7255,10 +7265,10 @@ async function filmPrepara(tema) {
 }
 const filmTemiOra = () => { const M = vgMomento(); return M ? M.film : Object.keys(FILM_TEMI); };
 function filmTick(dt) {
-  if (FI.attivo && !(SC.on && SC.o === FI.attivo)) { for (const c of FI.attivo.clips) filmLibera(c.v); FI.attivo = null; }   // la scena è finita: il video si spegne
+  if (FI.attivo && !(SC.on && SC.o === FI.attivo)) { filmArchivia(FI.attivo.clips); FI.attivo = null; }   // la scena è finita: lo spezzone torna in archivio
   if ((FI.tick -= dt) > 0) return; FI.tick = 1.5;
-  if (FI.ok && !FI.velo && !SC.on && FI.pronti.length >= 2 && REGIA.on) { const M = vgMomento(); if (Math.random() < .045 * (M ? pesoDi(M.pesi, 'velo') / 2.5 : 1)) film(null, false, true); }   // il mondo vero affiora da solo, spesso
-  if (!FI.ok || FI.caricando >= (FI.pronti.length < 2 ? 2 : 1) || performance.now() < FI.pausa) return;
+  if (FI.ok && !FI.velo && !(SC.on && SC.tipo === 'film') && FI.pronti.length + FI.archivio.length >= 1 && REGIA.on) { const M = vgMomento(); if (Math.random() < .12 * (M ? Math.max(.5, pesoDi(M.pesi, 'velo') / 2.5) : 1)) film(null, false, true); }   // il mondo vero affiora da solo, spesso
+  if (!FI.ok || FI.caricando >= 2 || performance.now() < FI.pausa) return;
   const ora = filmTemiOra(), poi = vgProssimo() ? vgProssimo().film : [], max = QUAL.liv >= 2 ? 2 : 4;
   if (FI.pronti.length >= max) { if (!FI.pronti.some(p => ora.includes(p.tema))) { const i = FI.pronti.findIndex(p => !poi.includes(p.tema)); filmLibera(FI.pronti.splice(Math.max(0, i), 1)[0].v); } else return; }
   const voluti = ora.concat(ora, poi), mancano = voluti.filter(t => !FI.pronti.some(p => p.tema === t));
@@ -7266,12 +7276,19 @@ function filmTick(dt) {
 }
 function film(tema, breve, velo) {
   if (!FI.ok || (velo ? FI.velo || QUAL.liv >= 3 : SC.on || MONO.phase || RIT.phase || TD.phase || MO.phase)) return false;
-  const temi = tema ? [tema] : filmTemiOra(), i0 = FI.pronti.findIndex(p => temi.includes(p.tema)); if (i0 < 0) return false;
-  const M = vgMomento(), clips = [FI.pronti.splice(i0, 1)[0]];
-  if (!breve && Math.random() < (M && M.k === 'rientro' ? .4 : .18)) { const j = FI.pronti.findIndex(p => temi.includes(p.tema)); if (j >= 0) clips.push(FI.pronti.splice(j, 1)[0]); }   // a volte due inquadrature montate
-  const lento = /mare|fuoco|fumo|nuvole/.test(clips[0].tema), vel = lento ? rnd(.4, .7) : rnd(.5, .85);
+  const temi = tema ? [tema] : filmTemiOra();
+  const prendi = () => {   // uno spezzone nuovo del tema giusto; se no uno già visto (con altre sembianze); se no qualunque
+    let i = FI.pronti.findIndex(p => temi.includes(p.tema)); if (i >= 0) return FI.pronti.splice(i, 1)[0];
+    const lib = FI.archivio.filter(c => !c.inUso), a = lib.filter(c => temi.includes(c.tema)); if (a.length && Math.random() < .7) return pick(a);
+    if (FI.pronti.length && (!lib.length || Math.random() < .6)) return FI.pronti.shift(); return lib.length ? pick(lib) : null; };
+  const c0 = prendi(); if (!c0) return false; c0.inUso = true; if (c0.usi) { try { c0.v.currentTime = rnd(0, Math.max(0, c0.v.duration - 6)); } catch (e) {} }
+  const M = vgMomento(), clips = [c0];
+  if (!breve && Math.random() < (M && M.k === 'rientro' ? .4 : .18)) { const c1 = prendi(); if (c1 && c1 !== c0) { c1.inUso = true; clips.push(c1); } }   // a volte due inquadrature montate
+  const lento = /mare|fuoco|fumo|nuvole/.test(clips[0].tema);
+  // la velocità: rallentata, quasi vera, velocissima; a volte al contrario
+  const vm = pick(['lento', 'lento', 'normale', 'veloce', 'veloce', 'velocissimo']), vel = vm === 'lento' ? (lento ? rnd(.25, .5) : rnd(.35, .7)) : vm === 'normale' ? rnd(.85, 1.15) : vm === 'veloce' ? rnd(1.8, 3) : rnd(3.5, 6);
   const hold = breve ? rnd(2.5, 4) : clips.length > 1 ? rnd(11, 17) : rnd(6, 13), cambi = []; let acc = 0;
-  clips.forEach((c, i) => { c.vel = vel * rnd(.9, 1.1); const quota = hold / clips.length + (i === 0 ? 1.5 : 0), resta = (c.v.duration - c.v.currentTime) / c.vel; c.v.loop = resta < quota + 1; acc += quota; cambi.push(acc); });
+  clips.forEach((c, i) => { c.vel = vel * rnd(.9, 1.1); c.rev = Math.random() < .28; const quota = hold / clips.length + (i === 0 ? 1.5 : 0), resta = (c.v.duration - c.v.currentTime) / c.vel; c.v.loop = resta < quota + 1; acc += quota; cambi.push(acc); });
   const tratt = pick(M ? M.tratt : ['vero', 'respiro', 'colore', 'specchio', 'scia', 'onda', 'fasce']), oscuro = M && M.v < -.3;
   const grado = tratt === 'colore' || tratt === 'fasce' ? 'naturale' : pick(oscuro ? ['bianconero', 'seppia', 'freddo'] : M ? M.gradi : Object.keys(FILM_GRADI));
   const brucia = clips[0].tema === 'fuoco' && Math.random() < .6;
@@ -7280,6 +7297,9 @@ function film(tema, breve, velo) {
     cx: rnd(.3, .7), cy: rnd(.3, .7), bande: 5 + ((Math.random() * 10) | 0), oriz: Math.random() < .6, spec: pick(['due', 'due', 'quattro']), amp: [rnd(.002, .008), rnd(.02, .04)],
     buchi: Array.from({ length: 3 + ((Math.random() * 6) | 0) }, (_, i) => ({ x: rnd(.1, .9), y: rnd(.1, .9), s: i ? rnd(0, .45) : 0, k: i ? rnd(.5, 1) : 1.1, f: 3 + ((Math.random() * 5) | 0), ph: rnd(6.28) })),
     P: currentPalette().c.map(c => c.slice(0, 3)), L: 3 + ((Math.random() * 3) | 0), hue: rnd(360) };
+  // filtri colorati, e la ripetizione: lo stesso frammento torna più volte, ogni volta con altre sembianze
+  o.filtro = Math.random() < .45 ? pick(FILM_FILTRI_K) : null; o.vm = vm;
+  if (!breve && Math.random() < .3) o.ripeti = { L: rnd(1.2, 3.2), n: 0, a: null };
   // come si mescola con le immagini di prima: pieno, trasparente, con un modo di fusione, o solo dentro le regioni del flusso
   const mix = velo ? pick(['pieno', 'alfa', 'alfa', 'fusione', 'fusione', 'fusione', 'maschera', 'maschera']) : pick(['pieno', 'pieno', 'pieno', 'pieno', 'pieno', 'alfa', 'fusione', 'fusione', 'maschera']);   // a volte il reale sostituisce tutto, a volte si mescola
   o.blend = mix === 'fusione' ? pick(['screen', 'multiply', 'difference', 'overlay', 'luminosity', 'luminosity', 'color', 'hard-light', 'exclusion', 'lighten', 'darken']) : 'source-over';
@@ -7291,16 +7311,21 @@ function film(tema, breve, velo) {
     if (!FI.vcv) FI.vcv = document.createElement('canvas'); FI.vcv.width = Math.round(view.width / f); FI.vcv.height = Math.round(view.height / f);
     Object.assign(o, { velo: true, t: 0, tin: rnd(1.5, 3), hold: rnd(8, 18), tout: rnd(1.5, 3), entrata: pick(['taglio', 'pixel', 'grana', 'tendina', 'iride', 'veneziana', 'bruciatura']), uscita: pick(['taglio', 'pixel', 'grana', 'tendina', 'bruciatura']) });
     if (o.entrata === 'taglio') o.tin = .05; if (o.uscita === 'taglio') o.tout = .05;
-    FI.velo = o; const c = clips[0]; c.v.playbackRate = c.vel; c.v.play().catch(() => {}); return true;
+    FI.velo = o; filmAvvia(clips[0]); return true;
   }
   if (!scenaInizia('film', o)) { FI.pronti.push(...clips); return false; }
   SC.tin = o.entrata === 'taglio' ? .05 : rnd(.9, 1.6); SC.tout = o.uscita === 'taglio' ? .05 : rnd(1.1, 1.9);
-  FI.attivo = o; const c = clips[0]; c.v.playbackRate = c.vel; c.v.play().catch(() => {});
+  FI.attivo = o; filmAvvia(clips[0]);
   return true;
 }
 SCENE.film = (g, w, h, t, dt, o) => {
   const S0 = o.velo ? o : SC;   // nel velo il film ha i suoi tempi, la regia continua sotto
-  if (o.i < o.clips.length - 1 && t > o.cambi[o.i]) { o.clips[o.i].v.pause(); o.i++; const c = o.clips[o.i]; c.v.playbackRate = c.vel; c.v.play().catch(() => {}); o.t0 = t; }
+  if (o.i < o.clips.length - 1 && t > o.cambi[o.i]) { o.clips[o.i].v.pause(); o.i++; filmAvvia(o.clips[o.i]); o.t0 = t; }
+  { const c = o.clips[o.i]; filmPasso(c, dt);
+    if (o.ripeti && !c.v.seeking) { const R = o.ripeti; if (R.a == null) R.a = c.v.currentTime;   // ripetere lo stesso frammento cambiando sembianze
+      if (c.rev ? c.v.currentTime < R.a - R.L * Math.min(3, c.vel) : c.v.currentTime > R.a + R.L * Math.min(3, c.vel)) { c.v.currentTime = R.a; R.n++;
+        o.filtro = pick(FILM_FILTRI_K.filter(f => f !== o.filtro)); if (Math.random() < .5) o.tratt = pick(['vero', 'specchio', 'caleido', 'fasce', 'onda', 'negativo', 'colore', 'eco']);
+        if (Math.random() < .5) { c.vel = pick([.3, .5, 1, 2.5, 4]); if (!c.rev) c.v.playbackRate = c.vel; } o.hue = rnd(360); o.P = currentPalette().c.map(x => x.slice(0, 3)); } } }
   const v = o.clips[o.i].v, m = Math.min(w, h); if (!o.fc) { o.fc = document.createElement('canvas'); o.fc.width = w; o.fc.height = h; o.fx = o.fc.getContext('2d', { willReadFrequently: o.tratt === 'fasce' }); }
   if (v.readyState >= 2 && v.videoWidth) {
     const q = o.fx, u = clamp(t / (S0.tin + S0.hold + S0.tout), 0, 1);
@@ -7309,13 +7334,16 @@ SCENE.film = (g, w, h, t, dt, o) => {
     if (o.tratt === 'respiro') z *= 1 + (o.amp[0] + (o.amp[1] - o.amp[0]) * u) * (1 + Math.sin(t * 1.25));   // comincia appena a respirare, poi sempre di più
     const k = Math.max(w / v.videoWidth, h / v.videoHeight) * z, dw = v.videoWidth * k, dh = v.videoHeight * k, dx = (w - dw) / 2 + px * (dw - w) / 2, dy = (h - dh) / 2;
     q.save(); q.globalCompositeOperation = 'source-over';
-    q.filter = o.tratt === 'colore' ? `saturate(${2.2 + Math.sin(t * .7)}) contrast(1.1) hue-rotate(${(o.hue + t * 14) % 360}deg)` : o.tratt === 'negativo' ? 'invert(1) hue-rotate(180deg) contrast(1.15)' : FILM_GRADI[o.grado];
+    q.filter = o.tratt === 'colore' ? `saturate(${2.2 + Math.sin(t * .7)}) contrast(1.1) hue-rotate(${(o.hue + t * 14) % 360}deg)` : o.tratt === 'negativo' ? 'invert(1) hue-rotate(180deg) contrast(1.15)' : FILM_FILTRI[o.filtro] || FILM_GRADI[o.grado];
     if (o.tratt === 'scia') { q.globalAlpha = o.primo ? .2 : 1; o.primo = true; q.drawImage(v, dx, dy, dw, dh); }   // le scie: il tempo che lascia tracce
     else if (o.tratt === 'onda') { if (!o.tmp) { o.tmp = document.createElement('canvas'); o.tmp.width = w; o.tmp.height = h; o.tg = o.tmp.getContext('2d'); }
       o.tg.filter = q.filter; o.tg.drawImage(v, dx, dy, dw, dh); q.filter = 'none'; const s = Math.max(3, Math.round(h / 90)), A = w * .018 * (1 + Math.sin(t * .5));
       for (let y = 0; y < h; y += s) q.drawImage(o.tmp, 0, y, w, s, Math.sin(y * .018 + t * 1.6) * A, y, w, s); }
     else q.drawImage(v, dx, dy, dw, dh);
     q.restore();
+    if (o.filtro && (FILM_TINTE[o.filtro] || o.filtro === 'palette')) {   // il filtro colorato: la luce del reale tinta di un colore solo
+      const col = o.filtro === 'palette' ? `rgb(${o.P[(Math.floor(t * .5)) % o.P.length].map(Math.round).join(',')})` : FILM_TINTE[o.filtro];
+      q.save(); q.globalCompositeOperation = 'color'; q.globalAlpha = .9; q.fillStyle = col; q.fillRect(0, 0, w, h); q.globalCompositeOperation = 'overlay'; q.globalAlpha = .35; q.fillRect(0, 0, w, h); q.restore(); }
     if (o.tratt === 'specchio') { q.save(); q.translate(w, 0); q.scale(-1, 1); q.drawImage(o.fc, 0, 0, w / 2, h, 0, 0, w / 2, h); q.restore();
       if (o.spec === 'quattro') { q.save(); q.translate(0, h); q.scale(1, -1); q.drawImage(o.fc, 0, 0, w, h / 2, 0, 0, w, h / 2); q.restore(); } }
     if (o.tratt === 'caleido') {   // caleidoscopio: spicchi specchiati che girano piano
@@ -8338,8 +8366,8 @@ addEventListener('keydown', e => {
   else if (k === 'f2') { if (fillotassi()) note('fillotassi'); }
   else if (k === 'f3') { if (ripetizione()) note('ripetizione · ' + SC.o.gruppo); }
   else if (k === 'f4') { if (sferaAlterata()) note('sfera alterata'); }
-  else if (k === 'pageup' || k === 'f8') { if (film()) note('film · ' + FI.attivo.clips.map(c => c.tema + ': ' + c.titolo).join(' / ') + ' · ' + FI.attivo.tratt + ' · ' + FI.attivo.grado); else note(FI.pronti.length ? 'film: nessuno spezzone per questo momento' : 'film: gli spezzoni si stanno caricando…'); }
-  else if (k === 'f7') { if (film(null, false, true)) note('velo · ' + FI.velo.clips[0].tema + ' · ' + FI.velo.tratt + ' · ' + FI.velo.blend + (FI.velo.maschera ? ' · maschera ' + FI.velo.maschera : '')); else note('velo: niente di pronto'); }
+  else if (k === 'pageup' || k === 'f8') { if (film()) note('film · ' + FI.attivo.clips.map(c => c.tema + ': ' + c.titolo).join(' / ') + ' · ' + FI.attivo.vm + (FI.attivo.clips[0].rev ? ' al contrario' : '') + ' · ' + (FI.attivo.filtro || FI.attivo.grado) + ' · ' + FI.attivo.tratt); else note('film: nessuno spezzone pronto (caricati ' + FI.n + ', in archivio ' + FI.archivio.length + ', in caricamento ' + FI.caricando + ')'); }
+  else if (k === 'f7') { if (film(null, false, true)) note('velo · ' + FI.velo.clips[0].tema + ' · ' + FI.velo.vm + (FI.velo.clips[0].rev ? ' al contrario' : '') + ' · ' + (FI.velo.filtro || '') + (FI.velo.ripeti ? ' · ripete' : '') + ' · ' + FI.velo.tratt + ' · ' + FI.velo.blend + (FI.velo.maschera ? ' · maschera ' + FI.velo.maschera : '')); else note('velo: niente di pronto'); }
   else if (k === 'f9') { vgSalta(); setTimeout(() => { const M = vgMomento(); if (M) note('viaggio · ' + M.k + ' · ' + (ATT.arco.part ? ATT.arco.part.id : 'inventato, ' + ATT.assetto)); }, 60); }
   else if (k === '%') { if (twinpeaks()) note('Twin Peaks · ' + SC.o.k); }
   else if (k === '=') { if (linee()) note('linee · ' + LN.ori + ' · ' + LN.ritmo); }
