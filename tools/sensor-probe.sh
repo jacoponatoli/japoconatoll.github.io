@@ -1,56 +1,29 @@
 #!/bin/bash
-# probes sensor APIs: status, CORS header, size, first bytes
-urls=(
-"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson"
-"https://api.open-meteo.com/v1/forecast?latitude=64.1,-33.9,35.7,-1.3&longitude=-21.9,18.4,139.7,36.8&current=wind_speed_10m,wind_direction_10m,temperature_2m,pressure_msl,relative_humidity_2m,precipitation,cloud_cover"
-"https://marine-api.open-meteo.com/v1/marine?latitude=38.7,-34,21.3&longitude=-9.5,151.3,-157.9&current=wave_height,wave_period,swell_wave_height,ocean_current_velocity"
-"https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.46,28.6&longitude=9.19,77.2&current=pm2_5,ozone,nitrogen_dioxide"
-"https://services.swpc.noaa.gov/products/solar-wind/plasma-5-minute.json"
-"https://services.swpc.noaa.gov/products/solar-wind/mag-5-minute.json"
-"https://services.swpc.noaa.gov/json/goes/primary/xrays-6-hour.json"
-"https://services.swpc.noaa.gov/json/planetary_k_index_1m.json"
-"https://services.swpc.noaa.gov/json/goes/primary/integral-protons-6-hour.json"
-"https://api.wheretheiss.at/v1/satellites/25544"
-"https://api.opensensemap.org/boxes?exposure=outdoor&minimal=true&limit=20&phenomenon=Lautst%C3%A4rke"
-"https://api.opensensemap.org/boxes?bbox=12.3,41.8,12.6,42.0&minimal=true"
-"https://api.smartcitizen.me/v0/devices/world_map"
-"https://api.smartcitizen.me/v0/devices/13238"
-"https://data.sensor.community/airrohr/v1/filter/type=DNMS"
-"https://data.sensor.community/static/v1/data.json"
-"https://waterservices.usgs.gov/nwis/iv/?format=json&sites=09380000,01646500,03612600&parameterCd=00060,00065"
-"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=9414290&product=water_level&datum=MLLW&units=metric&time_zone=gmt&format=json"
-"https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=9414290&product=wind&units=metric&time_zone=gmt&format=json"
-"https://geomag.usgs.gov/ws/data/?id=BOU&elements=H,Z&sampling_period=1&format=json&starttime=NOW-600"
-"https://service.iris.edu/irisws/timeseries/1/query?net=IU&sta=ANMO&loc=00&cha=BHZ&starttime=2026-11-29T00:00:00&duration=60&output=audio&audiocompress=true&audiosamplerate=8000"
-"https://service.iris.edu/fdsnws/dataselect/1/query?net=IU&sta=ANMO&loc=00&cha=BHZ&starttime=2026-11-29T00:00:00&duration=60"
-"https://www.ndbc.noaa.gov/data/realtime2/46026.txt"
-"https://opensky-network.org/api/states/all?lamin=41.7&lomin=12.2&lamax=42.1&lomax=12.8"
-"https://api.blitzortung.org/"
-"https://stream.wikimedia.org/v2/stream/recentchange"
-"https://www.seismicportal.eu/fdsnws/event/1/query?limit=10&format=json"
-"https://api.openaq.org/v2/latest?limit=5"
-"https://api.weather.gov/stations/KSFO/observations/latest"
-"https://aviationweather.gov/api/data/metar?ids=LIRF,KJFK,RJTT&format=json"
-"https://api.thingspeak.com/channels/public.json"
-"https://api.thingspeak.com/channels/12397/feeds.json?results=2"
-"https://www.ncei.noaa.gov/"
-"https://live.orcasound.net/api/json/feeds"
-"https://s3-us-west-2.amazonaws.com/audio-orcasound-net/rpi_orcasound_lab/latest.txt"
-"https://rws-orcasound.s3.amazonaws.com/"
-"https://data.oceannetworks.ca/"
-"https://api.radiationmap.org/"
-"https://api.safecast.org/measurements.json?per_page=5"
-"https://api.sunrise-sunset.org/json?lat=41.9&lng=12.5&formatted=0"
-"https://tile.loc.gov/"
-"https://api.met.no/weatherapi/nowcast/2.0/complete?lat=59.9&lon=10.7"
-"https://www.seismicportal.eu/standing_order/websocket"
-"https://cdn.star.nesdis.noaa.gov/"
-"https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=json"
-)
-for u in "${urls[@]}"; do
-  echo "=== $u"
-  curl -s -m 25 -A "Mozilla/5.0 ambient-s" -H "Origin: https://jacoponatoli.net" -D /tmp/h -o /tmp/b "$u"
-  echo "status: $(head -1 /tmp/h | tr -d '\r')  size: $(stat -c%s /tmp/b 2>/dev/null)"
-  grep -i "^access-control-allow-origin\|^content-type" /tmp/h | tr -d '\r'
-  head -c 300 /tmp/b | tr -d '\0' | tr '\n' ' '; echo
+p(){ u="$1"; echo "=== $u"; curl -s -L -m 25 -A "Mozilla/5.0 ambient-s" -H "Origin: https://jacoponatoli.net" -D /tmp/h -o /tmp/b "$u"; echo "status: $(grep -i '^HTTP' /tmp/h | tail -1 | tr -d '\r') size: $(stat -c%s /tmp/b)"; grep -i "^access-control-allow-origin\|^content-type\|^location" /tmp/h | tr -d '\r'; head -c ${2:-400} /tmp/b | tr -d '\0' | tr '\n' ' ' | cut -c1-${2:-400}; echo; }
+p "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json" 300
+p "https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json" 300
+p "https://services.swpc.noaa.gov/products/solar-wind/plasma-2-hour.json" 300
+p "https://geomag.usgs.gov/ws/data/?id=BOU&elements=H,Z&sampling_period=1&format=json&starttime=$(date -u -d '-10 min' +%Y-%m-%dT%H:%M:%SZ)" 500
+p "https://data.sensor.community/airrohr/v1/filter/area=41.9,12.5,15" 600
+p "https://api.opensensemap.org/boxes?bbox=12.3,41.8,12.6,42.0&full=true&date=$(date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ)" 600
+p "https://api.smartcitizen.me/v0/devices?q[last_reading_at_gt]=$(date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%SZ)&per_page=3" 800
+curl -s https://live.orcasound.net/api/json/feeds | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];[print(x['attributes'].get('node_name'),x['attributes'].get('bucket'),x['attributes'].get('name'),x['attributes'].get('location_point')) for x in d]"
+for n in rpi_orcasound_lab rpi_port_townsend rpi_bush_point rpi_sunset_bay rpi_north_sjc rpi_mast_center; do
+  ts=$(curl -s https://s3-us-west-2.amazonaws.com/audio-orcasound-net/$n/latest.txt | tr -d '\n\r '); echo "$n latest=$ts now=$(date +%s)"
+  p "https://s3-us-west-2.amazonaws.com/audio-orcasound-net/$n/hls/$ts/live.m3u8" 400
 done
+n=rpi_orcasound_lab; ts=$(curl -s https://s3-us-west-2.amazonaws.com/audio-orcasound-net/$n/latest.txt | tr -d '\n\r ')
+seg=$(curl -s https://s3-us-west-2.amazonaws.com/audio-orcasound-net/$n/hls/$ts/live.m3u8 | grep -v '^#' | tail -1)
+p "https://s3-us-west-2.amazonaws.com/audio-orcasound-net/$n/hls/$ts/$seg" 0
+xxd /tmp/b | head -5; ffprobe -hide_banner /tmp/b 2>&1 | tail -4
+p "https://service.earthscope.org/fdsnws/dataselect/1/query?net=IU&sta=ANMO&loc=00&cha=BHZ&starttime=$(date -u -d '-30 min' +%Y-%m-%dT%H:%M:%S)&endtime=$(date -u -d '-29 min' +%Y-%m-%dT%H:%M:%S)" 0
+p "https://www.seismicportal.eu/fdsnws/event/1/query?limit=2&format=json" 100
+p "https://locusonus.org/soundmap/server_status.json" 500
+p "https://locusonus.org/soundmap/list/" 300
+p "http://locusonus.org:8000/status-json.xsl" 500
+p "https://api.radio-browser.info/json/stations/bytag/soundscape?limit=5" 300
+p "https://api.thingspeak.com/channels/public.json?tag=noise" 600
+p "https://api.thingspeak.com/channels/public.json?tag=seismometer" 600
+p "https://api.waqi.info/feed/here/?token=demo" 200
+p "https://www.ncei.noaa.gov/access/services/data/v1" 100
+p "https://hydrophone.nps.gov/" 100
