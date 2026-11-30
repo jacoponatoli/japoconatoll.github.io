@@ -7281,9 +7281,9 @@ function film(tema, breve, velo) {
     buchi: Array.from({ length: 3 + ((Math.random() * 6) | 0) }, (_, i) => ({ x: rnd(.1, .9), y: rnd(.1, .9), s: i ? rnd(0, .45) : 0, k: i ? rnd(.5, 1) : 1.1, f: 3 + ((Math.random() * 5) | 0), ph: rnd(6.28) })),
     P: currentPalette().c.map(c => c.slice(0, 3)), L: 3 + ((Math.random() * 3) | 0), hue: rnd(360) };
   // come si mescola con le immagini di prima: pieno, trasparente, con un modo di fusione, o solo dentro le regioni del flusso
-  const mix = velo ? pick(['alfa', 'alfa', 'fusione', 'fusione', 'fusione', 'maschera', 'maschera']) : pick(['pieno', 'pieno', 'pieno', 'alfa', 'fusione', 'fusione', 'maschera']);
+  const mix = velo ? pick(['pieno', 'alfa', 'alfa', 'fusione', 'fusione', 'fusione', 'maschera', 'maschera']) : pick(['pieno', 'pieno', 'pieno', 'pieno', 'pieno', 'alfa', 'fusione', 'fusione', 'maschera']);   // a volte il reale sostituisce tutto, a volte si mescola
   o.blend = mix === 'fusione' ? pick(['screen', 'multiply', 'difference', 'overlay', 'luminosity', 'luminosity', 'color', 'hard-light', 'exclusion', 'lighten', 'darken']) : 'source-over';
-  o.alfa = mix === 'alfa' ? rnd(.35, .7) : mix === 'fusione' ? rnd(.7, 1) : velo ? rnd(.6, .9) : 1;
+  o.alfa = mix === 'alfa' ? rnd(.35, .7) : mix === 'fusione' ? rnd(.7, 1) : mix === 'pieno' ? 1 : velo ? rnd(.6, .9) : 1;
   if (mix === 'maschera') { o.maschera = pick(['chiare', 'scure', 'tinta']); o.soglia = rnd(.35, .65); }
   if (o.tratt === 'caleido' || Math.random() < .12) { o.tratt = o.tratt === 'vero' ? 'caleido' : o.tratt; } o.spicchi = pick([3, 4, 5, 6, 8]); o.giro = rnd(-.08, .08);
   if (velo) {   // il velo: lo spezzone si posa sopra il film che continua, la regia non si ferma
