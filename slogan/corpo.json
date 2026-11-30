@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-11-29",
+  "aggiornato": "2026-11-30",
   "parole": {
     "good": [
       "sanità:fs",
@@ -132,7 +132,12 @@
       "umanità:fs",
       "miele:ms",
       "ravvedimento:ms",
-      "colabrodo:ms"
+      "colabrodo:ms",
+      "culle:fp",
+      "frequenze:fp",
+      "notti:fp",
+      "musica:fs",
+      "antenne:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -313,7 +318,11 @@
       "arretrati:mp",
       "catasto:ms",
       "persuasione:fs",
-      "cortocircuito:ms"
+      "cortocircuito:ms",
+      "cedolini:mp",
+      "palinsesti:mp",
+      "marcatori:mp",
+      "gerarchie:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -379,7 +388,8 @@
       "fannulloni:mp",
       "rider:mp",
       "fenicotteri:mp",
-      "contribuenti:mp"
+      "contribuenti:mp",
+      "ascoltatori:mp"
     ],
     "place": [
       "licei:mp",
@@ -428,7 +438,9 @@
       "prati:mp",
       "terrazze:fp",
       "commissioni:fp",
-      "cerchi di silenzio:mp"
+      "cerchi di silenzio:mp",
+      "balconi:mp",
+      "emittenti:fp"
     ]
   },
   "slogan": [
@@ -2180,6 +2192,70 @@
         "Giardino di amici: zona senza pubblicità",
         "La resilienza è il loro nome per la stanchezza"
       ]
+    },
+    {
+      "d": "2026-11-30",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Stessa pensione, due cedolini: stesso letto, due sogni",
+        "Quota 64? Quota siesta",
+        "Quota zero: in pensione dalla culla",
+        "Credito d'imposta al 50% sul tempo perso",
+        "Fondo nuovi nati: per i sogni appena nati",
+        "Culle per la vita, amache per tutti",
+        "Pause super-segnalate, sveglie inammissibili",
+        "Settecento emendamenti, nessuno sul sonno",
+        "Condono edilizio? Condono del tempo perso",
+        "C'è chi i giovani li cerca in piazza: noi li lasciamo dormire",
+        "Fringe benefit: un pomeriggio vuoto",
+        "ZES? ZOS: Zona Ozio Speciale",
+        "Marcatori colorati inammissibili: coloriamo i sogni",
+        "Un milione in cento piazze, un milione di pisolini",
+        "Oggi il sonno ha parlato, e ha parlato chiaro",
+        "Siamo riusciti ad abbattere il muro del turno",
+        "Governeremo per chiunque abbia sognato",
+        "Missione compiuta: la sveglia se ne va",
+        "Notte triste per il mercato, notte lunga per noi",
+        "Affluenza record: al letto",
+        "Triplo calo: produzione, consumo, ansia",
+        "Triple decline? Triple dream",
+        "Don't wear deadlines in your forties",
+        "Cantieri di speranza chiusi per siesta",
+        "Il bene più prezioso nell'era dell'AI: la nostra pigrizia",
+        "Giving Tuesday, Sleeping Wednesday",
+        "Cyber Monday 2.0: offline fino a esaurimento sogni",
+        "Rivalutazione piena: dei sogni",
+        "Spalmiamo il tempo libero, non i crediti",
+        "Superbonus per il dolce far niente",
+        "Si apre la settimana della manovra: noi apriamo la settimana corta",
+        "Sul tavolo la manovra, sotto il tavolo il pisolino",
+        "No Kings, no clocks",
+        "Termine emendamenti il 10 dicembre, termine della sveglia oggi",
+        "Rivalutiamo il vuoto: è l'unico bene che non si svaluta"
+      ]
+    },
+    {
+      "d": "2026-11-30",
+      "tipo": "lessico di una newsletter",
+      "fonte": "IL DISERTORE, newsletter di Franco Berardi (Bifo): E sebbene non sempre si ricordi il motivo per cui",
+      "t": [
+        "La manifestazione non è sciolta: sta dormendo",
+        "La manifestazione non è sciolta, è in pausa",
+        "Radio libera 2.0: trasmettere il silenzio",
+        "Liberi da palinsesti, gerarchie e sveglie",
+        "La notte leggevamo poesie, non notifiche",
+        "Assalto al cielo, con l'aquilone",
+        "A letto tardi, svegli eccitati, al lavoro mai",
+        "Felicità intermittente è ancora felicità",
+        "Non ricordiamo perché, ma siamo stati felici: ricominciamo",
+        "Di padri non abbiamo bisogno, di sonno sì",
+        "Allegri e rabbiosi, ma prima un pisolino",
+        "La vita balbetta: lasciatela balbettare",
+        "Gesti pigri e vischiosi: la nuova coreografia",
+        "Molta musica, poca produttività",
+        "Reinventare la comunicazione: spegnerla",
+        "Cento megahertz di silenzio"
+      ]
     }
   ],
   "letti": [
@@ -3521,6 +3597,54 @@
         "Pupils to learn about fake news and finance",
         "agentic commerce",
         "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-11-30",
+      "t": [
+        "La settimana della manovra: sul tavolo restano pensioni, anziani e fondo nuovi nati",
+        "Stessa pensione, due possibili cedolini",
+        "Quota 64",
+        "rivalutazione piena",
+        "credito d'imposta del 50%",
+        "Fondo nuovi nati",
+        "culle per la vita",
+        "emendamenti super-segnalati",
+        "Fissato a 700 il numero degli emendamenti segnalati",
+        "condono edilizio",
+        "C'è chi i giovani li cerca quando servono in piazza, noi li valorizziamo",
+        "fringe benefit",
+        "proroga della ZES",
+        "inammissibile l'emendamento sull'uso di marcatori colorati ai cortei",
+        "Un milione in 100 piazze",
+        "spalma-crediti superbonus",
+        "Oggi la Spagna ha parlato e ha parlato chiaro",
+        "siamo riusciti ad abbattere il muro",
+        "governeremo per tutti, per chiunque abbiano votato",
+        "missione compiuta!",
+        "notte triste",
+        "affluenza record storico",
+        "triple decline (Corea del Sud)",
+        "Don't Wear Hoodies in Your 40s",
+        "construction sites of hope",
+        "the most valuable asset in the age of AI is our humanity",
+        "Giving Tuesday",
+        "Cyber Monday",
+        "No Kings",
+        "IL DISERTORE: E sebbene non sempre si ricordi il motivo per cui",
+        "Radio Alice. 300 giorni a 100 MHz",
+        "La manifestazione non è sciolta",
+        "La notte leggevamo",
+        "Poi venne il tempo dell'assalto al cielo",
+        "né di padri avevamo più bisogno",
+        "Talvolta capitava di andare a letto tardi aspettando eccitati il risveglio",
+        "quella felicità si è fatta intermittente",
+        "non possiamo dimenticare di esserlo stati",
+        "Libera da palinsesti e gerarchie",
+        "reinventare la comunicazione significava immaginare un modo diverso di vivere",
+        "la vita balbetta",
+        "i gesti diventano pigri e vischiosi",
+        "perché ci sia molta musica"
       ]
     }
   ]
