@@ -8429,7 +8429,7 @@ window.__S = S; window.__active = active; window.__enter = enter; window.__P = P
     const w = fr.contentWindow; if (!w || !w.__AMB) return setTimeout(aggancia, 200);
     A = w.__AMB; costruisci();
     const prova = () => { A.ctx.resume().catch(() => {}); setTimeout(() => { if (A.ctx.state === 'running') liberato(); }, 120); };
-    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => w.addEventListener(ev, prova));
+    ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'].forEach(ev => w.addEventListener(ev, prova, true));
     // i tasti premuti mentre l'iframe ha il fuoco vanno a PSICHEDELICO
     w.addEventListener('keydown', e => { if (e.key === 'f') return; dispatchEvent(new KeyboardEvent('keydown', { key: e.key })); });
     w.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(() => {}); } });
