@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-11-30",
+  "aggiornato": "2026-12-01",
   "parole": {
     "good": [
       "sanità:fs",
@@ -137,7 +137,11 @@
       "frequenze:fp",
       "notti:fp",
       "musica:fs",
-      "antenne:fp"
+      "antenne:fp",
+      "scacchi:mp",
+      "bozze:fp",
+      "buchi:mp",
+      "prime:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -322,7 +326,14 @@
       "cedolini:mp",
       "palinsesti:mp",
       "marcatori:mp",
-      "gerarchie:fp"
+      "gerarchie:fp",
+      "batosta:fs",
+      "rata:fs",
+      "deterioramento:ms",
+      "stabilizzazione:fs",
+      "rivendita:fs",
+      "agenti AI:mp",
+      "carrelli:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -389,7 +400,8 @@
       "rider:mp",
       "fenicotteri:mp",
       "contribuenti:mp",
-      "ascoltatori:mp"
+      "ascoltatori:mp",
+      "spettatori:mp"
     ],
     "place": [
       "licei:mp",
@@ -440,7 +452,9 @@
       "commissioni:fp",
       "cerchi di silenzio:mp",
       "balconi:mp",
-      "emittenti:fp"
+      "emittenti:fp",
+      "loggioni:mp",
+      "teatri:mp"
     ]
   },
   "slogan": [
@@ -2256,6 +2270,50 @@
         "Reinventare la comunicazione: spegnerla",
         "Cento megahertz di silenzio"
       ]
+    },
+    {
+      "d": "2026-12-01",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Ultima rata del Pnrr, prima rata di sonno",
+        "Sfida vinta: abbiamo dormito fino a mezzogiorno",
+        "Batosta sulla manovra, carezza al pisolino",
+        "Pensioni minime +1,88%, sogni minimi +100%",
+        "Opzione donna, opzione divano, opzione nulla",
+        "Tutto da rifare: anche il lavoro, soprattutto il lavoro",
+        "Spazzati via da un sonno democratico",
+        "Le follie di Bruxelles? Le follie dei cuscini",
+        "Spiragli per la maggioranza addormentata",
+        "Ecco il segreto dell'insuccesso: nessuna fretta",
+        "Il programma? Neppure una bozza: lo sogniamo",
+        "La patrimoniale del tempo libero piace a tutti",
+        "Il solito tuffo nell'onda lunga del sonno",
+        "Forza decisiva: la pausa",
+        "Significativo deterioramento degli affari: finalmente",
+        "Chiudiamo il confine tra lavoro e sonno",
+        "Missione definita: disarmare la sveglia",
+        "Forza internazionale di stabilizzazione del pisolino",
+        "Sperimentazione pilota: un'amaca in ogni ufficio",
+        "Minaccia esistenziale per l'economia: un pomeriggio vuoto",
+        "Gli agenti AI fanno shopping, noi facciamo niente",
+        "Cyber Monday 2.0: il primo giorno da zero euro",
+        "Il traffico AI cresce dell'88%, lo sbadiglio del 100%",
+        "Compra ora, paga dopo, dormi adesso",
+        "Buy nothing, pay never, sleep now",
+        "Ce n'est pas la sieste qui déborde, c'est le débordement qui dort",
+        "Souriez, vous êtes reposés",
+        "La planète brûle, vous regardez les dashboards",
+        "L'ozio non è una spesa, è un investimento",
+        "Più buchi nell'agenda che ore di lavoro",
+        "Fauchées, fâchées, mais allongées",
+        "Fin du monde, fin du mois, fin du réveil",
+        "Il sonno è l'arma più potente per salvare il mondo",
+        "Vive la Commune, vive la pennichella",
+        "1789, acte 2: la prise du canapé",
+        "Nous avons des siestes, nous voulons les partager",
+        "Tutti alla Prima: del pisolino",
+        "Scacco matto al campione: il re dorme"
+      ]
     }
   ],
   "letti": [
@@ -3645,6 +3703,47 @@
         "la vita balbetta",
         "i gesti diventano pigri e vischiosi",
         "perché ci sia molta musica"
+      ]
+    },
+    {
+      "d": "2026-12-01",
+      "t": [
+        "Via libera Ue all'ultima rata del Pnrr: «Sfida vinta»",
+        "batosta Bce sulla manovra",
+        "Tutto da rifare",
+        "Pensioni minime 2027: solo 1,88% di aumento",
+        "Opzione donna",
+        "spazzato via da un voto democratico",
+        "le «follie di Bruxelles»",
+        "spiragli per la maggioranza",
+        "Ecco il segreto dell'insuccesso",
+        "non ha neppure una bozza",
+        "la patrimoniale non piace ai poveri",
+        "il solito tuffo nell'onda nera",
+        "Prima della Scala: Otello",
+        "decisive force",
+        "significant deterioration",
+        "Estonia closes border",
+        "defined mission to disarm",
+        "pilot deployment",
+        "International Stabilization Force",
+        "existential threat",
+        "Cyber Monday: AI agents to star on the year's biggest shopping day",
+        "its first $15B day",
+        "AI traffic could rise 88%",
+        "Buy now, pay later",
+        "Ce n'est pas la manif qui déborde, c'est le débordement qui manifeste",
+        "Souriez, vous êtes gazés",
+        "La planète brûle, vous regardez les poubelles",
+        "L'éducation n'est pas une dépense, mais un investissement",
+        "Plus de trous que d'heures de cours",
+        "Fauchées, fâchées, mais pas fachos",
+        "Fin du monde, fin du mois, même combat",
+        "L'éducation est l'arme la plus puissante pour sauver le monde",
+        "Vive la Commune",
+        "1789, acte 2",
+        "Nous avons des privilèges, nous voulons les partager !",
+        "IL DISERTORE: nessun post nuovo"
       ]
     }
   ]
