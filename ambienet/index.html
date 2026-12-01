@@ -130,6 +130,7 @@ function impulse(sec,dec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.cre
    for headphones, with a lot of headroom. On a phone the end of the chain is voiced for its speaker: what is below
    ~90 Hz is removed (it would only waste energy), the lows are made audible through their harmonics (the ear rebuilds
    the fundamental, as in "virtual bass"), and the whole is lifted and held by a last limiter. */
+const LITE=/lite/.test(location.search);
 const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer: coarse)').matches;
 function phoneOut(){
   if(!PHONE||/headphones/.test(location.search))return ctx.destination;
@@ -164,7 +165,7 @@ function setup(){
   masterAn=ctx.createAnalyser();masterAn.fftSize=2048;lim.connect(masterAn);
   meterSink=ctx.createGain();meterSink.gain.value=0;meterSink.connect(ctx.destination);masterAn.connect(meterSink);preAn.connect(meterSink);
   master.gain.setTargetAtTime(.8,ctx.currentTime,3);
-  reverb=ctx.createConvolver();reverb.buffer=impulse(10,2.4);
+  reverb=ctx.createConvolver();reverb.buffer=impulse(LITE?4:10,2.4);
   // the reverb return is darkened, cleaned of rumble and gently compressed before it rejoins the mix
   const rvHp=ctx.createBiquadFilter();rvHp.type='highpass';rvHp.frequency.value=120;const rvLp=ctx.createBiquadFilter();rvLp.type='lowpass';rvLp.frequency.value=4200;rvLp.Q.value=.5;
   const rvC=ctx.createDynamicsCompressor();rvC.threshold.value=-24;rvC.ratio.value=4;rvC.knee.value=10;rvC.attack.value=.02;rvC.release.value=.6;
@@ -2340,14 +2341,19 @@ async function boot(){
   log('AMBIENET','listening to the internet…',0);
   newArp();newPhase();startDrone();newLoops();newScene(true);
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
+  if(LITE){setTimeout(pianoTick,3000);archiveDeck(1000);remnantDeck();poesiaDeck();domandeDeck();bigDroneLoop();newEra();}else{
   setTimeout(pianoTick,3000);alapLoop();
   if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();windsDeck();windsCleanDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
+  }
 }
 /* ?debug — a small panel with the state of the audio, to understand a silent phone */
 if(/debug/.test(location.search)){const box=document.createElement('div');box.style.cssText='position:fixed;left:8px;top:40px;z-index:99;background:rgba(0,0,0,.85);color:#0f0;font:12px monospace;padding:8px;white-space:pre;pointer-events:none';document.body.appendChild(box);
   const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,80)));addEventListener('unhandledrejection',e=>errs.push('rej '+String(e.reason).slice(0,80)));
   const pk=an=>{if(!an)return'-';const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let m=0,nan=false;for(const v of a){if(v!==v)nan=true;else m=Math.max(m,Math.abs(v))}return nan?'NaN!':m.toFixed(4)};
-  setInterval(()=>{try{box.textContent=`ctx ${ctx?ctx.state:'none'}  sr ${ctx?ctx.sampleRate:'-'}  t ${ctx?ctx.currentTime.toFixed(1):'-'}
+  let lw=performance.now(),lc=0,spd='-';
+  setInterval(()=>{try{if(ctx){const w=performance.now(),c=ctx.currentTime;spd=((c-lc)/((w-lw)/1000)).toFixed(2);lw=w;lc=c}
+    box.textContent=`speed ${spd}  latency ${ctx&&ctx.baseLatency!=null?(ctx.baseLatency*1000).toFixed(0):'-'}/${ctx&&ctx.outputLatency!=null?(ctx.outputLatency*1000).toFixed(0):'-'} ms${LITE?'  LITE':''}
+ctx ${ctx?ctx.state:'none'}  sr ${ctx?ctx.sampleRate:'-'}  t ${ctx?ctx.currentTime.toFixed(1):'-'}
 master gain ${master?master.gain.value.toFixed(2):'-'}  pre ${pk(typeof preAn!=='undefined'?preAn:null)}  out ${pk(typeof masterAn!=='undefined'?masterAn:null)}
 phone ${pk(window.__finAn||null)}  media playing ${window.__media}${NOMEDIA?' (off)':''}
 silent audio ${typeof __sil!=='undefined'&&__sil?(__sil.paused?'paused':'playing'):'none'}  audioSession ${navigator.audioSession?navigator.audioSession.type:'n/a'}
