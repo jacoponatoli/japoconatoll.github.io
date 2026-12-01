@@ -2368,7 +2368,7 @@ async function boot(){
   try{await Promise.race([ctx.resume(),sleep(700)])}catch(e){}
   if(ctx.state!=='running')tap.classList.add('on');
   ctx.onstatechange=()=>{if(ctx.state==='running')tap.classList.remove('on')};
-  if(PHONE||LITE){GOV.level=GOV.base=1}governor();
+  if(PHONE||LITE){GOV.base=1;GOV.level=PHONE?2:1}governor();
   log('AMBIENET','listening to the internet…',0);
   newArp();newPhase();startDrone();newLoops();newScene(true);
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
