@@ -93,7 +93,7 @@ const live=new Map();let liveId=0,flash=null;
    blue   — recordings from the archives (music, field recordings, classical, voices)
    lilac  — spoken inserts (philosophers, dreams, poems)
    white  — the words of SLOGAN */
-const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA|ONE BODY)$/],
+const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA|ONE BODY|GOVERNOR)$/],
   ['organ','#d9a066',/^PIPE ORGAN$/],['winds','#9fd36b',/^WINDS$/],['windsclean','#e4f5b0',/^WINDS, CLEAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'||c==='winds'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
@@ -1226,7 +1226,7 @@ function megaphone(dest){
   const kind=pick(['megaphone','megaphone','underwater','telephone','cathedral','echoes']),out=ctx.createGain();out.connect(dest);let input;
   if(kind==='megaphone'){const hp=filt('highpass',rr(280,450)),bp=filt('bandpass',rr(900,1600),rr(.8,1.6)),sh=shaper(rr(1.4,2.6)),lp=filt('lowpass',rr(1800,3000));
     const dl=ctx.createDelay(2);dl.delayTime.value=rr(.35,.7);const fb=ctx.createGain();fb.gain.value=rr(.25,.45);
-    hp.connect(bp);bp.connect(sh);sh.connect(lp);lp.connect(out);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);input=hp}
+    hp.connect(bp);bp.connect(sh);sh.connect(lp);lp.connect(out);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);input=hp;setTimeout(()=>{[fb,dl].forEach(x=>{try{x.disconnect()}catch(e){}})},180000)}
   else if(kind==='underwater'){const lp=filt('lowpass',rr(350,600),2),ch=ctx.createDelay(.1);ch.delayTime.value=.02;const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.4;lg.gain.value=.008;lfo.connect(lg);lg.connect(ch.delayTime);lfo.start();
     lp.connect(ch);ch.connect(out);lp.connect(out);input=lp;setTimeout(()=>lfo.stop(),60000)}
   else if(kind==='telephone'){const hp=filt('highpass',400,1),lp=filt('lowpass',3000,1),sh=shaper(1.8);hp.connect(lp);lp.connect(sh);sh.connect(out);input=hp}
@@ -1505,15 +1505,16 @@ function revSeg(b,s0,d){const sr=b.sampleRate,a=Math.max(0,Math.floor(s0*sr)),n=
 function aura(o){
   const st=o.st||0,len=o.len||o.buf.duration,end=o.t+o.play,amt=(o.amt||1)*AX(.75,1,1.25)*(1+EM.w.mistica*.35);
   const bus=ctx.createGain();bus.gain.value=amt;bus.connect(L.spoken);const rv=ctx.createGain();rv.gain.value=.6*amt;bus.connect(rv);rv.connect(reverb);
-  const ks=o.kinds||shuffle(Object.keys(AURA_EN).filter(k=>!(o.not||[]).includes(k))).slice(0,ri(2,3)),fbs=[];
+  let ks=o.kinds||shuffle(Object.keys(AURA_EN).filter(k=>!(o.not||[]).includes(k))).slice(0,ri(2,3));const fbs=[];
+  if(GOV.level>=1)ks=ks.filter(k=>k==='dissolve'||k==='backward').slice(0,1);if(GOV.level>=3)ks=[];
   const lfo=(param,f,d,from,to)=>{const l=ctx.createOscillator(),g=ctx.createGain();l.frequency.value=f;g.gain.value=d;l.connect(g);g.connect(param);l.start(from);l.stop(to)};
   if(ks.includes('resonance')){const hp=filt('highpass',160),sel=ctx.createGain();sel.gain.value=.5;o.input.connect(sel);sel.connect(hp);
     [0,2,4,pick([6,7])].forEach(d=>{let f=mtof(deg(d,S.root));while(f<82)f*=2;while(f>330)f/=2;   /* in a loop a delay is at least 3 ms: up to ~330 Hz */
       const dl=ctx.createDelay(.05),fb=ctx.createGain(),lp=filt('lowpass',1700),og=ctx.createGain();dl.delayTime.value=1/f;fb.gain.value=rr(.82,.9);og.gain.value=.05;
-      hp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp);lp.connect(og);og.connect(bus);fbs.push(fb)})}   /* nothing but a gain inside the loop: a filter there makes it unstable */
+      hp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp);lp.connect(og);og.connect(bus);fbs.push(fb,dl,lp,og)});fbs.push(hp,sel)}   /* nothing but a gain inside the loop: a filter there makes it unstable */
   if(ks.includes('echo')){const hp=filt('highpass',250),dl=ctx.createDelay(2),fb=ctx.createGain(),lp=filt('lowpass',rr(1300,2400)),eg=ctx.createGain();
     dl.delayTime.value=rr(.33,.75);fb.gain.value=rr(.32,.5);eg.gain.value=.32;lfo(dl.delayTime,rr(.08,.3),rr(.003,.01),o.t,end+12);
-    const lp2=filt('lowpass',rr(1800,3000));o.input.connect(hp);hp.connect(lp2);lp2.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp);lp.connect(eg);fbs.push(fb);
+    const lp2=filt('lowpass',rr(1800,3000));o.input.connect(hp);hp.connect(lp2);lp2.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp);lp.connect(eg);fbs.push(fb,dl,lp,lp2,hp,eg);
     if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();lfo(pn.pan,rr(.05,.16),.85,o.t,end+12);eg.connect(pn);pn.connect(bus)}else eg.connect(bus)}
   if(ks.includes('swirl')){const sg=ctx.createGain();sg.gain.value=.28;o.input.connect(sg);let n=sg;const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=rr(.05,.22);lg.gain.value=rr(300,600);l.connect(lg);l.start(o.t);l.stop(end+6);
     for(let i=0;i<4;i++){const a=filt('allpass',rr(900,1400),.6);lg.connect(a.frequency);n.connect(a);n=a}
@@ -1529,7 +1530,7 @@ function aura(o){
       if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=rr(-.9,.9);g.connect(pn);nd=pn}src.connect(g);nd.connect(lp);src.start(tt,Math.max(0,pos+rr(-.08,.08)),gd*2);src.stop(tt+gd+.05);tt+=gd*rr(.45,.7)}}
   if(ks.includes('shadow')&&o.buf){const src=ctx.createBufferSource();src.buffer=o.buf;src.playbackRate.value=(o.rate||1)*pick([.5,.5,.75]);const lp=filt('lowpass',600),g=ctx.createGain();g.gain.value=.22;
     src.connect(lp);lp.connect(g);g.connect(rv);src.start(o.t+.05,st,len);src.stop(Math.min(o.t+len/src.playbackRate.value,end+3))}
-  setTimeout(()=>{fbs.forEach(f=>{try{f.gain.setTargetAtTime(0,ctx.currentTime,.5)}catch(e){}});setTimeout(()=>{try{bus.disconnect();rv.disconnect()}catch(e){}},4000)},(end-ctx.currentTime+14)*1000);
+  setTimeout(()=>{fbs.forEach(f=>{try{f.gain&&f.gain.setTargetAtTime(0,ctx.currentTime,.5)}catch(e){}});setTimeout(()=>{fbs.forEach(f=>{try{f.disconnect()}catch(e){}});try{bus.disconnect();rv.disconnect()}catch(e){}},4000)},(end-ctx.currentTime+14)*1000);
   return ks.map(k=>AURA_EN[k]).join(' + ')}
 async function poesiaDeck(){
   await sleep(rr(150,300)*1000);await loadPoems();setInterval(loadPoems,3*3600e3);
@@ -1726,7 +1727,7 @@ function caMeasure(rule,r,k){   /* Beyls' unsupervised selection: density, rate 
 function caFit(m){const want=AX(.2,.45,.75);return -Math.abs(m.chg-want)-(m.dens<.08||m.dens>.92?1:0)-(axis()==='order'&&!m.per?.2:0)}
 const tension=(a,b)=>{const iv=((Math.round(a-b))%12+12)%12;return iv===10?1:iv===2?10:iv===11?100:iv===1?1000:0};
 async function automiDeck(){
-  await sleep(rr(120,300)*1000);
+  await sleep(rr(120,300)*1000);while(GOV.level>=2)await sleep(20000);
   autoBus=ctx.createGain();autoBus.gain.value=.85;autoBus.connect(master);const as=ctx.createGain();as.gain.value=.4;autoBus.connect(as);as.connect(reverb);
   while(true){
     await hush();
@@ -1809,7 +1810,7 @@ const EMO_EN={laughter:'laughter',crying:'crying',scream:'a scream',whisper:'whi
 async function emotionDeck(){
   await sleep(rr(180,360)*1000);
   while(true){
-    await hush();
+    await hush();if(GOV.level>=2){await sleep(30000);continue}
     const wgt={laughter:1+3*EM.w.aria,crying:.8+3*EM.w.nostalgia,scream:.5+2.5*EM.w.terra,whisper:1+3*EM.w.mistica,sigh:.6+2*EM.w.nostalgia};
     const kind=wpick(wgt),who=pick(['a man','a woman','a child','a woman','a man']),p=who==='a man'?{f0:rr(100,140),k:rr(.88,.96)}:who==='a woman'?{f0:rr(185,240),k:rr(1.08,1.16)}:{f0:rr(260,330),k:rr(1.25,1.38)};
     const deg=Math.pow(R(),AX(1.5,1,.6));   /* the degree: from a hint to the whole of it */
@@ -1907,6 +1908,7 @@ async function minimalDeck(){
   minBus=ctx.createGain();minBus.gain.value=.85;minBus.connect(master);const ms=ctx.createGain();ms.gain.value=.4;minBus.connect(ms);ms.connect(reverb);
   let lastS='';
   while(true){
+    if(GOV.level>=2){await sleep(30000);continue}
     await hush();
     let k;do{k=pick(Object.keys(MINIMAL))}while(k===lastS);lastS=k;
     const line=log('MINIMAL',MINIMAL[k].label,-1);
@@ -2099,7 +2101,7 @@ const GEN2={
   'bowed metal':(t,d,o)=>{for(let tt=t;tt<t+d-15;tt+=rr(10,20)){const f=mtof(deg(ri(0,6),S.root+24)),len=rr(12,20);[1,2.76,5.4,8.9].forEach((p,i)=>[0,rr(.5,1.8)].forEach(off=>{const os=ctx.createOscillator(),g=ctx.createGain();os.frequency.value=f*p+off;
       g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.03/(i+1),tt+rr(3,6));g.gain.linearRampToValueAtTime(0,tt+len);os.connect(g);g.connect(o);os.start(tt);os.stop(tt+len+.1)}))}},
   'tape loop (Fripp)':(t,d,o)=>{const dl=ctx.createDelay(6),fb=ctx.createGain(),lp=filt('lowpass',2200);dl.delayTime.value=rr(2.5,4.5);fb.gain.value=.72;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(o);const inp=ctx.createGain();inp.connect(dl);inp.connect(o);
-      for(let tt=t+1;tt<t+d-20;tt+=rr(3,7))tone(mtof(deg(ri(0,9),S.root+24)),tt,rr(1.5,3),{type:'triangle',gain:.05,attack:.3,cutoff:1800,dest:inp});setTimeout(()=>{try{fb.gain.value=0}catch(e){}},(d+5)*1000)},
+      for(let tt=t+1;tt<t+d-20;tt+=rr(3,7))tone(mtof(deg(ri(0,9),S.root+24)),tt,rr(1.5,3),{type:'triangle',gain:.05,attack:.3,cutoff:1800,dest:inp});setTimeout(()=>{try{fb.gain.value=0}catch(e){}},(d+5)*1000);setTimeout(()=>{[fb,dl,lp,inp].forEach(x=>{try{x.disconnect()}catch(e){}})},(d+20)*1000)},
   'wind chimes':(t,d,o)=>{for(let tt=t+2;tt<t+d-8;tt+=rr(6,18)){const n=ri(2,6);for(let k=0;k<n;k++)bell(mtof(deg(ri(0,5),S.root+48)),tt+k*rr(.15,.6),rr(3,5),.018,o,rr(-.8,.8))}},
   'handpan':(t,d,o)=>{for(let tt=t+1;tt<t+d-6;tt+=rr(2.5,6)){const f=mtof(deg(ri(0,7),S.root+12)),pan=rr(-.5,.5);tone(f,tt,3.5,{gain:.07,attack:.004,dest:o,pan});tone(f*2,tt,1.6,{gain:.025,attack:.004,dest:o,pan});tone(f*3.01,tt,.7,{gain:.01,attack:.003,dest:o,pan})}},
   'shimmer':(t,d,o)=>{for(let i=0;i<8;i++){const os=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();os.frequency.value=mtof(deg(ri(0,9),S.root+48));
@@ -2314,6 +2316,30 @@ const LEGEND={
  addEventListener('pointerdown',e=>{if(cur&&!e.target.closest('#foot .lg'))hide()});
 }
 
+/* ============ THE GOVERNOR: AMBIENET never asks more than the device can give ============
+   it listens to how fast the audio engine runs compared to the clock. If the device falls behind (an old phone), the
+   sound would stutter and then fall silent: then layers are let go, the lightest first, the reverb shortens, the
+   heaviest generated parts wait; when the device breathes again, they come back. Phones start one step lighter. */
+const GOV={level:0,base:0,speed:1,low:0,high:0,lastMove:0};
+const GOV_DROP=[
+  [],
+  ['arp','phase','data','netdry','netdelay','netverb','pingdry','pingdelay','pingverb','hum','city','airwaves','binaural','static','gen2','animals','classical','grains','loops','alap','tanpura','flute','koto','sho','gamelan','bowls','chant','phrase'],
+  ['radio','song','mantra','cosmos','winds','windsclean','sacred','organ','nature','remnant','live'],
+  ['earth','slogan','sloganbase']];
+function govDropped(k){for(let i=1;i<=GOV.level;i++)if(GOV_DROP[i].includes(k))return true;return false}
+function govApply(){if(!ctx)return;for(const k in T)if(govDropped(k)&&L[k]){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,2)}}
+function govSet(lv){lv=Math.max(GOV.base,Math.min(3,lv));if(lv===GOV.level)return;const up=lv>GOV.level;GOV.level=lv;GOV.lastMove=performance.now();
+  govApply();try{reverb.buffer=impulse(lv>=2?2.5:LITE?4:10,2.4)}catch(e){}
+  log('GOVERNOR',up?`the device is struggling: lighter, level ${lv} of 3`:`the device breathes again: level ${lv} of 3`,8)}
+function governor(){let lw=performance.now(),lc=ctx.currentTime;
+  setInterval(()=>{if(!ctx||ctx.state!=='running'){lw=performance.now();lc=ctx?ctx.currentTime:0;return}
+    const w=performance.now(),c=ctx.currentTime,sp=(c-lc)/((w-lw)/1000);lw=w;lc=c;if(!isFinite(sp))return;GOV.speed=GOV.speed*.6+sp*.4;
+    if(GOV.speed<.95){GOV.low++;GOV.high=0}else if(GOV.speed>.99){GOV.high++;GOV.low=0}
+    const since=performance.now()-GOV.lastMove;
+    if(GOV.low>=2&&since>8000){GOV.low=0;govSet(GOV.level+1)}
+    else if(GOV.high>=45&&since>120000&&GOV.level>GOV.base){GOV.high=0;govSet(GOV.level-1)}
+    govApply()},2000)}
+{const _ns=newScene;newScene=function(f){const r=_ns(f);setTimeout(govApply,50);return r}}
 /* ============ start ============ */
 /* starts at once, no start screen. If the browser keeps the sound locked until the first touch
    (Safari, phones), everything runs anyway and a small note asks for one click anywhere. */
@@ -2338,6 +2364,7 @@ async function boot(){
   try{await Promise.race([ctx.resume(),sleep(700)])}catch(e){}
   if(ctx.state!=='running')tap.classList.add('on');
   ctx.onstatechange=()=>{if(ctx.state==='running')tap.classList.remove('on')};
+  if(PHONE||LITE){GOV.level=GOV.base=1}governor();
   log('AMBIENET','listening to the internet…',0);
   newArp();newPhase();startDrone();newLoops();newScene(true);
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
@@ -2352,7 +2379,7 @@ if(/debug/.test(location.search)){const box=document.createElement('div');box.st
   const pk=an=>{if(!an)return'-';const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let m=0,nan=false;for(const v of a){if(v!==v)nan=true;else m=Math.max(m,Math.abs(v))}return nan?'NaN!':m.toFixed(4)};
   let lw=performance.now(),lc=0,spd='-';
   setInterval(()=>{try{if(ctx){const w=performance.now(),c=ctx.currentTime;spd=((c-lc)/((w-lw)/1000)).toFixed(2);lw=w;lc=c}
-    box.textContent=`speed ${spd}  latency ${ctx&&ctx.baseLatency!=null?(ctx.baseLatency*1000).toFixed(0):'-'}/${ctx&&ctx.outputLatency!=null?(ctx.outputLatency*1000).toFixed(0):'-'} ms${LITE?'  LITE':''}
+    box.textContent=`speed ${spd}  latency ${ctx&&ctx.baseLatency!=null?(ctx.baseLatency*1000).toFixed(0):'-'}/${ctx&&ctx.outputLatency!=null?(ctx.outputLatency*1000).toFixed(0):'-'} ms${LITE?'  LITE':''}  gov ${GOV.level}
 ctx ${ctx?ctx.state:'none'}  sr ${ctx?ctx.sampleRate:'-'}  t ${ctx?ctx.currentTime.toFixed(1):'-'}
 master gain ${master?master.gain.value.toFixed(2):'-'}  pre ${pk(typeof preAn!=='undefined'?preAn:null)}  out ${pk(typeof masterAn!=='undefined'?masterAn:null)}
 phone ${pk(window.__finAn||null)}  media playing ${window.__media}${NOMEDIA?' (off)':''}
