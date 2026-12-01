@@ -169,11 +169,19 @@ function setup(){
   masterAn=ctx.createAnalyser();masterAn.fftSize=2048;lim.connect(masterAn);
   meterSink=ctx.createGain();meterSink.gain.value=0;meterSink.connect(ctx.destination);masterAn.connect(meterSink);preAn.connect(meterSink);
   master.gain.setTargetAtTime(.8,ctx.currentTime,3);
-  reverb=ctx.createConvolver();reverb.buffer=impulse(PHONE?3.5:LITE?4:10,2.4);
+  /* on phones the convolution reverb (the heaviest single thing in AMBIENET) is replaced by a light one: eight
+     tuned delay lines feeding back on themselves, darkened at the entrance, a few short reflections before them */
+  let revOut;
+  if(PHONE&&!/fullrev/.test(location.search)){reverb=ctx.createGain();const pre=filt('lowpass',2600,.5),hp0=filt('highpass',150,.5);reverb.connect(hp0);hp0.connect(pre);revOut=ctx.createGain();revOut.gain.value=.22;
+    const er=ctx.createGain();er.gain.value=.5;
+    [.013,.019,.027,.033].forEach(d=>{const dl=ctx.createDelay(.1);dl.delayTime.value=d;pre.connect(dl);dl.connect(er)});
+    [[.0743,.83],[.0897,.82],[.1041,.81],[.1193,.8],[.1361,.79],[.1523,.78],[.1709,.77],[.1871,.76]].forEach(([d,g],i)=>{const dl=ctx.createDelay(.3),fb=ctx.createGain();dl.delayTime.value=d;fb.gain.value=g;
+      pre.connect(dl);er.connect(dl);dl.connect(fb);fb.connect(dl);const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=i%2?.6:-.6;dl.connect(p);p.connect(revOut)})}
+  else{reverb=ctx.createConvolver();reverb.buffer=impulse(LITE?4:10,2.4);revOut=reverb}
   // the reverb return is darkened, cleaned of rumble and gently compressed before it rejoins the mix
   const rvHp=ctx.createBiquadFilter();rvHp.type='highpass';rvHp.frequency.value=120;const rvLp=ctx.createBiquadFilter();rvLp.type='lowpass';rvLp.frequency.value=4200;rvLp.Q.value=.5;
   const rvC=ctx.createDynamicsCompressor();rvC.threshold.value=-24;rvC.ratio.value=4;rvC.knee.value=10;rvC.attack.value=.02;rvC.release.value=.6;
-  const rv=ctx.createGain();rv.gain.value=.4;reverb.connect(rvHp);rvHp.connect(rvLp);rvLp.connect(rvC);rvC.connect(rv);rv.connect(master);
+  const rv=ctx.createGain();rv.gain.value=.4;revOut.connect(rvHp);rvHp.connect(rvLp);rvLp.connect(rvC);rvC.connect(rv);rv.connect(master);
   delayIn=ctx.createGain();const dl=ctx.createDelay(4);dl.delayTime.value=.75;const fb=ctx.createGain();fb.gain.value=.5;const lp=ctx.createBiquadFilter();lp.frequency.value=2200;
   delayIn.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);const dOut=ctx.createGain();dOut.gain.value=.5;lp.connect(dOut);dOut.connect(master);dOut.connect(reverb);
   const mk=(n,wet,del,dry=1)=>{const g=ctx.createGain();g.gain.value=0;const ng=ctx.createGain();ng.gain.value=1;g.connect(ng);
@@ -2333,7 +2341,7 @@ const GOV_DROP=[
 function govDropped(k){for(let i=1;i<=GOV.level;i++)if(GOV_DROP[i].includes(k))return true;return false}
 function govApply(){if(!ctx)return;for(const k in T)if(govDropped(k)&&L[k]){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,2)}}
 function govSet(lv){lv=Math.max(GOV.base,Math.min(3,lv));if(lv===GOV.level)return;const up=lv>GOV.level;GOV.level=lv;GOV.lastMove=performance.now();
-  govApply();try{reverb.buffer=impulse(lv>=2?2.5:PHONE?3.5:LITE?4:10,2.4)}catch(e){}
+  govApply();try{if(reverb.buffer!==undefined)reverb.buffer=impulse(lv>=2?2.5:LITE?4:10,2.4)}catch(e){}
   log('GOVERNOR',up?`the device is struggling: lighter, level ${lv} of 3`:`the device breathes again: level ${lv} of 3`,8)}
 function governor(){let lw=performance.now(),lc=ctx.currentTime;
   setInterval(()=>{if(!ctx||ctx.state!=='running'){lw=performance.now();lc=ctx?ctx.currentTime:0;return}
@@ -2368,7 +2376,7 @@ async function boot(){
   try{await Promise.race([ctx.resume(),sleep(700)])}catch(e){}
   if(ctx.state!=='running')tap.classList.add('on');
   ctx.onstatechange=()=>{if(ctx.state==='running')tap.classList.remove('on')};
-  if(PHONE||LITE){GOV.base=1;GOV.level=PHONE?2:1}governor();
+  if(PHONE||LITE){GOV.base=PHONE?2:1;GOV.level=PHONE?3:1}governor();
   log('AMBIENET','listening to the internet…',0);
   newArp();newPhase();startDrone();newLoops();newScene(true);
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
