@@ -135,14 +135,18 @@ const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchM
 function phoneOut(){
   if(!PHONE||/headphones/.test(location.search))return ctx.destination;
   const inp=ctx.createGain(),hp=filt('highpass',90,.7),lpB=filt('lowpass',220,.7),sh=ctx.createWaveShaper(),c=new Float32Array(1024);
-  for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(4*x)}sh.curve=c;sh.oversample='2x';
+  for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(4*x)}sh.curve=c;sh.oversample='none';
   const pre=ctx.createGain();pre.gain.value=3;const hpB=filt('highpass',180,.7),lpH=filt('lowpass',1400,.7),bg=ctx.createGain();bg.gain.value=.35;
   const lift=ctx.createGain();lift.gain.value=2.6;
   const last=ctx.createDynamicsCompressor();last.threshold.value=-3;last.knee.value=2;last.ratio.value=20;last.attack.value=.002;last.release.value=.2;
   inp.connect(hp);hp.connect(lift);inp.connect(lpB);lpB.connect(pre);pre.connect(sh);sh.connect(hpB);hpB.connect(lpH);lpH.connect(bg);bg.connect(lift);
   lift.connect(last);last.connect(ctx.destination);const fa=ctx.createAnalyser();fa.fftSize=2048;last.connect(fa);window.__finAn=fa;return inp}
 function setup(){
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  /* phones: the engine runs at 32 kHz (a third less work, still more than a small speaker or earbuds need) and with
+     large buffers ('playback'), which a phone fills without crackling */
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(PHONE&&!/fullrate/.test(location.search)){try{ctx=new AC({latencyHint:'playback',sampleRate:32000})}catch(e){try{ctx=new AC({latencyHint:'playback'})}catch(e2){ctx=new AC()}}}
+  else ctx=new AC();
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=12;comp.ratio.value=2;comp.attack.value=.03;comp.release.value=.6;
   master=ctx.createGain();master.gain.value=0;
   const shelf=ctx.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=4500;shelf.gain.value=-6;
@@ -165,7 +169,7 @@ function setup(){
   masterAn=ctx.createAnalyser();masterAn.fftSize=2048;lim.connect(masterAn);
   meterSink=ctx.createGain();meterSink.gain.value=0;meterSink.connect(ctx.destination);masterAn.connect(meterSink);preAn.connect(meterSink);
   master.gain.setTargetAtTime(.8,ctx.currentTime,3);
-  reverb=ctx.createConvolver();reverb.buffer=impulse(LITE?4:10,2.4);
+  reverb=ctx.createConvolver();reverb.buffer=impulse(PHONE?3.5:LITE?4:10,2.4);
   // the reverb return is darkened, cleaned of rumble and gently compressed before it rejoins the mix
   const rvHp=ctx.createBiquadFilter();rvHp.type='highpass';rvHp.frequency.value=120;const rvLp=ctx.createBiquadFilter();rvLp.type='lowpass';rvLp.frequency.value=4200;rvLp.Q.value=.5;
   const rvC=ctx.createDynamicsCompressor();rvC.threshold.value=-24;rvC.ratio.value=4;rvC.knee.value=10;rvC.attack.value=.02;rvC.release.value=.6;
@@ -2329,7 +2333,7 @@ const GOV_DROP=[
 function govDropped(k){for(let i=1;i<=GOV.level;i++)if(GOV_DROP[i].includes(k))return true;return false}
 function govApply(){if(!ctx)return;for(const k in T)if(govDropped(k)&&L[k]){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,2)}}
 function govSet(lv){lv=Math.max(GOV.base,Math.min(3,lv));if(lv===GOV.level)return;const up=lv>GOV.level;GOV.level=lv;GOV.lastMove=performance.now();
-  govApply();try{reverb.buffer=impulse(lv>=2?2.5:LITE?4:10,2.4)}catch(e){}
+  govApply();try{reverb.buffer=impulse(lv>=2?2.5:PHONE?3.5:LITE?4:10,2.4)}catch(e){}
   log('GOVERNOR',up?`the device is struggling: lighter, level ${lv} of 3`:`the device breathes again: level ${lv} of 3`,8)}
 function governor(){let lw=performance.now(),lc=ctx.currentTime;
   setInterval(()=>{if(!ctx||ctx.state!=='running'){lw=performance.now();lc=ctx?ctx.currentTime:0;return}
