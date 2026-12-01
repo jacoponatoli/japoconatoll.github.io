@@ -126,6 +126,20 @@ async function fetchJSON(u,ms=12000){const c=new AbortController();const to=setT
 function impulse(sec,dec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.createBuffer(2,n,sr);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<n;i++){const k=i/n,fc=6000*Math.pow(1-k,2.2)+250,a=1-Math.exp(-2*Math.PI*fc/sr);y+=a*((R()*2-1)-y);d[i]=y*Math.pow(1-k,dec)*1.6}}
   return b}
+/* phones: their small speakers do not reproduce the low drones that carry much of AMBIENET, and the music is mixed
+   for headphones, with a lot of headroom. On a phone the end of the chain is voiced for its speaker: what is below
+   ~90 Hz is removed (it would only waste energy), the lows are made audible through their harmonics (the ear rebuilds
+   the fundamental, as in "virtual bass"), and the whole is lifted and held by a last limiter. */
+const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer: coarse)').matches;
+function phoneOut(){
+  if(!PHONE||/headphones/.test(location.search))return ctx.destination;
+  const inp=ctx.createGain(),hp=filt('highpass',90,.7),lpB=filt('lowpass',220,.7),sh=ctx.createWaveShaper(),c=new Float32Array(1024);
+  for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(4*x)}sh.curve=c;sh.oversample='2x';
+  const pre=ctx.createGain();pre.gain.value=3;const hpB=filt('highpass',180,.7),lpH=filt('lowpass',1400,.7),bg=ctx.createGain();bg.gain.value=.35;
+  const lift=ctx.createGain();lift.gain.value=2.6;
+  const last=ctx.createDynamicsCompressor();last.threshold.value=-3;last.knee.value=2;last.ratio.value=20;last.attack.value=.002;last.release.value=.2;
+  inp.connect(hp);hp.connect(lift);inp.connect(lpB);lpB.connect(pre);pre.connect(sh);sh.connect(hpB);hpB.connect(lpH);lpH.connect(bg);bg.connect(lift);
+  lift.connect(last);last.connect(ctx.destination);const fa=ctx.createAnalyser();fa.fftSize=2048;last.connect(fa);window.__finAn=fa;return inp}
 function setup(){
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=12;comp.ratio.value=2;comp.attack.value=.03;comp.release.value=.6;
@@ -144,7 +158,7 @@ function setup(){
   UNI.inp.connect(UNI.hp);UNI.hp.connect(UNI.lp);UNI.lp.connect(UNI.pk);UNI.pk.connect(UNI.pk2);UNI.pk2.connect(UNI.dry);UNI.dry.connect(UNI.out);
   {let n=UNI.pk2;for(let i=0;i<4;i++){const a=filt('allpass',[400,900,1600,2800][i],.7);UNI.lfoG.connect(a.frequency);n.connect(a);n=a;UNI.aps.push(a)}n.connect(UNI.wet);UNI.wet.connect(UNI.out)}
   UNI.out.connect(lim);
-  rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(UNI.inp);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(ctx.destination);
+  rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(UNI.inp);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(phoneOut());
   postBus=ctx.createGain();postBus.gain.value=1;postBus.connect(UNI.inp); // after the leveller: what goes here is never pushed down with the music
   preAn=ctx.createAnalyser();preAn.fftSize=2048;comp.connect(preAn);
   masterAn=ctx.createAnalyser();masterAn.fftSize=2048;lim.connect(masterAn);
@@ -2333,7 +2347,7 @@ if(/debug/.test(location.search)){const box=document.createElement('div');box.st
   const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,80)));addEventListener('unhandledrejection',e=>errs.push('rej '+String(e.reason).slice(0,80)));
   const pk=an=>{if(!an)return'-';const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let m=0,nan=false;for(const v of a){if(v!==v)nan=true;else m=Math.max(m,Math.abs(v))}return nan?'NaN!':m.toFixed(4)};
   setInterval(()=>{try{box.textContent=`ctx ${ctx?ctx.state:'none'}  sr ${ctx?ctx.sampleRate:'-'}  t ${ctx?ctx.currentTime.toFixed(1):'-'}
-master gain ${master?master.gain.value.toFixed(2):'-'}  pre ${pk(typeof preAn!=='undefined'?preAn:null)}  out ${pk(typeof masterAn!=='undefined'?masterAn:null)}
+master gain ${master?master.gain.value.toFixed(2):'-'}  pre ${pk(typeof preAn!=='undefined'?preAn:null)}  out ${pk(typeof masterAn!=='undefined'?masterAn:null)}  phone ${pk(window.__finAn||null)}
 silent audio ${typeof __sil!=='undefined'&&__sil?(__sil.paused?'paused':'playing'):'none'}  audioSession ${navigator.audioSession?navigator.audioSession.type:'n/a'}
 lines ${typeof live!=='undefined'?live.size:'-'}  ua ${navigator.userAgent.replace(/.*(Android [0-9.]+|iPhone OS [0-9_]+).*?(Chrome\/[0-9]+|Version\/[0-9.]+).*/,'$1 $2')}
 ${errs.slice(-4).join('\n')}`}catch(e){box.textContent='debug error '+e.message}},1000)}
