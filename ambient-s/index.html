@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 <div id="tap">touch anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div>
-<div id="foot">AMBIENT S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
+<div id="foot">AMBIENT S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
 <div id="pop" role="tooltip"></div>
 <script>
 'use strict';
@@ -65,7 +65,7 @@ const iso=d=>d.toISOString().slice(0,19);
 /* ============ the screen: what is sounding now, as large as possible, one line per sensor ============ */
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
 const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
-  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
+  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'||c==='mach'};return{c:'sys',col:'#fff',big:false}};
 const live=new Map();let liveId=0,flash=null;
 function log(k,t,liveSec){
@@ -110,6 +110,7 @@ function setup(){
   const mk=(n,wet,dry=1)=>{const g=ctx.createGain();g.gain.value=0;const d=ctx.createGain();d.gain.value=dry;g.connect(d);d.connect(master);const s=ctx.createGain();s.gain.value=wet;g.connect(s);s.connect(reverb);L[n]=g;T[n]=0};
   mk('chord',.5);mk('wind',.35);mk('rain',.3);mk('waves',.3);mk('tide',.6);mk('river',.35);mk('hydro',.25);mk('seismo',.5);
   mk('sun',.7);mk('mag',.6);mk('iss',.8);mk('citizen',.8);mk('noise',.6);mk('mic',.2);mk('grid',.25);mk('power',.6);mk('net',.5);mk('coin',.6);mk('transit',.4);
+  mk('dsn',.55);mk('orbits',.6);mk('satradio',.45);mk('far',.6);
   mk('quake',.6);L.quake.gain.value=.9; /* the earthquakes: outside the scenes, always */
   master.gain.setTargetAtTime(.85,ctx.currentTime,3);
 }
@@ -192,11 +193,12 @@ const SPHERES={
   sea:{label:'sea',w:{hydro:1,waves:1,tide:.7,chord:.6,river:.4,mic:.25}},
   earth:{label:'earth',w:{seismo:1,chord:.9,river:.5,mag:.45,mic:.3}},
   sky:{label:'sun and sky',w:{sun:1,mag:.9,iss:.8,chord:.8,wind:.25}},
+  cosmos:{label:'the cosmos',w:{dsn:1,orbits:.9,satradio:.8,far:1,iss:.5,sun:.35,chord:.6}},
   city:{label:'cities',w:{citizen:1,noise:.8,mic:.9,chord:.55,rain:.3}},
   machines:{label:'machines',w:{grid:1,power:.9,net:.9,coin:.6,transit:.7,chord:.4}},
-  all:{label:'the whole planet',w:{grid:.35,power:.3,net:.35,coin:.25,transit:.25,chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5}}};
-const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','citizen','noise','mic','grid','power','net','coin','transit'];
-const BASE={grid:.75,power:.7,net:.6,coin:.65,transit:.6,chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9};
+  all:{label:'the whole planet',w:{grid:.35,power:.3,net:.35,coin:.25,transit:.25,chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5,dsn:.35,orbits:.3,satradio:.25,far:.3}}};
+const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','dsn','orbits','satradio','far','citizen','noise','mic','grid','power','net','coin','transit'];
+const BASE={dsn:.8,orbits:.7,satradio:.75,far:.8,grid:.75,power:.7,net:.6,coin:.65,transit:.6,chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9};
 let lastSphere='';
 async function sceneLoop(){
   while(true){
@@ -206,7 +208,7 @@ async function sceneLoop(){
       LAYERS.forEach(k=>{T[k]=0;L[k].gain.setTargetAtTime(0,now,6)});
       const d=rr(40,100)*AX(1.3,1,.7);nowEl.textContent=`scene ${S.scene} · void · ${axis()}`;const id=log('VOID',`the sensors are listened to in silence · ${Math.round(d)} s`,d);await sleep(d*1000);continue}
     tuneToPlanet();
-    let sp;do{sp=wpick({air:1,sea:1.1,earth:.9,sky:.8,city:.8,machines:.9,all:.6})}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
+    let sp;do{sp=wpick({air:1,sea:1.1,earth:.9,sky:.8,cosmos:.9,city:.8,machines:.9,all:.6})}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
     const W=SPHERES[sp].w,on={};for(const k of LAYERS)on[k]=R()<(W[k]||0);
     const MAX=AX(3,4,6);let act=LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
     if(!LAYERS.some(k=>on[k]))on[Object.keys(W)[0]]=true;
@@ -526,6 +528,156 @@ async function issDeck(){
   }
 }
 
+/* ============ COSMOS: what listens beyond the sky ============
+   the Deep Space Network talking with the probes of the solar system, the satellites heard by radio amateurs,
+   the orbits themselves, the Sun on the radio, the aurorae, the asteroids passing today, the cosmic rays,
+   the gravitational waves, the rockets about to leave. */
+const COSMO_URL='https://raw.githubusercontent.com/jacoponatoli/japoconatoll.github.io/cosmo-data/cosmo.json';
+let COSMO=null,COSMO_AT=0;
+async function loadCosmo(){if(COSMO&&Date.now()-COSMO_AT<20*60e3)return COSMO;try{COSMO=await fetchJSON(COSMO_URL+'?t='+Math.floor(Date.now()/600e3),20000);COSMO_AT=Date.now()}catch(e){}return COSMO}
+const kmWords=km=>km>=1e9?fmt(km/1e9,1)+' billion km':km>=1e6?fmt(km/1e6,km>=1e8?0:1)+' million km':fmt(km)+' km';
+const lightWords=s=>s>=7200?fmt(s/3600,1)+' hours':s>=120?fmt(s/60)+' minutes':fmt(s,1)+' seconds';
+let SCNAME=null;
+async function dsnLinks(){
+  if(!SCNAME){SCNAME={};try{const c=new DOMParser().parseFromString(await fetchText('https://eyes.nasa.gov/dsn/config.xml'),'text/xml');
+    c.querySelectorAll('spacecraft').forEach(s=>SCNAME[s.getAttribute('name').toLowerCase()]=s.getAttribute('friendlyName'));
+    c.querySelectorAll('site').forEach(s=>SCNAME['site:'+s.getAttribute('name')]=s.getAttribute('friendlyName'))}catch(e){}}
+  const x=new DOMParser().parseFromString(await fetchText('https://eyes.nasa.gov/dsn/data/dsn.xml?r='+Date.now()),'text/xml');
+  const links=[];let station='';
+  for(const el of x.documentElement.children){
+    if(el.tagName==='station'){station=el.getAttribute('friendlyName')||el.getAttribute('name');continue}
+    if(el.tagName!=='dish')continue;
+    const tg=el.querySelector('target');if(!tg)continue;const range=+tg.getAttribute('downlegRange'),rtlt=+tg.getAttribute('rtlt');if(!(range>0))continue;
+    const downs=[...el.querySelectorAll('downSignal')];const d=downs.find(s=>s.getAttribute('active')==='true')||downs[0];if(!d)continue;
+    const sc=(d.getAttribute('spacecraft')||tg.getAttribute('name')||'').toLowerCase();
+    links.push({station,dish:el.getAttribute('name'),sc:SCNAME[sc]||sc.toUpperCase(),range,rtlt,power:+d.getAttribute('power'),rate:+d.getAttribute('dataRate')||0,
+      active:d.getAttribute('active')==='true',band:d.getAttribute('band')||'',el:+el.getAttribute('elevationAngle')||0})}
+  /* one link per spacecraft, the strongest */
+  const by={};for(const l of links)if(!by[l.sc]||(l.active&&!by[l.sc].active))by[l.sc]=l;return Object.values(by)}
+async function dsnDeck(){
+  await sleep(4000);
+  while(true){
+    if(T.dsn<.01){await sleep(5000);continue}
+    let links=[];try{links=await dsnLinks()}catch(e){}
+    if(!links.length){await sleep(30000);continue}
+    links.sort((a,b)=>b.range-a.range);const use=links.slice(0,5);
+    const dur=rr(90,170),t=ctx.currentTime+.1,g=ctx.createGain();env(g,t,dur,1,14,20);const lp=filt('lowpass',1800,.5);lp.connect(g);g.connect(L.dsn);
+    const PAN={Goldstone:-.7,Madrid:0,Canberra:.7};
+    use.forEach((l,i)=>{
+      /* the distance is the pitch: the Moon high, the edge of the solar system very low; the received power its loudness */
+      const lr=clamp((Math.log10(l.range)-5)/5.5,0,1),f=mtof(deg(Math.round((1-lr)*13)-2,S.root)),amp=.012+.045*clamp((l.power+175)/80,0,1),pan=PAN[l.station]??rr(-.5,.5);
+      const o=ctx.createOscillator(),o2=ctx.createOscillator(),og=ctx.createGain(),p=panNode(pan);o.frequency.value=f;o2.frequency.value=f*1.0015;o2.type='triangle';og.gain.value=0;
+      og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(amp,t+rr(6,20));og.gain.setValueAtTime(amp,t+dur-12);og.gain.linearRampToValueAtTime(0,t+dur);
+      /* the data flowing: a slow tremolo, faster for higher data rates */
+      const tr=ctx.createOscillator(),tg=ctx.createGain();tr.frequency.value=.08+Math.log10(l.rate+1)*.12;tg.gain.value=amp*.35;tr.connect(tg);tg.connect(og.gain);
+      o.connect(og);o2.connect(og);og.connect(p);p.connect(lp);[o,o2,tr].forEach(n=>{n.start(t);n.stop(t+dur+.1)});
+      /* the round trip of light: a call goes out, its answer comes back one second for every hour of light */
+      if(l.rtlt>0){const back=l.rtlt/3600;for(let k=0;k<3;k++){const t0=t+rr(8,dur*.6);bell(f*2,t0,2.5,.02,lp,pan);if(t0+back<t+dur-2)bell(f*2,t0+Math.max(.08,back),3.5,.012,reverb,-pan)}}});
+    const l=use[0];
+    log('DEEP SPACE',`${l.station} · ${l.dish} ${l.active?'is listening to':'points at'} ${l.sc} · ${kmWords(l.range)} away · light takes ${lightWords(l.rtlt/2)} to arrive${l.active&&l.power>-400?' · '+fmt(l.power)+' dBm':''}${use.length>1?' · and '+use.slice(1).map(x=>x.sc).join(', '):''}`,dur);
+    await sleep(rr(dur*.6,dur+20)*1000);
+  }
+}
+/* ORBITS: every satellite a note at every turn of the Earth, sped up six hundred times — the real orbit, the real phase */
+const ORBIT_GROUPS=['stations','science','weather','gps-ops','amateur','resource'];const ORB={};
+async function orbitsDeck(){
+  await sleep(9000);
+  while(true){
+    if(T.orbits<.01){await sleep(5000);continue}
+    const grp=pick(ORBIT_GROUPS);
+    if(!ORB[grp])try{ORB[grp]=await fetchJSON(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${grp}&FORMAT=json`,25000)}catch(e){}
+    const all=(ORB[grp]||[]).filter(s=>s.MEAN_MOTION>0);if(!all.length){await sleep(20000);continue}
+    const seen=new Set(),uniq=shuffle(all.slice()).filter(s=>{const k=s.OBJECT_NAME.replace(/\s+\(.*\)/,'').replace(/[-\s]?\d+$/,'');if(seen.has(k))return false;seen.add(k);return true});
+    let sats=uniq.slice(0,ri(5,8));const iss=all.find(s=>/ISS \(ZARYA\)|^HST$/.test(s.OBJECT_NAME));if(iss&&!sats.some(x=>x.OBJECT_NAME.startsWith(iss.OBJECT_NAME.slice(0,3))))sats[0]=iss;
+    const SPEED=600,dur=rr(100,190),t=ctx.currentTime+.2,g=ctx.createGain();env(g,t,dur,1,10,16);g.connect(L.orbits);
+    const names=[];
+    for(const s of sats){
+      const periodMin=1440/s.MEAN_MOTION,per=periodMin*60/SPEED,a=Math.cbrt(398600.4418/Math.pow(s.MEAN_MOTION*2*Math.PI/86400,2)),alt=a-6371;
+      const el=(Date.now()-Date.parse(s.EPOCH+'Z'))/60000,M=((s.MEAN_ANOMALY+360*el/periodMin)%360+360)%360,first=(360-M)/360*per;
+      const d=Math.round(14-clamp((Math.log10(Math.max(200,alt))-2.3)/2.3,0,1)*14),f=mtof(deg(d,S.root+12)),pan=clamp(Math.cos(s.INCLINATION*Math.PI/180)*.9,-.9,.9)*(R()<.5?-1:1);
+      for(let tt=t+first;tt<t+dur;tt+=per)bell(f,tt,Math.min(6,per*.9),.035,g,pan);
+      names.push(`${s.OBJECT_NAME.replace(/\s+\(.*\)/,'')} every ${periodMin<120?fmt(periodMin)+' min':fmt(periodMin/60,1)+' h'}`)}
+    log('ORBITS',`${names.join(' · ')} · each turn of the Earth a note, ${SPEED} times faster`,dur);
+    await sleep(rr(dur*.7,dur+20)*1000);
+  }
+}
+/* SATELLITE RADIO: recordings made in the last hours by the amateur ground stations of SatNOGS, all over the world,
+   while a satellite passes over them: telemetry, beacons, voices, carriers in the noise */
+async function satRadioDeck(){
+  await sleep(15000);
+  while(true){
+    if(T.satradio<.01){await sleep(5000);continue}
+    const c=await loadCosmo();const list=c&&c.satnogs||[];if(!list.length){await sleep(60000);continue}
+    const o=pick(list);let buf=null;try{buf=await ctx.decodeAudioData(await fetchBuf(o.audio,40000))}catch(e){}
+    if(!buf||buf.duration<10){await sleep(15000);continue}
+    const len=Math.min(buf.duration-1,rr(50,110)),off=rr(0,Math.max(0,buf.duration-len)),t=ctx.currentTime+.2;
+    const s=ctx.createBufferSource();s.buffer=buf;
+    /* kind to the ear: the band of speech only, the hiss softened, slow fades */
+    const hp=filt('highpass',220),lp=filt('lowpass',2300,.5),pk=filt('peaking',1400,.8);pk.gain.value=-5;const g=ctx.createGain();env(g,t,len,.22,8,10);
+    const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-30;cmp.ratio.value=4;
+    s.connect(hp);hp.connect(lp);lp.connect(pk);pk.connect(cmp);cmp.connect(g);g.connect(panNode(o.lng!=null?clamp(o.lng/180,-1,1):0)).connect(L.satradio);
+    s.start(t,off,len);
+    const when=o.start?o.start.slice(11,16)+' UTC':'';
+    log('SATELLITE RADIO',`${o.sat} · heard by ${String(o.station||'').replace(/[^\p{L}\p{N} ,.'’\-]/gu,'').replace(/\s+/g,' ').trim()||'a ground station'}${o.freq?' on '+fmt(o.freq/1e6,3)+' MHz':''}${o.mode?' · '+o.mode:''}${o.what?' · '+o.what:''}${when?' · '+when:''}`,len);
+    await sleep((len+rr(10,40))*1000);
+  }
+}
+/* THE FAR COSMOS: the Sun on the radio, the aurorae, the asteroids of today, the cosmic rays, the gravitational waves, the launches */
+let NEO=null,NEO_DAY='',RADIO=null,AUR=null;
+async function farDeck(){
+  await sleep(12000);
+  while(true){
+    if(T.far<.01){await sleep(5000);continue}
+    const kind=wpick({radio:1,aurora:.8,neo:1,cosmic:1,gw:.5,launch:.5});let dur=0;const t=ctx.currentTime+.2;
+    try{
+      if(kind==='radio'){ /* the radio telescopes of the US Air Force network listen to the Sun at eight frequencies: each one a partial */
+        if(!RADIO||Date.now()-RADIO.at>30*60e3)RADIO={at:Date.now(),d:await fetchJSON('https://services.swpc.noaa.gov/json/solar-radio-flux.json')};
+        const last={};for(const r of RADIO.d)if(r.details&&r.details.length)last[r.common_name]=r;const obs=pick(Object.values(last));if(!obs)throw 0;
+        const det=obs.details.filter(x=>x.flux>0).sort((a,b)=>a.frequency-b.frequency);dur=rr(70,140);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);const lp=filt('lowpass',1600,.5);lp.connect(g);g.connect(L.far);
+        det.forEach((x,i)=>{const f=mtof(S.root-12)*(i+1)*(i>3?1.0:1),a=.02*clamp(Math.log10(x.flux)/2.5,.15,1)/Math.sqrt(i+1);tone(f,t,dur,{gain:a,attack:dur*.3,hold:dur*.3,dest:lp,pan:(i%2?.4:-.4)})});
+        log('THE SUN ON THE RADIO',`${obs.common_name} · ${det.map(x=>(x.frequency>=1000?fmt(x.frequency/1000,1)+' GHz':x.frequency+' MHz')+' '+fmt(x.flux)).join(' · ')} sfu`,dur)}
+      else if(kind==='aurora'){ /* the aurora model of NOAA: how much of the sky is lit now, north and south */
+        if(!AUR||Date.now()-AUR.at>30*60e3){const j=await fetchJSON('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json',40000);let n=0,s=0,mx=[0,0,0];
+          for(const [lo,la,v] of j.coordinates){if(la>0)n+=v;else s+=v;if(v>mx[2])mx=[lo,la,v]}AUR={at:Date.now(),n,s,mx,time:j['Observation Time']}}
+        const tot=AUR.n+AUR.s,lv=clamp(Math.log10(tot+1)/5,0,1);dur=rr(60,120);const g=ctx.createGain();env(g,t,dur,1,15,20);g.connect(L.far);
+        const nv=Math.round(3+lv*9);for(let i=0;i<nv;i++){const f=mtof(deg(ri(10,20),S.root+12)),o=ctx.createOscillator(),og=ctx.createGain(),p=panNode(i%2?AUR.n/(tot+1)*2-1:-(AUR.s/(tot+1)*2-1));o.frequency.value=f;
+          const st=t+R()*dur*.4,d=rr(dur*.4,dur*.9);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.012+lv*.012,st+d*.4);og.gain.linearRampToValueAtTime(0,st+d);
+          const v=ctx.createOscillator(),vg=ctx.createGain();v.frequency.value=rr(.05,.3);vg.gain.value=f*.004;v.connect(vg);vg.connect(o.frequency);o.connect(og);og.connect(p);p.connect(g);[o,v].forEach(x=>{x.start(st);x.stop(st+d+.1)})}
+        const [lo,la]=AUR.mx;log('AURORA',`the northern lights ${AUR.n>AUR.s?'stronger':'weaker'} than the southern · brightest at ${fmt(Math.abs(la))}°${la>=0?'N':'S'} ${fmt(Math.abs(lo>180?lo-360:lo))}°${(lo>180?lo-360:lo)>=0?'E':'W'} · NOAA model, ${String(AUR.time||'').slice(11,16)} UTC`,dur)}
+      else if(kind==='neo'){ /* the asteroids that pass by the Earth today (NASA): each a slow glide, the closer the higher */
+        const day=new Date().toISOString().slice(0,10);if(NEO_DAY!==day){const j=await fetchJSON('https://api.nasa.gov/neo/rest/v1/feed/today?api_key=DEMO_KEY');NEO=Object.values(j.near_earth_objects).flat();NEO_DAY=day}
+        if(!NEO||!NEO.length)throw 0;const ns=NEO.slice().sort((a,b)=>+a.close_approach_data[0].miss_distance.lunar-+b.close_approach_data[0].miss_distance.lunar).slice(0,6);
+        dur=rr(80,150);const g=ctx.createGain();env(g,t,dur,1,6,12);g.connect(L.far);
+        ns.forEach((a,i)=>{const ca=a.close_approach_data[0],ld=+ca.miss_distance.lunar,dia=a.estimated_diameter.meters.estimated_diameter_max,st=t+i*dur/ns.length*.8+rr(0,6),d=clamp(8+Math.log10(dia+1)*8,10,40);
+          const f0=mtof(deg(ri(6,10),S.root)),f1=mtof(deg(Math.round(14-clamp(Math.log10(ld+1)*6,0,12)),S.root+12)),o=ctx.createOscillator(),og=ctx.createGain(),p=panNode(rr(-.8,.8));
+          o.frequency.setValueAtTime(f0,st);o.frequency.exponentialRampToValueAtTime(f1,st+d*.5);o.frequency.exponentialRampToValueAtTime(f0*.9,st+d);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.03,st+d*.5);og.gain.linearRampToValueAtTime(0,st+d);
+          o.connect(og);og.connect(p);p.connect(g);o.start(st);o.stop(st+d+.1)});
+        const a=ns[0],ca=a.close_approach_data[0];
+        log('ASTEROID',`${ns.length} asteroids pass the Earth today · the closest ${a.name.replace(/[()]/g,'')} at ${fmt(+ca.miss_distance.lunar,1)} times the distance of the Moon, ${fmt(+ca.relative_velocity.kilometers_per_second,1)} km/s, about ${fmt(a.estimated_diameter.meters.estimated_diameter_max)} m${a.is_potentially_hazardous_asteroid?' · potentially hazardous':''}`,dur)}
+      else if(kind==='cosmic'){ /* the neutron monitors: particles from beyond the solar system hitting the atmosphere, counted */
+        const c=await loadCosmo();const ks=c&&c.cosmic?Object.keys(c.cosmic):[];if(!ks.length)throw 0;const m=c.cosmic[pick(ks)],v=m.v;
+        const lo=Math.min(...v),hi=Math.max(...v),avg=v.reduce((a,b)=>a+b,0)/v.length;dur=rr(70,140);const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(L.far);
+        const n=v.length;for(let i=0;i<n;i++){const x=(v[i]-lo)/Math.max(.01,hi-lo),t0=t+i/n*dur,cl=Math.round(1+x*4);
+          for(let k=0;k<cl;k++)tone(rr(1500,2600),t0+R()*dur/n,.005,{gain:rr(.01,.03),attack:.0005,dest:g,pan:rr(-.6,.6)})}
+        tone(mtof(S.root-12),t,dur,{gain:.04,attack:dur*.3,dest:g});
+        log('COSMIC RAYS',`the neutron monitor of ${m.name} · ${fmt(avg,1)} counts a second, it moved ${fmt((hi-lo)/avg*100,1)}% in a day · each click a particle from outside the solar system`,dur)}
+      else if(kind==='gw'){ /* the last gravitational wave seen by LIGO, Virgo and KAGRA: a chirp, two bodies spiralling into one */
+        const c=await loadCosmo();const ev=c&&c.gw||[];if(!ev.length)throw 0;const e=ev[0];dur=rr(25,40);const g=ctx.createGain();g.gain.value=1;g.connect(L.far);
+        const o=ctx.createOscillator(),og=ctx.createGain(),n=256,fc=new Float32Array(n),f0=mtof(S.root-12),f1=mtof(S.root+24),ch=dur*.7;
+        for(let i=0;i<n;i++){const k=i/(n-1);fc[i]=f0*Math.pow(f1/f0,Math.pow(k,4))}o.frequency.setValueCurveAtTime(fc,t,ch);o.frequency.setTargetAtTime(f1*1.02,t+ch,.4);
+        og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.015,t+ch*.5);og.gain.linearRampToValueAtTime(.07,t+ch);og.gain.setTargetAtTime(0,t+ch,.5);o.connect(og);og.connect(g);og.connect(reverb);o.start(t);o.stop(t+dur);
+        const yrs=e.far?1/e.far/31557600:0;
+        log('GRAVITATIONAL WAVE',`${e.gw_id||e.id} · ${String(e.created||'').slice(0,16)} · a ripple of spacetime from a collision far away, registered by LIGO, Virgo and KAGRA${yrs>1?' · a false alarm would happen once every '+(yrs>1e6?'million':fmt(yrs))+' years':''}`,dur)}
+      else if(kind==='launch'){ /* the next rockets: a low rumble that grows the closer the launch is */
+        const c=await loadCosmo();const ls=(c&&c.launches||[]).filter(l=>Date.parse(l.net)>Date.now()-3600e3);if(!ls.length)throw 0;const l=ls[0],h=(Date.parse(l.net)-Date.now())/3600e3;
+        dur=rr(40,80);const g=ctx.createGain();env(g,t,dur,1,dur*.4,dur*.3);g.connect(L.far);const n=noiseSrc(t,dur),lp=filt('lowpass',90+clamp(1/(Math.abs(h)+.5),0,1)*200,.8),ng=ctx.createGain();ng.gain.value=.5;n.connect(lp);lp.connect(ng);ng.connect(g);
+        tone(mtof(S.root-24),t,dur,{gain:.06,attack:dur*.4,dest:g});
+        log('LAUNCH',`${l.name} · from ${l.where||'—'} · ${h<0?'launched '+fmt(-h*60)+' minutes ago':h<1?'in '+fmt(h*60)+' minutes':'in '+fmt(h,1)+' hours'}`,dur)}
+    }catch(e){dur=0}
+    await sleep((dur?rr(dur*.7,dur+25):8)*1000);
+  }
+}
+
 /* ============ CITIES: the sensors that citizens put on their balconies ============ */
 const OSM_REGIONS=[['South Asia',[60,5,98,37]],['South America',[-82,-56,-34,13]],['East and Southeast Asia',[98,-11,146,53]],['Africa',[-18,-35,52,30]],['Central America and Mexico',[-118,7,-77,33]]];
 const CITIES=[['Bangkok',13.75,100.5],['Mexico City',19.43,-99.13],['Tashkent',41.3,69.24],['Tokyo',35.68,139.69],['Johannesburg',-26.2,28.04],['Santiago de Chile',-33.45,-70.66],['Cairo',30.04,31.24],['Rome',41.9,12.5],['Milan',45.46,9.19],['Naples',40.85,14.27],['Berlin',52.52,13.4],['Stuttgart',48.78,9.18],['Hamburg',53.55,10.0],['Munich',48.14,11.58],['Vienna',48.21,16.37],['Sofia',42.7,23.32],
@@ -750,10 +902,11 @@ const LEGEND={
   sea:['#3fb6ff','Sea and rivers','HYDROPHONE: microphones under the sea (Orcasound, near Seattle and Vancouver Island, and on a tall ship in Norway), live — orcas, ships, rain on the surface, the sea itself. WAVES: on eighteen coasts and open oceans, each wave with the real height and period of the sea there. TIDE: two or three days of the sea level of a tide gauge — Chennai, Lamu, Mauritius, Hakodate, Shenzhen, Ambon, Galápagos, Antofagasta and more (the IOC network of UNESCO), or NOAA — sung in a few minutes. RIVER: the discharge of the great rivers measured by the USGS every quarter of an hour, as grains of water.'],
   earth:['#e0a458','Earth','SEISMOGRAM: an hour of the ground under a station of the Global Seismographic Network (EarthScope) — Uganda, Madagascar, Algeria, Djibouti, Pakistan, Thailand, Sulawesi, Hokkaido, Ecuador, Chile, Brazil and more — the real waveform of the seismometer, played two to four hundred times faster: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow. EARTHQUAKE: every new earthquake of the planet, the moment it is published (USGS, EMSC, and for Japan the seismic intensity network of the JMA, with the shindo felt), heard as a seismogram — the P wave, the S wave, the long surface waves. Outside the scenes: always.'],
   sky:['#ff8a3d','Sun and sky','SOLAR WIND: measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears. SUN: the X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter. MAGNETIC FIELD: a day of the Earth’s field at one of the observatories of INTERMAGNET — Kakioka, Hyderabad, Beijing, Addis Ababa, Mbour, Hermanus, Huancayo, Tatuoca in the Amazon, Tahiti and more — bends a deep drone. SPACE STATION: the ISS, live — its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.'],
+  cosmos:['#a99bff','Cosmos','What listens beyond the sky. DEEP SPACE: the three great antennas of NASA’s Deep Space Network — Goldstone, Madrid, Canberra — talking now with the probes of the solar system, Voyager at the edge of it, Juno at Jupiter, the rovers on Mars: each probe a tone, low the farther it is, loud as the signal received; a call goes out and its answer comes back one second for every hour that light takes. ORBITS: real satellites — the space station, Hubble, the weather satellites, GPS, radio-amateur satellites — each a note at every turn around the Earth, six hundred times faster, at the real phase of its orbit (CelesTrak). SATELLITE RADIO: recordings made in the last hours by the amateur ground stations of SatNOGS around the world while a satellite passed over them: beacons, telemetry, carriers in the noise. THE SUN ON THE RADIO: the radio telescopes that listen to the Sun at eight frequencies, from 245 MHz to 15 GHz, as the partials of a chord. AURORA: how much of the sky is lit now, north and south (NOAA). ASTEROID: the asteroids passing the Earth today (NASA), each a slow glide, higher the closer. COSMIC RAYS: the neutron monitors that count the particles coming from outside the solar system (NMDB), a click each. GRAVITATIONAL WAVE: the last ripple of spacetime registered by LIGO, Virgo and KAGRA, as a chirp. LAUNCH: the next rocket, a rumble that grows as the countdown shortens.'],
   city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens and schools put on balconies and roofs — Sensor.Community in cities from Bangkok to Mexico City, Tashkent, Tokyo, Johannesburg, Santiago, Cairo and Europe; openSenseMap in South Asia, South America, East and Southeast Asia, Africa; the air monitors of Shanghai: temperature, humidity and fine dust, one reading after another, a bell for each. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
   mic:['#2ee6e6','Open microphones','Microphones left open, live, in gardens, forests, ponds, rooftops, harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.'],
   mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Brazil, Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. POWER also from Brazil (ONS, minute by minute). UNDERGROUND and TRAFFIC: the next trains of the Hong Kong MTR, every free taxi of Singapore by its GPS, the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
-  sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, cities, or all of it.']};
+  sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, the cosmos, cities, machines, or all of it.']};
 {const pop=document.getElementById('pop'),TOUCH=matchMedia('(pointer: coarse)').matches;let hideT;
  const show=k=>{const [c,t,x]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML='<b style="color:'+c+'">'+t+'</b>'+x;pop.classList.add('on');clearTimeout(hideT);if(TOUCH)hideT=setTimeout(()=>pop.classList.remove('on'),12000)};
  document.querySelectorAll('#foot .lg').forEach(el=>{el.addEventListener('mouseenter',()=>{if(!TOUCH)show(el.dataset.k)});el.addEventListener('mouseleave',()=>{if(!TOUCH)pop.classList.remove('on')});
@@ -789,7 +942,7 @@ async function start(){
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();
-  chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
+  chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 start();
