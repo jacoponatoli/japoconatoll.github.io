@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-01",
+  "aggiornato": "2026-12-02",
   "parole": {
     "good": [
       "sanità:fs",
@@ -141,7 +141,9 @@
       "scacchi:mp",
       "bozze:fp",
       "buchi:mp",
-      "prime:fp"
+      "prime:fp",
+      "leggerezza:fs",
+      "torto:ms"
     ],
     "bad": [
       "riarmo:ms",
@@ -333,7 +335,12 @@
       "stabilizzazione:fs",
       "rivendita:fs",
       "agenti AI:mp",
-      "carrelli:mp"
+      "carrelli:mp",
+      "rincari:mp",
+      "accise:fp",
+      "multe:fp",
+      "stralcio:ms",
+      "depositi:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -401,7 +408,9 @@
       "fenicotteri:mp",
       "contribuenti:mp",
       "ascoltatori:mp",
-      "spettatori:mp"
+      "spettatori:mp",
+      "abitanti:mp",
+      "coinquilini:mp"
     ],
     "place": [
       "licei:mp",
@@ -454,7 +463,9 @@
       "balconi:mp",
       "emittenti:fp",
       "loggioni:mp",
-      "teatri:mp"
+      "teatri:mp",
+      "palazzi:mp",
+      "pianerottoli:mp"
     ]
   },
   "slogan": [
@@ -2314,6 +2325,49 @@
         "Tutti alla Prima: del pisolino",
         "Scacco matto al campione: il re dorme"
       ]
+    },
+    {
+      "d": "2026-12-02",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "L'inverno più caro di sempre, il letargo più gratis di sempre",
+        "Inverno caro, coperta comune",
+        "Tetti ai prezzi, mai ai sogni",
+        "Lo sconto è un'elemosina, il sonno è un diritto",
+        "Sconto di 2,50 euro al mese, sciopero di 2,50 ore al giorno",
+        "Povertà energetica? Ricchezza di sbadigli",
+        "Bruciamo le bollette, scaldiamo i sogni",
+        "Il caro vita si combatte con la cara vita",
+        "Nuovo deposito di gas? Nuovo deposito di sogni",
+        "Decreto cortei 2.0: inasprire le pause",
+        "Un solo accordo: ammorbidire i cuscini",
+        "Fermo preventivo del lavoro",
+        "Più pigiami, meno militari",
+        "Blocco navale alle notifiche",
+        "Stralcio della norma sulla sveglia",
+        "Manovra bilanciata, amaca bilanciata",
+        "Le tasse scendono, le palpebre pure",
+        "Tutelati i ceti medi, tutelati i sonni lunghi",
+        "Tutto fake news, tranne il pisolino",
+        "Le spese crescono, le pause pure",
+        "Multe in aumento per chi lavora troppo",
+        "Dalla parte del torto, insieme, sdraiati",
+        "Gratis per sempre: il nulla",
+        "Non costa nulla ma porta molto: il vuoto",
+        "La città non è di chi specula, è di chi sbadiglia",
+        "Diritto di abitare il vuoto",
+        "Parola d'ordine: diritto di dormire",
+        "La città pubblica siamo noi, la notte pubblica pure",
+        "Una storia d'amore col desiderio di leggerezza: lo sciopero",
+        "Nessuna madrina, nessun padrone, molti cuscini",
+        "Per un mondo senza re, senza armi e senza sveglie",
+        "Via i governi della guerra, avanti i giardini degli amici",
+        "Noi aperti al mondo, chiusi per riposo",
+        "Natale perfettamente imperfetto, agenda perfettamente vuota",
+        "Perfectly imperfect, perfectly idle",
+        "Acte IV de la colère sociale : la sieste",
+        "Journée de démobilisation générale"
+      ]
     }
   ],
   "letti": [
@@ -3743,6 +3797,39 @@
         "Vive la Commune",
         "1789, acte 2",
         "Nous avons des privilèges, nous voulons les partager !",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-02",
+      "t": [
+        "Sarà l'inverno più caro di sempre per l'energia",
+        "Bollette, la nuova tassa in manovra annulla lo sconto del tetto sul gas",
+        "In povertà energetica più di cinque milioni di italiani",
+        "Energia, l'elemosina del governo: sconto di 2,50 euro al mese",
+        "Torino, bollette bruciate durante il corteo contro il caro vita",
+        "Caro bollette, il costo del gas sale ma l'Italia punta sul nuovo deposito",
+        "Decreto Cortei, a destra c'è un solo accordo: inasprire le pene",
+        "fermo preventivo",
+        "militari a Milano",
+        "blocco navale",
+        "«racconto una storia d'amore col desiderio di leggerezza»",
+        "«Noi aperti al mondo»",
+        "Dalla parte del torto, insieme.",
+        "Gratis per sempre. Non costa nulla ma porta molto.",
+        "Dal centrosinistra solo fake news, le tasse scendono. Tutelati i ceti medi",
+        "verso lo stralcio della norma sul Superbonus",
+        "Manovra bilanciata",
+        "Bilancio 2027: le spese crescono. Multe in aumento",
+        "madrina della destra europea",
+        "La città non è di chi specula",
+        "Parola d'ordine è diritto di abitare",
+        "La città pubblica siamo noi",
+        "per un mondo senza re e senza armi",
+        "Via i governi della guerra",
+        "perfectly imperfect Christmas",
+        "acte IV de la colère sociale",
+        "journée de mobilisation",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
