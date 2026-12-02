@@ -194,13 +194,21 @@ function setup(){
   mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('windsclean',.3,0,1);
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
   mk('netdry',0,0,1);mk('netdelay',.25,.9,.5);mk('netverb',2.2,0,.04); // internet sounds: dry, delayed or reflected
-  mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.4,.3);mk('sloganbase',1.1,.4,.3);L.sloganbase.gain.value=.3;
-  mk('earth',.35,0,1);L.earth.gain.value=.9; /* sensors: outside the scenes, never faded by the leveller */ mk('binaural',.12,0,1);mk('live',1.2,.2,.6);mk('cosmos',.9,.1);mk('gen2',.9,.25);mk('static',.35,0,1);mk('song',1.2,.1,.55); /* women singing: from another room */ mk('mantra',1.1,.15);L.live.gain.value=.7;mk('remnant',.9,.1);{const g=ctx.createGain();g.gain.value=.82;const ng=ctx.createGain();g.connect(ng);
+  mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.28,.3);mk('sloganbase',1.1,.28,.3);L.sloganbase.gain.value=.3;
+  mk('earth',.35,0,1);L.earth.gain.value=.9; /* sensors: outside the scenes, never faded by the leveller */ mk('binaural',.12,0,1);mk('live',1.2,.2,.6);mk('cosmos',.9,.1);mk('gen2',.9,.25);mk('static',.35,0,1);mk('song',1.2,.1,.55); /* women singing: from another room */ mk('mantra',1.1,.15);L.live.gain.value=.7;mk('remnant',.9,.1);{const g=ctx.createGain();g.gain.value=.6;const ng=ctx.createGain();g.connect(ng);
    /* the voices are glued to the rest: no rumble, the sharp consonants and the 3 kHz bite softened, peaks held by a
       gentle compressor, and a little more of the shared room */
    const vh=filt('highpass',130,.6),vs=filt('highshelf',5200);vs.gain.value=-5;const vp=filt('peaking',3000,1);vp.gain.value=-3;const vw=filt('lowshelf',260);vw.gain.value=1.5;
    const vc=ctx.createDynamicsCompressor();vc.threshold.value=-22;vc.knee.value=10;vc.ratio.value=3;vc.attack.value=.01;vc.release.value=.3;
-   ng.connect(vh);vh.connect(vw);vw.connect(vp);vp.connect(vs);vs.connect(vc);vc.connect(postBus);const sv=ctx.createGain();sv.gain.value=.3;vs.connect(sv);sv.connect(reverb);
+   const vr=ctx.createGain(),va=ctx.createAnalyser();va.fftSize=2048;vc.connect(va);va.connect(meterSink);
+   ng.connect(vh);vh.connect(vw);vw.connect(vp);vp.connect(vs);vs.connect(vc);vc.connect(vr);vr.connect(postBus);
+   /* THE VOICE RIDER: no voice ever jumps out. Ten times a second the voices are measured against the music under
+      them: a voice may stand at most 3 dB above the music (and never above -26 dBFS); if it is louder it is pulled
+      down at once, then given back slowly. In the voids, where the music is almost silent, voices stay low too. */
+   {const vb=new Float32Array(2048),rms=a=>{a.getFloatTimeDomainData(vb);let x=0;for(let i=0;i<vb.length;i++)x+=vb[i]*vb[i];return 10*Math.log10(x/vb.length+1e-12)};let cur=1;
+    setInterval(()=>{if(!ctx||ctx.state!=='running')return;const vdb=rms(va);if(vdb<-60){cur=Math.min(1,cur+.02);vr.gain.setTargetAtTime(cur,ctx.currentTime,.5);return}
+      const mdb=rms(preAn),cap=Math.min(-26,Math.max(mdb+3,-34)),want=Math.min(1,Math.pow(10,(cap-vdb)/20));
+      if(want<cur){cur=want;vr.gain.setTargetAtTime(cur,ctx.currentTime,.04)}else{cur=Math.min(want,cur*1.03);vr.gain.setTargetAtTime(cur,ctx.currentTime,.4)}},100)}const sv=ctx.createGain();sv.gain.value=.3;vr.connect(sv);sv.connect(reverb);
    L.spoken=g;T.spoken=0;LN.spoken=ng;LNv.spoken=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA.spoken=an} // spoken: its own path, in front
   /* slogans: a far demonstration, mostly reverb (also outside the scenes) · classical: almost all reverb, far away ·
      binaural beats: almost dry, left and right must stay apart · spoken: rare, outside the scenes, nearly dry */
