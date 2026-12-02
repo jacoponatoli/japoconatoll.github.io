@@ -128,7 +128,10 @@ const PLACES=[['Reykjavík',64.15,-21.94],['Longyearbyen, Svalbard',78.22,15.65]
   ['Mumbai',19.08,72.88],['Kathmandu',27.72,85.32],['Lhasa',29.65,91.12],['Ulaanbaatar',47.89,106.91],['Yakutsk',62.03,129.73],['Tokyo',35.68,139.69],['Okinawa',26.21,127.68],['Jakarta',-6.2,106.85],['Sydney',-33.87,151.21],
   ['Hobart',-42.88,147.33],['Wellington',-41.29,174.78],['Honolulu',21.31,-157.86],['Anchorage',61.22,-149.9],['Vancouver',49.28,-123.12],['Mexico City',19.43,-99.13],['Chicago',41.88,-87.63],['New York',40.71,-74.01],
   ['Havana',23.11,-82.37],['Bogotá',4.71,-74.07],['Lima',-12.05,-77.04],['La Paz',-16.5,-68.15],['Rio de Janeiro',-22.91,-43.17],['Ushuaia',-54.8,-68.3],['Punta Arenas',-53.16,-70.91],['Nuuk',64.18,-51.72],
-  ['McMurdo, Antarctica',-77.85,166.67],['Mount Kenya',-0.15,37.31],['Tierra del Fuego',-54.0,-67.5],['Manaus, Amazon',-3.12,-60.02],['Faroe Islands',62.01,-6.77],['Kamchatka',53.02,158.65]];
+  ['McMurdo, Antarctica',-77.85,166.67],['Mount Kenya',-0.15,37.31],['Tierra del Fuego',-54.0,-67.5],['Manaus, Amazon',-3.12,-60.02],['Faroe Islands',62.01,-6.77],['Kamchatka',53.02,158.65],
+  ['Delhi',28.61,77.21],['Kolkata',22.57,88.36],['Chennai',13.08,80.27],['Dhaka',23.81,90.41],['Karachi',24.86,67.0],['Beijing',39.9,116.4],['Shanghai',31.23,121.47],['Chengdu',30.57,104.07],['Ürümqi',43.83,87.62],
+  ['Seoul',37.57,126.98],['Hanoi',21.03,105.85],['Bangkok',13.75,100.5],['Manila',14.6,120.98],['Addis Ababa',9.03,38.74],['Kinshasa',-4.32,15.31],['Khartoum',15.5,32.56],['Accra',5.6,-0.19],['Timbuktu',16.77,-3.0],
+  ['Antananarivo',-18.88,47.51],['Mombasa',-4.04,39.67],['Luanda',-8.84,13.23],['Caracas',10.49,-66.88],['Quito',-0.18,-78.47],['Buenos Aires',-34.6,-58.38],['Santiago de Chile',-33.45,-70.66]];
 const COASTS=[['Nazaré',39.6,-9.15],['Cornwall',50.1,-5.75],['Biarritz',43.48,-1.6],['Capo Passero, Sicily',36.6,15.2],['Cape of Good Hope',-34.4,18.45],['Bondi',-33.9,151.3],['Teahupo’o, Tahiti',-17.9,-149.3],
   ['North Shore, Oahu',21.7,-158.1],['Big Sur',36.25,-121.85],['South coast of Iceland',63.35,-19.0],['Lofoten',68.1,13.4],['Hokkaido',42.85,144.5],['Drake Passage',-57.5,-65.0],['the middle of the Pacific',0.0,-140.0],
   ['the Southern Ocean',-50.0,90.0],['Bay of Bengal',15.0,88.0],['Skeleton Coast, Namibia',-20.0,12.9],['Cape Horn',-56.1,-67.3]];
@@ -140,6 +143,19 @@ async function loadWeather(){
     DATA.wx=arr.map((x,i)=>({name:PLACES[i][0],lat:PLACES[i][1],lon:PLACES[i][2],...x.current})).filter(x=>x.temperature_2m!=null);
     if(DATA.wx.length){const m=k=>DATA.wx.reduce((a,x)=>a+(+x[k]||0),0)/DATA.wx.length;DATA.tMean=m('temperature_2m');DATA.cloud=m('cloud_cover');DATA.windMean=m('wind_speed_10m');DATA.rainAt=DATA.wx.filter(x=>x.precipitation>0)}
     DATA.at.wx=Date.now()}catch(e){}}
+/* Japan: AMeDAS, the automatic weather stations of the Japan Meteorological Agency, about 1,300 across the islands;
+   Singapore and Hong Kong: their rain gauges, every few minutes */
+let AMT=null;DATA.jp=[];DATA.asiaRain=[];
+async function loadAsia(){
+  try{if(!AMT)AMT=await fetchJSON('https://www.jma.go.jp/bosai/amedas/const/amedastable.json',30000);
+    const lt=(await fetchText('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt')).trim(),k=lt.slice(0,19).replace(/[-T:]/g,'');
+    const m=await fetchJSON(`https://www.jma.go.jp/bosai/amedas/data/map/${k}.json`,30000);
+    DATA.jp=Object.entries(m).filter(([id,v])=>AMT[id]&&v.wind&&v.wind[0]!=null).map(([id,v])=>({name:AMT[id].enName+', Japan',lon:AMT[id].lon[0]+AMT[id].lon[1]/60,
+      wind_speed_10m:v.wind[0]*3.6,wind_gusts_10m:v.wind[0]*3.6*1.4,wind_direction_10m:(v.windDirection&&v.windDirection[0]?v.windDirection[0]*22.5:0),precipitation:v.precipitation1h?v.precipitation1h[0]||0:0,temp:v.temp?v.temp[0]:null}))}catch(e){}
+  const ar=[];
+  try{const j=await fetchJSON('https://api.data.gov.sg/v1/environment/rainfall');const st=Object.fromEntries(j.metadata.stations.map(x=>[x.id,x]));for(const r of j.items[0].readings)if(r.value>0)ar.push({name:st[r.station_id].name+', Singapore',lon:103.8,precipitation:r.value*12})}catch(e){}
+  try{const j=await fetchJSON('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en');for(const r of j.rainfall.data)if(r.max>0)ar.push({name:r.place+', Hong Kong',lon:114.2,precipitation:r.max})}catch(e){}
+  DATA.asiaRain=ar}
 async function loadSea(){
   try{const u='https://marine-api.open-meteo.com/v1/marine?latitude='+COASTS.map(p=>p[1]).join(',')+'&longitude='+COASTS.map(p=>p[2]).join(',')+'&current=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period';
     const j=await fetchJSON(u);const arr=Array.isArray(j)?j:[j];
@@ -225,7 +241,7 @@ async function windDeck(){
   await sleep(3000);
   while(true){
     if(T.wind<.01||!DATA.wx.length){await sleep(5000);continue}
-    const cand=DATA.wx.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,14),n=ri(2,AX(3,4,5));const chosen=shuffle(cand).slice(0,n);
+    const jp=DATA.jp.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,40),cand=DATA.wx.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,14).concat(shuffle(jp).slice(0,5)),n=ri(2,AX(3,4,5));const chosen=shuffle(cand).slice(0,n);
     const dur=rr(60,140),t=ctx.currentTime+.1,ids=[];
     for(const p of chosen){
       const sp=p.wind_speed_10m,gu=Math.max(sp,p.wind_gusts_10m||sp),pan=clamp(p.lon/150,-1,1)*.85;
@@ -245,7 +261,7 @@ async function rainDeck(){
   await sleep(6000);
   while(true){
     if(T.rain<.01){await sleep(5000);continue}
-    const where=DATA.rainAt.slice().sort((a,b)=>b.precipitation-a.precipitation);
+    const where=DATA.rainAt.concat(DATA.asiaRain,DATA.jp.filter(x=>x.precipitation>0)).sort((a,b)=>b.precipitation-a.precipitation);
     if(!where.length){log('RAIN',`it is not raining in any of the ${DATA.wx.length||50} places`,6);await sleep(60000);continue}
     const p=pick(where.slice(0,4)),mm=p.precipitation,dur=rr(50,110),t=ctx.currentTime+.1,dens=clamp(4+mm*14,4,60),pan=clamp(p.lon/150,-1,1)*.7;
     const g=ctx.createGain();env(g,t,dur,2.8,8,12);const pn=panNode(pan);g.connect(pn);pn.connect(L.rain);
@@ -275,13 +291,20 @@ async function wavesDeck(){
     await sleep(rr(dur*.6,dur+20)*1000);
   }
 }
+const IOC_TIDES=[['chenn','Chennai, India'],['coch','Cochin, India'],['marm','Marmagao, Goa'],['mini','Minicoy, Lakshadweep'],['colo','Colombo, Sri Lanka'],['lamu','Lamu, Kenya'],['ptlu','Port Louis, Mauritius'],
+  ['laru2','Pointe Larue, Seychelles'],['alex','Alexandria, Egypt'],['hako','Hakodate, Japan'],['abas','Abashiri, Japan'],['chij','Chichijima, Japan'],['shen','Shenzhen, China'],['qing','Qinglan, Hainan'],['ambon','Ambon, Indonesia'],
+  ['curri','Currimao, Philippines'],['sala','Salalah, Oman'],['anto','Antofagasta, Chile'],['balt','Baltra, Galápagos'],['cart','Cartagena, Colombia'],['acap2','Acapulco, Mexico'],['madry','Puerto Madryn, Argentina']];
 const TIDES=[['9414290','San Francisco'],['8518750','New York, the Battery'],['1612340','Honolulu'],['9447130','Seattle'],['8443970','Boston'],['9455920','Anchorage'],['8724580','Key West'],['8761724','Grand Isle, Louisiana'],['9410170','San Diego'],['8771450','Galveston']];
 async function tideDeck(){
   await sleep(8000);
   while(true){
     if(T.tide<.01){await sleep(5000);continue}
-    const [id,name]=pick(TIDES);let v=null;
-    try{const j=await fetchJSON(`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=recent&station=${id}&product=water_level&datum=MLLW&units=metric&time_zone=gmt&format=json&application=ambient_s`);v=(j.data||[]).map(d=>parseFloat(d.v)).filter(x=>!isNaN(x))}catch(e){}
+    let v=null,name='',span='three days';
+    if(R()<.75){const [code,nm]=pick(IOC_TIDES);name=nm;span='two days';const fm=d=>d.toISOString().slice(0,16).replace('T','%20');
+      try{const j=await fetchJSON(`https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=${code}&timestart=${fm(new Date(Date.now()-48*3600e3))}&timestop=${fm(new Date())}&format=json`,30000);
+        const cnt={};for(const d of j)cnt[d.sensor]=(cnt[d.sensor]||0)+1;const sn=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];v=j.filter(d=>d.sensor===sn).map(d=>+d.slevel).filter(x=>isFinite(x)&&Math.abs(x)<50)}catch(e){}}
+    else{const [id,nm]=pick(TIDES);name=nm;
+    try{const j=await fetchJSON(`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=recent&station=${id}&product=water_level&datum=MLLW&units=metric&time_zone=gmt&format=json&application=ambient_s`);v=(j.data||[]).map(d=>parseFloat(d.v)).filter(x=>!isNaN(x))}catch(e){}}
     if(!v||v.length<20){await sleep(20000);continue}
     /* three days of the sea level, sung in a few minutes: two voices a fifth apart rise and fall with the tide */
     const lo=Math.min(...v),hi=Math.max(...v),dur=rr(90,180),t=ctx.currentTime+.1,n=Math.min(v.length,400),step=v.length/n,curve=new Float32Array(n),f0=mtof(S.root);
@@ -289,7 +312,7 @@ async function tideDeck(){
     const g=ctx.createGain();env(g,t,dur,2.5,15,20);g.connect(L.tide);
     for(const [mul,gn,pan] of [[1,.08,-.4],[1.5,.05,.4],[.5,.06,0]]){const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueCurveAtTime(curve.map(x=>x*mul),t,dur);const og=ctx.createGain();og.gain.value=gn;const lp=filt('lowpass',900),p=panNode(pan);o.connect(lp);lp.connect(og);og.connect(p);p.connect(g);o.start(t);o.stop(t+dur+.1)}
     const rising=v[v.length-1]>v[v.length-6];
-    log('TIDE',`${name} · three days of the sea level in ${Math.round(dur/60)} minutes · ${fmt(v[v.length-1],2)} m and ${rising?'rising':'falling'}`,dur);
+    log('TIDE',`${name} · ${span} of the sea level in ${Math.round(dur/60)} minutes · ${fmt(v[v.length-1],2)} m and ${rising?'rising':'falling'}`,dur);
     await sleep(rr(dur*.7,dur+40)*1000);
   }
 }
@@ -356,8 +379,10 @@ async function hydroDeck(){
    hour lasts a quarter of a minute: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow.
    EARTHQUAKE — every new earthquake of the planet, as soon as it is reported (USGS and EMSC), heard as a seismogram:
    the P wave, quicker and higher, then the S wave, heavier, then the long surface waves. */
-const STATIONS=[['IU','ANMO','Albuquerque, New Mexico'],['IU','COLA','College, Alaska'],['IU','KONO','Kongsberg, Norway'],['IU','MAJO','Matsushiro, Japan'],['IU','TATO','Taipei, Taiwan'],['IU','PAB','San Pablo, Spain'],
-  ['IU','SNZO','South Karori, New Zealand'],['IU','HRV','Harvard, Massachusetts'],['IU','CTAO','Charters Towers, Australia'],['IU','TSUM','Tsumeb, Namibia'],['IU','LSZ','Lusaka, Zambia'],['IU','SFJD','Kangerlussuaq, Greenland'],
+const STATIONS=[['II','MBAR','Mbarara, Uganda'],['II','SUR','Sutherland, South Africa'],['II','ABPO','Ankavandra, Madagascar'],['G','TAM','Tamanrasset, Algeria'],['II','ASCN','Ascension Island'],['G','ATD','Arta, Djibouti'],
+  ['II','NIL','Nilore, Pakistan'],['IU','CHTO','Chiang Mai, Thailand'],['II','KAPI','Kappang, Sulawesi'],['II','ERM','Erimo, Hokkaido'],['G','INU','Inuyama, Japan'],['II','UOSS','Sharjah, Emirates'],['II','RAYN','Ar Rayn, Arabia'],
+  ['IU','OTAV','Otavalo, Ecuador'],['IU','LCO','Las Campanas, Chile'],['IU','TEIG','Tepich, Yucatán'],['G','SPB','São Paulo, Brazil'],['IU','PMG','Port Moresby, Papua New Guinea'],['II','BORG','Borgarnes, Iceland'],['IU','ANMO','Albuquerque, New Mexico'],['IU','COLA','College, Alaska'],['IU','KONO','Kongsberg, Norway'],['IU','MAJO','Matsushiro, Japan'],['IU','TATO','Taipei, Taiwan'],['IU','PAB','San Pablo, Spain'],
+  ['IU','SNZO','South Karori, New Zealand'],['IU','CTAO','Charters Towers, Australia'],['IU','TSUM','Tsumeb, Namibia'],['IU','LSZ','Lusaka, Zambia'],['IU','SFJD','Kangerlussuaq, Greenland'],
   ['IU','PMSA','Palmer Station, Antarctica'],['IU','QSPA','the South Pole'],['IU','RCBR','Riachuelo, Brazil'],['IU','GNI','Garni, Armenia'],['IU','KEV','Kevo, Finland'],['IU','YAK','Yakutsk, Siberia'],
   ['II','BFO','the Black Forest, Germany'],['II','KDAK','Kodiak Island, Alaska'],['G','SSB','Saint-Sauveur-en-Rue, France']];
 function steimDecode(buf){ /* miniSEED (Steim-1 / Steim-2) → samples */
@@ -410,6 +435,17 @@ function playQuake(m,place,depth,src){
 function noiseQuake(t,dur,a,f){const s=noiseSrc(t,dur),bp=filt('bandpass',f,1.2),lp=filt('lowpass',f*2),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+dur*.12);g.gain.setTargetAtTime(0,t+dur*.2,dur/4);
   const tr=ctx.createOscillator(),tg=ctx.createGain();tr.frequency.value=rr(6,14);tg.gain.value=a*.4;tr.connect(tg);tg.connect(g.gain);tr.start(t);tr.stop(t+dur+.2);s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(L.quake)}
 const qkey=(lat,lon,time)=>`${Math.round(lat)}|${Math.round(lon)}|${Math.round(time/60000)}`;
+/* Japan: the earthquakes felt by the thousands of seismic intensity meters of the Japan Meteorological Agency
+   (JMA, relayed by P2PQuake), with their shindo — how strongly the ground was felt */
+const SHINDO={10:'1',20:'2',30:'3',40:'4',45:'5-',50:'5+',55:'6-',60:'6+',70:'7'};let firstJP=true;
+async function jpQuakePoll(){
+  while(true){
+    try{const j=await fetchJSON('https://api.p2pquake.net/v2/history?codes=551&limit=10');const fresh=[];
+      for(const q of j){const e=q.earthquake,h=e&&e.hypocenter;if(!h||h.magnitude==null||h.magnitude<0)continue;const tm=Date.parse(e.time.replace(/\//g,'-').replace(' ','T')+'+09:00');
+        const k=qkey(h.latitude,h.longitude,tm);if(seenQ.has(k))continue;seenQ.add(k);fresh.push({m:+h.magnitude,place:(h.name||'')+', Japan',depth:+h.depth||0,sh:SHINDO[e.maxScale]||''})}
+      const play=firstJP?fresh.slice(0,1):fresh.slice(0,3);firstJP=false;
+      for(const q of play){playQuake(q.m,q.place+(q.sh?` · felt shindo ${q.sh}`:''),q.depth,'JMA, Japan');await sleep(rr(5000,10000))}}catch(e){}
+    await sleep(90000)}}
 async function quakePoll(){
   while(true){
     try{const j=await fetchJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson');DATA.quakesHour=j.features.length;
@@ -447,13 +483,20 @@ async function sunDeck(){
     await sleep(rr(dur*.6,dur+20)*1000);
   }
 }
+const IMAG=[['kak','Kakioka, Japan'],['kny','Kanoya, Japan'],['mmb','Memambetsu, Japan'],['abg','Alibag, India'],['hyb','Hyderabad, India'],['bmt','Beijing, China'],['lzh','Lanzhou, China'],['gzh','Guangzhou, China'],
+  ['mzl','Manzhouli, China'],['phu','Phu Thuy, Vietnam'],['aae','Addis Ababa, Ethiopia'],['mbo','Mbour, Senegal'],['her','Hermanus, South Africa'],['hbk','Hartebeesthoek, South Africa'],['tam','Tamanrasset, Algeria'],
+  ['tsu','Tsumeb, Namibia'],['kmh','Keetmanshoop, Namibia'],['hua','Huancayo, Peru'],['vss','Vassouras, Brazil'],['ttb','Tatuoca, Amazon'],['pil','Pilar, Argentina'],['kou','Kourou, Guiana'],['api','Apia, Samoa'],['ppt','Pamatai, Tahiti'],['kdu','Kakadu, Australia'],['yak','Yakutsk, Siberia']];
 const OBS=[['BOU','Boulder'],['BRW','Barrow, Alaska'],['BSL','Stennis, Mississippi'],['CMO','College, Alaska'],['DED','Deadhorse, Alaska'],['FRD','Fredericksburg'],['FRN','Fresno'],['GUA','Guam'],['HON','Honolulu'],['NEW','Newport, Washington'],['SHU','Shumagin Islands'],['SIT','Sitka'],['SJG','San Juan, Puerto Rico'],['TUC','Tucson']];
 async function magDeck(){
   await sleep(6000);
   while(true){
     if(T.mag<.01){await sleep(5000);continue}
-    const [id,name]=pick(OBS);let v=null;
-    try{const st=new Date(Date.now()-24*3600e3);const j=await fetchJSON(`https://geomag.usgs.gov/ws/data/?id=${id}&elements=H&sampling_period=60.0&format=json&starttime=${iso(st)}Z&endtime=${iso(new Date())}Z`,45000);v=j.values[0].values.filter(x=>x!=null)}catch(e){}
+    let v=null,name='';
+    if(R()<.75){const [code,nm]=pick(IMAG);name=nm;const id=`${code}/best-avail/PT1M/hdzf`;
+      try{const inf=await fetchJSON(`https://imag-data.bgs.ac.uk/GIN_V1/hapi/info?id=${encodeURIComponent(id)}`);const stop=inf.stopDate,start=new Date(Date.parse(stop)-24*3600e3).toISOString().slice(0,19)+'Z';
+        const j=await fetchJSON(`https://imag-data.bgs.ac.uk/GIN_V1/hapi/data?id=${encodeURIComponent(id)}&time.min=${start}&time.max=${stop}&parameters=Field_Vector&format=json`,45000);v=j.data.map(r=>r[1][0]).filter(x=>x!=null&&isFinite(x)&&x<90000&&x>-90000)}catch(e){}}
+    else{const [id,nm]=pick(OBS);name=nm;
+    try{const st=new Date(Date.now()-24*3600e3);const j=await fetchJSON(`https://geomag.usgs.gov/ws/data/?id=${id}&elements=H&sampling_period=60.0&format=json&starttime=${iso(st)}Z&endtime=${iso(new Date())}Z`,45000);v=j.values[0].values.filter(x=>x!=null)}catch(e){}}
     if(!v||v.length<100){await sleep(15000);continue}
     /* a day of the Earth's magnetic field in a few minutes: it bends a deep drone and opens its filter */
     const lo=Math.min(...v),hi=Math.max(...v),dur=rr(100,200),t=ctx.currentTime+.1,n=Math.min(v.length,600),st=v.length/n,c=new Float32Array(n),fc=new Float32Array(n);
@@ -484,14 +527,27 @@ async function issDeck(){
 }
 
 /* ============ CITIES: the sensors that citizens put on their balconies ============ */
-const CITIES=[['Rome',41.9,12.5],['Milan',45.46,9.19],['Naples',40.85,14.27],['Berlin',52.52,13.4],['Stuttgart',48.78,9.18],['Hamburg',53.55,10.0],['Munich',48.14,11.58],['Vienna',48.21,16.37],['Sofia',42.7,23.32],
+const OSM_REGIONS=[['South Asia',[60,5,98,37]],['South America',[-82,-56,-34,13]],['East and Southeast Asia',[98,-11,146,53]],['Africa',[-18,-35,52,30]],['Central America and Mexico',[-118,7,-77,33]]];
+const CITIES=[['Bangkok',13.75,100.5],['Mexico City',19.43,-99.13],['Tashkent',41.3,69.24],['Tokyo',35.68,139.69],['Johannesburg',-26.2,28.04],['Santiago de Chile',-33.45,-70.66],['Cairo',30.04,31.24],['Rome',41.9,12.5],['Milan',45.46,9.19],['Naples',40.85,14.27],['Berlin',52.52,13.4],['Stuttgart',48.78,9.18],['Hamburg',53.55,10.0],['Munich',48.14,11.58],['Vienna',48.21,16.37],['Sofia',42.7,23.32],
   ['Amsterdam',52.37,4.9],['Brussels',50.85,4.35],['Paris',48.86,2.35],['Barcelona',41.39,2.17],['Madrid',40.42,-3.7],['Warsaw',52.23,21.01],['Prague',50.08,14.43],['Belgrade',44.82,20.46],['Bucharest',44.43,26.1],
   ['Budapest',47.5,19.04],['Kraków',50.06,19.94],['Athens',37.98,23.73],['Zagreb',45.81,15.98],['Lyon',45.76,4.84],['Copenhagen',55.68,12.57],['Oslo',59.91,10.75],['Helsinki',60.17,24.94],['Lisbon',38.72,-9.14]];
 async function citizenDeck(){
   await sleep(5000);
   while(true){
     if(T.citizen<.01){await sleep(5000);continue}
-    const [name,lat,lon]=pick(CITIES);let d=null;try{d=await fetchJSON(`https://data.sensor.community/airrohr/v1/filter/area=${lat},${lon},12`)}catch(e){}
+    let name='',d=null;const src=R();
+    if(src<.4){const [rg,[w,so,e,n]]=pick(OSM_REGIONS);name=rg;   /* openSenseMap: boxes of schools and citizens */
+      try{const b=await fetchJSON(`https://api.opensensemap.org/boxes?bbox=${w},${so},${e},${n}&date=${new Date(Date.now()-3600e3).toISOString().slice(0,19)}Z&full=true`,30000);
+        const fresh=Date.now()-3*3600e3;d=[];
+        for(const x of b){const c=x.currentLocation&&x.currentLocation.coordinates;if(!c||c[0]<w||c[0]>e||c[1]<so||c[1]>n)continue;const vals=[];
+          for(const z of x.sensors||[]){const lm=z.lastMeasurement;if(!lm||Date.parse(lm.createdAt)<fresh)continue;const t=(z.title||'').toLowerCase(),v=parseFloat(lm.value);
+            const k=/temp/.test(t)?'temperature':/2[.,]5/.test(t)?'P2':/pm ?10/.test(t)?'P1':/hum|feucht/.test(t)?'humidity':null;if(k)vals.push({value_type:k,value:v})}
+          if(vals.length)d.push({location:{id:x._id},sensordatavalues:vals})}
+        if(d.length)name=`${rg} (openSenseMap)`}catch(e){d=null}}
+    else if(src<.48){try{const j=await fetchJSON('https://api.waqi.info/feed/shanghai/?token=demo');const q=j.data.iaqi||{},vals=[];   /* Shanghai: the monitor of the US consulate and the city's stations */
+        if(q.t)vals.push({value_type:'temperature',value:q.t.v});if(q.h)vals.push({value_type:'humidity',value:q.h.v});if(q.pm25)vals.push({value_type:'P2',value:q.pm25.v});if(q.pm10)vals.push({value_type:'P1',value:q.pm10.v});
+        d=vals.length?[{location:{id:'sh'},sensordatavalues:vals.concat(vals,vals)}]:null;name='Shanghai'}catch(e){}}
+    else{const [nm,lat,lon]=pick(CITIES);name=nm;try{d=await fetchJSON(`https://data.sensor.community/airrohr/v1/filter/area=${lat},${lon},${Math.abs(lat)<38||lon>40||lon<-30?40:12}`)}catch(e){}}
     if(!d||!d.length){await sleep(15000);continue}
     const vals=[];for(const r of d)for(const v of r.sensordatavalues||[]){const x=parseFloat(v.value);if(!isNaN(x))vals.push({k:v.value_type,x})}
     const by=k=>vals.filter(v=>v.k===k).map(v=>v.x),T2=by('temperature').filter(x=>x>-40&&x<55),PM=by('P2').filter(x=>x>=0&&x<500),HU=by('humidity');
@@ -502,7 +558,7 @@ async function citizenDeck(){
     seq.forEach((v,i)=>{const tt=t0+i*step*rr(.8,1.2);let d0,gain=.05;
       if(v.k==='temperature')d0=7+Math.round(clamp((v.x+5)/40,0,1)*7);else if(v.k==='humidity'){d0=Math.round(clamp(v.x/100,0,1)*5);gain=.06}else d0=12+Math.round(clamp(v.x/50,0,1)*6);
       bell(mtof(deg(d0,S.root)),tt,rr(2.5,5),gain*1.8,L.citizen,rr(-.8,.8))});
-    log('CITIZEN SENSORS',`${name} · ${stations} stations on balconies and roofs${ta!=null?' · '+fmt(ta,1)+' °C':''}${hu!=null?' · '+fmt(hu)+'% humidity':''}${pm!=null?' · fine dust '+fmt(pm,1)+' µg/m³':''}`,dur);
+    log('CITIZEN SENSORS',`${name} · ${name==='Shanghai'?'the air monitors of the city':stations+' stations on balconies, roofs and schools'}${ta!=null?' · '+fmt(ta,1)+' °C':''}${hu!=null?' · '+fmt(hu)+'% humidity':''}${pm!=null?' · fine dust '+fmt(pm,1)+' µg/m³':''}`,dur);
     await sleep((dur+rr(5,30))*1000);
   }
 }
@@ -534,7 +590,7 @@ async function micDeck(){
     if(T.mic<.01){await sleep(5000);continue}
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     if(!mics.length){await sleep(60000);mics=null;continue}
-    const m=pick(mics),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
+    const far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=far.length&&R()<.5?pick(far):pick(mics),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
     if(!ok){try{a.pause();a.removeAttribute('src');a.load()}catch(e){}await sleep(4000);continue}
     const src=ctx.createMediaElementSource(a),hp=filt('highpass',45),lp=filt('lowpass',7000,.5),g=ctx.createGain(),dur=rr(90,200),t=ctx.currentTime;env(g,t,dur,1.4,10,14);
@@ -579,10 +635,16 @@ async function powerDeck(){
   while(true){
     if(T.power<.01){await sleep(5000);continue}
     let mix=null,where='';
-    if(R()<.5){try{const j=await fetchJSON('https://api.carbonintensity.org.uk/generation');mix=Object.fromEntries(j.data.generationmix.filter(x=>x.perc>0).map(x=>[x.fuel,x.perc]));where='Great Britain'}catch(e){}}
+    const pw=R();
+    if(pw<.4){try{const j=await fetchJSON('https://integra.ons.org.br/api/energiaagora/GetBalancoEnergetico/null');mix={};
+      for(const reg of ['sudesteECentroOeste','sul','nordeste','norte']){const g=j[reg]&&j[reg].geracao;if(!g)continue;
+        for(const [k,v] of Object.entries(g)){if(k==='total'||typeof v!=='number'||v<=0)continue;const kk=/hidr|itaipu/.test(k)?'hydro':/term/.test(k)?'gas':/eol/.test(k)?'wind':/solar|mmgd/.test(k)?'solar':/nuc/.test(k)?'nuclear':'other';mix[kk]=(mix[kk]||0)+v}}
+      const tot=Object.values(mix).reduce((a,b)=>a+b,0);if(tot>0){for(const k in mix)mix[k]=mix[k]/tot*100;where='Brazil'}else mix=null}catch(e){mix=null}}
+    else if(pw<.7){try{const j=await fetchJSON('https://api.carbonintensity.org.uk/generation');mix=Object.fromEntries(j.data.generationmix.filter(x=>x.perc>0).map(x=>[x.fuel,x.perc]));where='Great Britain'}catch(e){}}
     else{try{const j=await fetchJSON("https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/records?limit=1&order_by=date_heure%20desc&where=nucleaire%20is%20not%20null");const r=j.results[0];
       const ks=['nucleaire','eolien','solaire','hydraulique','gaz','charbon','fioul','bioenergies'],tot=ks.reduce((a,k)=>a+Math.max(0,+r[k]||0),0);if(tot>0){mix={};for(const k of ks){const x=Math.max(0,+r[k]||0)/tot*100;if(x>.3)mix[k]=x}where='France'}}catch(e){}}
     if(!mix||!Object.keys(mix).length){await sleep(20000);continue}
+    if(where==='Brazil')for(const k in mix)if(mix[k]<.3)delete mix[k];
     /* the power stations as a chord: each source has its degree and its timbre (nuclear a low steady triangle, gas and
        coal rough saws, wind and sun pure sines high up), and sounds as loud as its share of the electricity now */
     const dur=rr(80,160),t=ctx.currentTime+.1,g=ctx.createGain();env(g,t,dur,.5,20,25);g.connect(L.power);const lp=filt('lowpass',1400,.7);lp.connect(g);
@@ -646,7 +708,22 @@ async function transitDeck(){
   while(true){
     if(T.transit<.01){await sleep(5000);continue}
     const dur=rr(70,140),t=ctx.currentTime+.1;
-    if(R()<.55){let lines=null;try{lines=await fetchJSON('https://api.tfl.gov.uk/Line/Mode/tube/Status')}catch(e){}
+    const tr=R();
+    if(tr<.3){ /* Hong Kong: the next trains of the MTR, station by station — each train a soft chime at the moment it arrives, compressed */
+      const ST=[['TKL','TKO','Tseung Kwan O'],['TWL','CEN','Central'],['ISL','ADM','Admiralty'],['KTL','MOK','Mong Kok'],['TCL','TUC','Tung Chung'],['EAL','SHT','Sha Tin'],['TML','TUM','Tuen Mun'],['AEL','AIR','Airport']];
+      const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(L.transit);let n=0,names=[];
+      for(const [line,sta,nm] of shuffle(ST.slice()).slice(0,4)){try{const j=await fetchJSON(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${line}&sta=${sta}`);const dd=j.data&&j.data[`${line}-${sta}`];if(!dd)continue;names.push(nm);
+        const now=Date.parse(dd.curr_time.replace(' ','T')+'+08:00'),f=mtof(deg(ri(5,11),S.root+12));
+        for(const dir of ['UP','DOWN'])for(const tr of dd[dir]||[]){const at=(Date.parse(tr.time.replace(' ','T')+'+08:00')-now)/1000;if(at<0||at>1800)continue;const tt=t+at/1800*dur*.9;bell(f*(dir==='UP'?1:1.5),tt,rr(3,6),.05,g,dir==='UP'?-.5:.5);n++}}catch(e){}}
+      if(!n){await sleep(20000);continue}
+      log('UNDERGROUND',`Hong Kong MTR · ${n} trains due at ${names.join(', ')} in the next half hour, sounded in ${Math.round(dur)} s`,dur)}
+    else if(tr<.55){ /* Singapore: the GPS of every free taxi of the city, now — a grain for each, placed west to east */
+      let j=null;try{j=await fetchJSON('https://api.data.gov.sg/v1/transport/taxi-availability',30000)}catch(e){}
+      const pts=j&&j.features&&j.features[0]?j.features[0].geometry.coordinates:null;if(!pts||!pts.length){await sleep(20000);continue}
+      const g=ctx.createGain();env(g,t,dur,1,10,14);g.connect(L.transit);const take=shuffle(pts.slice()).slice(0,Math.min(500,pts.length));
+      take.forEach(([lo,la])=>{const tt=t+R()*dur;tone(300+(la-1.2)*2500,tt,.05,{gain:.012,attack:.002,cutoff:1600,dest:g,pan:clamp((lo-103.82)/.2,-1,1)})});
+      log('TRAFFIC',`Singapore · ${fmt(pts.length)} free taxis on the streets now, each one a grain where it is`,dur)}
+    else if(tr<.8){let lines=null;try{lines=await fetchJSON('https://api.tfl.gov.uk/Line/Mode/tube/Status')}catch(e){}
       if(!lines||!lines.length){await sleep(20000);continue}
       const g=ctx.createGain();env(g,t,dur,1,10,15);g.connect(L.transit);const bad=[];
       lines.forEach((l,i)=>{const st=l.lineStatuses&&l.lineStatuses[0],sev=st?st.statusSeverity:10,desc=st?st.statusSeverityDescription:'';if(sev<10)bad.push(`${l.name} ${desc.toLowerCase()}`);
@@ -669,13 +746,13 @@ async function transitDeck(){
 
 const LEGEND={
   chord:['#ff2a1a',"The planet's chord",'The only generated sound, and it too is decided by the sensors: a slow chord in the key that the average temperature of fifty places gives, in the mode that their clouds give (clear skies lydian or major, overcast dorian, aeolian, phrygian). The magnetic agitation of the Earth (Kp) widens the beating between its voices, the average wind makes it breathe.'],
-  air:['#d6ecff','Air','The anemometers and rain gauges of fifty places, from Svalbard to Antarctica, from the Sahara to the Amazon (Open-Meteo). WIND: each wind a band of air in its place of the stereo field, moving between the wind and its gusts as they are measured; above 18 km/h it makes the partials of the root sing, like an aeolian harp. RAIN: wherever it rains now, every millimetre becomes drops.'],
-  sea:['#3fb6ff','Sea and rivers','HYDROPHONE: microphones under the sea (Orcasound, near Seattle and Vancouver Island, and on a tall ship in Norway), live — orcas, ships, rain on the surface, the sea itself. WAVES: on eighteen coasts and open oceans, each wave with the real height and period of the sea there. TIDE: three days of the sea level of a NOAA tide gauge, sung in a few minutes. RIVER: the discharge of the great rivers measured by the USGS every quarter of an hour, as grains of water.'],
-  earth:['#e0a458','Earth','SEISMOGRAM: an hour of the ground under a station of the Global Seismographic Network (EarthScope) — the real waveform of the seismometer, played two to four hundred times faster: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow. EARTHQUAKE: every new earthquake of the planet, the moment it is published (USGS, EMSC), heard as a seismogram — the P wave, the S wave, the long surface waves. Outside the scenes: always.'],
-  sky:['#ff8a3d','Sun and sky','SOLAR WIND: measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears. SUN: the X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter. MAGNETIC FIELD: a day of the Earth’s field at a USGS observatory bends a deep drone. SPACE STATION: the ISS, live — its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.'],
-  city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens put on balconies and roofs (Sensor.Community): temperature, humidity and fine dust of a city, one reading after another, a bell for each balcony. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
+  air:['#d6ecff','Air','The anemometers and rain gauges of seventy places on every continent, from Svalbard to Antarctica, from Timbuktu to Ürümqi (Open-Meteo); the 1,300 automatic stations of Japan (AMeDAS); the rain gauges of Singapore and Hong Kong. WIND: each wind a band of air in its place of the stereo field, moving between the wind and its gusts as they are measured; above 18 km/h it makes the partials of the root sing, like an aeolian harp. RAIN: wherever it rains now, every millimetre becomes drops.'],
+  sea:['#3fb6ff','Sea and rivers','HYDROPHONE: microphones under the sea (Orcasound, near Seattle and Vancouver Island, and on a tall ship in Norway), live — orcas, ships, rain on the surface, the sea itself. WAVES: on eighteen coasts and open oceans, each wave with the real height and period of the sea there. TIDE: two or three days of the sea level of a tide gauge — Chennai, Lamu, Mauritius, Hakodate, Shenzhen, Ambon, Galápagos, Antofagasta and more (the IOC network of UNESCO), or NOAA — sung in a few minutes. RIVER: the discharge of the great rivers measured by the USGS every quarter of an hour, as grains of water.'],
+  earth:['#e0a458','Earth','SEISMOGRAM: an hour of the ground under a station of the Global Seismographic Network (EarthScope) — Uganda, Madagascar, Algeria, Djibouti, Pakistan, Thailand, Sulawesi, Hokkaido, Ecuador, Chile, Brazil and more — the real waveform of the seismometer, played two to four hundred times faster: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow. EARTHQUAKE: every new earthquake of the planet, the moment it is published (USGS, EMSC, and for Japan the seismic intensity network of the JMA, with the shindo felt), heard as a seismogram — the P wave, the S wave, the long surface waves. Outside the scenes: always.'],
+  sky:['#ff8a3d','Sun and sky','SOLAR WIND: measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears. SUN: the X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter. MAGNETIC FIELD: a day of the Earth’s field at one of the observatories of INTERMAGNET — Kakioka, Hyderabad, Beijing, Addis Ababa, Mbour, Hermanus, Huancayo, Tatuoca in the Amazon, Tahiti and more — bends a deep drone. SPACE STATION: the ISS, live — its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.'],
+  city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens and schools put on balconies and roofs — Sensor.Community in cities from Bangkok to Mexico City, Tashkent, Tokyo, Johannesburg, Santiago, Cairo and Europe; openSenseMap in South Asia, South America, East and Southeast Asia, Africa; the air monitors of Shanghai: temperature, humidity and fine dust, one reading after another, a bell for each. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
   mic:['#2ee6e6','Open microphones','Microphones left open, live, in gardens, forests, ponds, rooftops, harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.'],
-  mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. UNDERGROUND and TRAFFIC: the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
+  mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Brazil, Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. POWER also from Brazil (ONS, minute by minute). UNDERGROUND and TRAFFIC: the next trains of the Hong Kong MTR, every free taxi of Singapore by its GPS, the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
   sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, cities, or all of it.']};
 {const pop=document.getElementById('pop'),TOUCH=matchMedia('(pointer: coarse)').matches;let hideT;
  const show=k=>{const [c,t,x]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML='<b style="color:'+c+'">'+t+'</b>'+x;pop.classList.add('on');clearTimeout(hideT);if(TOUCH)hideT=setTimeout(()=>pop.classList.remove('on'),12000)};
@@ -711,7 +788,7 @@ async function start(){
   if(ctx.state!=='running')tapEl.classList.add('on');
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
-  quakePoll();quakeSocket();sceneLoop();
+  quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();
   chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
