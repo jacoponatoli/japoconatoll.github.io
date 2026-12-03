@@ -1256,6 +1256,324 @@
      "s": []
     }
    ]
+  },
+  {
+   "id": "davy-cassa",
+   "titolo": "La cassa dei pensieri",
+   "fonte": "Humphry Davy, Researches Chemical and Philosophical; Chiefly Concerning Nitrous Oxide, 1800 (Davy nella cassa sigillata, 26 dicembre 1799)",
+   "url": "https://gutenberg.org/ebooks/66955",
+   "anno": 1799,
+   "sostanza": "protossido d'azoto",
+   "assetto": "luminoso",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.6,
+     "i": 0.2,
+     "v": 0.1,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "soglia",
+     "d": 0.8,
+     "i": 0.4,
+     "v": 0.5,
+     "s": [
+      "corpo",
+      "fuoco"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 0.7,
+     "i": 0.6,
+     "v": 0.6,
+     "s": [
+      "luce",
+      "risata",
+      "corpo"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.8,
+     "i": 0.9,
+     "v": 0.8,
+     "s": [
+      "luce",
+      "corpo",
+      "estasi"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.2,
+     "i": 1,
+     "v": 0.9,
+     "s": [
+      "parole",
+      "estasi",
+      "tempo"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.6,
+     "i": 0.6,
+     "v": 0.5,
+     "s": [
+      "parole",
+      "tempo"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.8,
+     "i": 0.8,
+     "v": 0.7,
+     "s": [
+      "estasi"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 1,
+     "i": 0.2,
+     "v": 0.5,
+     "s": [
+      "corpo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "davy-roget",
+   "titolo": "Il peso perduto",
+   "fonte": "Humphry Davy, Researches Chemical and Philosophical; Chiefly Concerning Nitrous Oxide, 1800 (lettera del dottor Roget)",
+   "url": "https://gutenberg.org/ebooks/66955",
+   "anno": 1799,
+   "sostanza": "protossido d'azoto",
+   "assetto": "oscuro",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.5,
+     "i": 0.5,
+     "v": -0.4,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "soglia",
+     "d": 0.6,
+     "i": 0.4,
+     "v": -0.3,
+     "s": [
+      "corpo",
+      "tempo"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.4,
+     "i": 0.9,
+     "v": -0.6,
+     "s": [
+      "paura"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 0.5,
+     "i": 0.7,
+     "v": -0.4,
+     "s": [
+      "nuvole",
+      "luce"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.8,
+     "i": 1,
+     "v": -0.7,
+     "s": [
+      "corpo",
+      "paura"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.6,
+     "i": 0.8,
+     "v": -0.4,
+     "s": [
+      "parole",
+      "tempo"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 1,
+     "i": 0.3,
+     "v": 0,
+     "s": [
+      "corpo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psilo-p2",
+   "titolo": "La terra cucita al cielo",
+   "fonte": "Metastasio et al., The phenomenology of psilocybin: transformative insights for research and clinical practice, Frontiers in Psychology, 2025, CC BY (partecipante P. 2)",
+   "url": "https://doi.org/10.3389/fpsyg.2025.1455902",
+   "anno": 2025,
+   "sostanza": "psilocibina",
+   "assetto": "organico",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.6,
+     "i": 0.4,
+     "v": -0.5,
+     "s": [
+      "paura"
+     ]
+    },
+    {
+     "k": "soglia",
+     "d": 0.5,
+     "i": 0.4,
+     "v": -0.3,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.8,
+     "i": 0.6,
+     "v": 0.2,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.7,
+     "i": 0.8,
+     "v": 0.3,
+     "s": [
+      "tempo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.2,
+     "i": 0.8,
+     "v": 0.8,
+     "s": [
+      "erba",
+      "nuvole"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.8,
+     "i": 0.6,
+     "v": 0.8,
+     "s": [
+      "volti"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1,
+     "i": 0.9,
+     "v": 1,
+     "s": [
+      "estasi",
+      "luce"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 0.8,
+     "i": 0.2,
+     "v": 0.6,
+     "s": []
+    }
+   ]
+  },
+  {
+   "id": "psilo-p6",
+   "titolo": "Senza pelle",
+   "fonte": "Metastasio et al., The phenomenology of psilocybin: transformative insights for research and clinical practice, Frontiers in Psychology, 2025, CC BY (partecipante P. 6)",
+   "url": "https://doi.org/10.3389/fpsyg.2025.1455902",
+   "anno": 2025,
+   "sostanza": "psilocibina",
+   "assetto": "umano",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.7,
+     "i": 0.5,
+     "v": 0.2,
+     "s": [
+      "corpo",
+      "specchio"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.7,
+     "i": 0.7,
+     "v": 0.5,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 0.8,
+     "i": 0.7,
+     "v": 0.6,
+     "s": [
+      "tempo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.2,
+     "i": 0.8,
+     "v": 0.8,
+     "s": [
+      "cosmo"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.8,
+     "i": 0.6,
+     "v": 0.8,
+     "s": [
+      "volti"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 0.8,
+     "i": 0.2,
+     "v": 0.6,
+     "s": [
+      "musica"
+     ]
+    }
+   ]
   }
  ]
 }
