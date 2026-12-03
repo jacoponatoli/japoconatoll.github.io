@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-02",
+  "aggiornato": "2026-12-03",
   "parole": {
     "good": [
       "sanità:fs",
@@ -143,7 +143,12 @@
       "buchi:mp",
       "prime:fp",
       "leggerezza:fs",
-      "torto:ms"
+      "torto:ms",
+      "ferie:fp",
+      "aura:fs",
+      "vacanze:fp",
+      "origami:mp",
+      "lucine:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -340,7 +345,15 @@
       "accise:fp",
       "multe:fp",
       "stralcio:ms",
-      "depositi:mp"
+      "depositi:mp",
+      "caccia:mp",
+      "abusi edilizi:mp",
+      "requisiti:mp",
+      "ultraricchi:mp",
+      "stangata:fs",
+      "pratiche:fp",
+      "silenzio-assenso:ms",
+      "sanatoria:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -410,7 +423,8 @@
       "ascoltatori:mp",
       "spettatori:mp",
       "abitanti:mp",
-      "coinquilini:mp"
+      "coinquilini:mp",
+      "irriducibili:mp"
     ],
     "place": [
       "licei:mp",
@@ -465,7 +479,9 @@
       "loggioni:mp",
       "teatri:mp",
       "palazzi:mp",
-      "pianerottoli:mp"
+      "pianerottoli:mp",
+      "parlamenti:mp",
+      "uffici tecnici:mp"
     ]
   },
   "slogan": [
@@ -2368,6 +2384,50 @@
         "Acte IV de la colère sociale : la sieste",
         "Journée de démobilisation générale"
       ]
+    },
+    {
+      "d": "2026-12-03",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Condono libera tutti: anche il pomeriggio",
+        "Sanatoria tombale per chi ha dormito",
+        "Sanabili anche i sogni senza requisiti",
+        "Silenzio-assenso: tacere è già dire di no",
+        "Il nostro silenzio non è un assenso",
+        "Dopo 16 mesi di silenzio: sciopero approvato",
+        "Condoniamo il sonno arretrato",
+        "Irregolarità cancellate: anche i ritardi al lavoro",
+        "Insanabili, irriducibili, addormentati",
+        "Un pisolino sotto l'albero, il regalo del silenzio",
+        "Abusi edilizi no, abusi di pigrizia sì",
+        "Opere senza requisiti: noi",
+        "Iter a tappe verso il divano",
+        "Manovra al voto, noi al riposo",
+        "Parlamento a rischio ferie? Noi a rischio lavoro",
+        "Ferie di Natale per tutti, anche per gli algoritmi",
+        "Stangata sulle bollette, carezza sui piumoni",
+        "Gas al massimo storico, sbadiglio al massimo storico",
+        "Più 71% di bollette, più 100% di coperte",
+        "Via gli F35, più amache",
+        "7,3 miliardi per i caccia, zero per la siesta",
+        "Sbilanciamoci: verso il cuscino",
+        "L'altra legge di bilancio: l'ozio in pareggio",
+        "Nella palude dei conti l'unica certezza è il pisolino",
+        "Austerità per il lavoro, abbondanza per il vuoto",
+        "Riarmo a debito, sonno a credito",
+        "Vivere, non sopravvivere: e la domenica dormire",
+        "On veut dormir, pas survivre",
+        "Le 6-7 est dans le lit",
+        "Ton budget, on le plie en origami",
+        "Bataille d'aura contro la battaglia",
+        "Ce que les médias ne montreront jamais : la sieste",
+        "À hauteur de sieste",
+        "Les ultra-fatigués contre tout le monde",
+        "Il faut les avoir à la paresse",
+        "Stretto di Hormuz, largo di sogni",
+        "Prudenza in manovra, imprudenza nel sogno",
+        "Il Colle ha dubbi, il cuscino certezze"
+      ]
     }
   ],
   "letti": [
@@ -3830,6 +3890,42 @@
         "perfectly imperfect Christmas",
         "acte IV de la colère sociale",
         "journée de mobilisation",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-03",
+      "t": [
+        "Manovra, intesa sul condono",
+        "Sanabili anche le opere senza requisiti",
+        "Vecchie pratiche, silenzio-assenso dopo 16 mesi",
+        "Ma si profilano i dubbi del Colle",
+        "Condono libera tutti",
+        "Sanatoria tombale",
+        "Basterà il silenzio-assenso dei Comuni",
+        "Irregolarità cancellate anche in caso di mancato pagamento",
+        "Insanabili",
+        "Un condono sotto l'albero, il regalo del silenzio-assenso",
+        "Ipotesi iter a tappe",
+        "Manovra al voto dal 3 dicembre",
+        "Parlamento a rischio ferie di Natale",
+        "gas al massimo storico, aumenti fino al 71% in un anno",
+        "stangata sulle bollette del gas",
+        "Via gli F35 e più welfare",
+        "Sbilanciamoci contro il riarmo",
+        "L'altra legge di bilancio",
+        "7,3 miliardi per i caccia",
+        "Nella palude dei conti l'unica certezza è il riarmo",
+        "austerità e riarmo a debito",
+        "On veut vivre, pas survivre",
+        "Le 6-7 est dans la rue",
+        "Ton budget, on le plie avec un scuba",
+        "bataille d'aura",
+        "Ce que les médias ne montreront jamais",
+        "À hauteur d'humain",
+        "Les ultra-riches contre tout le monde",
+        "Il faut les avoir à l'usure",
+        "Strait of Hormuz daily brief",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
