@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-03",
+  "aggiornato": "2026-12-04",
   "parole": {
     "good": [
       "sanità:fs",
@@ -148,7 +148,11 @@
       "aura:fs",
       "vacanze:fp",
       "origami:mp",
-      "lucine:fp"
+      "lucine:fp",
+      "scala mobile:fs",
+      "perequazione:fs",
+      "aumenti:mp",
+      "semplificazioni:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -353,7 +357,10 @@
       "stangata:fs",
       "pratiche:fp",
       "silenzio-assenso:ms",
-      "sanatoria:fs"
+      "sanatoria:fs",
+      "precettazione:fs",
+      "scrematura:fs",
+      "minaccia ibrida:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -424,7 +431,9 @@
       "spettatori:mp",
       "abitanti:mp",
       "coinquilini:mp",
-      "irriducibili:mp"
+      "irriducibili:mp",
+      "sindacati di base:mp",
+      "precettati:mp"
     ],
     "place": [
       "licei:mp",
@@ -2428,6 +2437,50 @@
         "Prudenza in manovra, imprudenza nel sogno",
         "Il Colle ha dubbi, il cuscino certezze"
       ]
+    },
+    {
+      "d": "2026-12-04",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il sonno non ha perso valore: ce l'hanno rubato",
+        "Restituire il sonno a chi lavora",
+        "Aumenti generalizzati di almeno 300 ore di ozio",
+        "Salario minimo: dodici ore di sonno lorde",
+        "Ripristino della scala mobile, direzione divano",
+        "Vogliamo sogni e non parole",
+        "Vogliamo un aumento di pause uguale per tutti",
+        "Stop all'economia di guerra, via all'economia del pisolino",
+        "Un patto per salvare la noia",
+        "Senza sostegno all'ozio è a rischio la coesione sociale",
+        "Zes per tutti: Zone di Estrema Sonnolenza",
+        "Più semplificazioni: semplifichiamo via il lavoro",
+        "Superbonus da modificare: superbonus sonno",
+        "Rimanendo nel perimetro del letto",
+        "Minaccia ibrida: dormire anche di giorno",
+        "Fondo per il rafforzamento delle forze disarmate",
+        "Potenziamento della capacità di non fare niente",
+        "Prima scrematura dei doveri: restano i sogni",
+        "Approdo della pigrizia in aula il 18 dicembre",
+        "Tre su quattro non si indebitano: il quarto dorme",
+        "Rincari del 70% sul gas, ribasso del 100% sulla fretta",
+        "Bonus aziendale contro il caro sogno",
+        "Raccolta differenziata del tempo: l'80% al vuoto",
+        "Contratti bloccati da quattordici anni, sbadigli da sempre",
+        "Intelligenza artificiale, allarme: noi spegniamo",
+        "We believe that we will sleep",
+        "Never give up, never give in, never get up",
+        "Let's make some silence!",
+        "No fascists, no kings, no alarm clocks",
+        "Stand up Saturdays, lie down Sundays",
+        "Treni fermi dalle 21, sogni in partenza dalle 22",
+        "Sciopero generale 2.0: si ferma anche lo schermo",
+        "Precettati? No: addormentati",
+        "La coesione sociale si fa nei giardini di amici",
+        "Work in progress? Rest in progress",
+        "Perequazione totale dei sogni",
+        "Settecento emendamenti, nessuna siesta",
+        "Cybersicurezza per lo Stato, cyberpace per noi"
+      ]
     }
   ],
   "letti": [
@@ -3926,6 +3979,43 @@
         "Les ultra-riches contre tout le monde",
         "Il faut les avoir à l'usure",
         "Strait of Hormuz daily brief",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-04",
+      "t": [
+        "Sciopero generale 4 dicembre, al via con lo stop dei treni dalle 21",
+        "il lavoro ha perso valore non per fatalità ma per precise scelte politiche e d'impresa",
+        "restituire il salario a chi lavora",
+        "aumenti generalizzati di almeno 300 euro",
+        "salario minimo di 12 euro lordi l'ora",
+        "il ripristino della scala mobile",
+        "perequazione totale delle pensioni",
+        "stop alle spese militari e all'economia di guerra",
+        "vogliamo fatti e non parole",
+        "Vogliamo un aumento di stipendio che sia uguale per tutti",
+        "Un patto per salvare l'industria",
+        "è a rischio la coesione sociale",
+        "Superbonus da modificare, più semplificazioni e Zes per tutti",
+        "Rimanendo nel perimetro dei 26 miliardi",
+        "fondo per il contrasto alla minaccia ibrida",
+        "potenziamento della capacità amministrativa",
+        "prima scrematura dei circa 700 emendamenti",
+        "approdo della legge di bilancio in aula il 18 dicembre",
+        "Tre cittadini su quattro contrari a indebitarsi",
+        "rincari fino al 70% su base annua",
+        "bonus aziendale di 300 euro contro il caro vita",
+        "contratti bloccati da otto e quattordici anni",
+        "Intelligenza artificiale, allarme sulla sicurezza informatica",
+        "80% di raccolta differenziata",
+        "We Believe That We Will Win",
+        "Never Give Up, Never Give In",
+        "Let's make some noise!",
+        "No Fascists, No Kings",
+        "Stand Up Saturdays",
+        "Corner Action for Democracy",
+        "The Work in Progress",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
