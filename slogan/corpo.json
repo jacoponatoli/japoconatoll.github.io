@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-04",
+  "aggiornato": "2026-12-05",
   "parole": {
     "good": [
       "sanità:fs",
@@ -152,7 +152,11 @@
       "scala mobile:fs",
       "perequazione:fs",
       "aumenti:mp",
-      "semplificazioni:fp"
+      "semplificazioni:fp",
+      "ricreazioni:fp",
+      "girotondi:mp",
+      "ricami:mp",
+      "altalene:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -360,7 +364,13 @@
       "sanatoria:fs",
       "precettazione:fs",
       "scrematura:fs",
-      "minaccia ibrida:fs"
+      "minaccia ibrida:fs",
+      "cravatte:fp",
+      "loghi:mp",
+      "checkout:ms",
+      "scontrini:mp",
+      "contabili:mp",
+      "patrimoni:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -433,7 +443,9 @@
       "coinquilini:mp",
       "irriducibili:mp",
       "sindacati di base:mp",
-      "precettati:mp"
+      "precettati:mp",
+      "universitari:mp",
+      "cassintegrati:mp"
     ],
     "place": [
       "licei:mp",
@@ -490,7 +502,10 @@
       "palazzi:mp",
       "pianerottoli:mp",
       "parlamenti:mp",
-      "uffici tecnici:mp"
+      "uffici tecnici:mp",
+      "cavalcavia:mp",
+      "metropolitane:fp",
+      "asfalti:mp"
     ]
   },
   "slogan": [
@@ -2481,6 +2496,50 @@
         "Settecento emendamenti, nessuna siesta",
         "Cybersicurezza per lo Stato, cyberpace per noi"
       ]
+    },
+    {
+      "d": "2026-12-05",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il futuro è adesso, il risveglio dopo",
+        "Il futuro è adesso: spegnetelo un attimo",
+        "Siamo il futuro, ma prima un sonnellino",
+        "Noi la guerra non la paghiamo, il riposo non lo vendiamo",
+        "Soldi alla siesta e non alla guerra",
+        "Tax the rich, give us naps",
+        "Finanziate il sonno, non i caccia",
+        "Contro la scuola dei padroni: 10, 100, 1000 ricreazioni",
+        "525 milioni contro la minaccia ibrida: noi siamo la minaccia ibernata",
+        "Cravatte con logo per loro, pigiami senza logo per noi",
+        "Piano del mare: andarci a non fare niente",
+        "Numero unico zero: per non chiamare nessuno",
+        "Ape sociale per tutti: ronzare senza lavorare",
+        "Benessere del personale: licenziare la sveglia",
+        "In un'ottica di contenimento della fretta",
+        "Più fondi alle caserme? Più cuscini alle camere",
+        "Garanzie stabili per le PMI: Piccole Medie Indolenze",
+        "Semplificazioni in tutta Italia: l'agenda vuota",
+        "Il sonno trova copertura in fondo al letto",
+        "Per ragioni contabili, oggi non conto",
+        "Black Friday da 4,3 miliardi, White Sunday a zero euro",
+        "Help me decide: decido di non comprare",
+        "Checkout istantaneo, check-in nel vuoto lentissimo",
+        "Ci stanno addestrando a comprare: disertiamo l'addestramento",
+        "Fatica decisionale? Abbiamo deciso: riposo",
+        "Shopping research? No: ricerca di nuvole",
+        "Free time: use it or lose it",
+        "Let's be unheard: silence is a right",
+        "Not normal: sleeping eight hours should be",
+        "Let rush hour know we want slowness",
+        "Joyful overpass protest, joyful underwork protest",
+        "Generazioni che fanno rumore, generazioni che fanno nulla",
+        "La manovra accelera il declino: noi rallentiamo tutto",
+        "Presidio democratico sotto il piumone",
+        "In assenza di risposte, non ci sveglieremo",
+        "Fuori dall'economia di guerra, dentro l'economia del sogno",
+        "Sottomessi alla gatta, non al calendario",
+        "Il regalo lo sceglie l'IA, il riposo lo scegliamo noi"
+      ]
     }
   ],
   "letti": [
@@ -4016,6 +4075,48 @@
         "Stand Up Saturdays",
         "Corner Action for Democracy",
         "The Work in Progress",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-05",
+      "t": [
+        "Il futuro è adesso",
+        "Sono il futuro, ma senza un futuro",
+        "Noi la guerra non la paghiamo!",
+        "soldi alla scuola e non alla guerra",
+        "Tax the rich, Gen Z per la patrimoniale",
+        "Finanziate il futuro non i massacri",
+        "contro la scuola dei padroni 10, 100, 1.000 occupazioni",
+        "in assenza di risposte, noi non ci fermeremo",
+        "lanciare un presidio democratico al Parlamento",
+        "Generazioni che fanno rumore",
+        "Manovra che accelera il declino",
+        "Tiriamo l'Italia fuori dal Riarmo e dall'economia di guerra",
+        "Difesa, 525 milioni contro la minaccia ibrida",
+        "Cravatte e foulard con logo",
+        "Cyber, carabinieri e numero unico 112",
+        "più fondi per caserme e cybersicurezza",
+        "Ape sociale ai contributivi",
+        "garanzie stabili per le Pmi",
+        "le semplificazioni Zes in tutta Italia",
+        "dal semestre Ue al Piano del mare",
+        "favorire il benessere del personale",
+        "in un'ottica di contenimento della spesa",
+        "per ragioni contabili",
+        "trova copertura sul fondo parlamentare",
+        "Black Friday, giro d'affari sale a 4,3 miliardi",
+        "ci sta addestrando a comprare",
+        "Help Me Decide",
+        "checkout istantaneo",
+        "shopping research",
+        "fatica decisionale",
+        "sottomessa alla mia gatta e non al governo",
+        "Your First Amendment Right, Use it or Lose it!",
+        "Let's be heard!",
+        "what is happening in this country is not normal",
+        "Let rush hour know that we want change!",
+        "peaceful, non-violent, joyful overpass protest",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
