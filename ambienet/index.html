@@ -1596,7 +1596,7 @@ async function loadPoems(){try{const j=await fetchJSON(POEM_BASE+'index.json?'+D
 /* ============ ONE BODY: now and then a common filter takes all the sounds together ============
    music and voices pass through the same filters at the very end. Most of the time they are open and do nothing;
    every 6–14 minutes (sooner in disorder, rarer in order) one or two of them close in, slowly — 15–35 s to enter,
-   one to three minutes held, half a minute to leave — so that sounds that have nothing in common become one body:
+   one to three minutes held, and a slow way out, 45–90 s, in which everything takes its body back little by little — so that sounds that have nothing in common become one body:
    VEIL (all behind a curtain, low-passed), THIN (the low end goes, as from a small loudspeaker far away), SWEEP (a
    soft resonance that wanders slowly up and down through everything), BREATH (the curtain opens and closes),
    VOWEL (everything says the same vowel), PHASE (all of it turns slowly on itself). The emotion leans the choice. */
@@ -1620,9 +1620,14 @@ async function uniDeck(){
     let br=null;if(ks.includes('breath')){br=setInterval(()=>{U.lp.frequency.setTargetAtTime(R()<.5?rr(900,1600):rr(3000,6000),ctx.currentTime,rr(3,6))},rr(9000,15000))}
     log('ONE BODY',`all the sounds through one filter · ${ks.map(k=>UNI_EN[k]).join(' + ')} · ${Math.round(hold)} s`,hold+att*3);
     await sleep((att*3+hold)*1000);if(br)clearInterval(br);
-    const t2=ctx.currentTime;U.lp.frequency.setTargetAtTime(20000,t2,rel);U.hp.frequency.setTargetAtTime(10,t2,rel);U.pk.gain.setTargetAtTime(0,t2,rel);U.pk2.gain.setTargetAtTime(0,t2,rel);
-    U.pk.frequency.cancelScheduledValues(t2);U.pk.frequency.setValueAtTime(U.pk.frequency.value,t2);U.wet.gain.setTargetAtTime(0,t2,rel);U.dry.gain.setTargetAtTime(1,t2,rel);U.lfoG.gain.setTargetAtTime(0,t2,rel);
-    await sleep(rel*4*1000);
+    /* the way out is slow: everything takes its body back little by little, 45–90 s. The filters open on a
+       logarithmic path (as the ear hears it), so the highs and the lows come back evenly, not all in the first seconds */
+    const t2=ctx.currentTime,out=rr(45,90),hold2=(p,v)=>{p.cancelScheduledValues(t2);p.setValueAtTime(Math.max(1e-4,p.value),t2)};
+    [U.lp.frequency,U.hp.frequency,U.pk.gain,U.pk2.gain,U.pk.frequency,U.wet.gain,U.dry.gain,U.lfoG.gain].forEach(p=>hold2(p));
+    U.lp.frequency.exponentialRampToValueAtTime(20000,t2+out);U.hp.frequency.exponentialRampToValueAtTime(10,t2+out*.85);
+    U.pk.gain.linearRampToValueAtTime(0,t2+out*.8);U.pk2.gain.linearRampToValueAtTime(0,t2+out*.8);U.wet.gain.linearRampToValueAtTime(0,t2+out);U.dry.gain.linearRampToValueAtTime(1,t2+out);U.lfoG.gain.linearRampToValueAtTime(0,t2+out);
+    log('ONE BODY',`leaving the filter slowly · ${Math.round(out)} s`,out);
+    await sleep((out+3)*1000);
     await sleep(rr(360,840)*AX(1.4,1,.7)*1000);
   }
 }
