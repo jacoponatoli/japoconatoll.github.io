@@ -1,0 +1,1409 @@
+{
+ "items": [
+  {
+   "f": "9ec872888527.mp3",
+   "form": "Haiku",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Il ponte in casa",
+    "Tutti i numeri a Roma",
+    "La Bra per Nieling"
+   ],
+   "times": [
+    0.0,
+    2.0,
+    4.02
+   ],
+   "dur": 6.2,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "5744db58485b.mp3",
+   "form": "Rima baciata",
+   "voice": "voce tra i registri",
+   "engine": "piper",
+   "lines": [
+    "I giovani oggi in bambini e ragazzi",
+    "Perché non ho mai voluto da pazzi",
+    "E sconti fino dei Carabinieri",
+    "Il Papa al Concerto con i poveri",
+    "Si era nascosto in Vespa a Montecarlo",
+    "Volley Modena combatte a Re Carlo",
+    "La guerra non si racconta che scuote",
+    "Le liste per aumentare la dote",
+    "Distruggete le bottiglie che arranca",
+    "Ecco un metodo scientifico in banca",
+    "La Sicilia per chi non ha diritto",
+    "Come riconoscere un libro scritto"
+   ],
+   "times": [
+    0.0,
+    2.96,
+    5.68,
+    8.62,
+    12.84,
+    15.58,
+    18.41,
+    21.2,
+    25.16,
+    28.05,
+    30.99,
+    33.51
+   ],
+   "dur": 36.0,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "9c94e05886b4.mp3",
+   "form": "Ottava rima",
+   "voice": "voce di uomo",
+   "engine": "piper",
+   "lines": [
+    "Da Monica Bellucci a Vasco Rossi",
+    "Nico Paz non trova spazi a Spoleto",
+    "I civili in Ucraina dei colossi",
+    "Cade un pezzo di carbonio a Grosseto",
+    "E tira che sono stati rimossi",
+    "La casa come una fortezza e veto",
+    "Trentadue anni in carcere da innocente",
+    "Tutti i servizi senza conducente"
+   ],
+   "times": [
+    0.0,
+    3.01,
+    6.06,
+    8.81,
+    11.56,
+    14.1,
+    16.93,
+    19.96
+   ],
+   "dur": 22.7,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "1d2ebeb3253e.mp3",
+   "form": "Rima incrociata",
+   "voice": "voce di donna, chiara",
+   "engine": "piper",
+   "lines": [
+    "Su Kiev con Kiev prima di primavera",
+    "Il piano politico in forte aumento",
+    "Ora tocca dei Colle der Fomento",
+    "La sanità al collasso sciopera",
+    "La pace alle pagine più intime",
+    "Il trasformista che esalta i compagni",
+    "L'appello della madre di Mascagni",
+    "Penso a Rizzardi amico del regime",
+    "Spagna e Francia dopo Napoli-Lecce",
+    "Dicembre Rai e minacce informatiche",
+    "Marte scoperti e una fuga tra amiche",
+    "Curtis Ceccon e le gare col Lecce"
+   ],
+   "times": [
+    0.0,
+    2.41,
+    4.88,
+    7.38,
+    11.05,
+    13.31,
+    16.14,
+    18.78,
+    22.77,
+    25.42,
+    27.79,
+    30.46
+   ],
+   "dur": 33.1,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "29952b73e999.mp3",
+   "form": "Rima baciata",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Della scandalosa diseguaglianza",
+    "Di Prato Nevoso a poca distanza",
+    "Beatrice Venezi guardo avanti",
+    "Casi di morbillo mai così tanti",
+    "Allegri esonero quote e condanna",
+    "Euro o perdi il tavolo di Susanna",
+    "Betlemme un gruppo islamista minaccia",
+    "Il trattamento minimo da caccia",
+    "La confessione di Nino D'Angelo",
+    "Meteo sull'Italia allerta gelo",
+    "Onde e vento bloccano e cosa dice",
+    "Io lo vedo più fragile al vertice"
+   ],
+   "times": [
+    0.0,
+    2.91,
+    5.88,
+    8.61,
+    12.55,
+    15.2,
+    17.95,
+    20.85,
+    25.09,
+    27.67,
+    30.39,
+    33.43
+   ],
+   "dur": 36.2,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "a1c00a17c7f0.mp3",
+   "form": "Haiku",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "La Serie e ghiaccio",
+    "Chi va per Luca Zaia",
+    "I dubbi a meno"
+   ],
+   "times": [
+    0.0,
+    2.11,
+    4.45
+   ],
+   "dur": 6.4,
+   "made": "2026-12-06T16:23Z"
+  },
+  {
+   "f": "5b50c17d6550.mp3",
+   "form": "Haiku",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Le Pen da ottobre",
+    "La sinistra per Gaza",
+    "Su Avio in famiglia"
+   ],
+   "times": [
+    0.0,
+    1.87,
+    4.22
+   ],
+   "dur": 6.3,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "8dfe0bc2d575.mp3",
+   "form": "Settenari",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Scontri vicino a piazza",
+    "Di nuovo Jensen Huang",
+    "Il caso e una terrazza",
+    "L'Ocse rivede e Lang",
+    "Pazza Inter pari folle",
+    "Chi era di minorenni",
+    "La vendita del colle",
+    "Tra un po a rischio decenni"
+   ],
+   "times": [
+    0.0,
+    2.15,
+    4.09,
+    6.43,
+    9.87,
+    12.11,
+    14.19,
+    16.44
+   ],
+   "dur": 18.6,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "c0cca3915412.mp3",
+   "form": "Verso libero",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "L'allarme sui rischi",
+    "I tifosi e i suoi familiari a Gualtieri",
+    "Macché regalo a Roma scatta per mettere ko gli agenti",
+    "Le prime pagine e un racconto per il Natale",
+    "Tennis Friends a morte per due maglie",
+    "Dicembre da record di gruppo che ha insegnato la speranza",
+    "Il suo film in tribunale di aver vinto",
+    "Meglio ChatGpt con l'assenso del Papa di euro",
+    "Non cambio idea per i display rotti in platea anche la madre",
+    "Mista e domani sul gasolio agricolo a Roma",
+    "Amorim Endrick vale per tre con il Lecce"
+   ],
+   "times": [
+    0.0,
+    3.27,
+    6.55,
+    11.67,
+    16.29,
+    20.92,
+    24.55,
+    27.58,
+    30.68,
+    34.63,
+    38.21
+   ],
+   "dur": 41.2,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "3a57f5d7f0ab.mp3",
+   "form": "Ottava rima",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Le prime pagine dei quotidiani",
+    "L'accordo va fatto a Simone morto",
+    "Le testimonianze di americani",
+    "Beniamino Zuncheddu chiede in porto",
+    "Il Censis fotografa gli italiani",
+    "Campo largo ma con governo corto",
+    "Paola Di Benedetto è incinta",
+    "La via e la battaglia legale vinta"
+   ],
+   "times": [
+    0.0,
+    2.25,
+    5.06,
+    7.39,
+    10.19,
+    12.96,
+    15.52,
+    18.23
+   ],
+   "dur": 21.2,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "a9b46ecc47ad.mp3",
+   "form": "Rima baciata",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Lo smartwatch per i bambini e sequestri",
+    "Il video finto e robot terrestri",
+    "Carcere cade di Chicago Med",
+    "L'appello per la piccola se Fred",
+    "La combinazione a Vacchi e Gallazzi",
+    "Il bis di Atreju conquista i ragazzi",
+    "Il suo primato va oltre la piscina",
+    "Milioni di euro di pace avvicina",
+    "La mail a Napoli per i prossimi",
+    "Al livello più alto degli ultimi",
+    "Entra lui e salva Chivu a centrocampo",
+    "Kiev smantella una rete russa a Campo"
+   ],
+   "times": [
+    0.0,
+    3.01,
+    5.84,
+    8.46,
+    12.67,
+    15.93,
+    18.59,
+    21.28,
+    25.35,
+    28.23,
+    30.68,
+    33.88
+   ],
+   "dur": 36.7,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "9abd1dd04016.mp3",
+   "form": "Rima alternata",
+   "voice": "voce tra i registri",
+   "engine": "piper",
+   "lines": [
+    "Le Pen di quattro su dieci contratti",
+    "Dove si vede perché per le donne",
+    "Cosa c'è dietro e anomali contatti",
+    "Non li ascolto neanche delle nonne",
+    "Cosa fare a Roma a scuola diventa",
+    "Manovra emendamento del governo",
+    "Il welfare aziendale si reinventa",
+    "La classifica dello scorso inverno",
+    "Un segnale di speranza e querele",
+    "Le immagini della frana se Fred",
+    "Con Eshkol Nevo e maggiori tutele",
+    "Endrick al Milan di Chicago Med"
+   ],
+   "times": [
+    0.0,
+    2.86,
+    5.38,
+    8.19,
+    12.06,
+    14.58,
+    17.46,
+    20.36,
+    25.08,
+    27.56,
+    30.29,
+    32.8
+   ],
+   "dur": 35.4,
+   "made": "2026-12-06T00:58Z"
+  },
+  {
+   "f": "4baed22439c7.mp3",
+   "form": "Madrigale",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "La Pina il talent al contrario in onda",
+    "Di ieri di mira ristoranti e clienti",
+    "Elly non trovata di Ghezzi seconda",
+    "Con Valerio Mastandrea momenti",
+    "Il coro Scemi scemi da Gifuni",
+    "Lo esclude alla storia gli aggiornamenti",
+    "C'è da essere arrabbiati tra i Comuni",
+    "La stessa tra ballottaggi infortuni"
+   ],
+   "times": [
+    0.0,
+    2.69,
+    5.31,
+    9.63,
+    11.83,
+    13.95,
+    18.28,
+    20.99
+   ],
+   "dur": 23.6,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "81594b6d8b40.mp3",
+   "form": "Settenari",
+   "voice": "voce tra i registri",
+   "engine": "piper",
+   "lines": [
+    "Kiev smantella della Uil",
+    "Ai consumi a Camilla",
+    "A Stallone ma Pil",
+    "I soldi dalla villa",
+    "La citazione e stop",
+    "Rimanda le primarie",
+    "Non si ferma mai al top",
+    "Un Tir e luminarie"
+   ],
+   "times": [
+    0.0,
+    1.9,
+    3.78,
+    5.39,
+    8.83,
+    11.17,
+    13.07,
+    15.02
+   ],
+   "dur": 16.8,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "999fcb1737c7.mp3",
+   "form": "Haiku",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Il gas e lanci",
+    "Sanità sarda e impegno",
+    "Ma quali e Prysmian"
+   ],
+   "times": [
+    0.0,
+    1.77,
+    4.18
+   ],
+   "dur": 6.1,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "53e37f50a37c.mp3",
+   "form": "Settenari",
+   "voice": "voce di bambina",
+   "engine": "piper",
+   "lines": [
+    "La casa alle fragranze",
+    "Tra Aurora Ramazzotti",
+    "Svaligiate le stanze",
+    "I segni dei prodotti",
+    "Non chiedeteci abiure",
+    "Tre indagati del volto",
+    "Una rete di cure",
+    "Il blitz come lo ha accolto"
+   ],
+   "times": [
+    0.0,
+    2.24,
+    4.51,
+    6.72,
+    10.14,
+    12.18,
+    14.42,
+    16.11
+   ],
+   "dur": 18.7,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "a28c341c0a81.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Per bloccare la commissione in tutto",
+    "Alla clavicola dopo il debutto",
+    "Il futuro ha bisogno e la terapia",
+    "Leucemia non solo chemioterapia",
+    "E in streaming dove Stalin costruì",
+    "Make America Sick Again così",
+    "Guerra Ucraina Ue di giustizia attraverso",
+    "Gli scrittori con un occhio diverso",
+    "Le lettere di sabato di poco",
+    "Imparare le leggi con il gioco",
+    "Le Stelle senza accorgersi del gatto",
+    "La crisi sul rinnovo del contratto"
+   ],
+   "times": [
+    0.0,
+    2.84,
+    5.27,
+    8.34,
+    13.29,
+    15.85,
+    18.55,
+    22.17,
+    26.42,
+    29.23,
+    31.94,
+    34.8
+   ],
+   "dur": 38.0,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "579faaae2d40.mp3",
+   "form": "Rima alternata",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "José Carreras compie anche su disco",
+    "Sulla disabilità sarà legge",
+    "Le bugie il metanolo e i dubbi al Fisco",
+    "Gli aiuti con lui la squadra lo protegge",
+    "La guerra a New York il Botswana Star",
+    "Drone con droga ad avere bisogno",
+    "Il titolare dalla Bomba Zar",
+    "Torino la scuola sfida da sogno",
+    "Il loro canto incarcerato in coda",
+    "Il crollo della gru di Elkann su Conte",
+    "Decisive alcune prove di moda",
+    "L'oroscopo di venerdì che pronte"
+   ],
+   "times": [
+    0.0,
+    2.77,
+    5.24,
+    8.22,
+    12.66,
+    15.45,
+    18.2,
+    20.79,
+    25.0,
+    27.84,
+    30.17,
+    32.74
+   ],
+   "dur": 35.0,
+   "made": "2026-12-05T16:23Z"
+  },
+  {
+   "f": "1309a1f4c198.mp3",
+   "form": "Rima alternata",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "Temperature fino di servizi",
+    "Saddam Haftar AI sono un grattacapo",
+    "Aifa completa per il rock gli inizi",
+    "La violenza dei Ris Marino capo",
+    "Gennaio integrata in Fluid Conveyance",
+    "La sala che non insegue le mode",
+    "Il dBFlash ma il problema la governance",
+    "Soppressi i cani di metallo esplode",
+    "I possibili acquirenti da Ossola",
+    "Tutela Animali basta violenza",
+    "Si fa male Carr e il Partizan vola",
+    "Con il gruppo ma resta la prudenza"
+   ],
+   "times": [
+    0.0,
+    2.47,
+    5.06,
+    7.66,
+    11.68,
+    14.45,
+    16.83,
+    19.86,
+    23.96,
+    26.38,
+    29.14,
+    31.89
+   ],
+   "dur": 34.7,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "2a4bcb245527.mp3",
+   "form": "Endecasillabo",
+   "voice": "voce di uomo",
+   "engine": "piper",
+   "lines": [
+    "I senatori per Meloni a salve"
+   ],
+   "times": [
+    0.0
+   ],
+   "dur": 2.6,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "96ecc9335a57.mp3",
+   "form": "Verso libero",
+   "voice": "voce di uomo",
+   "engine": "piper",
+   "lines": [
+    "Christine Lagarde nominata presidente",
+    "Andrea e Elias e i loro aggressori",
+    "Leclerc quarto poi Antonelli di strada vincitore",
+    "Imbarazzo in diretta e avere lo sconto",
+    "Un complotto per dare il tennis in calo nella squadra",
+    "Una tac sul golpe anti Cav in pianura",
+    "Le elezioni in Europa con moglie",
+    "Le due maxi gru record del Senato che non mi appartengono",
+    "Cosa manca ai leader al Santa Maria",
+    "L'inflazione più alta in Ue di piazza Fontana e difetti",
+    "Il dBFlash con la Roma",
+    "Il futuro dei giovani all'estero Spese pubbliche",
+    "Le denunce sono in aumento alla scuola",
+    "Mondiali di nuoto di chip"
+   ],
+   "times": [
+    0.0,
+    4.28,
+    8.04,
+    12.15,
+    15.39,
+    19.5,
+    22.55,
+    25.18,
+    29.04,
+    31.86,
+    35.72,
+    38.24,
+    42.04,
+    44.81
+   ],
+   "dur": 46.8,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "34ca02f609ff.mp3",
+   "form": "Rima incrociata",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "La classifica finale completa",
+    "La sala che non insegue le mode",
+    "Alba Parietti di metallo esplode",
+    "Un uomo coraggioso di Impruneta",
+    "C'è un big nel mirino di Moreira",
+    "Dopo la Davis ecco le vacanze",
+    "I sensi a dura prova le speranze",
+    "Retroscena Costacurta-Moreira",
+    "Una festa del Nord hanno bisogno",
+    "Al top c'è lo scientifico di Jesi",
+    "La cena con i reali olandesi",
+    "Migranti Piantedosi apre da sogno"
+   ],
+   "times": [
+    0.0,
+    2.62,
+    5.45,
+    8.07,
+    12.75,
+    15.49,
+    18.38,
+    21.04,
+    25.17,
+    27.98,
+    30.78,
+    33.28
+   ],
+   "dur": 36.1,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "4fcf2a6e9eb9.mp3",
+   "form": "Haiku",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "La Russia a Chiara",
+    "Un dialogo con le altre",
+    "Il Post del Ris",
+    "La Policía identifica a las primeras menores víctimas en España"
+   ],
+   "times": [
+    0.0,
+    1.76,
+    3.74,
+    5.71
+   ],
+   "dur": 9.7,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "d25ef0749ab5.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Imprese Banca per il rock gli inizi",
+    "Milano chiude debole in servizi",
+    "La gioia di Sara dell'Interno apre",
+    "Le tappe in viaggio e la montagna riapre",
+    "La faida con le psicosi da adulti",
+    "Factor il vincitore Alex e insulti",
+    "La tua di aver gonfiato le fatture",
+    "Scienziati a confronto su infrastrutture",
+    "Il Saf con Fincantieri recupera",
+    "Le auto dagli slip alla cavigliera",
+    "Fuga dalle primarie di Seveso",
+    "Perché l'uovo resiste sotto il peso"
+   ],
+   "times": [
+    0.0,
+    2.78,
+    5.58,
+    8.14,
+    12.77,
+    15.89,
+    18.72,
+    21.55,
+    25.97,
+    28.6,
+    31.44,
+    33.92
+   ],
+   "dur": 36.5,
+   "made": "2026-12-04T21:29Z"
+  },
+  {
+   "f": "041f013f64c9.mp3",
+   "form": "Madrigale",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Lo stress sotto zero e torna la neve",
+    "Ucciso dalla polizia in vacanza",
+    "In Spagna Sanchez tornerà a breve",
+    "Gianrico Carofiglio di Finanza",
+    "Da qui nasce il futuro in Cisgiordania",
+    "Una sicurezza nella distanza",
+    "Calcio Serie da Roma alla Romania",
+    "Il tragico naufragio in Mauritania"
+   ],
+   "times": [
+    0.0,
+    2.9,
+    5.6,
+    9.99,
+    12.78,
+    15.72,
+    20.36,
+    23.01
+   ],
+   "dur": 25.8,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "c8f836f99866.mp3",
+   "form": "Verso libero",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "Garlasco il giallo",
+    "Giovani delle colline di ricina nei reperti",
+    "Lo sfogo di un pendolare a distanza di abusi",
+    "La storia di Misha di Meloni",
+    "Le stragi e la convergenza di agosto in bolletta",
+    "Ore stop con gelate mattutine per scrivere gli elenchi",
+    "Le mani dalle spiagge di Fort Hood di venerd",
+    "La classifica Eduscopio e riconoscimenti a Imola",
+    "L'Antitrust da l'ok a Intesa di cui uno grave",
+    "Sono lo stereotipo dei figli",
+    "Briganti da Bruxelles dei bimbi",
+    "Il bambino del capo",
+    "L'Italia che compete sui reperti analizzati"
+   ],
+   "times": [
+    0.0,
+    3.65,
+    6.89,
+    10.17,
+    12.51,
+    17.72,
+    21.52,
+    26.24,
+    30.17,
+    33.43,
+    35.79,
+    38.15,
+    40.14
+   ],
+   "dur": 43.5,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "b33f1936deeb.mp3",
+   "form": "Settenari",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "Uno grave che mappa",
+    "I pentiti di mafia",
+    "Il caso di Ellekappa",
+    "Se sei di crittografia",
+    "Da qui nasce il futuro",
+    "La versione al Vivaldi",
+    "Di Anthropic buca il muro",
+    "In piazza Garibaldi"
+   ],
+   "times": [
+    0.0,
+    1.86,
+    3.87,
+    5.72,
+    9.47,
+    11.56,
+    13.76,
+    15.67
+   ],
+   "dur": 17.5,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "59d9b22fd550.mp3",
+   "form": "Endecasillabi sciolti",
+   "voice": "voce di bambina",
+   "engine": "piper",
+   "lines": [
+    "Il rublo in meno di un giorno di più",
+    "L'Arma indaga sul Ris di oggi di stampa",
+    "Coppa Italia in Messico della classe",
+    "Milioni di euro di Haiti e canzoni",
+    "Gli importi dei giudici nelle imprese",
+    "Su Garlasco di celerità di euro",
+    "E FdI ordina dal vivo di una schiappa",
+    "Punire anche chi copre in più di Musk",
+    "Due persone in manette dei Ris e Abbio",
+    "Il Quiz e Meghan per essere figli",
+    "CBAM l'UE estende lo scopo di Trump di Anna",
+    "Bollo auto chi ha diritto di Kiev o aiuta"
+   ],
+   "times": [
+    0.0,
+    2.48,
+    5.46,
+    7.91,
+    10.29,
+    13.12,
+    15.78,
+    18.73,
+    21.06,
+    23.88,
+    26.62,
+    29.73
+   ],
+   "dur": 32.6,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "0761c495905e.mp3",
+   "form": "Ottava rima",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Israele operazione Idf-Shin Bet",
+    "Una casa e terreni sugli esami",
+    "Rottura sulle nomine sul set",
+    "Il potere di cambiare e tsunami",
+    "Gli altri di due mesi quasi la met",
+    "Il cambiamento climatico a Miami",
+    "In morte di Ivan Illich a rotelle",
+    "Libri veri e veri librai e ribelle"
+   ],
+   "times": [
+    0.0,
+    3.12,
+    5.79,
+    8.49,
+    11.06,
+    13.91,
+    16.6,
+    19.44
+   ],
+   "dur": 22.3,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "06ce21857a29.mp3",
+   "form": "Terza rima",
+   "voice": "voce di donna, chiara",
+   "engine": "piper",
+   "lines": [
+    "Lo show di Sal Da Vinci batte Viola",
+    "L'Europa chiude positiva slancio",
+    "Nel bosco è stato bullizzato a scuola",
+    "Anni che gioca e promette il rilancio",
+    "Elly Schlein tra Natale e metà gennaio",
+    "Le assegnazioni gli ospiti e il bilancio",
+    "Ma non era feccia e il salvadanaio",
+    "Metastasi di guerra dei permessi",
+    "La crittografia su Pepe è un guaio",
+    "Jorginho il gelo con i quattro accessi",
+    "Feriti di cui uno grave e Patrizia",
+    "Ecco quando chiudono di successi",
+    "Droga doppio colpo della polizia"
+   ],
+   "times": [
+    0.0,
+    2.48,
+    4.94,
+    10.06,
+    12.82,
+    15.5,
+    19.75,
+    22.55,
+    25.09,
+    29.09,
+    31.54,
+    34.15,
+    37.91
+   ],
+   "dur": 40.5,
+   "made": "2026-12-04T08:18Z"
+  },
+  {
+   "f": "4cc0995d3b23.mp3",
+   "form": "Ottava rima",
+   "voice": "voci di bambini",
+   "engine": "piper",
+   "lines": [
+    "EN DIRECT, guerre en Ukraine",
+    "Roma Rudy Guede di nuovo nei guai",
+    "Sequestra la compagna di Ellekappa",
+    "Nella notte che non alzava mai",
+    "Cos il Comune stato spiato e scappa",
+    "Il pollo di Trilussa dopo Rai",
+    "Albania studenti in piazza e la cappa",
+    "Nelle carte la richiesta a Merate",
+    "Il talento tra i pali le parate"
+   ],
+   "times": [
+    0.0,
+    2.13,
+    4.67,
+    7.26,
+    9.88,
+    12.39,
+    14.88,
+    17.62,
+    19.79
+   ],
+   "dur": 22.2,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "6b14bbc21abf.mp3",
+   "form": "Ottava rima",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "La nuova forza artica alle trasferte",
+    "Di Anthropic buca il muro dei sistemi",
+    "Euro per fare ricerca di offerte",
+    "Richieste di annullamento dei premi",
+    "I nuovi dati alla Cpi da Duterte",
+    "E Anthropic blocca e lui posta gli estremi",
+    "In Spagna travolto dalle critiche",
+    "Giugliano auto rubate e discariche"
+   ],
+   "times": [
+    0.0,
+    3.33,
+    7.01,
+    9.99,
+    12.51,
+    15.1,
+    17.91,
+    20.63
+   ],
+   "dur": 24.0,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "e5103133548b.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "Ricchi pronti alla fuga per un viaggio",
+    "Alle chiese in Cisgiordania messaggio",
+    "Milioni di euro dove è stato assunto",
+    "Serie e dove è stato venduto a un punto",
+    "Il primo palestinese nel braccio",
+    "La revisione per Stasi al polpaccio",
+    "Ue Maggioranza Giorgia di chi cura",
+    "Lo sconto in ex bar istanza in Procura",
+    "L'indicibile vizio alle domande",
+    "No a Vannacci di Sandra Casagrande",
+    "Il governo spende in Scorpione e sblocca",
+    "Mangia troppi noccioli di albicocca"
+   ],
+   "times": [
+    0.0,
+    2.82,
+    5.91,
+    9.17,
+    14.18,
+    16.77,
+    19.49,
+    22.36,
+    27.62,
+    30.74,
+    33.56,
+    37.03
+   ],
+   "dur": 40.0,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "177d23bcaa3a.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Alla sbarra va la guerra alla droga",
+    "La stretta ma nei fatti in Ue dialoga",
+    "La battaglia al Congresso a decidere",
+    "E lo sci in Nevegal deve attendere",
+    "Il Tempo alla polizia le minacce",
+    "Lo stop dell'auto possibili tracce",
+    "La notte per Stankovic Luis Henrique",
+    "Estonia scattata di Luis Enrique",
+    "Vorrei parlargli dei bei tempi in caso",
+    "Se ne può parlare senza Cambiaso",
+    "Un credito d'imposta e tre pareggi",
+    "Ci sarà per la Roma su due leggi",
+    "Nvidia-Chef Jensen Huang US-Kongressabgeordnete werfen ihm »Naivität« vor"
+   ],
+   "times": [
+    0.0,
+    2.67,
+    5.4,
+    8.14,
+    12.48,
+    14.81,
+    17.52,
+    20.14,
+    24.56,
+    27.23,
+    29.71,
+    32.71,
+    35.73
+   ],
+   "dur": 40.4,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "89e9ec798c24.mp3",
+   "form": "Ottava rima",
+   "voice": "voce androgina",
+   "engine": "piper",
+   "lines": [
+    "Le violenze di Hamas o non bolla",
+    "Xi Jinping al nuovo governo porti",
+    "Cristiani perseguitati ma crolla",
+    "Ecco quanto pagherà e trasporti",
+    "Gli errori giudiziari ma non molla",
+    "Milan ecco Krosche contro rapporti",
+    "Il blocco delle destre da Le Pen",
+    "Le minacce di un marito su yen"
+   ],
+   "times": [
+    0.0,
+    2.61,
+    5.82,
+    8.81,
+    11.55,
+    14.55,
+    17.52,
+    20.18
+   ],
+   "dur": 22.9,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "8872045e8f1e.mp3",
+   "form": "Haiku",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Il re su Kiev",
+    "Un bimbo di coltello",
+    "Le Pen di FdI"
+   ],
+   "times": [
+    0.0,
+    1.74,
+    3.83
+   ],
+   "dur": 5.8,
+   "made": "2026-12-03T09:01Z"
+  },
+  {
+   "f": "9d9cc444363e.mp3",
+   "form": "Settenari",
+   "voice": "voce di bambina",
+   "engine": "piper",
+   "lines": [
+    "Addio rimborso spese",
+    "Anni e costretto e figlie",
+    "Il Sì nel Bolognese",
+    "Anni fa di famiglie",
+    "In un film e stravince",
+    "Lo studio della fame",
+    "Andreas Muller vince",
+    "Beautiful le trame"
+   ],
+   "times": [
+    0.0,
+    2.29,
+    4.51,
+    6.66,
+    10.03,
+    11.97,
+    14.12,
+    16.15
+   ],
+   "dur": 18.3,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "0d724097c5ee.mp3",
+   "form": "Madrigale",
+   "voice": "voce di uomo",
+   "engine": "piper",
+   "lines": [
+    "La madre a Università Accademia",
+    "Chiusa la statale delle vittime",
+    "Il business durante la pandemia",
+    "Di Gianni De Gennaro tra lacrime",
+    "Il tavolo della sinistra e assaggi",
+    "La polizia salva sopra le stime",
+    "La verità della Play e i messaggi",
+    "Pro a un prezzo imperdibile di passaggi"
+   ],
+   "times": [
+    0.0,
+    2.65,
+    5.45,
+    10.25,
+    12.87,
+    15.55,
+    20.07,
+    22.94
+   ],
+   "dur": 26.0,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "a58933e2be04.mp3",
+   "form": "Verso libero",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "Ho scritto una canzone",
+    "Gli americani e Musk si infuria sulle armi",
+    "La curano depurandole in Libano",
+    "Senza il farmaco non sarei qui contro lo Spacca Italia",
+    "A Roncade nuovo evento e Roma nella top",
+    "Ora cosa succede in ufficio sul corteo femminista",
+    "Harry ha visto e del Napoli",
+    "Il via libera allo sciopero generale di Davis",
+    "Da Zuncheddu a Garlasco a destra",
+    "Una figuraccia in cella chiede di lei",
+    "Incontri con Papa Leone e scandali"
+   ],
+   "times": [
+    0.0,
+    3.65,
+    7.12,
+    9.89,
+    15.65,
+    19.29,
+    23.28,
+    25.97,
+    31.56,
+    36.08,
+    38.65
+   ],
+   "dur": 41.7,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "65062e105703.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di uomo, grave",
+   "engine": "piper",
+   "lines": [
+    "Se sei nella regione di Tsugaru",
+    "Uccise la madre per Pekanbaru",
+    "Così il mercato estivo sorride",
+    "I dati del ministero e le sfide",
+    "Da Moretti che qualcuno mi veda",
+    "La storia dell'Isis e di Al-Qaeda",
+    "Pizzi Anitec-Assinform a infrarossi",
+    "Un amico con ultraortodossi",
+    "I raid in pizzeria batosta Bce",
+    "Continueremo a danzare per te",
+    "Monossido in un ristorante a pezzi",
+    "Harry ha visto il padre Re Carlo e prezzi"
+   ],
+   "times": [
+    0.0,
+    2.65,
+    5.57,
+    9.31,
+    13.95,
+    17.47,
+    21.71,
+    25.05,
+    29.68,
+    32.54,
+    35.36,
+    38.65
+   ],
+   "dur": 42.2,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "22c4f4e898d8.mp3",
+   "form": "Endecasillabo",
+   "voice": "voce tra i registri",
+   "engine": "piper",
+   "lines": [
+    "Di GTA anche le persone di chi dice"
+   ],
+   "times": [
+    0.0
+   ],
+   "dur": 2.7,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "5c5a52553afe.mp3",
+   "form": "Haiku",
+   "voice": "voce di donna",
+   "engine": "piper",
+   "lines": [
+    "Ho pianto ed Einstein",
+    "La madre per il design",
+    "Il colpo in aula"
+   ],
+   "times": [
+    0.0,
+    2.11,
+    4.2
+   ],
+   "dur": 5.8,
+   "made": "2026-12-02T04:27Z"
+  },
+  {
+   "f": "574fad493dd1.mp3",
+   "form": "Endecasillabo",
+   "voice": "voce di bambina",
+   "engine": "piper",
+   "lines": [
+    "Così rovini nel guardrail da voi"
+   ],
+   "times": [
+    0.0
+   ],
+   "dur": 2.8,
+   "made": "2026-11-30T20:14Z"
+  },
+  {
+   "f": "8c3fe8503e2b.mp3",
+   "form": "Verso libero",
+   "voice": "voce di donna, chiara",
+   "engine": "piper",
+   "lines": [
+    "Si accertino le responsabilità",
+    "Secondo la Treccani di violentarla",
+    "O Dazn orario ed in Prima assoluta",
+    "Sal Da Vinci tra i due e accusa",
+    "Il debito per l'ultimo saluto ma a rotazione",
+    "Può diventare un attore di pochi giorni",
+    "Rallenta la crescita a piedi",
+    "Più freddi Macron e Merz in faccia a Del Piero",
+    "Il buen ritiro della vita di Sanchez",
+    "Abbonati a Libero su rialzo dei casi",
+    "Ora cosa succede da scudo",
+    "Spagna affluenza record in casa arrestato il compagno"
+   ],
+   "times": [
+    0.0,
+    3.65,
+    6.09,
+    9.04,
+    11.25,
+    14.63,
+    17.5,
+    19.72,
+    22.42,
+    25.14,
+    29.01,
+    31.53
+   ],
+   "dur": 35.2,
+   "made": "2026-11-30T20:14Z"
+  },
+  {
+   "f": "35f73cedd1a0.mp3",
+   "form": "Ottava rima",
+   "voice": "voce di uomo",
+   "engine": "piper",
+   "lines": [
+    "Può essere assolto per il diabete",
+    "Si tuffa per salvarlo è gravissimo",
+    "La verità delle prove segrete",
+    "Bologna lo aspetta l'anno prossimo",
+    "L'allerta degli esperti dalla rete",
+    "Alla guida di due parrocchie a Osimo",
+    "Potrebbe essere in pericolo in crisi",
+    "I pescherecci quando le analisi"
+   ],
+   "times": [
+    0.0,
+    2.72,
+    6.37,
+    8.83,
+    11.57,
+    14.48,
+    17.47,
+    20.17
+   ],
+   "dur": 23.3,
+   "made": "2026-11-30T20:14Z"
+  },
+  {
+   "f": "7769daa7612b.mp3",
+   "form": "Rima incrociata",
+   "voice": "voce di donna, chiara",
+   "engine": "piper",
+   "lines": [
+    "Destinati a retrocedere a Valle",
+    "Spalletti lo consola ma lui al top",
+    "Le eSIM da premier con l'incubo flop",
+    "La rabbia sociale ha spinto alle spalle",
+    "Il terzo dopo Mediaset e Rai",
+    "I funerali a Roma per le figlie",
+    "Un Van in Italia con le famiglie",
+    "Le immagini da Tirana nei guai",
+    "Vip sarebbe la chiusura perfetta",
+    "E perdo peso del tennis in noi",
+    "Mi dimetto e torno presto da voi",
+    "Chi può diventarlo e Monte Civetta"
+   ],
+   "times": [
+    0.0,
+    2.47,
+    5.25,
+    8.09,
+    13.03,
+    15.33,
+    17.84,
+    20.21,
+    24.04,
+    26.73,
+    29.47,
+    32.5
+   ],
+   "dur": 35.5,
+   "made": "2026-11-30T20:14Z"
+  },
+  {
+   "f": "3f24a4f2c4f9.mp3",
+   "form": "Endecasillabo",
+   "voice": "voce di bambino",
+   "engine": "piper",
+   "lines": [
+    "Lo attaccano di Crans per Stasi ricon"
+   ],
+   "times": [
+    0.0
+   ],
+   "dur": 2.8,
+   "made": "2026-11-30T20:14Z"
+  },
+  {
+   "f": "de1a591f443f.mp3",
+   "form": "Rima baciata",
+   "voice": "voce di uomo, grave",
+   "engine": "piper",
+   "lines": [
+    "Da Schlein dall'IA l'allerta degli esperti",
+    "Aurora Ramazzotti dei reperti",
+    "Salini la casa di aver deluso",
+    "Le famiglie di Renato Guttuso",
+    "E la voglia tra Geminidi Ursidi",
+    "Anziani criteri meno rigidi",
+    "Roma trovato in strada il cadavere",
+    "Giorni prima per restare al potere",
+    "Le differenze con i talebani",
+    "Se c'è la sa su turismo giovani",
+    "Il dna cancellato nella sentenza",
+    "Al museo del Duomo di Piacenza"
+   ],
+   "times": [
+    0.0,
+    3.49,
+    6.46,
+    9.12,
+    13.17,
+    15.43,
+    18.05,
+    20.52,
+    24.98,
+    27.33,
+    29.53,
+    32.33
+   ],
+   "dur": 35.0,
+   "made": "2026-11-30T20:14Z"
+  }
+ ],
+ "updated": "2026-12-06T16:23Z"
+}
