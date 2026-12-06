@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-05",
+  "aggiornato": "2026-12-06",
   "parole": {
     "good": [
       "sanità:fs",
@@ -156,7 +156,9 @@
       "ricreazioni:fp",
       "girotondi:mp",
       "ricami:mp",
-      "altalene:fp"
+      "altalene:fp",
+      "luci:fp",
+      "cure:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -370,7 +372,10 @@
       "checkout:ms",
       "scontrini:mp",
       "contabili:mp",
-      "patrimoni:mp"
+      "patrimoni:mp",
+      "pignoramenti:mp",
+      "rialzi:mp",
+      "geolocalizzazione:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -445,7 +450,9 @@
       "sindacati di base:mp",
       "precettati:mp",
       "universitari:mp",
-      "cassintegrati:mp"
+      "cassintegrati:mp",
+      "infermieri:mp",
+      "neodiplomati:mp"
     ],
     "place": [
       "licei:mp",
@@ -505,7 +512,9 @@
       "uffici tecnici:mp",
       "cavalcavia:mp",
       "metropolitane:fp",
-      "asfalti:mp"
+      "asfalti:mp",
+      "corsie:fp",
+      "ambulatori:mp"
     ]
   },
   "slogan": [
@@ -2540,6 +2549,51 @@
         "Sottomessi alla gatta, non al calendario",
         "Il regalo lo sceglie l'IA, il riposo lo scegliamo noi"
       ]
+    },
+    {
+      "d": "2026-12-06",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Non siamo carne da macello, siamo carne da divano",
+        "Non siamo carne da lavoro: siamo sonno da difendere",
+        "Basta slogan, servono pisolini concreti",
+        "Difendiamo uniti il sonno pubblico",
+        "Il conto lo paga la fretta",
+        "Sogni di pace sotto l'albero, sonni di pace sotto il piumone",
+        "Ora creiamo ozio per i giovani",
+        "L'industria pesante si ferma: finalmente anche noi",
+        "Viva l'industria leggera del nulla",
+        "Inflazione al 5,6%, deflazione della fretta al 100%",
+        "La Bce verso il terzo rialzo, noi verso il terzo sonnellino",
+        "Il tetto diventa permanente: sopra la siesta",
+        "Energia a prezzo calmierato, tempo a prezzo zero",
+        "Pignoramenti mirati? Pignoriamo le sveglie",
+        "Si presume il lavoro subordinato, si presume il sogno insubordinato",
+        "Geolocalizzati dal padrone? Perdiamoci",
+        "Il viaggio è orario di lavoro, il sogno è orario di sciopero",
+        "Crittografia post-quantistica per loro, poesia post-produttiva per noi",
+        "Le Big Tech chiedono di accelerare: noi chiediamo di frenare",
+        "Margini in crescita: allarghiamo i margini bianchi",
+        "Il costo del debito è raddoppiato, il valore del sonno pure",
+        "Non mollo? Noi molliamo tutto, con allegria",
+        "Ci hanno dato stabilità: diamo instabilità al calendario",
+        "Liste d'attesa trasformate in liste d'ozio",
+        "Luci d'artista per le città, buio d'artista per dormire",
+        "Esame di maturità: bocciati in produttività, promossi in noia",
+        "Nos pensions de sommeil, pas vos profits",
+        "L'opposition n'est pas un crime, la sieste non plus",
+        "Disegnato a mano, dormito a mano: rifiutiamo l'automa",
+        "Lo spot lo fa l'IA, il sogno lo facciamo noi",
+        "Superbonus spalmato verso lo stralcio, noi spalmati sul divano",
+        "Iperammortamento dei sogni: comunicazione entro mai",
+        "Codice tributario 2.0: niente tasse sul tempo perso",
+        "Transizione 5.0? Transizione al letto 1.0",
+        "Cedolare secca sui sogni: zero per cento",
+        "Fringe benefit: il cinque per cento di siesta in più",
+        "Piattaforme digitali? Piattaforme per tuffarsi nel vuoto",
+        "Il silenzio è un servizio pubblico",
+        "Liberate l'ora vuota"
+      ]
     }
   ],
   "letti": [
@@ -4117,6 +4171,44 @@
         "what is happening in this country is not normal",
         "Let rush hour know that we want change!",
         "peaceful, non-violent, joyful overpass protest",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-06",
+      "t": [
+        "Non siamo carne da macello",
+        "Vogliamo difendere il sistema sanitario nazionale",
+        "Basta slogan, servono risposte concrete per i cittadini",
+        "Difendiamo uniti la sanità pubblica",
+        "Il conto lo pagano le famiglie",
+        "Se la manovra resterà così, pronti a impugnarla",
+        "liste d'attesa",
+        "Non mollo, abbiamo dato stabilità",
+        "Sogni di pace sotto l'albero",
+        "Ma ora creiamo lavoro per i giovani",
+        "Luci d'Artista",
+        "È l'esame di maturità",
+        "Pun al massimo dell'anno, l'industria pesante si ferma",
+        "Inflazione al 5,6% e Bce verso il terzo rialzo",
+        "Fondo di garanzia PMI: il tetto diventa permanente",
+        "energia a prezzo calmierato",
+        "pignoramenti mirati",
+        "Piattaforme digitali: si presume il lavoro subordinato",
+        "Geolocalizzazione dei dipendenti: multa dal Garante",
+        "anche il viaggio può essere orario di lavoro",
+        "Crittografia post-quantistica: le Big Tech chiedono di accelerare",
+        "Margini in crescita, ma il costo del debito è raddoppiato",
+        "il Superbonus spalmato verso lo stralcio",
+        "Iperammortamento: comunicazione entro il 31 dicembre",
+        "Codice tributario",
+        "Transizione 5.0",
+        "Cedolare secca sui negozi",
+        "fringe benefit più alto del 5%",
+        "Nos pensions, pas vos profits",
+        "L'opposition n'est pas un crime",
+        "campagna di Natale disegnata a mano, rifiuta la pubblicità con AI",
+        "lo spot di Natale che normalizza l'AI",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
