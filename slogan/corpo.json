@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-06",
+  "aggiornato": "2026-12-07",
   "parole": {
     "good": [
       "sanità:fs",
@@ -158,7 +158,10 @@
       "ricami:mp",
       "altalene:fp",
       "luci:fp",
-      "cure:fp"
+      "cure:fp",
+      "difformità:fp",
+      "stelle:fp",
+      "candele:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -375,7 +378,10 @@
       "patrimoni:mp",
       "pignoramenti:mp",
       "rialzi:mp",
-      "geolocalizzazione:fs"
+      "geolocalizzazione:fs",
+      "ritocchi:mp",
+      "mozioni:fp",
+      "tassi:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -452,7 +458,9 @@
       "universitari:mp",
       "cassintegrati:mp",
       "infermieri:mp",
-      "neodiplomati:mp"
+      "neodiplomati:mp",
+      "sognatrici:fp",
+      "dormienti:mp"
     ],
     "place": [
       "licei:mp",
@@ -514,7 +522,9 @@
       "metropolitane:fp",
       "asfalti:mp",
       "corsie:fp",
-      "ambulatori:mp"
+      "ambulatori:mp",
+      "mangiatoie:fp",
+      "cantine:fp"
     ]
   },
   "slogan": [
@@ -2594,6 +2604,57 @@
         "Il silenzio è un servizio pubblico",
         "Liberate l'ora vuota"
       ]
+    },
+    {
+      "d": "2026-12-07",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il massimo di sempre: di sonno",
+        "Legge di bilancio più forte, legge del cuscino più morbida",
+        "Altri 600 milioni di sbadigli per la sanità mentale",
+        "Condono edilizio? Condono onirico: sanati tutti i sogni abusivi",
+        "Silenzio-assenso: il silenzio assente dal lavoro",
+        "Silenzio-assenso: chi tace dorme",
+        "Doppia conformità? Doppia difformità, e viva",
+        "Piccole difformità, grandi felicità",
+        "Vincoli sopravvenuti: la siesta delle tre",
+        "Il riposo non è un costo da contenere, è il patto più bello",
+        "Debiti spalmati su dieci anni, pisolini spalmati sulla giornata",
+        "Più tre punti d'Ires alle banche, più tre ore di letto a noi",
+        "Il banco di prova sono le coperture: piumoni per tutti",
+        "Venti ritocchi alla manovra, zero ritocchi al nostro sogno",
+        "Atreju è una fiaba, la noia è realtà",
+        "Made by human, unmade by work",
+        "Fatto a mano, disfatto a mano: il calendario",
+        "Tocco umano? Tocca a noi non fare nulla",
+        "Marketing anti-AI, ozio anti-marketing",
+        "Sesto sabato di mobilitazione, settimo giorno di riposo",
+        "Contre la vie chère, pour la vie lente",
+        "On veut montrer qu'on n'est pas là",
+        "Soit une politique de rupture, soit une politique de sieste",
+        "Rialzo dei tassi a sorpresa, rialzo del sonno senza preavviso",
+        "Tokyo alza i tassi, noi alziamo i piedi",
+        "Abbattuto per errore: il caccia. Salvato per errore: il sogno",
+        "Governo d'emergenza? Pisolino d'emergenza",
+        "Quattro mozioni su 362: le altre sono andate a dormire",
+        "Hub offshore per il petrolio, hub off-line per noi",
+        "Every dream is real, unsourced and undated",
+        "La giornata in una pagina, la notte in un cuscino",
+        "Il capitale ha occupato il vuoto: sgomberiamo il pieno",
+        "Spazio vuoto liberato, non disponibile per pubblicità",
+        "La resilienza è loro, la resa allegra è nostra",
+        "Ogni silenzio è un'assemblea",
+        "Dormire è il nuovo general strike",
+        "Insurrezione dei timidi: si alza la mano per uscire",
+        "Uomo indebitato? Uomo addormentato, non pignorabile",
+        "Il general intellect è in ferie",
+        "Fabbrica diffusa, sonno diffuso",
+        "Il potere è logistico, la noia no",
+        "Contro la mediazione del capitale: immediata siesta",
+        "Il presepe vivente sciopera: tutti a dormire nella mangiatoia",
+        "Luci d'artista spente, stelle accese",
+        "Zero notifiche: la nuova piena occupazione del vuoto"
+      ]
     }
   ],
   "letti": [
@@ -4209,6 +4270,40 @@
         "L'opposition n'est pas un crime",
         "campagna di Natale disegnata a mano, rifiuta la pubblicità con AI",
         "lo spot di Natale che normalizza l'AI",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-07",
+      "t": [
+        "Il massimo di sempre",
+        "Abbiamo continuato a lavorare sulla legge di bilancio per renderla ancora più forte",
+        "altri 600 milioni per la sanità",
+        "si arriva a 147 miliardi",
+        "condono edilizio",
+        "silenzio-assenso",
+        "doppia conformità, le piccole difformità",
+        "vincoli sopravvenuti",
+        "Non è un costo da contenere, ma il patto più bello",
+        "Superbonus: crediti spalmati su 10 anni",
+        "aumento di 3 punti dell'Ires per le banche",
+        "Giorgetti atteso ad Atreju",
+        "Il banco di prova sono le coperture",
+        "20 ritocchi dal governo",
+        "Made by human: i grandi brand celebrano il tocco umano",
+        "marketing anti-AI",
+        "Sixième samedi de mobilisation pour la jeunesse et contre la vie chère",
+        "on veut montrer qu'on est là",
+        "Soit une politique de rupture est menée, soit on continue à mettre la pression",
+        "India's central bank lifts its repo rate in a surprise move",
+        "Tokyo expected to lift its rate",
+        "US F-16 mistakenly shot down",
+        "announces formation of emergency government",
+        "Cooking gas reaches 1,800 naira per kg",
+        "submits just four of 362 motions",
+        "ExxonMobil wants a regional offshore hub",
+        "Every story on the page is real, sourced, and dated",
+        "The Day in One Page",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
