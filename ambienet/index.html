@@ -89,6 +89,7 @@ const ACCENTS=['net','city','airwaves','hum','slogan'];
 const RHYTHMIC=['arp','phase'];
 
 const EMBED=/embed/.test(location.search);if(EMBED)document.documentElement.classList.add('embed');
+let VOICE_TRIM=0;   /* dB taken off the voice ceiling, for the voices that must stay further back (the questions) */
 let UNI=null,postBus,speaking=false,ctx,master,reverb,delayIn,noiseBuf,rider,masterAn,preAn,meterSink,running=false;const LA={},LN={},LNv={};const L={},T={};
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -211,13 +212,14 @@ function setup(){
    const vh=filt('highpass',130,.6),vs=filt('highshelf',5200);vs.gain.value=-5;const vp=filt('peaking',3000,1);vp.gain.value=-3;const vw=filt('lowshelf',260);vw.gain.value=1.5;
    const vc=ctx.createDynamicsCompressor();vc.threshold.value=-22;vc.knee.value=10;vc.ratio.value=3;vc.attack.value=.01;vc.release.value=.3;
    const vr=ctx.createGain(),va=ctx.createAnalyser();va.fftSize=2048;vc.connect(va);va.connect(meterSink);
-   ng.connect(vh);vh.connect(vw);vw.connect(vp);vp.connect(vs);vs.connect(vc);vc.connect(vr);vr.connect(postBus);
+   const vla=ctx.createDelay(.5);vla.delayTime.value=.3;   /* a look-ahead: the rider hears each voice 0.3 s before it is heard, so no voice ever starts loud and then drops */
+   ng.connect(vh);vh.connect(vw);vw.connect(vp);vp.connect(vs);vs.connect(vc);vc.connect(vla);vla.connect(vr);vr.connect(postBus);
    /* THE VOICE RIDER: no voice ever jumps out. Ten times a second the voices are measured against the music under
       them: a voice may stand at most 3 dB above the music (and never above -26 dBFS); if it is louder it is pulled
       down at once, then given back slowly. In the voids, where the music is almost silent, voices stay low too. */
    {const vb=new Float32Array(2048),rms=a=>{a.getFloatTimeDomainData(vb);let x=0;for(let i=0;i<vb.length;i++)x+=vb[i]*vb[i];return 10*Math.log10(x/vb.length+1e-12)};let cur=1;
     setInterval(()=>{if(!ctx||ctx.state!=='running')return;const vdb=rms(va);if(vdb<-60){cur=Math.min(1,cur+.02);vr.gain.setTargetAtTime(cur,ctx.currentTime,.5);return}
-      const mdb=rms(preAn),cap=Math.min(-26,Math.max(mdb+3,-34)),want=Math.min(1,Math.pow(10,(cap-vdb)/20));
+      const mdb=rms(preAn),cap=Math.min(-26,Math.max(mdb+3,-34))+VOICE_TRIM,want=Math.min(1,Math.pow(10,(cap-vdb)/20));
       if(want<cur){cur=want;vr.gain.setTargetAtTime(cur,ctx.currentTime,.04)}else{cur=Math.min(want,cur*1.03);vr.gain.setTargetAtTime(cur,ctx.currentTime,.4)}},100)}const sv=ctx.createGain();sv.gain.value=.3;vr.connect(sv);sv.connect(reverb);
    L.spoken=g;T.spoken=0;LN.spoken=ng;LNv.spoken=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA.spoken=an} // spoken: its own path, in front
   /* slogans: a far demonstration, mostly reverb (also outside the scenes) · classical: almost all reverb, far away ·
@@ -1714,9 +1716,14 @@ async function poesiaDeck(){
    terra → where you are, aria → the intellect. In order the same question may come back, the same and different. */
 let qIdx=[];const qSeen=new Set();
 async function loadQuestions(){try{const j=await fetchJSON(POEM_BASE+'q/index.json?'+Date.now());if(j.items&&j.items.length)qIdx=j.items}catch(e){}}
+const _mb=new Float32Array(2048);
+function musicDb(){if(!preAn)return -30;preAn.getFloatTimeDomainData(_mb);let x=0;for(let i=0;i<_mb.length;i++)x+=_mb[i]*_mb[i];return 10*Math.log10(x/_mb.length+1e-12)}
+/* the question is set to its level before it starts, from how loud the music is under it: a little under the music,
+   never above -30 dBFS, and it enters with a short fade, so it never jumps out and is never pulled down while it speaks */
+function qGain(buf,off){const lvl=rangeDb(buf,0,buf.duration),tgt=Math.min(-30,Math.max(musicDb()-2,-40))+off;return Math.max(.03,Math.min(6,Math.pow(10,(tgt-lvl)/20)))}
 async function askOnce(buf,it,rate,again){
-  const lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-20-lvl)/20))),t=ctx.currentTime+.4,play=buf.duration/rate;
-  const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;
+  const gain=qGain(buf,0),t=ctx.currentTime+.4,play=buf.duration/rate;
+  const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.35);
   s.connect(g);g.connect(L.spoken); /* close and dry in front; around it an aura that blooms after the words */s.start(t);s.stop(t+play+.2);
   aura({buf,rate,t,play,input:g,amt:.8,not:['echo','swirl','shadow']});
   log(it.kind==='paradosso'?'PARADOSSO':'DOMANDA',it.q,play+rr(6,10));setTimeout(()=>{try{g.disconnect()}catch(e){}},(play+4)*1000);
@@ -1725,8 +1732,8 @@ async function askOnce(buf,it,rate,again){
    more frightening entity — prepared by the Action (pitch and formants down, slowed; q.d), or, for older questions,
    the same voice slowed down here. Dark low-passed, a doubled shadow an octave under, much reverb, a low swell. */
 async function askDark(buf,fallback){
-  const rate=fallback?.7:1,lvl=rangeDb(buf,0,buf.duration),gain=Math.max(.05,Math.min(8,Math.pow(10,(-20.5-lvl)/20))),t=ctx.currentTime+.3,play=buf.duration/rate;
-  const lp=filt('lowpass',rr(2200,3200)),g=ctx.createGain();g.gain.value=gain;lp.connect(g);g.connect(L.spoken);
+  const rate=fallback?.7:1,gain=qGain(buf,-1),t=ctx.currentTime+.3,play=buf.duration/rate;
+  const lp=filt('lowpass',rr(2200,3200)),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.5);lp.connect(g);g.connect(L.spoken);
   const w=ctx.createGain();w.gain.value=.55;g.connect(w);w.connect(reverb);
   const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(lp);s.start(t);s.stop(t+play+.2);
   const sh=ctx.createBufferSource(),sg=ctx.createGain();sh.buffer=buf;sh.playbackRate.value=rate*.5;sg.gain.value=gain*.22;   /* the shadow, an octave under */
@@ -1773,7 +1780,7 @@ async function domandeDeck(){
     let buf;try{const r=await fetch(POEM_BASE+q.f);if(!r.ok)throw 0;buf=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){await sleep(30000);continue}
     let dbuf=null;if(q.d)try{const r=await fetch(POEM_BASE+q.d);if(r.ok)dbuf=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){}
     await voiceTurn('question');
-    speaking=true;master.gain.setTargetAtTime(.56,ctx.currentTime,1.5);
+    speaking=true;VOICE_TRIM=-4;master.gain.setTargetAtTime(.56,ctx.currentTime,1.5);
     qSeenLast=q.q; /* written like everything else on screen, with the same weight — no longer a wall over the whole page */
     await askOnce(buf,q,1,false);
     master.gain.setTargetAtTime(.48,ctx.currentTime,2);
@@ -1781,7 +1788,7 @@ async function domandeDeck(){
     await askDark(dbuf||buf,!dbuf);                                         /* the same question, from another entity */
     master.gain.setTargetAtTime(.42,ctx.currentTime,2.5);                 /* the space for the answer */
     await sleep(rr(5,9)*AX(1.4,1,.7)*1000);
-    speaking=false;voiceDone('question');master.gain.setTargetAtTime(.8,ctx.currentTime,4);
+    speaking=false;VOICE_TRIM=0;voiceDone('question');master.gain.setTargetAtTime(.8,ctx.currentTime,4);
     await sleep(rr(200,420)*AX(1.3,1,.75)*1000);
   }
 }

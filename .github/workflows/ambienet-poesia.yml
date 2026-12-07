@@ -5,7 +5,7 @@ name: AMBIENET poesie lette
 on:
   push:
     branches: [main]
-    paths: ["tools/ambienet-poesia.py", "tools/ambienet-poesia-compose.mjs", ".github/workflows/ambienet-poesia.yml"]
+    paths: ["tools/ambienet-poesia.py", "tools/ambienet-poesia-compose.mjs", "tools/ambienet-domande.py", ".github/workflows/ambienet-poesia.yml"]
   schedule:
     - cron: "17 7,13,19 * * *"
   workflow_dispatch:

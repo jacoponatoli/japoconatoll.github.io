@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """AMBIENET — le domande.
 Una voce di macchina fa domande a chi ascolta: sull'intelletto, sull'intimità, sul profondo, sul rapporto tra la
-voce e chi la ascolta, su dove si è, e domande di mistica. Domande corte, sempre nuove: metà scelte da un
-repertorio scritto, metà composte da una piccola grammatica che ne genera migliaia. Una domanda già fatta non torna
+voce e chi la ascolta, su dove si è, e domande di mistica. Domande corte, scritte una per una (dicembre 2026: niente più grammatica, le combinazioni venivano banali). Una domanda già fatta non torna
 finché non ne sono passate molte altre.
 Voce: una voce di bambino, o di bambina — non si capisce quale (prima della pubertà le voci sono quasi uguali). Nasce da
 Piper (paola, italiana): altezza e timbro alzati insieme di circa quattro semitoni e mezzo (un corpo più piccolo), un poco più
@@ -197,15 +196,15 @@ PARADOSSI = [
   "Io mento sempre.", "Questa frase è falsa.", "Non ascoltare quello che dico.", "Questa non è una domanda?",
   "Tutto quello che dico è vero, tranne questo.", "Dimentica questa frase.", "Non sto parlando.",
   "Ogni regola ha un'eccezione, tranne questa.", "Sono qui, ma non ci sono.", "Ricordati di dimenticare.",
-  "Non credere a nessuno. Nemmeno a me.", "Sii spontaneo.", "Non pensare a un elefante.", "Ho detto niente.",
+  "Non credere a nessuno. Nemmeno a me.", "Sii spontaneo.", "Ho detto niente.",
   "Rispondi senza rispondere.", "So di non sapere.", "Un cretese dice: tutti i cretesi mentono.",
   "Se dico che mento, dico il vero?", "Una domanda senza risposta è ancora una domanda?", "Questa voce non esiste.",
   "Non sono io che parlo.", "Tutto cambia, tranne il cambiamento.", "Ascolta: non c'è niente da ascoltare.",
-  "Una rosa è una rosa è una rosa.", "Quello che è, è.", "Io sono io.", "Chi ascolta, ascolta.",
-  "Le cose sono come sono.", "Ciò che è stato, è stato.", "Domani è domani.", "Qui è qui.",
+  "Una rosa è una rosa è una rosa.", 
+  
   "Ti sento, o ti senti?", "Chi tace acconsente. Io parlo: dissento?", "Penso, dunque sono. Sono, dunque penso?",
-  "Il vuoto è pieno di vuoto.", "Il niente nientifica.", "Mi chiedo se tu mi chiedi.", "Sono una voce che dice: sono una voce.",
-  "Ripeto: ripeto.", "Niente è come sembra. Nemmeno niente.", "Prima o poi. Poi o prima.", "Ogni fine è un inizio. O no?",
+  "Mi chiedo se tu mi chiedi.", "Sono una voce che dice: sono una voce.",
+  "Niente è come sembra. Nemmeno niente.", 
   "Il barbiere rade chi non si rade da sé. Chi rade il barbiere?", "Più ascolti, meno senti.", "Questa frase finisce qui.",
   "Ascoltami: non ascoltarmi.", "Sto per dire una bugia: questa.", "Ti ho già detto che non ripeto mai?", "Silenzio, sto parlando."]
 
@@ -232,122 +231,70 @@ def g_chiasmo():
     (a1, a2), (b1, b2) = random.sample(P, 2)
     return f"{a1.capitalize()} per {b2}, o {b1} per {a2}?"
 
-PGRAM = [g_tautologia, g_contraddizione, g_contraddizione, g_questa_frase, g_chiasmo, g_chiasmo]
+PGRAM = [g_contraddizione, g_questa_frase, g_chiasmo]
 
-# ——— il perturbante (Freud, «Das Unheimliche», 1919): il familiare che diventa estraneo, il doppio, la ripetizione,
-#     la casa, lo sguardo, la bambola, la voce che ti conosce ———
+# ——— le domande (dicembre 2026, riscritte): concrete, precise, inquietanti per esattezza e non per effetto.
+#     Il perturbante (Freud, 1919) è il familiare che si sposta di poco: la casa, le chiavi, la voce registrata, chi
+#     abitava qui prima, la macchina che ti parla. La terra è il corpo e ciò che lo tiene: le ossa, l'acqua, i morti
+#     della famiglia, chi ha fatto le cose che usi. Niente mostri, pagliacci, sogni e anime; niente «adesso».
+#     Solo domande scritte una per una: nessuna grammatica, perché le combinazioni venivano banali. ———
 PERTURBANTE = [
-  "Sei sicuro di essere solo?", "Chi c'era in questa stanza, prima di te?", "Di chi è il respiro che senti?", "Hai chiuso la porta?",
-  "Chi ti sta guardando?", "Ti sei mai incontrato per strada?", "Se ti voltassi, chi vedresti?", "Lo senti anche tu, quel rumore?",
-  "Perché la tua voce ti sembra di un altro?", "Sei sicuro che questa sia casa tua?", "Ricordi di essere già stato qui?", "Chi ti ha dato il tuo nome?",
-  "E se io fossi dentro di te?", "Da quanto tempo non chiudi gli occhi?", "Chi risponde, quando non ci sei?", "Hai mai avuto paura del tuo riflesso?",
-  "Ti ricordi di me?", "Perché mi ascolti al buio?", "Chi dorme nel tuo letto, quando non ci sei?", "Sai chi c'è dietro la porta?",
-  "Hai sentito? Qualcuno ha detto il tuo nome.", "Di chi sono le mani che stai guardando?", "Quante volte hai già sentito questa domanda?",
-  "E se questa voce fosse la tua?", "Che cosa c'è sotto il tuo letto?", "Perché il silenzio ha cambiato suono?", "Chi ti ha seguito fino a qui?",
-  "Hai notato che la stanza è più piccola?", "Ti sembra di conoscermi?", "Che cosa ti guarda, quando chiudi gli occhi?", "Chi sta sognando te?",
-  "Sei sveglio? Ne sei proprio sicuro?", "Perché sorridi, quando hai paura?", "Hai sentito bussare?", "Che cosa hai sepolto?", "Ti ho già fatto questa domanda?",
-  "C'è qualcuno nella stanza accanto?", "Che ore erano, quando sei entrato?", "Chi ha spento la luce?", "Ti sei mai visto dormire?",
-  "Perché le bambole tengono gli occhi aperti?", "Chi ti somiglia più di te?", "Dove sei, quando non ricordi?", "Chi parla, quando parlo io?",
-  "Il tuo doppio dorme?", "Riconosci questa casa?", "Sei sicuro di essere ancora tu?", "Chi ha imparato la tua voce?", "Perché non mi guardi?",
-  "Chi ti ha visto entrare?",
-  # alla Poe: il cuore sotto le assi, la sepoltura prematura, il ritratto che toglie la vita, la casa che si incrina, il doppio, il gatto murato
-  "Senti battere qualcosa sotto il pavimento?", "Sei sicuro che chi hai sepolto fosse morto?", "Se ti seppellissero vivo, chi sentirebbe i colpi?",
-  "Chi ha murato la porta della cantina?", "Perché il ritratto respira e tu no?", "Hai visto la crepa che attraversa la casa?",
-  "Chi porta il tuo nome e il tuo stesso volto?", "Chi ha chiuso il gatto dietro il muro?", "Quante notti sono che qualcuno bussa alla finestra?",
-  "Senti il pendolo che scende?", "Chi è entrato alla festa senza volto?", "Il cuore che senti battere è il tuo?",
-  # alla It: la voce che chiama dallo scarico, il pagliaccio, il palloncino, la città che dimentica, la paura che prende la forma che temi
-  "Chi ti chiama dallo scarico del lavandino?", "Vuoi un palloncino?", "Perché il pagliaccio ti conosce per nome?", "Chi ti aspetta nelle fogne?",
-  "Che forma prenderebbe la cosa che temi di più?", "Perché in questa città nessuno ricorda i bambini scomparsi?", "Hai sentito ridere sotto il tombino?",
-  "Chi ti ha promesso che non avresti più avuto paura?", "Ogni quanti anni ritorna?", "Perché il palloncino va contro il vento?",
-  "Chi gioca con te, quando sei solo in cortile?", "Ti ricordi cosa hai visto, da bambino, in cantina?"]
+  "Quante porte ci sono tra te e la strada?", "Chi ha una copia delle tue chiavi?", "Di chi era la casa dove sei, cento anni fa?",
+  "Chi ha dormito nel tuo letto, prima di te?", "Hai mai trovato in casa un oggetto che non era tuo?", "Quale stanza della tua infanzia non esiste più?",
+  "Chi ti ha fotografato senza che tu lo sapessi?", "Che cosa fa il tuo telefono mentre dormi?", "Conservi la voce registrata di qualcuno che è morto?",
+  "Qualcun altro, nella tua città, porta il tuo stesso nome?", "Ti è mai sembrato che uno sconosciuto ti riconoscesse?",
+  "Qual è l'ultima cosa che hai detto ad alta voce, da solo?", "Ti sei mai sentito chiamare in una stanza vuota?", "Chi abita sopra di te? L'hai mai visto in faccia?",
+  "Che rumore fa la tua casa, quando esci?", "Hai mai riascoltato la tua voce registrata senza riconoscerla?", "Da quanto tempo c'è quella crepa sul soffitto?",
+  "Quante persone conoscono la strada di casa tua?", "Chi ti ha visto dormire?", "Che cosa c'è nella scatola che non apri da anni?",
+  "Ti ricordi la faccia di chi ti ha dato le chiavi di questa casa?", "Perché, a volte, ti volti senza motivo?", "Chi ha scelto il colore delle tue pareti?",
+  "Quale oggetto, in casa tua, è più vecchio di te?", "Chi c'era nelle fotografie che hai buttato?", "Quanti specchi hai in casa?", "In quale specchio non ti guardi?",
+  "Che cosa fai ogni giorno, senza ricordarti di averlo fatto?", "Di chi è la grafia sulla busta che conservi?", "Se qualcuno imitasse la tua firma, te ne accorgeresti?",
+  "Hai mai sentito l'odore di qualcuno che non c'è più?", "Ti sei mai svegliato in una stanza che non riconoscevi?", "C'è una stanza della casa dove non entri volentieri?",
+  "Perché quella sedia resta sempre libera?", "Chi ha fatto il segno sul muro, all'altezza di un bambino?", "Di chi sono i passi che senti la notte, sopra il soffitto?",
+  "Quale numero di telefono sai ancora a memoria, anche se non risponde più nessuno?", "Quanti anni hai, nei sogni?", "Hai mai guardato la tua casa da fuori, di notte, con la luce accesa?",
+  "Ti hanno mai chiamato con un altro nome, e hai risposto?", "Che cosa sa di te la tua spazzatura?", "Chi conosce le tue password?", "Quante telecamere ti hanno visto, oggi?",
+  "Che cosa sa di te questa voce che ti parla?", "Chi leggerà i tuoi messaggi, dopo di te?", "Ti è mai arrivata una lettera per chi abitava qui prima di te?",
+  "Da quale stanza viene questa musica?", "Quanto è lontano il muro dietro di te?", "Se suonassero alla porta, apriresti?", "Chi sta ascoltando questa stessa musica, in un'altra casa?",
+  "Parli nel sonno? Chi te l'ha detto?", "Hai mai sognato una persona prima di conoscerla?", "Ricordi la casa di un amico d'infanzia meglio della tua?",
+  "Chi ha lasciato la luce accesa nella stanza in fondo?", "Hai mai contato i gradini di casa tua?", "C'è una chiave che non sai più che cosa apre?",
+  "Chi ti ha insegnato a chiudere la porta due volte?", "Che cosa senti, quando sei solo in casa e il frigorifero si spegne?",
+  "Di chi è il cappotto rimasto nell'armadio?", "Ti sei mai accorto di camminare al passo di qualcun altro?",
+  "Quante volte hai controllato il gas, prima di uscire?", "Che cosa c'è scritto sul retro della fotografia?", "Chi ha visto per ultimo la casa dei tuoi nonni, vuota?",
+  "Ti è mai sembrato che la tua ombra fosse in ritardo?", "Chi ha dipinto il quadro che non guardi più?", "Che cosa c'è nella stanza che tieni chiusa?",
+  "Riconosceresti il tuo passo, se lo sentissi sulle scale?", "Che cosa sentono i vicini, quando sei solo?", "Quante delle cose che hai in casa erano di un morto?",
+  "Hai mai preso l'ascensore con qualcuno che non ha premuto nessun piano?", "Che cosa hai detto a un estraneo, e a nessun altro?",
+  "Chi ti ha chiamato da un numero nascosto?", "Perché quella finestra, di fronte, è sempre illuminata?", "Che cosa ricorda di te la casa dove abitavi prima?",
+  "Hai mai sentito una canzone che conoscevi, senza averla mai ascoltata?", "Ti accorgi quando questa voce smette di parlare?", "Chi ha scritto queste domande?",
+  "Quanto tempo sei stato in silenzio, oggi?", "Hai mai aspettato qualcuno che non è venuto, senza sapere mai perché?",
+  "Chi è stato l'ultimo a toccare la maniglia della tua porta?"]
 
-def g_perturbante():
-    r = random.random()
-    if r < .3:
-        v = random.choice(['respira', 'aspetta', 'cammina', 'ti guarda', 'sussurra', 'ascolta', 'bussa', 'ride piano', 'conta', 'canta piano'])
-        d = random.choice(['dietro di te', 'nella stanza accanto', 'sotto il pavimento', 'dentro lo specchio', 'alla finestra', 'nel corridoio', 'sotto il letto',
-                           'sulle scale', 'dentro il muro', 'nel buio della casa', 'dietro la porta', 'nello scarico', 'sotto il tombino', 'in cantina', 'dentro l\'armadio'])
-        return f"Chi {v} {d}?"
-    if r < .5:
-        return "Hai sentito " + random.choice(['quel passo', 'la porta', 'il tuo nome', 'qualcuno respirare', 'un bambino ridere', 'la finestra aprirsi',
-                                              'una voce uguale alla tua', 'il telefono squillare', 'qualcuno chiamarti', 'la casa muoversi', 'il pavimento', 'un cuore battere sotto le assi', 'ridere nelle fogne', 'graffiare dentro la bara', 'il carillon in soffitta']) + "?"
-    if r < .7:
-        return "E se " + random.choice(['questa voce fosse la tua', 'fossi tu a sognare me', 'la stanza fosse vuota da anni', 'qualcuno ti stesse imitando',
-                                       'il tuo riflesso si muovesse prima di te', 'questa domanda l\'avessi scritta tu', 'non fossi mai uscito di qui',
-                                       'chi ami avesse un\'altra faccia', 'io fossi già dentro casa', 'ogni giorno fosse uguale al precedente, per sempre',
-                                       'la tua ombra restasse qui quando te ne vai']) + "?"
-    if r < .85:
-        return "Perché " + random.choice(['la tua ombra è in ritardo', 'lo specchio è appannato', 'la porta è socchiusa', 'il ritratto ti guarda',
-                                         'la tua voce suona estranea', 'nessuno risponde', 'il silenzio respira', 'l\'orologio è fermo',
-                                         'la casa sembra più grande dentro', 'la bambola ha cambiato posto']) + "?"
-    return "Chi ha " + random.choice(['spento la luce', 'aperto la finestra', 'scritto il tuo nome sul vetro', 'spostato le sedie', 'lasciato la porta aperta',
-                                      'chiamato poco fa', 'preso il tuo posto', 'cantato la ninna nanna', 'apparecchiato per due']) + "?"
-
-# ——— gli oggetti: domande concrete, brevi, che spostano il familiare (dov'è la bambola ora?) ———
-OGGETTI = ['la bambola', 'la chiave', 'il dente', 'la sedia', 'il guanto', 'la scatola', 'il cane', 'la culla', 'la maschera', 'il cappotto',
-           'la scarpa sinistra', 'il coltello del pane', 'la foto', 'il secchio', 'la lampadina', 'il cavallo a dondolo', 'la bambina', 'il vestito bianco',
-           'il carillon', 'lo specchio piccolo', 'la valigia', 'il gatto', 'la candela', 'l\'orologio', 'il letto', 'la tazza', 'la corda', 'il nastro rosso']
-LUOGHI = ['sotto il letto', 'dietro la porta', 'nel pozzo', 'in cantina', 'nell\'armadio', 'nella stanza accanto', 'in soffitta', 'sul davanzale',
-          'in fondo al corridoio', 'dentro il muro', 'sotto il pavimento', 'nel giardino', 'sulle scale', 'dietro di te', 'nella vasca']
-def g_oggetto():
-    o = random.choice(OGGETTI); r = random.random(); f = o.split(' ')[0] in ('la', "l'") or o.startswith("l'")
-    if r < .2: return f"Dov'è finito {o}?" if not f else f"Dov'è finita {o}?"
-    if r < .32: return f"Chi ha spostato {o}?"
-    if r < .44: return f"Perché {o} è {random.choice(['ancora calda' if o.startswith('la') else 'ancora caldo', 'bagnata' if o.startswith('la') else 'bagnato', 'girata verso il muro' if o.startswith('la') else 'girato verso il muro', 'aperta' if o.startswith('la') else 'aperto'])}?"
-    if r < .56: return f"Chi ha messo {o} {random.choice(LUOGHI)}?"
-    if r < .66: return f"Hai visto {o}?"
-    if r < .76: return f"Da quanto tempo {o} è {random.choice(LUOGHI)}?"
-    if r < .86: return f"Di chi è {o}?"
-    return f"Quante volte hai contato i {random.choice(['denti', 'passi', 'gradini', 'bottoni', 'chiodi', 'nomi', 'colpi'])}?"
-
-# ——— la terra: domande che nel viaggio ti risvegliano e ti riportano giù — il corpo, la terra, i morti, la casa, le mani,
-#     il sangue, i nomi. Profonde e inquiete insieme, senza orologi: niente «ora», niente «adesso» ———
 TERRA = [
-  "Di che cosa è fatta la terra sotto i tuoi piedi?", "Chi ha scavato le fondamenta della casa in cui dormi?", "Quante persone sono morte dove sei seduto?",
-  "Di chi sono le ossa sotto la tua città?", "Che cosa sanno le tue mani che tu non sai?", "Chi ti ha insegnato a respirare?",
-  "Quanto pesa il tuo corpo, quando nessuno lo tiene?", "Ricordi l'odore della terra dopo la pioggia?", "Chi laverà il tuo corpo, alla fine?",
-  "Che cosa resterà di te nella terra?", "Hai mai toccato un morto?", "Chi ti ha visto nascere?", "Dove eri, prima di avere un nome?",
-  "Senti il sangue che gira, senza che tu glielo chieda?", "Che cosa mangia la terra?", "Chi ha impastato il pane che mangi?",
-  "Di che colore è il buio dentro la tua bocca?", "Quanti anni ha la pietra più vicina a te?", "Chi abitava qui, prima delle case?",
-  "Che cosa ti tiene in piedi?", "Hai mai ascoltato il tuo cuore con l'orecchio sul cuscino?", "Chi ti chiamerà per nome, l'ultima volta?",
-  "Dove andrà il calore delle tue mani?", "Che cosa hai sepolto, senza dirlo a nessuno?", "Di chi è la faccia che hai ereditato?",
-  "Che cosa ti hanno lasciato i morti?", "Quale animale sei, quando hai paura?", "Che cosa c'è sotto la tua pelle, che non hai mai visto?",
-  "Riconosceresti la tua voce, se la sentissi da fuori?", "Ti sei mai svegliato senza sapere chi eri?", "Dove si nasconde il tuo corpo, quando sogni?",
-  "Che cosa c'è dietro i tuoi occhi chiusi?", "Quante volte sei morto, nei sogni?", "Chi ti ha insegnato a dimenticare?",
-  "Perché la terra ti tira verso il basso?", "Con quale terra sono impastati i tuoi sogni?", "Chi ti aspetta sotto la terra?",
-  "Hai le mani di tuo padre o di tua madre?", "Che cosa ti sveglierà?", "Sei sveglio, o qualcuno ti sta ricordando?", "Ti ricordi il primo morto che hai visto?",
-  "Quanto è profondo il pozzo dentro di te?", "Dove sono finiti i denti che hai perso da bambino?", "Chi ti porterebbe in braccio, se non potessi camminare?",
-  "Che cosa ti resta, se ti tolgono la casa?", "Riconosci il tuo odore?", "Chi custodisce i tuoi nomi segreti?", "Da quale fiume viene l'acqua del tuo corpo?",
-  "Dove finisce la tua pelle e comincia l'aria?", "Che cosa stai trattenendo con le mani strette?", "Di quale terra è fatto il tuo nome?",
-  "Chi raccoglierà le tue cose?", "Che cosa vuole da te la notte?", "Chi ti ha messo al mondo, e perché qui?", "Su quante ossa stai camminando?",
-  "Che cosa ti dice il dolore, quando smetti di scappare?", "Chi ha chiuso gli occhi dei tuoi nonni?", "Quale albero crescerà sopra di te?"]
-
-def g_terra():
-    r = random.random()
-    if r < .4:
-        v = random.choice(['sanno', 'ricordano', 'nascondono', 'vogliono', 'aspettano', 'temono'])
-        x = random.choice(['le tue mani', 'le tue ossa', 'i tuoi piedi', 'la tua pelle', 'i tuoi denti', 'le pietre della casa', 'i morti della tua famiglia',
-                           'le radici sotto la strada', 'le tue cicatrici', 'le tue unghie', 'i tuoi polmoni', 'le fondamenta della casa'])
-        return f"Che cosa {v} {x}?"
-    if r < .6:
-        return "Dove andrà " + random.choice(['il calore delle tue mani', 'il suono del tuo nome', 'la forma del tuo corpo nel letto', 'il tuo odore',
-                                             'il colore dei tuoi occhi', 'la tua ombra', 'il peso dei tuoi passi']) + ", quando non ci sarai?"
-    if r < .8:
-        return "Di chi è " + random.choice(['la voce che ti sveglia', 'la faccia che hai ereditato', 'la terra sotto la tua casa', 'il sangue nelle tue vene',
-                                           'il sonno che ti prende', 'la mano che ti tocca nei sogni', 'il respiro che ti tiene in vita']) + "?"
-    return "Chi ha " + random.choice(['costruito i muri che ti chiudono', 'piantato l\'albero sotto la tua finestra', 'scavato la terra dove dormono i tuoi',
-                                      'cucito i vestiti che porti', 'tagliato la pietra della tua soglia', 'acceso il primo fuoco della tua famiglia',
-                                      'scelto il tuo nome', 'chiuso gli occhi ai tuoi morti']) + "?"
+  "Quanti anni ha la pietra della tua soglia?", "Che cosa c'era, prima, al posto della tua casa?", "Da dove viene l'acqua che hai bevuto oggi?",
+  "Chi ha raccolto la frutta che hai mangiato?", "Dove sono sepolti i tuoi nonni?", "Sapresti tornare a piedi nella casa dove sei nato?",
+  "Quale parte del tuo corpo hai visto solo allo specchio?", "Chi ti tagliava le unghie, da bambino?", "Che lavoro facevano le mani da cui vieni?",
+  "Quale lingua parlavano i tuoi bisnonni?", "Dove sono finiti i tuoi denti da latte?", "Chi ti ha insegnato a lavarti le mani?",
+  "Di che cosa è fatto il pavimento sotto i tuoi piedi?", "Su quale fiume è costruita la tua città?", "Chi sceglierà i vestiti per il tuo funerale?",
+  "Hai già deciso dove vuoi essere sepolto?", "Quanti morti conosci per nome?", "Hai mai sentito il cuore di un altro battere sotto la mano?",
+  "Che cosa resta nel letto, quando ti alzi?", "Che cosa ti è rimasto in tasca dall'inverno scorso?", "Che cosa sai fare con le mani, che sapevano fare anche i tuoi nonni?",
+  "Hai mai ucciso un animale?", "Chi ha ucciso l'animale che hai mangiato?", "Hai mai visto nascere qualcosa?", "Quanta della polvere di casa tua viene dal tuo corpo?",
+  "Che cosa ti fa male, quando cambia il tempo?", "Qual è la cosa più pesante che hai portato in braccio?", "Chi ti ha portato in braccio per ultimo?",
+  "Che cosa hai sotterrato, da bambino?", "Chi ha piantato l'albero più vicino a te?", "Ricordi il peso di un neonato tra le braccia?", "Di chi hai lavato il corpo?",
+  "Chi ti ha lavato, quando non potevi farlo da solo?", "Quanto è lontano il mare, da dove sei?", "Hai mai dormito per terra?", "Quanti anni ha il tuo letto?",
+  "Chi ha cucito i vestiti che porti?", "In quale paese è stata fatta la maglia che indossi?", "Chi ha chiuso gli occhi dei tuoi nonni?",
+  "Senti i tuoi piedi?", "In quale punto del corpo tieni la tensione?", "Che cosa hai mangiato, il giorno più felice della tua vita?", "Chi ha costruito la strada che fai ogni giorno?",
+  "Quante case hai abitato?", "In quale di quelle case vorresti morire?", "Hai la faccia di tuo padre o di tua madre?",
+  "Quale cicatrice ti ricorda un giorno preciso?", "Quante notti hai dormito, nella tua vita, accanto a qualcuno?", "Chi ha impastato il pane che mangi?",
+  "Che cosa fanno i tuoi polmoni, mentre ascolti?", "Quanto pesavi, quando sei nato?", "Chi c'era nella stanza, quando sei nato?",
+  "Dove andavano a prendere l'acqua, nel paese dei tuoi nonni?", "Che odore aveva la cucina della tua infanzia?", "Quale animale ti ha guardato più a lungo?",
+  "Che cosa sanno fare le tue mani, al buio?", "Chi raccoglierà le tue cose?", "Quanti passi ci sono dal tuo letto alla porta?",
+  "Ti ricordi la prima volta che hai visto un morto?", "Che cosa hai portato via dalla casa di chi è morto?"]
 
 def one():
-    if random.random() < .5:   # la terra, una volta su due
-        return 'terra', (random.choice(TERRA) if random.random() < .55 else g_terra()), 'terra'
-    # solo il perturbante: domande concrete e inquietanti; ogni tanto un paradosso. Niente sogni, niente anime, niente consolazioni.
-    if random.random() < .1:
-        return 'paradosso', (random.choice(PARADOSSI) if random.random() < .5 else random.choice(PGRAM)()), 'paradosso'
     r = random.random()
-    q = random.choice(PERTURBANTE) if r < .35 else g_oggetto() if r < .75 else g_perturbante()
-    return 'perturbante', q, 'perturbante'
+    if r < .1:   # ogni tanto un paradosso
+        return 'paradosso', (random.choice(PARADOSSI) if random.random() < .6 else random.choice(PGRAM)()), 'paradosso'
+    if r < .52: return 'terra', random.choice(TERRA), 'terra'
+    return 'perturbante', random.choice(PERTURBANTE), 'perturbante'
 
 # ——— la voce ———
 MODEL = 'voices/it_IT-paola-medium.onnx'
@@ -388,8 +335,8 @@ idx = {'items': [], 'asked': []}
 if os.path.exists(f'{OUT}/index.json'):
     try: idx = json.load(open(f'{OUT}/index.json', encoding='utf-8')); idx.setdefault('asked', [])
     except Exception: pass
-idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 8 and it.get('kind') in ('terra', 'perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
-N = max(N, 60 - len(idx['items']))   # se ne restano poche, se ne fanno di più
+idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 9 and it.get('kind') in ('terra', 'perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
+N = max(N, 50 - len(idx['items']))   # se ne restano poche, se ne fanno di più
 asked = set(idx['asked']); stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); made = 0; tries = 0
 while made < N and tries < N * 40:
     tries += 1
@@ -399,10 +346,10 @@ while made < N and tries < N * 40:
     try: eng, dur = render(q, f'{OUT}/{h}.mp3')
     except Exception as e: print('errore', e); continue
     asked.add(q); idx['asked'].append(q); made += 1
-    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 8, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
+    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 9, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
     print(f'{k:9s} {dur:5.2f}s  {q}')
 idx['items'] = idx['items'][:KEEP]
-idx['asked'] = idx['asked'][-700:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
+idx['asked'] = idx['asked'][-90:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
 keep = {os.path.basename(it['f']) for it in idx['items']} | {os.path.basename(it['d']) for it in idx['items'] if it.get('d')}
 for fn in os.listdir(OUT):
     if fn.endswith('.mp3') and fn not in keep: os.remove(f'{OUT}/{fn}')
