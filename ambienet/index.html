@@ -20,6 +20,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #foot .lg{cursor:pointer;padding:6px 0;transition:opacity .3s,filter .3s}
 #foot .lg:hover{filter:brightness(1.35)}
 #foot:hover{opacity:1}
+body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);transform:translateX(3px)}
 #veil{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(7px) saturate(.8);backdrop-filter:blur(7px) saturate(.8);opacity:0;transition:opacity .45s;pointer-events:none;z-index:5}
 #veil.on{opacity:1}
 #pop{position:fixed;left:50%;top:50%;width:min(50vw,720px);max-height:78vh;overflow:auto;box-sizing:border-box;padding:30px 36px 32px;background:#f5f3ee;color:#161616;border-left:8px solid #161616;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;letter-spacing:0;opacity:0;transform:translate(-50%,-48%);transition:opacity .4s,transform .4s;pointer-events:none;z-index:6;box-shadow:0 20px 80px rgba(0,0,0,.5);text-transform:none;white-space:normal}
@@ -43,7 +44,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*{di
 <div id="tap">click anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div><div id="wall"></div>
-<div id="foot">AMBIENET — endless ambient music generated from the internet · A project by Jacopo Natoli · <span class="lg ab" data-k="about">about</span><br><span class="lg" data-k="gen" style="color:#ff2a1a">generated</span> · <span class="lg" data-k="mix" style="color:#ffcf1a">remixed from the archive</span> · <span class="lg" data-k="net" style="color:#22d65a">signals of the internet</span> · <span class="lg" data-k="sensor" style="color:#e0a458">sensors</span> · <span class="lg" data-k="arch" style="color:#3b7bff">from the archives</span> · <span class="lg" data-k="spoken" style="color:#c792ff">spoken</span> · <span class="lg" data-k="poem" style="color:#f2e3b8">poetry</span> · <span class="lg" data-k="question" style="color:#cfe8ff">questions</span> · <span class="lg" data-k="cosmos" style="color:#ff8a3d">cosmos</span> · <span class="lg" data-k="mantra" style="color:#ff6fb5">mantra</span> · <span class="lg" data-k="sacred" style="color:#b9a7ff">sacred chant</span> · <span class="lg" data-k="organ" style="color:#d9a066">organs</span> · <span class="lg" data-k="winds" style="color:#9fd36b">winds</span> · <span class="lg" data-k="windsclean" style="color:#e4f5b0">winds, clean</span> · <span class="lg" data-k="guitar" style="color:#a9c1d9">guitars</span> · <span class="lg" data-k="jazz" style="color:#5ad1ff">jazz</span> · <span class="lg" data-k="song" style="color:#9ef5d0">song</span> · <span class="lg" data-k="game" style="color:#c0ff00">game</span> · <span class="lg" data-k="error" style="color:#ff2bd6">error</span> · <span class="lg" data-k="static" style="color:#8a9bb0">static</span> · <span class="lg" data-k="word" style="color:#fff">words of SLOGAN</span> · <span class="lg" data-k="live" id="micbtn" style="color:#2ee6e6">○ live mic</span></div>
+<div id="foot">AMBIENET — endless ambient music generated from the internet · A project by Jacopo Natoli · <span class="lg ab" data-k="about">about</span><br><span class="lg" data-k="gen" style="color:#ff2a1a">generated</span> · <span class="lg" data-k="mix" style="color:#ffcf1a">remixed from the archive</span> · <span class="lg" data-k="net" style="color:#22d65a">signals of the internet</span> · <span class="lg" data-k="sensor" style="color:#e0a458">sensors</span> · <span class="lg" data-k="arch" style="color:#3b7bff">from the archives</span> · <span class="lg" data-k="spoken" style="color:#c792ff">spoken</span> · <span class="lg" data-k="poem" style="color:#f2e3b8">poetry</span> · <span class="lg" data-k="question" style="color:#cfe8ff">questions</span> · <span class="lg" data-k="cosmos" style="color:#ff8a3d">cosmos</span> · <span class="lg" data-k="mantra" style="color:#ff6fb5">mantra</span> · <span class="lg" data-k="sacred" style="color:#b9a7ff">sacred chant</span> · <span class="lg" data-k="organ" style="color:#d9a066">organs</span> · <span class="lg" data-k="winds" style="color:#9fd36b">winds</span> · <span class="lg" data-k="windsclean" style="color:#e4f5b0">winds, clean</span> · <span class="lg" data-k="guitar" style="color:#a9c1d9">guitars</span> · <span class="lg" data-k="jazz" style="color:#5ad1ff">jazz</span> · <span class="lg" data-k="animals" style="color:#c08552">animals</span> · <span class="lg" data-k="change" style="color:#ffffff">changes</span> · <span class="lg" data-k="song" style="color:#9ef5d0">song</span> · <span class="lg" data-k="game" style="color:#c0ff00">game</span> · <span class="lg" data-k="error" style="color:#ff2bd6">error</span> · <span class="lg" data-k="static" style="color:#8a9bb0">static</span> · <span class="lg" data-k="word" style="color:#fff">words of SLOGAN</span> · <span class="lg" data-k="live" id="micbtn" style="color:#2ee6e6">○ live mic</span></div>
 <div id="veil"></div><div id="pop" role="dialog" aria-live="polite"></div>
 <script>
 'use strict';
@@ -70,19 +71,19 @@ const paInt=()=>S.scale.includes(7)?7:S.scale.includes(5)?5:S.scale[S.scale.leng
 /* scene colours: what each scene leans towards */
 const COLORS={
   ambient:{w:.18,scales:WEST,ia:{ambient:.38,drone:.2,indian:.14,nature:.1,tibet:.08,japan:.06,piano:.04},
-    prob:{jazz:0.25,guitar:0.3,winds:0.15,windsclean:0.1,organ:0.12,sacred:0.2,drone:.8,loops:.7,arp:.1,phase:.08,data:0.24,radio:.5,archive:.6,grains:.45,tanpura:.05,piano:.2,voices:.3,net:.4,hum:.35,city:.4,bigdrone:.5,nature:.35,sho:.1,airwaves:.3,tanpura:.15,phrase:.35,bowls:.25,chant:.08,classical:.3,slogan:.3,binaural:.45,remnant:.35,cosmos:.35,mantra:.15,gen2:.5,song:.35,static:.3,animals:.3}},
+    prob:{animals:0.25,jazz:0.25,guitar:0.3,winds:0.15,windsclean:0.1,organ:0.12,sacred:0.2,drone:.8,loops:.7,arp:.1,phase:.08,data:0.24,radio:.5,archive:.6,grains:.45,tanpura:.05,piano:.2,voices:.3,net:.4,hum:.35,city:.4,bigdrone:.5,nature:.35,sho:.1,airwaves:.3,tanpura:.15,phrase:.35,bowls:.25,chant:.08,classical:.3,slogan:.3,binaural:.45,remnant:.35,cosmos:.35,mantra:.15,gen2:.5,song:.35,static:.3,animals:.3}},
   indian:{w:.27,raga:true,ia:{indian:.8,drone:.1,ambient:.1},
-    prob:{jazz:0.05,guitar:0.05,winds:0.12,windsclean:0.15,organ:0.03,sacred:0.08,drone:.6,loops:.2,data:0.12,radio:.4,archive:.7,grains:.35,tanpura:.95,alap:.7,piano:.08,voices:.2,net:.15,hum:.1,city:.2,bigdrone:.2,nature:.2,airwaves:.2,phrase:.45,bowls:.15,classical:.05,slogan:.2,binaural:.3,remnant:.1,cosmos:.15,mantra:.5,gen2:.25,song:.3,static:.1,animals:.2}},
+    prob:{animals:0.1,jazz:0.05,guitar:0.05,winds:0.12,windsclean:0.15,organ:0.03,sacred:0.08,drone:.6,loops:.2,data:0.12,radio:.4,archive:.7,grains:.35,tanpura:.95,alap:.7,piano:.08,voices:.2,net:.15,hum:.1,city:.2,bigdrone:.2,nature:.2,airwaves:.2,phrase:.45,bowls:.15,classical:.05,slogan:.2,binaural:.3,remnant:.1,cosmos:.15,mantra:.5,gen2:.25,song:.3,static:.1,animals:.2}},
   piano:{w:.1,scales:PIANOSC,ia:{piano:.75,ambient:.15,nature:.1},
-    prob:{jazz:0.3,guitar:0.25,winds:0.15,windsclean:0.1,organ:0.5,sacred:0.15,drone:.65,loops:.35,phase:.06,data:0.14,radio:.35,archive:.65,grains:.4,piano:.95,voices:.25,net:.25,hum:.3,city:.3,bigdrone:.15,nature:.3,airwaves:.3,phrase:.3,bowls:.1,remnant:.7,cosmos:.15,mantra:.05,gen2:.35,song:.4,static:.15,classical:.3,slogan:.25,binaural:.3,animals:.15}},
+    prob:{animals:0.08,jazz:0.3,guitar:0.25,winds:0.15,windsclean:0.1,organ:0.5,sacred:0.15,drone:.65,loops:.35,phase:.06,data:0.14,radio:.35,archive:.65,grains:.4,piano:.95,voices:.25,net:.25,hum:.3,city:.3,bigdrone:.15,nature:.3,airwaves:.3,phrase:.3,bowls:.1,remnant:.7,cosmos:.15,mantra:.05,gen2:.35,song:.4,static:.15,classical:.3,slogan:.25,binaural:.3,animals:.15}},
   east:{w:.16,scales:EAST,ia:{japan:.42,pacific:.3,tibet:.1,nature:.09,ambient:.09},
-    prob:{jazz:0.08,guitar:0.05,winds:0.3,windsclean:0.3,organ:0.05,sacred:0.1,drone:.6,loops:.3,data:0.1,radio:.35,archive:.7,grains:.35,piano:.05,voices:.15,net:.15,hum:.1,city:.15,bigdrone:.2,nature:.5,flute:.7,koto:.5,sho:.5,gamelan:.45,airwaves:.2,phrase:.4,bowls:.3,chant:.1,classical:.08,slogan:.2,binaural:.35,remnant:.1,cosmos:.2,mantra:.25,gen2:.35,song:.3,static:.1,animals:.3}},
+    prob:{animals:0.2,jazz:0.08,guitar:0.05,winds:0.3,windsclean:0.3,organ:0.05,sacred:0.1,drone:.6,loops:.3,data:0.1,radio:.35,archive:.7,grains:.35,piano:.05,voices:.15,net:.15,hum:.1,city:.15,bigdrone:.2,nature:.5,flute:.7,koto:.5,sho:.5,gamelan:.45,airwaves:.2,phrase:.4,bowls:.3,chant:.1,classical:.08,slogan:.2,binaural:.35,remnant:.1,cosmos:.2,mantra:.25,gen2:.35,song:.3,static:.1,animals:.3}},
   tibet:{w:.14,scales:TIBET,ia:{tibet:.7,drone:.15,ambient:.15},
-    prob:{jazz:0.04,guitar:0.12,winds:0.1,windsclean:0.12,organ:0.05,sacred:0.35,drone:.7,bigdrone:.45,bowls:.95,chant:.65,archive:.7,phrase:.35,grains:.35,nature:.35,data:0.08,radio:.3,loops:.2,sho:.15,classical:.1,slogan:.2,binaural:.5,remnant:.12,cosmos:.3,mantra:.4,gen2:.35,song:.3,static:.1,voices:.1,net:.1,hum:.05,animals:.2}},
+    prob:{animals:0.15,jazz:0.04,guitar:0.12,winds:0.1,windsclean:0.12,organ:0.05,sacred:0.35,drone:.7,bigdrone:.45,bowls:.95,chant:.65,archive:.7,phrase:.35,grains:.35,nature:.35,data:0.08,radio:.3,loops:.2,sho:.15,classical:.1,slogan:.2,binaural:.5,remnant:.12,cosmos:.3,mantra:.4,gen2:.35,song:.3,static:.1,voices:.1,net:.1,hum:.05,animals:.2}},
   mixed:{w:.15,raga:true,ia:{indian:.28,ambient:.18,japan:.13,tibet:.1,piano:.08,drone:.13,pacific:.1},
-    prob:{jazz:0.25,guitar:0.35,winds:0.25,windsclean:0.2,organ:0.3,sacred:0.3,drone:.6,loops:.4,data:0.18,radio:.4,archive:.65,grains:.5,tanpura:.6,alap:.3,piano:.6,voices:.35,net:.35,hum:.3,city:.4,bigdrone:.3,nature:.35,flute:.2,koto:.2,sho:.2,gamelan:.2,airwaves:.35,phrase:.45,bowls:.3,chant:.15,classical:.25,slogan:.3,binaural:.4,remnant:.35,cosmos:.3,mantra:.35,gen2:.45,song:.4,static:.25,animals:.3}}
+    prob:{animals:0.22,jazz:0.25,guitar:0.35,winds:0.25,windsclean:0.2,organ:0.3,sacred:0.3,drone:.6,loops:.4,data:0.18,radio:.4,archive:.65,grains:.5,tanpura:.6,alap:.3,piano:.6,voices:.35,net:.35,hum:.3,city:.4,bigdrone:.3,nature:.35,flute:.2,koto:.2,sho:.2,gamelan:.2,airwaves:.35,phrase:.45,bowls:.3,chant:.15,classical:.25,slogan:.3,binaural:.4,remnant:.35,cosmos:.3,mantra:.35,gen2:.45,song:.4,static:.25,animals:.3}}
 };
-const BASE={jazz:.6,guitar:.75,winds:.7,windsclean:.65,organ:.7,sacred:.75,drone:.95,loops:.8,arp:.35,phase:.3,data:.4,radio:.5,archive:.7,grains:.65,tanpura:.75,alap:.6,piano:.75,net:.4,hum:.45,city:.45,bigdrone:.85,nature:.6,flute:.55,koto:.5,sho:.6,gamelan:.5,airwaves:.4,phrase:.65,bowls:.7,chant:.55,classical:.35,animals:.55,slogan:.4,binaural:.6,remnant:.7,cosmos:.65,mantra:.6,gen2:.65,song:.6,static:.5};
+const BASE={animals:.6,jazz:.6,guitar:.75,winds:.7,windsclean:.65,organ:.7,sacred:.75,drone:.95,loops:.8,arp:.35,phase:.3,data:.4,radio:.5,archive:.7,grains:.65,tanpura:.75,alap:.6,piano:.75,net:.4,hum:.45,city:.45,bigdrone:.85,nature:.6,flute:.55,koto:.5,sho:.6,gamelan:.5,airwaves:.4,phrase:.65,bowls:.7,chant:.55,classical:.35,animals:.55,slogan:.4,binaural:.6,remnant:.7,cosmos:.65,mantra:.6,gen2:.65,song:.6,static:.5};
 // the bed: minimal / ambient / drone. Accents: rare, quiet, never more than two at a time
 const NO_RADIO=true;
 const ACCENTS=['net','city','airwaves','hum','slogan'];
@@ -105,7 +106,7 @@ const live=new Map();let liveId=0,flash=null;
    lilac  — spoken inserts (philosophers, dreams, poems)
    white  — the words of SLOGAN */
 const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA|ONE BODY|GOVERNOR)$/],
-  ['organ','#d9a066',/^PIPE ORGAN$/],['winds','#9fd36b',/^WINDS$/],['guitar','#a9c1d9',/^GUITARS$/],['jazz','#5ad1ff',/^(JAZZ|JAZZ, NEXT ROOM)$/],['windsclean','#e4f5b0',/^WINDS, CLEAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
+  ['organ','#d9a066',/^PIPE ORGAN$/],['winds','#9fd36b',/^WINDS$/],['guitar','#a9c1d9',/^GUITARS$/],['jazz','#5ad1ff',/^(JAZZ|JAZZ, NEXT ROOM)$/],['animals','#c08552',/^(ANIMALS|ANIMALS, MANY|ANIMALS, SLOWED)$/],['change','#ffffff',/^(TUNING|ZAPPING)$/],['windsclean','#e4f5b0',/^WINDS, CLEAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'||c==='winds'||c==='guitar'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
@@ -175,7 +176,7 @@ function setup(){
   UNI.pk.gain.value=0;UNI.pk2.gain.value=0;UNI.wet.gain.value=0;UNI.dry.gain.value=1;UNI.lfo.frequency.value=.03;UNI.lfoG.gain.value=0;UNI.lfo.connect(UNI.lfoG);UNI.lfo.start();
   UNI.inp.connect(UNI.hp);UNI.hp.connect(UNI.lp);UNI.lp.connect(UNI.pk);UNI.pk.connect(UNI.pk2);UNI.pk2.connect(UNI.dry);UNI.dry.connect(UNI.out);
   {let n=UNI.pk2;for(let i=0;i<4;i++){const a=filt('allpass',[400,900,1600,2800][i],.7);UNI.lfoG.connect(a.frequency);n.connect(a);n=a;UNI.aps.push(a)}n.connect(UNI.wet);UNI.wet.connect(UNI.out)}
-  UNI.out.connect(lim);if(LITE){UNI.inp.disconnect();UNI.inp.connect(lim)}
+  UNI.out.connect(lim);UNI.fx=ctx.createGain();UNI.fx.connect(lim);if(LITE){UNI.inp.disconnect();UNI.inp.connect(lim)}
   rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(UNI.inp);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(phoneOut());
   postBus=ctx.createGain();postBus.gain.value=1;postBus.connect(UNI.inp); // after the leveller: what goes here is never pushed down with the music
   preAn=ctx.createAnalyser();preAn.fftSize=2048;comp.connect(preAn);
@@ -202,7 +203,7 @@ function setup(){
     if(del){const d=ctx.createGain();d.gain.value=del;ng.connect(d);d.connect(delayIn)}
     L[n]=g;T[n]=0;LN[n]=ng;LNv[n]=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA[n]=an};
   mk('drone',.5,0);mk('loops',.8,.15);mk('arp',.6,.4);mk('phase',.6,.15);mk('data',.9,.2);mk('radio',.55,0);mk('archive',.6,.1);mk('grains',.8,.2);
-  mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('jazz',.15,0,1);mk('windsclean',.3,0,1);
+  mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('jazz',.15,0,1);mk('animals',.3,0,1);mk('windsclean',.3,0,1);
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
   mk('netdry',0,0,1);mk('netdelay',.25,.9,.5);mk('netverb',2.2,0,.04); // internet sounds: dry, delayed or reflected
   mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.28,.3);mk('sloganbase',1.1,.28,.3);L.sloganbase.gain.value=.3;
@@ -464,7 +465,7 @@ function newScene(first){
   if(!['loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant'].some(k=>on[k]))on[pick(['loops','grains','archive'])]=true;
   // few things at once: the drone bed + at most 3 other layers, of which at most 1 accent
   {const acc=shuffle(ACCENTS.filter(k=>on[k])).sort((a,b)=>(a==='slogan'?-1:0)-(b==='slogan'?-1:0));while(acc.length>AX(1,1,2))on[acc.pop()]=false}
-  {const TEX=['jazz','guitar','winds','windsclean','loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant','remnant','organ','sacred','cosmos','mantra','gen2','song'],keep=TEX.filter(k=>on[k]).sort((a,b)=>emoMul(b)-emoMul(a))[0]; /* the texture closest to the emotion of the moment */
+  {const TEX=['animals','jazz','guitar','winds','windsclean','loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant','remnant','organ','sacred','cosmos','mantra','gen2','song'],keep=TEX.filter(k=>on[k]).sort((a,b)=>emoMul(b)-emoMul(a))[0]; /* the texture closest to the emotion of the moment */
    const act=shuffle(Object.keys(on).filter(k=>on[k]&&k!=='drone'&&k!=='bigdrone'&&k!=='binaural'&&k!==keep)).sort((a,b)=>((a==='slogan'?-1:0)-(b==='slogan'?-1:0))||(emoMul(b)-emoMul(a))); /* the slogan is never the one cut; then the voices of the emotion */const MAX=Math.max(1,(keep?2:3)+AX(-1,0,1));while(act.length>MAX)on[act.pop()]=false}
   if(back){for(const k in on)on[k]=!!back.on[k]; /* the same voices; sometimes one is exchanged */
     if(R()<.5){const a=Object.keys(on).filter(k=>on[k]&&!['drone','bigdrone','binaural'].includes(k)&&!ACCENTS.includes(k)),cand=Object.keys(BASE).filter(k=>!on[k]&&(C.prob[k]||0)>.15&&!ACCENTS.includes(k)&&!RHYTHMIC.includes(k)&&k!=='radio'&&k!=='airwaves');
@@ -472,7 +473,7 @@ function newScene(first){
   if(on.arp&&(!T.arp||R()<.5))newArp();
   if(on.phase&&!T.phase)newPhase();
   if(back&&back.loops&&back.loops.length)newLoops(back.loops);else if(R()<AX(.2,.3,.6))newLoops();else loops.forEach(v=>{v.wear=false;v.mute=false});
-  const sn=S.scene,BED=['drone','bigdrone','binaural'],set=(k,v,tc)=>{T[k]=v;(k==='net'?['netdry','netdelay','netverb']:[k]).forEach(n=>L[n]&&L[n].gain.setTargetAtTime(v,ctx.currentTime,tc))};
+  const sn=S.scene,BED=['drone','bigdrone','binaural'],set=(k,v,tc)=>{T[k]=v;if(FASTCUT)tc=Math.min(tc,.35);(k==='net'?['netdry','netdelay','netverb']:[k]).forEach(n=>L[n]&&L[n].gain.setTargetAtTime(v,ctx.currentTime,tc))};
   for(const k in on)if(!(wasVoid&&on[k]&&!BED.includes(k)))set(k,on[k]?BASE[k]*rr(.6,1):0,on[k]?15:12);
   if(wasVoid){ /* out of the void the voices come back one at a time */
     let lag=0;shuffle(Object.keys(on).filter(k=>on[k]&&!BED.includes(k))).sort((a,b)=>ACCENTS.includes(a)-ACCENTS.includes(b)).forEach(k=>{const v=BASE[k]*rr(.6,1),d=lag;lag+=rr(18,45);
@@ -486,7 +487,7 @@ function newScene(first){
   MEM.push({n:S.scene,color:S.color,root:S.root,scaleName:S.scaleName,scale:S.scale,on:{...on},loops:loops.map(v=>({d:v.d,period:v.period,pan:v.pan,soft:v.soft}))});if(MEM.length>30)MEM.shift();
   const dur=AX(rr(300,480),rr(240,420),rr(120,260));
   if(VOIDS&&!first&&R()<AX(.5,.35,.12)){const span=rr(70,140),hold=rr(25,70);erodeT=setTimeout(()=>erode(span),Math.max(40,dur-span-hold)*1000)}
-  sceneT=setTimeout(()=>newScene(false),dur*1000);
+  sceneT=setTimeout(()=>{if(!LITE&&!UNI_BUSY&&!speaking&&ctx&&ctx.state==='running'&&R()<.14){(R()<.55?tuning:zapping)().catch(()=>{UNI_BUSY=false;newScene(false)});}else newScene(false)},dur*1000);
 }
 
 /* ============ LIVE INTERNET DATA ============ */
@@ -1493,6 +1494,66 @@ async function windsDeck(){
     await sleep(rr(dur*.6,dur+60)*1000);
   }
 }
+/* ============ ANIMALS: field recordings of animals, one alone or many together ============ */
+const ANIMAL_Q={one:['subject:("bird song" OR birdsong OR "bird call" OR nightingale OR owl OR blackbird OR thrush OR loon OR wren OR "song thrush")',
+    'subject:("whale song" OR humpback OR "whale sounds" OR dolphin OR orca OR "sperm whale")','subject:("wolf howl" OR wolves OR elephant OR "elephant seal" OR lion OR gibbon OR "howler monkey" OR deer OR "red deer" OR bat OR bats)',
+    'subject:(frog OR frogs OR toad OR "tree frog")'],
+  many:['subject:("dawn chorus" OR "frog chorus" OR cicadas OR cicada OR crickets OR "insect sounds" OR katydids OR "night insects")',
+    'subject:("penguin colony" OR "bird colony" OR seabirds OR gannets OR "sea lions" OR "seal colony" OR flock OR starlings OR geese OR rookery)',
+    'subject:("wolf pack" OR beehive OR bees OR "rainforest" OR "jungle sounds" OR "swamp" OR "marsh") AND subject:(animals OR wildlife OR birds OR insects OR frogs)'],
+  any:['subject:("animal sounds" OR "wildlife sounds" OR "wildlife recording" OR "nature recording" OR bioacoustics OR "animal vocalizations" OR "natural history sound")']};
+let animalKind='any';
+IAQ.animals=()=>'mediatype:audio AND '+pick(ANIMAL_Q[animalKind])+' AND NOT title:(remix OR "relaxing music" OR "meditation music" OR "sleep music" OR asmr OR ringtone OR karaoke OR cartoon OR "sound effects pack" OR piano OR guitar OR lofi OR "lo-fi") AND NOT subject:(music OR album OR "sound effects")';
+async function animalsDeck(){
+  await sleep(rr(40,120)*1000);let fails=0;
+  while(true){
+    if(T.animals<.01){await sleep(8000);continue}
+    animalKind=wpick({one:1,many:1,any:.5});const kind=animalKind;iaPool.animals=[];
+    const it=await iaNext('animals');if(!it){fails++;await sleep(fails>8?30000:2000);continue}
+    const slow=R()<.28,rate=slow?pick([.5,.5,.6,.67,.75,.8]):1,many=kind==='many';let line=null;
+    const chain=[filt('highpass',90),filt('lowpass',slow?5200:7800,.5)];let dest=L.animals,send=null;
+    if(slow){dest=ctx.createGain();dest.connect(L.animals);send=ctx.createGain();send.gain.value=rr(.5,.9);dest.connect(send);send.connect(reverb)}
+    const ok=await playMedia(it.url,{dest,chain,fadeIn:rr(10,20),hold:rr(50,120),fadeOut:rr(15,25),rate,seek:true,noJudge:true,level:.55,pan:rr(-.5,.5),
+      onStart:()=>{line=log(slow?'ANIMALS, SLOWED':many?'ANIMALS, MANY':'ANIMALS',`${it.title}${it.creator?' — '+it.creator:''}${slow?' · '+(rate===.5?'half speed':'slowed '+Math.round((1-rate)*100)+'%'):''}`)},
+      onEnd:()=>{unlive(line);if(send){try{send.disconnect();dest.disconnect()}catch(e){}}}});
+    fails=ok?0:fails+1;await sleep(ok?rr(40,160)*1000:fails>8?30000:2000);
+  }
+}
+/* ============ CHANGES: now and then a scene does not fade into the next, the channel changes ============
+   TUNING: the dial of an old radio. ZAPPING: the channels of a television. Both play on the common filter (UNI),
+   so they take every sound at once; both stay soft (the hiss and the whistle are kept low) */
+let FASTCUT=false,UNI_BUSY=false;
+function softNoise(dur,gain,f,q,dest){const n=ctx.createBufferSource(),b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  n.buffer=b;n.loop=true;const bp=filt('bandpass',f,q),g=ctx.createGain();g.gain.value=0;n.connect(bp);bp.connect(g);g.connect(dest);n.start();n.stop(ctx.currentTime+dur+.5);n.onended=()=>{try{g.disconnect()}catch(e){}};return g}
+function landScene(){FASTCUT=true;try{newScene(false)}finally{FASTCUT=false}}
+async function tuning(){
+  UNI_BUSY=true;const U=UNI,t=ctx.currentTime,D=rr(4,7),land=t+D*rr(.55,.7);
+  log('TUNING','between two scenes, the dial of an old radio',D+3);
+  U.hp.frequency.setTargetAtTime(rr(300,500),t,.25);U.lp.frequency.setTargetAtTime(rr(2400,3400),t,.25);U.pk2.frequency.setValueAtTime(rr(1200,1800),t);U.pk2.Q.value=1.2;U.pk2.gain.setTargetAtTime(6,t,.3);
+  const hiss=softNoise(D+3,0,rr(1500,2300),.6,U.inp),hg=hiss.gain;let x=t;
+  /* the dial passes over stations: the music comes and goes, the hiss in between */
+  while(x<land){const d=rr(.35,.9);const on=R()<.5;U.out.gain.setTargetAtTime(on?rr(.6,1):rr(.08,.25),x,.08);hg.setTargetAtTime(on?.004:rr(.012,.022),x,.08);x+=d}
+  if(R()<.6){const o=ctx.createOscillator(),og=ctx.createGain(),lp=filt('lowpass',2500);o.frequency.setValueAtTime(rr(600,1200),t+.3);o.frequency.exponentialRampToValueAtTime(rr(1500,2600),t+D*.35);o.frequency.exponentialRampToValueAtTime(rr(300,600),land);
+    og.gain.setValueAtTime(0,t+.3);og.gain.linearRampToValueAtTime(.0025,t+.8);og.gain.linearRampToValueAtTime(0,land);o.connect(lp);lp.connect(og);og.connect(U.inp);o.start(t+.3);o.stop(land+.1)} /* the whistle between stations, very low */
+  setTimeout(landScene,(land-ctx.currentTime)*1000);
+  /* landed: the station comes in clear, the small speaker opens up again */
+  U.out.gain.setTargetAtTime(1,land,.15);hg.setTargetAtTime(0,land,.3);
+  const op=rr(2,4);U.hp.frequency.setTargetAtTime(10,land+.4,op/3);U.lp.frequency.setTargetAtTime(20000,land+.4,op/3);U.pk2.gain.setTargetAtTime(0,land+.4,op/3);
+  await sleep((land-t+op+1.5)*1000);UNI_BUSY=false;
+}
+async function zapping(){
+  UNI_BUSY=true;const U=UNI,t0=ctx.currentTime,n=ri(3,6),CH=[[10,20000],[350,3200],[10,900],[1100,20000],[200,6000],[600,2400]];
+  log('ZAPPING','between two scenes, the channels of a television',n*1.2+2);
+  let t=t0;
+  for(let i=0;i<n;i++){
+    const gap=rr(.06,.14),last=i===n-1,[hp,lp]=last?[10,20000]:pick(CH.slice(1));
+    U.out.gain.setTargetAtTime(0,t,.006);const pop=softNoise(gap+.3,0,rr(3000,5000),.5,UNI.fx);pop.gain.setValueAtTime(0,t);pop.gain.linearRampToValueAtTime(.006,t+.01);pop.gain.linearRampToValueAtTime(0,t+gap);
+    U.hp.frequency.setValueAtTime(hp,t+.02);U.lp.frequency.setValueAtTime(lp,t+.02);
+    const w=t+gap;setTimeout(()=>{document.body.classList.add('zap');setTimeout(()=>document.body.classList.remove('zap'),90);if(last)landScene()},(t-ctx.currentTime)*1000);
+    U.out.gain.setTargetAtTime(1,w,.01);t=w+(last?0:rr(.45,1.3));
+  }
+  await sleep((t-t0+1)*1000);UNI_BUSY=false;
+}
 /* ============ JAZZ: a long stretch of jazz, kept low, clean or from the next room ============
    the pulse is heard more than the notes. CLEAN: as it was recorded. NEXT ROOM: muffled behind a wall, a little worn,
    further in the reverb, and slowed a little (2 to 15 percent, never more: the pitch sinks just enough to float). */
@@ -1606,9 +1667,10 @@ const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel
 async function uniDeck(){
   await sleep(rr(240,480)*1000);
   while(true){
+    while(UNI_BUSY)await sleep(2000);
     const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1)};
     const a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(a==='veil'&&k==='thin')&&!(a==='thin'&&k==='veil'))));ks.push(b)}
-    const now=ctx.currentTime,att=rr(15,35)/3,hold=rr(60,180),rel=rr(25,40)/3,U=UNI;
+    const now=ctx.currentTime,att=rr(15,35)/3,hold=rr(60,180),rel=rr(25,40)/3,U=UNI;UNI_BUSY=true;
     for(const k of ks){
       if(k==='veil')U.lp.frequency.setTargetAtTime(rr(650,1800),now,att);
       if(k==='thin'){U.hp.frequency.setTargetAtTime(rr(220,520),now,att);U.lp.frequency.setTargetAtTime(rr(5000,7500),now,att)}
@@ -1629,7 +1691,7 @@ async function uniDeck(){
     U.lp.frequency.exponentialRampToValueAtTime(20000,t2+out);U.hp.frequency.exponentialRampToValueAtTime(10,t2+out*.85);
     U.pk.gain.linearRampToValueAtTime(0,t2+out*.8);U.pk2.gain.linearRampToValueAtTime(0,t2+out*.8);U.wet.gain.linearRampToValueAtTime(0,t2+out);U.dry.gain.linearRampToValueAtTime(1,t2+out);U.lfoG.gain.linearRampToValueAtTime(0,t2+out);
     log('ONE BODY',`leaving the filter slowly · ${Math.round(out)} s`,out);
-    await sleep((out+3)*1000);
+    await sleep((out+3)*1000);UNI_BUSY=false;
     await sleep(rr(360,840)*AX(1.4,1,.7)*1000);
   }
 }
@@ -2397,7 +2459,7 @@ async function staticLoop(){
    (and every file/stream is already normalised on its own before it enters) */
 const vbuf=new Float32Array(2048);
 const rmsDb=an=>{an.getFloatTimeDomainData(vbuf);let s=0;for(let i=0;i<vbuf.length;i++)s+=vbuf[i]*vbuf[i];return 10*Math.log10(s/vbuf.length+1e-12)};
-const CEIL={jazz:-31,guitar:-28,winds:-28,windsclean:-28,organ:-28,sacred:-28,static:-32,song:-28,gen2:-27,slogan:-35,sloganbase:-35,cosmos:-27,mantra:-27,live:-30,remnant:-27,spoken:-27,sloganbase:-31,binaural:-30,slogan:-31,animals:-30,bowls:-27,chant:-28,classical:-34,drone:-24,bigdrone:-23,archive:-25,radio:-27,grains:-26,loops:-27,phrase:-25,airwaves:-32,voices:-30,city:-30,hum:-33,nature:-28,data:-30,tanpura:-26,alap:-28,piano:-26,flute:-28,koto:-28,sho:-28,gamelan:-27,arp:-30,phase:-30};
+const CEIL={animals:-30,jazz:-31,guitar:-28,winds:-28,windsclean:-28,organ:-28,sacred:-28,static:-32,song:-28,gen2:-27,slogan:-35,sloganbase:-35,cosmos:-27,mantra:-27,live:-30,remnant:-27,spoken:-27,sloganbase:-31,binaural:-30,slogan:-31,animals:-30,bowls:-27,chant:-28,classical:-34,drone:-24,bigdrone:-23,archive:-25,radio:-27,grains:-26,loops:-27,phrase:-25,airwaves:-32,voices:-30,city:-30,hum:-33,nature:-28,data:-30,tanpura:-26,alap:-28,piano:-26,flute:-28,koto:-28,sho:-28,gamelan:-27,arp:-30,phase:-30};
 let over=0,cool=0,longDb=-40,riderV=.6;
 function guardian(){
   if(!running)return;const now=ctx.currentTime;
@@ -2443,6 +2505,8 @@ const LEGEND={
   organ:['#d9a066','Organs','Organ music from the Internet Archive — chorales, chorale preludes, toccatas, passacaglias, Buxtehude, Frescobaldi, Sweelinck, the harmonium — treated like the piano remnants: cut and repeated like a tape loop, muffled, slowed, wavering, sometimes reversed, sometimes with a ghost an octave below.'],
   guitar:['#a9c1d9','Guitars','Slow electric guitars, the post-rock and drone side (Sunn O))), Mogwai, Mono as a direction). From the Internet Archive: post-rock, shoegaze, slowcore, drone metal, ambient guitar, ebow and feedback — a phrase cut out and slowed to a half, a third, a quarter, swelling in and out like a volume pedal, a little saturated, sometimes an octave below, far in the reverb. And strummed here: strings computed one by one in the key of the scene, open chords strummed very slowly through a warm distortion and a long echo.'],
   winds:['#9fd36b','Winds','Wind instruments from all of history and from the whole world, from the Internet Archive: aulos, shawms, crumhorns, cornetts and sackbuts, recorders, baroque flutes and oboes, the woodwinds and brass of the orchestra, horns, saxophones, brass bands — and shakuhachi, duduk, ney, bansuri, shehnai, suona, sheng, hichiriki, didgeridoo, quena, panpipes, bagpipes. Treated: a phrase cut and repeated, slowed, often reversed, sometimes with a ghost an octave below, breathing through a slow filter, far in the reverb.'],
+  animals:['#c08552','Animals','Animals recorded in the field, from the Internet Archive: sometimes a single one — a nightingale, an owl, a wolf, a humpback whale, a frog, an elephant — sometimes many together: the dawn chorus, frogs in a pond, cicadas and crickets, a colony of penguins or seabirds, a flock, a pack, a hive. They stay for a minute or two, kept low. Mostly CLEAN, as they were recorded; sometimes SLOWED, to half speed or a little more, so that a bird becomes a slow voice and a whale a deep one, in a larger space.'],
+  change:['#ffffff','Changes','Now and then the passage from one scene to the next is not a slow fade but a change of channel. TUNING: as if turning the dial of an old radio, the whole sound narrows to the band of a small speaker, drifts in and out of a soft hiss with a faint whistle, and lands on the next scene, which opens up again. ZAPPING: as if changing channels on a television, a few quick cuts, each to a different colour of the same sound, with a short blink of the screen, until the last one is the new scene.'],
   jazz:['#5ad1ff','Jazz','A jazz section, always varied and always kept low, just under the rest: you hear the pulse more than the notes. Records from the Internet Archive — the 78s of the Great 78 Project, swing, bebop, cool, modal, spiritual and free jazz, ballads, piano trios, saxophone, trumpet, vibraphone — played for a long while, three to five minutes. Sometimes CLEAN, as it was recorded; more often from the NEXT ROOM: muffled behind a wall, a little worn, in a larger reverb, and slowed a little — by 2, 3, 5, up to 15 percent, never more, so the pitch sinks just enough to float.'],
   windsclean:['#e4f5b0','Winds, clean','The same winds of every era and every place, but left as they were played: a long stretch of the recording, barely filtered, close, without effects.'],
   song:['#9ef5d0','Song','Women’s voices singing alone — a cappella songs, lullabies, folk songs, women’s choirs, herding calls — in many languages, from the archives. Only voices in a woman’s range are let in. Barely touched: as if heard from another room, with a little reverb.'],
@@ -2478,7 +2542,7 @@ const GOV={level:0,base:0,speed:1,low:0,high:0,lastMove:0};
 const GOV_DROP=[
   [],
   ['arp','phase','data','netdry','netdelay','netverb','pingdry','pingdelay','pingverb','hum','city','airwaves','binaural','static','gen2','animals','classical','grains','loops','alap','tanpura','flute','koto','sho','gamelan','bowls','chant','phrase'],
-  ['radio','song','mantra','cosmos','winds','windsclean','guitar','jazz','sacred','organ','nature','remnant','live'],
+  ['radio','song','mantra','cosmos','winds','windsclean','guitar','jazz','animals','sacred','organ','nature','remnant','live'],
   ['earth','slogan','sloganbase']];
 function govDropped(k){for(let i=1;i<=GOV.level;i++)if(GOV_DROP[i].includes(k))return true;return false}
 function govApply(){if(!ctx)return;for(const k in T)if(govDropped(k)&&L[k]){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,2)}}
@@ -2524,7 +2588,7 @@ async function boot(){
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
   if(LITE){setTimeout(pianoTick,3000);archiveDeck(1000);remnantDeck();poesiaDeck();domandeDeck();bigDroneLoop();newEra();}else{
   setTimeout(pianoTick,3000);alapLoop();
-  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();windsDeck();windsCleanDeck();guitarDeck();jazzDeck();strumDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
+  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();windsDeck();windsCleanDeck();guitarDeck();jazzDeck();animalsDeck();strumDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
   }
 }
 /* ?debug — a small panel with the state of the audio, to understand a silent phone */
