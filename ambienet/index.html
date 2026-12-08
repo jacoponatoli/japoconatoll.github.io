@@ -44,7 +44,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*{di
 <div id="tap">click anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div><div id="wall"></div>
-<div id="foot">AMBIENET — endless ambient music generated from the internet · A project by Jacopo Natoli · <span class="lg ab" data-k="about">about</span><br><span class="lg" data-k="gen" style="color:#ff2a1a">generated</span> · <span class="lg" data-k="mix" style="color:#ffcf1a">remixed from the archive</span> · <span class="lg" data-k="net" style="color:#22d65a">signals of the internet</span> · <span class="lg" data-k="sensor" style="color:#e0a458">sensors</span> · <span class="lg" data-k="arch" style="color:#3b7bff">from the archives</span> · <span class="lg" data-k="spoken" style="color:#c792ff">spoken</span> · <span class="lg" data-k="poem" style="color:#f2e3b8">poetry</span> · <span class="lg" data-k="question" style="color:#cfe8ff">questions</span> · <span class="lg" data-k="cosmos" style="color:#ff8a3d">cosmos</span> · <span class="lg" data-k="mantra" style="color:#ff6fb5">mantra</span> · <span class="lg" data-k="sacred" style="color:#b9a7ff">sacred chant</span> · <span class="lg" data-k="organ" style="color:#d9a066">organs</span> · <span class="lg" data-k="winds" style="color:#9fd36b">winds</span> · <span class="lg" data-k="windsclean" style="color:#e4f5b0">winds, clean</span> · <span class="lg" data-k="guitar" style="color:#a9c1d9">guitars</span> · <span class="lg" data-k="jazz" style="color:#5ad1ff">jazz</span> · <span class="lg" data-k="animals" style="color:#c08552">animals</span> · <span class="lg" data-k="haunt" style="color:#e8b0d8">memory</span> · <span class="lg" data-k="techno" style="color:#8f9bff">techno</span> · <span class="lg" data-k="dub" style="color:#7fdc8a">dub</span> · <span class="lg" data-k="themes" style="color:#ffe08a">themes</span> · <span class="lg" data-k="change" style="color:#ffffff">changes</span> · <span class="lg" data-k="song" style="color:#9ef5d0">song</span> · <span class="lg" data-k="game" style="color:#c0ff00">game</span> · <span class="lg" data-k="error" style="color:#ff2bd6">error</span> · <span class="lg" data-k="static" style="color:#8a9bb0">static</span> · <span class="lg" data-k="word" style="color:#fff">words of SLOGAN</span> · <span class="lg" data-k="live" id="micbtn" style="color:#2ee6e6">○ live mic</span></div>
+<div id="foot">AMBIENET — endless ambient music generated from the internet · A project by Jacopo Natoli · <span class="lg ab" data-k="about">about</span><br><span class="lg" data-k="gen" style="color:#ff2a1a">generated</span> · <span class="lg" data-k="mix" style="color:#ffcf1a">remixed from the archive</span> · <span class="lg" data-k="net" style="color:#22d65a">signals of the internet</span> · <span class="lg" data-k="sensor" style="color:#e0a458">sensors</span> · <span class="lg" data-k="arch" style="color:#3b7bff">from the archives</span> · <span class="lg" data-k="spoken" style="color:#c792ff">spoken</span> · <span class="lg" data-k="poem" style="color:#f2e3b8">poetry</span> · <span class="lg" data-k="question" style="color:#cfe8ff">questions</span> · <span class="lg" data-k="cosmos" style="color:#ff8a3d">cosmos</span> · <span class="lg" data-k="mantra" style="color:#ff6fb5">mantra</span> · <span class="lg" data-k="sacred" style="color:#b9a7ff">sacred chant</span> · <span class="lg" data-k="organ" style="color:#d9a066">organs</span> · <span class="lg" data-k="winds" style="color:#9fd36b">winds</span> · <span class="lg" data-k="windsclean" style="color:#e4f5b0">winds, clean</span> · <span class="lg" data-k="guitar" style="color:#a9c1d9">guitars</span> · <span class="lg" data-k="jazz" style="color:#5ad1ff">jazz</span> · <span class="lg" data-k="animals" style="color:#c08552">animals</span> · <span class="lg" data-k="haunt" style="color:#e8b0d8">memory</span> · <span class="lg" data-k="techno" style="color:#8f9bff">techno</span> · <span class="lg" data-k="dub" style="color:#7fdc8a">dub</span> · <span class="lg" data-k="themes" style="color:#ffe08a">themes</span> · <span class="lg" data-k="violins" style="color:#ff9e6e">violins</span> · <span class="lg" data-k="form" style="color:#ffffff">forms</span> · <span class="lg" data-k="change" style="color:#ffffff">changes</span> · <span class="lg" data-k="song" style="color:#9ef5d0">song</span> · <span class="lg" data-k="game" style="color:#c0ff00">game</span> · <span class="lg" data-k="error" style="color:#ff2bd6">error</span> · <span class="lg" data-k="static" style="color:#8a9bb0">static</span> · <span class="lg" data-k="word" style="color:#fff">words of SLOGAN</span> · <span class="lg" data-k="live" id="micbtn" style="color:#2ee6e6">○ live mic</span></div>
 <div id="veil"></div><div id="pop" role="dialog" aria-live="polite"></div>
 <script>
 'use strict';
@@ -71,19 +71,19 @@ const paInt=()=>S.scale.includes(7)?7:S.scale.includes(5)?5:S.scale[S.scale.leng
 /* scene colours: what each scene leans towards */
 const COLORS={
   ambient:{w:.18,scales:WEST,ia:{ambient:.38,drone:.2,indian:.14,nature:.1,tibet:.08,japan:.06,piano:.04},
-    prob:{themes:0.15,dub:0.12,techno:0.12,haunt:0.3,animals:0.25,jazz:0.25,guitar:0.3,winds:0.15,windsclean:0.1,organ:0.12,sacred:0.2,drone:.8,loops:.7,arp:.1,phase:.08,data:0.24,radio:.5,archive:.6,grains:.45,tanpura:.05,piano:.2,voices:.3,net:.4,hum:.35,city:.4,bigdrone:.5,nature:.35,sho:.1,airwaves:.3,tanpura:.15,phrase:.35,bowls:.25,chant:.08,classical:.3,slogan:.3,binaural:.45,remnant:.35,cosmos:.35,mantra:.15,gen2:.5,song:.35,static:.3,animals:.3}},
+    prob:{violins:0.2,themes:0.15,dub:0.12,techno:0.12,haunt:0.3,animals:0.25,jazz:0.25,guitar:0.3,winds:0.15,windsclean:0.1,organ:0.12,sacred:0.2,drone:.8,loops:.7,arp:.1,phase:.08,data:0.24,radio:.5,archive:.6,grains:.45,tanpura:.05,piano:.2,voices:.3,net:.4,hum:.35,city:.4,bigdrone:.5,nature:.35,sho:.1,airwaves:.3,tanpura:.15,phrase:.35,bowls:.25,chant:.08,classical:.3,slogan:.3,binaural:.45,remnant:.35,cosmos:.35,mantra:.15,gen2:.5,song:.35,static:.3,animals:.3}},
   indian:{w:.27,raga:true,ia:{indian:.8,drone:.1,ambient:.1},
-    prob:{themes:0.03,dub:0.03,techno:0.0,haunt:0.04,animals:0.1,jazz:0.05,guitar:0.05,winds:0.12,windsclean:0.15,organ:0.03,sacred:0.08,drone:.6,loops:.2,data:0.12,radio:.4,archive:.7,grains:.35,tanpura:.95,alap:.7,piano:.08,voices:.2,net:.15,hum:.1,city:.2,bigdrone:.2,nature:.2,airwaves:.2,phrase:.45,bowls:.15,classical:.05,slogan:.2,binaural:.3,remnant:.1,cosmos:.15,mantra:.5,gen2:.25,song:.3,static:.1,animals:.2}},
+    prob:{violins:0.1,themes:0.03,dub:0.03,techno:0.0,haunt:0.04,animals:0.1,jazz:0.05,guitar:0.05,winds:0.12,windsclean:0.15,organ:0.03,sacred:0.08,drone:.6,loops:.2,data:0.12,radio:.4,archive:.7,grains:.35,tanpura:.95,alap:.7,piano:.08,voices:.2,net:.15,hum:.1,city:.2,bigdrone:.2,nature:.2,airwaves:.2,phrase:.45,bowls:.15,classical:.05,slogan:.2,binaural:.3,remnant:.1,cosmos:.15,mantra:.5,gen2:.25,song:.3,static:.1,animals:.2}},
   piano:{w:.1,scales:PIANOSC,ia:{piano:.75,ambient:.15,nature:.1},
-    prob:{themes:0.25,dub:0.06,techno:0.06,haunt:0.28,animals:0.08,jazz:0.3,guitar:0.25,winds:0.15,windsclean:0.1,organ:0.5,sacred:0.15,drone:.65,loops:.35,phase:.06,data:0.14,radio:.35,archive:.65,grains:.4,piano:.95,voices:.25,net:.25,hum:.3,city:.3,bigdrone:.15,nature:.3,airwaves:.3,phrase:.3,bowls:.1,remnant:.7,cosmos:.15,mantra:.05,gen2:.35,song:.4,static:.15,classical:.3,slogan:.25,binaural:.3,animals:.15}},
+    prob:{violins:0.3,themes:0.25,dub:0.06,techno:0.06,haunt:0.28,animals:0.08,jazz:0.3,guitar:0.25,winds:0.15,windsclean:0.1,organ:0.5,sacred:0.15,drone:.65,loops:.35,phase:.06,data:0.14,radio:.35,archive:.65,grains:.4,piano:.95,voices:.25,net:.25,hum:.3,city:.3,bigdrone:.15,nature:.3,airwaves:.3,phrase:.3,bowls:.1,remnant:.7,cosmos:.15,mantra:.05,gen2:.35,song:.4,static:.15,classical:.3,slogan:.25,binaural:.3,animals:.15}},
   east:{w:.16,scales:EAST,ia:{japan:.42,pacific:.3,tibet:.1,nature:.09,ambient:.09},
-    prob:{themes:0.05,dub:0.06,techno:0.05,haunt:0.12,animals:0.2,jazz:0.08,guitar:0.05,winds:0.3,windsclean:0.3,organ:0.05,sacred:0.1,drone:.6,loops:.3,data:0.1,radio:.35,archive:.7,grains:.35,piano:.05,voices:.15,net:.15,hum:.1,city:.15,bigdrone:.2,nature:.5,flute:.7,koto:.5,sho:.5,gamelan:.45,airwaves:.2,phrase:.4,bowls:.3,chant:.1,classical:.08,slogan:.2,binaural:.35,remnant:.1,cosmos:.2,mantra:.25,gen2:.35,song:.3,static:.1,animals:.3}},
+    prob:{violins:0.08,themes:0.05,dub:0.06,techno:0.05,haunt:0.12,animals:0.2,jazz:0.08,guitar:0.05,winds:0.3,windsclean:0.3,organ:0.05,sacred:0.1,drone:.6,loops:.3,data:0.1,radio:.35,archive:.7,grains:.35,piano:.05,voices:.15,net:.15,hum:.1,city:.15,bigdrone:.2,nature:.5,flute:.7,koto:.5,sho:.5,gamelan:.45,airwaves:.2,phrase:.4,bowls:.3,chant:.1,classical:.08,slogan:.2,binaural:.35,remnant:.1,cosmos:.2,mantra:.25,gen2:.35,song:.3,static:.1,animals:.3}},
   tibet:{w:.14,scales:TIBET,ia:{tibet:.7,drone:.15,ambient:.15},
-    prob:{themes:0.02,dub:0.03,techno:0.0,haunt:0.06,animals:0.15,jazz:0.04,guitar:0.12,winds:0.1,windsclean:0.12,organ:0.05,sacred:0.35,drone:.7,bigdrone:.45,bowls:.95,chant:.65,archive:.7,phrase:.35,grains:.35,nature:.35,data:0.08,radio:.3,loops:.2,sho:.15,classical:.1,slogan:.2,binaural:.5,remnant:.12,cosmos:.3,mantra:.4,gen2:.35,song:.3,static:.1,voices:.1,net:.1,hum:.05,animals:.2}},
+    prob:{violins:0.05,themes:0.02,dub:0.03,techno:0.0,haunt:0.06,animals:0.15,jazz:0.04,guitar:0.12,winds:0.1,windsclean:0.12,organ:0.05,sacred:0.35,drone:.7,bigdrone:.45,bowls:.95,chant:.65,archive:.7,phrase:.35,grains:.35,nature:.35,data:0.08,radio:.3,loops:.2,sho:.15,classical:.1,slogan:.2,binaural:.5,remnant:.12,cosmos:.3,mantra:.4,gen2:.35,song:.3,static:.1,voices:.1,net:.1,hum:.05,animals:.2}},
   mixed:{w:.15,raga:true,ia:{indian:.28,ambient:.18,japan:.13,tibet:.1,piano:.08,drone:.13,pacific:.1},
-    prob:{themes:0.22,dub:0.18,techno:0.15,haunt:0.22,animals:0.22,jazz:0.25,guitar:0.35,winds:0.25,windsclean:0.2,organ:0.3,sacred:0.3,drone:.6,loops:.4,data:0.18,radio:.4,archive:.65,grains:.5,tanpura:.6,alap:.3,piano:.6,voices:.35,net:.35,hum:.3,city:.4,bigdrone:.3,nature:.35,flute:.2,koto:.2,sho:.2,gamelan:.2,airwaves:.35,phrase:.45,bowls:.3,chant:.15,classical:.25,slogan:.3,binaural:.4,remnant:.35,cosmos:.3,mantra:.35,gen2:.45,song:.4,static:.25,animals:.3}}
+    prob:{violins:0.25,themes:0.22,dub:0.18,techno:0.15,haunt:0.22,animals:0.22,jazz:0.25,guitar:0.35,winds:0.25,windsclean:0.2,organ:0.3,sacred:0.3,drone:.6,loops:.4,data:0.18,radio:.4,archive:.65,grains:.5,tanpura:.6,alap:.3,piano:.6,voices:.35,net:.35,hum:.3,city:.4,bigdrone:.3,nature:.35,flute:.2,koto:.2,sho:.2,gamelan:.2,airwaves:.35,phrase:.45,bowls:.3,chant:.15,classical:.25,slogan:.3,binaural:.4,remnant:.35,cosmos:.3,mantra:.35,gen2:.45,song:.4,static:.25,animals:.3}}
 };
-const BASE={themes:.5,dub:.5,techno:.5,haunt:.55,animals:.6,jazz:.6,guitar:.75,winds:.7,windsclean:.65,organ:.7,sacred:.75,drone:.95,loops:.8,arp:.35,phase:.3,data:.4,radio:.5,archive:.7,grains:.65,tanpura:.75,alap:.6,piano:.75,net:.4,hum:.45,city:.45,bigdrone:.85,nature:.6,flute:.55,koto:.5,sho:.6,gamelan:.5,airwaves:.4,phrase:.65,bowls:.7,chant:.55,classical:.35,animals:.55,slogan:.4,binaural:.6,remnant:.7,cosmos:.65,mantra:.6,gen2:.65,song:.6,static:.5};
+const BASE={violins:.55,themes:.5,dub:.5,techno:.5,haunt:.55,animals:.6,jazz:.6,guitar:.75,winds:.7,windsclean:.65,organ:.7,sacred:.75,drone:.95,loops:.8,arp:.35,phase:.3,data:.4,radio:.5,archive:.7,grains:.65,tanpura:.75,alap:.6,piano:.75,net:.4,hum:.45,city:.45,bigdrone:.85,nature:.6,flute:.55,koto:.5,sho:.6,gamelan:.5,airwaves:.4,phrase:.65,bowls:.7,chant:.55,classical:.35,animals:.55,slogan:.4,binaural:.6,remnant:.7,cosmos:.65,mantra:.6,gen2:.65,song:.6,static:.5};
 // the bed: minimal / ambient / drone. Accents: rare, quiet, never more than two at a time
 const NO_RADIO=true;
 const ACCENTS=['net','city','airwaves','hum','slogan'];
@@ -106,7 +106,7 @@ const live=new Map();let liveId=0,flash=null;
    lilac  — spoken inserts (philosophers, dreams, poems)
    white  — the words of SLOGAN */
 const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOOP \(FRIPP\)|WIND CHIMES|HANDPAN|SHIMMER|DRONE CARPET|ALAP|KOTO|SHAKUHACHI|NOSE FLUTE|SHŌ|GAMELAN|TEMPLE BELL|SINGING BOWL|TINGSHA|TIBETAN CHANT|NATURE|HUM|ANIMAL|BINAURAL|AUTOMATON|MINIMAL|ERA|ONE BODY|GOVERNOR)$/],
-  ['organ','#d9a066',/^PIPE ORGAN$/],['winds','#9fd36b',/^WINDS$/],['guitar','#a9c1d9',/^GUITARS$/],['jazz','#5ad1ff',/^(JAZZ|JAZZ, NEXT ROOM)$/],['themes','#ffe08a',/^THEME$/],['dub','#7fdc8a',/^DUB$/],['techno','#8f9bff',/^(TECHNO, FAR AWAY)$/],['haunt','#e8b0d8',/^(HAUNTED PAD|MEMORY)$/],['animals','#c08552',/^(ANIMALS|ANIMALS, MANY|ANIMALS, SLOWED)$/],['change','#ffffff',/^(TUNING|ZAPPING)$/],['windsclean','#e4f5b0',/^WINDS, CLEAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
+  ['organ','#d9a066',/^PIPE ORGAN$/],['winds','#9fd36b',/^WINDS$/],['guitar','#a9c1d9',/^GUITARS$/],['jazz','#5ad1ff',/^(JAZZ|JAZZ, NEXT ROOM)$/],['violins','#ff9e6e',/^(VIOLINS|VIOLINS, TREATED)$/],['form','#ffffff',/^FORM$/],['themes','#ffe08a',/^THEME$/],['dub','#7fdc8a',/^DUB$/],['techno','#8f9bff',/^(TECHNO, FAR AWAY)$/],['haunt','#e8b0d8',/^(HAUNTED PAD|MEMORY)$/],['animals','#c08552',/^(ANIMALS|ANIMALS, MANY|ANIMALS, SLOWED)$/],['change','#ffffff',/^(TUNING|ZAPPING)$/],['windsclean','#e4f5b0',/^WINDS, CLEAN$/],['sacred','#b9a7ff',/^SACRED$/],['mix','#ffcf1a',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#c792ff',/^(SPOKEN|FILM|EMOTION)$/],['poem','#f2e3b8',/^POESIA$/],['question','#cfe8ff',/^(DOMANDA|PARADOSSO)$/],['live','#2ee6e6',/^LIVE$/],['cosmos','#ff8a3d',/^COSMOS$/],['mantra','#ff6fb5',/^MANTRA$/],['song','#9ef5d0',/^SONG$/],['game','#c0ff00',/^GAME$/],['error','#ff2bd6',/^ERROR$/],['static','#8a9bb0',/^STATIC$/],['net','#22d65a',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#e0a458',/^(EARTH|WIND)$/],['word','#ffffff',/^SLOGAN$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'||c==='winds'||c==='guitar'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
@@ -212,7 +212,7 @@ function setup(){
     if(del){const d=ctx.createGain();d.gain.value=del;ng.connect(d);d.connect(delayIn)}
     L[n]=g;T[n]=0;LN[n]=ng;LNv[n]=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA[n]=an};
   mk('drone',.5,0);mk('loops',.8,.15);mk('arp',.6,.4);mk('phase',.6,.15);mk('data',.9,.2);mk('radio',.55,0);mk('archive',.6,.1);mk('grains',.8,.2);
-  mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('jazz',.15,0,1);mk('animals',.3,0,1);mk('haunt',.5,.18,1);mk('techno',.6,0,1);mk('themes',.35,.1,1);mk('dub',.15,0,1);mk('windsclean',.3,0,1);
+  mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('jazz',.15,0,1);mk('animals',.3,0,1);mk('haunt',.5,.18,1);mk('techno',.6,0,1);mk('themes',.35,.1,1);mk('violins',.35,0,1);mk('dub',.15,0,1);mk('windsclean',.3,0,1);
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
   mk('netdry',0,0,1);mk('netdelay',.25,.9,.5);mk('netverb',2.2,0,.04); // internet sounds: dry, delayed or reflected
   mk('hum',.35,0,1);mk('city',.5,0,1);mk('bigdrone',.4,0);mk('nature',.3,0,1);mk('flute',.8,.2);mk('koto',.6,.15);mk('sho',.9,0);mk('gamelan',.7,.1);mk('airwaves',1.1,.2,.6);mk('phrase',.7,.2);mk('bowls',.9,.1);mk('chant',.9,0,.6);mk('classical',2.0,.1,.15);mk('animals',.8,.15,.7);mk('slogan',1.1,.28,.3);mk('sloganbase',1.1,.28,.3);L.sloganbase.gain.value=.3;
@@ -391,7 +391,7 @@ const ringPick=()=>RING[Math.floor(Math.min(.999,Math.max(0,(CH.lz[2]-5)/42))*RI
    classical fragments and songs, or mantras, chant, bowls, tanpura, alap. The four poles blend and are crossed in no
    fixed order, inside the movement between order and chaos; sometimes none of them prevails. */
 const EMO={
-  nostalgia:{layers:['haunt','piano','remnant','organ','winds','guitar','jazz','classical','song','phrase'],colors:{piano:3.5,mixed:1.5}},
+  nostalgia:{layers:['violins','haunt','piano','remnant','organ','winds','guitar','jazz','classical','song','phrase'],colors:{piano:3.5,mixed:1.5}},
   mistica:{layers:['mantra','sacred','chant','bowls','tanpura','alap','sho','cosmos'],colors:{tibet:3,indian:2.5}},
   terra:{layers:['guitar','bigdrone','drone','binaural','tanpura','hum'],colors:{ambient:2.5,indian:1.3}},
   aria:{layers:['windsclean','flute','sho','nature','loops','koto','cosmos','song'],colors:{east:3,ambient:1.3}}};
@@ -474,7 +474,7 @@ function newScene(first){
   if(!['loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant'].some(k=>on[k]))on[pick(['loops','grains','archive'])]=true;
   // few things at once: the drone bed + at most 3 other layers, of which at most 1 accent
   {const acc=shuffle(ACCENTS.filter(k=>on[k])).sort((a,b)=>(a==='slogan'?-1:0)-(b==='slogan'?-1:0));while(acc.length>AX(1,1,2))on[acc.pop()]=false}
-  {const TEX=['themes','dub','techno','haunt','animals','jazz','guitar','winds','windsclean','loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant','remnant','organ','sacred','cosmos','mantra','gen2','song'],keep=TEX.filter(k=>on[k]).sort((a,b)=>emoMul(b)-emoMul(a))[0]; /* the texture closest to the emotion of the moment */
+  {const TEX=['violins','themes','dub','techno','haunt','animals','jazz','guitar','winds','windsclean','loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant','remnant','organ','sacred','cosmos','mantra','gen2','song'],keep=TEX.filter(k=>on[k]).sort((a,b)=>emoMul(b)-emoMul(a))[0]; /* the texture closest to the emotion of the moment */
    const act=shuffle(Object.keys(on).filter(k=>on[k]&&k!=='drone'&&k!=='bigdrone'&&k!=='binaural'&&k!==keep)).sort((a,b)=>((a==='slogan'?-1:0)-(b==='slogan'?-1:0))||(emoMul(b)-emoMul(a))); /* the slogan is never the one cut; then the voices of the emotion */const MAX=Math.max(1,(keep?2:3)+AX(-1,0,1));while(act.length>MAX)on[act.pop()]=false}
   if(back){for(const k in on)on[k]=!!back.on[k]; /* the same voices; sometimes one is exchanged */
     if(R()<.5){const a=Object.keys(on).filter(k=>on[k]&&!['drone','bigdrone','binaural'].includes(k)&&!ACCENTS.includes(k)),cand=Object.keys(BASE).filter(k=>!on[k]&&(C.prob[k]||0)>.15&&!ACCENTS.includes(k)&&!RHYTHMIC.includes(k)&&k!=='radio'&&k!=='airwaves');
@@ -496,7 +496,7 @@ function newScene(first){
   MEM.push({n:S.scene,color:S.color,root:S.root,scaleName:S.scaleName,scale:S.scale,on:{...on},loops:loops.map(v=>({d:v.d,period:v.period,pan:v.pan,soft:v.soft}))});if(MEM.length>30)MEM.shift();
   const dur=AX(rr(300,480),rr(240,420),rr(120,260));
   if(VOIDS&&!first&&R()<AX(.5,.35,.12)){const span=rr(70,140),hold=rr(25,70);erodeT=setTimeout(()=>erode(span),Math.max(40,dur-span-hold)*1000)}
-  sceneT=setTimeout(()=>{if(!LITE&&!UNI_BUSY&&!speaking&&ctx&&ctx.state==='running'&&R()<.14){(R()<.55?tuning:zapping)().catch(()=>{UNI_BUSY=false;newScene(false)});}else newScene(false)},dur*1000);
+  sceneT=setTimeout(()=>{if(!LITE&&!FORM_ON&&!first&&R()<.13){newScene(false);runForm().catch(()=>{FORM_ON=false;newScene(false)});return}if(!LITE&&!UNI_BUSY&&!speaking&&ctx&&ctx.state==='running'&&R()<.14){(R()<.55?tuning:zapping)().catch(()=>{UNI_BUSY=false;newScene(false)});}else newScene(false)},dur*1000);
 }
 
 /* ============ LIVE INTERNET DATA ============ */
@@ -1503,6 +1503,87 @@ async function windsDeck(){
     await sleep(rr(dur*.6,dur+60)*1000);
   }
 }
+/* ============ VIOLINS: violins and strings from the Internet Archive ============
+   CLEAN, as recorded: a long stretch, kept low. Or TREATED, like the winds: a phrase looped and breathing, slowed,
+   sometimes reversed, sometimes with a ghost an octave below, in a large space */
+const VIOLIN_Q=['subject:(violin OR "solo violin" OR "violin solo" OR "violin sonata" OR "violin concerto" OR "violin and piano")',
+  'subject:("string quartet" OR "string trio" OR "string orchestra" OR "strings" OR viola OR "chamber music") AND subject:(violin OR strings OR quartet)',
+  'collection:georgeblood AND subject:(violin OR "violin solo" OR "violin with piano" OR fiddle)',
+  'subject:(fiddle OR "folk fiddle" OR "hardanger fiddle" OR "gypsy violin" OR "carnatic violin" OR erhu OR sarangi OR "hurdy gurdy")'];
+IAQ.violins=()=>'mediatype:audio AND '+pick(VIOLIN_Q)+' AND NOT title:(lesson OR tutorial OR "play along" OR "backing track" OR karaoke OR remix OR "violin case" OR electric OR rock OR metal)';
+async function violinsDeck(){
+  await sleep(rr(50,150)*1000);let fails=0;
+  while(true){
+    if(T.violins<.01){await sleep(8000);continue}
+    const it=await iaNext('violins');if(!it){fails++;await sleep(fails>8?30000:2000);continue}
+    if(R()<.4||GOV.level>=2){ /* CLEAN */
+      let line=null;const ok=await playMedia(it.url,{dest:L.violins,chain:[filt('highpass',90),filt('lowpass',9000,.5)],fadeIn:rr(15,30),hold:rr(90,200),fadeOut:rr(25,40),rate:1,seek:true,noJudge:true,level:.5,pan:rr(-.3,.3),
+        onStart:()=>{line=log('VIOLINS',`${it.title}${it.creator?' — '+it.creator:''} · clean, as it was recorded`)},onEnd:()=>unlive(line)});
+      fails=ok?0:fails+1;await sleep(ok?rr(30,120)*1000:fails>8?30000:2000);continue}
+    let buf=null;try{buf=await ctx.decodeAudioData(await fetchHead(it.url,3500000))}catch(e){buf=null}
+    if(!buf||buf.duration<25){fails++;await sleep(fails>8?30000:1500);continue}
+    fails=0;
+    const len=rr(6,18),start=rr(2,buf.duration-len-2),lb0=loopBuffer(buf,start,len),rev=R()<.3,lb=rev?reverseBuffer(lb0):lb0,env=bufEnv(lb),v=judge(env,env);
+    if(v.silent){await sleep(1500);continue}
+    let rate=pick([1,.9,.8,.75,.66,.5]);if(!v.ok)rate=pick([.6,.5,.4]);
+    const norm=Math.max(.03,Math.min(3,Math.pow(10,(-25-bufDb(lb))/20)));
+    const dur=rr(80,190),t=ctx.currentTime+.1,fi=rr(15,30),fo=rr(25,40);
+    const out=ctx.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+fi);out.gain.setValueAtTime(1,t+dur-fo);out.gain.linearRampToValueAtTime(0,t+dur);out.connect(L.violins);
+    const hp=filt('highpass',140),lp=filt('lowpass',rr(1800,3600),.6),ear=filt('peaking',rr(2500,3500),1);ear.gain.value=-4;   /* the bow's edge softened */
+    const br=ctx.createOscillator(),bg=ctx.createGain();br.frequency.value=rr(.03,.1);bg.gain.value=rr(300,900);br.connect(bg);bg.connect(lp.frequency);br.start(t);br.stop(t+dur+.3);
+    hp.connect(ear);ear.connect(lp);lp.connect(out);const w=ctx.createGain();w.gain.value=rr(.4,.8);lp.connect(w);w.connect(reverb);
+    const ghost=R()<.4,voices=ghost?2:1;
+    for(let j=0;j<voices;j++){const src=ctx.createBufferSource();src.buffer=lb;src.loop=true;src.playbackRate.value=rate*(j?.5:1);
+      const wow=ctx.createOscillator(),wg=ctx.createGain();wow.frequency.value=rr(.12,.35);wg.gain.value=rr(4,10);wow.connect(wg);wg.connect(src.detune);
+      const g=ctx.createGain();g.gain.value=norm*(j?.35:.85);src.connect(g);const p=panNode(j?rr(-.7,.7):rr(-.3,.3));g.connect(p);p.connect(hp);[src,wow].forEach(x=>{x.start(t);x.stop(t+dur+.3)})}
+    log('VIOLINS, TREATED',`${it.title}${it.creator?' — '+it.creator:''} · ${Math.round(len)} s phrase, breathing${rev?', reversed':''}${slowTag(rate)}${ghost?' · ghost an octave below':''}`,dur);
+    await sleep(rr(dur*.6,dur+60)*1000);
+  }
+}
+/* ============ FORMS: other ways of composing, inside the generative one ============
+   most of the time the scenes follow one another as the attractor wants. Now and then, for six to ten minutes, a FORM
+   takes the palette of the scene and arranges its sounds as a composer would: SONG (intro, verse, chorus, bridge),
+   RONDO (A B A C A), ARCH (A B C B A), JAZZ (the head, then each sound takes a solo, then the head again), CONCERTO
+   (one sound in front, the others accompany, then a cadenza alone), ORCHESTRAL, after Wagner (a leitmotif, the
+   sounds enter one by one into a long crescendo up to the tutti, then the transfiguration). Order calls the closed
+   forms (song, rondo, arch), the middle the jazz and the concerto, disorder the orchestral flood. */
+let FORM_ON=false;
+const SOLOISTS=['violins','guitar','winds','windsclean','jazz','piano','themes','haunt','sho','phrase','organ'];
+function formPool(){const C=COLORS[S.color];return shuffle(Object.keys(BASE).filter(k=>(C.prob[k]||0)>.03&&!RHYTHMIC.includes(k)&&!ACCENTS.includes(k)&&!['drone','bigdrone','binaural','radio','airwaves','net','techno','dub'].includes(k)))}
+function fset(k,v,tc){T[k]=v;(k==='net'?['netdry','netdelay','netverb']:[k]).forEach(n=>L[n]&&L[n].gain.setTargetAtTime(v,ctx.currentTime,tc))}
+function formLayers(on,tc,solo){const pool=Object.keys(BASE).filter(k=>!['drone','bigdrone','binaural'].includes(k)&&!ACCENTS.includes(k)&&!RHYTHMIC.includes(k));
+  for(const k of pool){const want=on.includes(k);if(want)fset(k,BASE[k]*(solo?(k===solo?1.25:.35):rr(.7,1)),tc);else if(T[k]>0)fset(k,0,tc)}}
+function motif(n){const m=[];let d=pick([0,2,4]);for(let i=0;i<n;i++){m.push([d,pick([.5,1,1,1.5,2])]);d+=pick([-2,-1,1,2,3,-3,5])}return m}
+function playMotif(m,kind,vel,octave,beat){let t=ctx.currentTime+.2;const o=ctx.createGain();o.connect(L.themes||master);const es=ctx.createGain();es.gain.value=.4;o.connect(es);es.connect(delayIn);
+  for(const [d,b] of m){themeNote(kind,mtof(deg(d,S.root+12*octave)),t,b*beat,vel,o);t+=b*beat}setTimeout(()=>{try{o.disconnect();es.disconnect()}catch(e){}},(t-ctx.currentTime+6)*1000);return t-ctx.currentTime}
+async function runForm(){
+  FORM_ON=true;clearTimeout(sceneT);clearTimeout(erodeT);
+  const kind=wpick({song:AX(1,.7,.25),rondo:AX(1,.6,.2),arch:AX(.8,.6,.3),jazz:AX(.3,1,.6),concerto:AX(.5,.9,.5),orchestral:AX(.4,.7,1)});
+  const pool=formPool();if(pool.length<3){FORM_ON=false;newScene(false);return}
+  const pk=(n,ex=[])=>shuffle(pool.filter(k=>!ex.includes(k))).slice(0,n),sn=S.scene;
+  const sec=async(name,on,dur,tc,solo)=>{if(S.scene!==sn)throw 0;formLayers(on,tc,solo);log('FORM',`${FORM_EN[kind]} · ${name} · ${on.join(', ')||'the drone alone'}`,dur);await sleep(dur*1000)};
+  const T_=AX(1.2,1,.8);
+  try{
+    if(kind==='song'){const V=pk(2),Ch=[...V,...pk(2,V)],B=pk(2,Ch),hook=motif(ri(4,6)),beat=60/rr(84,100);
+      const chorus=async(n)=>{const p=sec(n,Ch,rr(30,45)*T_,2);playMotif(hook,pick(['musicbox','flute','organ']),.09,1,beat);await p};
+      await sec('intro',[V[0]],rr(20,30),6);await sec('verse',V,rr(35,50)*T_,3);await chorus('chorus');await sec('verse',V,rr(35,50)*T_,3);await chorus('chorus');
+      await sec('bridge',B,rr(30,45)*T_,4);await chorus('chorus');await chorus('last chorus');await sec('outro',[Ch[0]],rr(20,35),8)}
+    else if(kind==='rondo'||kind==='arch'){const A=pk(2),B=pk(2,A),Cc=pk(2,[...A,...B]),seq=kind==='rondo'?[['A',A],['B',B],['A',A],['C',Cc],['A',A]]:[['A',A],['B',B],['C',Cc],['B',B],['A',A]];
+      for(const [n,on] of seq)await sec(n,on,rr(45,75)*T_,4)}
+    else if(kind==='jazz'){const band=pk(4).sort((a,b)=>SOLOISTS.includes(b)-SOLOISTS.includes(a)),head=motif(8),beat=60/rr(100,130),hk=pick(['musicbox','flute','toy']);
+      const doHead=async(n)=>{const p=sec(n,band,rr(30,45),2);for(let r=0;r<2;r++){await sleep(playMotif(head,hk,.08,1,beat)*1000+400)}await p};
+      await doHead('the head');for(const s of band.slice(0,3))await sec('solo: '+s,band,rr(40,60)*T_,3,s);await doHead('the head again');await sec('the tag',[band[0]],rr(15,25),6)}
+    else if(kind==='concerto'){const solo=pick(SOLOISTS.filter(k=>BASE[k]!==undefined))||pick(pool),rip=pk(3,[solo]);
+      await sec('tutti',[solo,...rip],rr(40,60),5);await sec('the soloist: '+solo,[solo,...rip],rr(60,90)*T_,3,solo);await sec('cadenza: '+solo+' alone',[solo],rr(40,70),4);await sec('tutti',[solo,...rip],rr(40,60),6)}
+    else{ /* orchestral, after Wagner */ const all=pk(7),lm=motif(5),beat=60/rr(56,70);
+      await sec('prelude',[all[0]],rr(30,45),10);playMotif(lm,'organ',.07,0,beat);
+      for(let i=2;i<=all.length;i++){await sec('crescendo',all.slice(0,i),rr(30,50)*T_,12);if(i===4)playMotif(lm,'flute',.08,1,beat)}
+      log('FORM','orchestral · the tutti · the leitmotif returns',30);playMotif(lm,'organ',.1,0,beat);playMotif(lm,'flute',.09,1,beat);await sleep(rr(25,40)*1000);
+      for(let i=all.length-1;i>=1;i--)await sec('transfiguration',all.slice(0,i),rr(18,28),14);playMotif(lm,'musicbox',.06,1,beat*1.3);await sleep(8000)}
+  }catch(e){}
+  FORM_ON=false;if(S.scene===sn)newScene(false);
+}
+const FORM_EN={song:'song form',rondo:'rondo, A B A C A',arch:'arch, A B C B A',jazz:'jazz: head, solos, head',concerto:'concerto',orchestral:'orchestral, after Wagner'};
 /* ============ THEMES: melodies everyone knows, played small and synthetic ============
    only works in the public domain (composers dead long ago, traditional songs): carols, classical hits, folk songs,
    the ringtone (it is Tárrega's Gran Vals, 1902), the Westminster chimes. Notes: [semitones from the tonic, beats]. */
@@ -2723,7 +2804,7 @@ async function staticLoop(){
    (and every file/stream is already normalised on its own before it enters) */
 const vbuf=new Float32Array(2048);
 const rmsDb=an=>{an.getFloatTimeDomainData(vbuf);let s=0;for(let i=0;i<vbuf.length;i++)s+=vbuf[i]*vbuf[i];return 10*Math.log10(s/vbuf.length+1e-12)};
-const CEIL={themes:-32,dub:-31,techno:-34,haunt:-29,animals:-30,jazz:-31,guitar:-28,winds:-28,windsclean:-28,organ:-28,sacred:-28,static:-32,song:-28,gen2:-27,slogan:-35,sloganbase:-35,cosmos:-27,mantra:-27,live:-30,remnant:-27,spoken:-27,sloganbase:-31,binaural:-30,slogan:-31,animals:-30,bowls:-27,chant:-28,classical:-34,drone:-24,bigdrone:-23,archive:-25,radio:-27,grains:-26,loops:-27,phrase:-25,airwaves:-32,voices:-30,city:-30,hum:-33,nature:-28,data:-30,tanpura:-26,alap:-28,piano:-26,flute:-28,koto:-28,sho:-28,gamelan:-27,arp:-30,phase:-30};
+const CEIL={violins:-30,themes:-32,dub:-31,techno:-34,haunt:-29,animals:-30,jazz:-31,guitar:-28,winds:-28,windsclean:-28,organ:-28,sacred:-28,static:-32,song:-28,gen2:-27,slogan:-35,sloganbase:-35,cosmos:-27,mantra:-27,live:-30,remnant:-27,spoken:-27,sloganbase:-31,binaural:-30,slogan:-31,animals:-30,bowls:-27,chant:-28,classical:-34,drone:-24,bigdrone:-23,archive:-25,radio:-27,grains:-26,loops:-27,phrase:-25,airwaves:-32,voices:-30,city:-30,hum:-33,nature:-28,data:-30,tanpura:-26,alap:-28,piano:-26,flute:-28,koto:-28,sho:-28,gamelan:-27,arp:-30,phase:-30};
 let over=0,cool=0,longDb=-40,riderV=.6;
 function guardian(){
   if(!running)return;const now=ctx.currentTime;
@@ -2770,6 +2851,8 @@ const LEGEND={
   guitar:['#a9c1d9','Guitars','Slow electric guitars, the post-rock and drone side (Sunn O))), Mogwai, Mono as a direction). From the Internet Archive: post-rock, shoegaze, slowcore, drone metal, ambient guitar, ebow and feedback — a phrase cut out and slowed to a half, a third, a quarter, swelling in and out like a volume pedal, a little saturated, sometimes an octave below, far in the reverb. And strummed here: strings computed one by one in the key of the scene, open chords strummed very slowly through a warm distortion and a long echo.'],
   winds:['#9fd36b','Winds','Wind instruments from all of history and from the whole world, from the Internet Archive: aulos, shawms, crumhorns, cornetts and sackbuts, recorders, baroque flutes and oboes, the woodwinds and brass of the orchestra, horns, saxophones, brass bands — and shakuhachi, duduk, ney, bansuri, shehnai, suona, sheng, hichiriki, didgeridoo, quena, panpipes, bagpipes. Treated: a phrase cut and repeated, slowed, often reversed, sometimes with a ghost an octave below, breathing through a slow filter, far in the reverb.'],
   dub:['#7fdc8a','Dub','The sound system of the dub engineers (King Tubby, Lee Perry, Scientist), played here: a slow one-drop, 70 to 80 beats a minute, with the kick and the rim on the third beat, a deep round bass, the skank of the chords on the off-beat thrown into a tape echo and a spring reverb, sometimes a melodica. And the hands of the engineer on the desk: the echo that swells and comes back, the high-pass that empties everything and fills it again, a soft siren now and then.'],
+  violins:['#ff9e6e','Violins','Violins and strings from the Internet Archive: solo violin, violin and piano, string quartets and string orchestras, old 78s, folk fiddles, and their cousins far away — the erhu, the sarangi, the Carnatic violin, the hurdy-gurdy. Sometimes CLEAN, a long stretch as it was recorded, kept low; more often TREATED, like the winds: a phrase looped and breathing, slowed, sometimes reversed, sometimes with a ghost an octave below, the edge of the bow softened, in a large space.'],
+  form:['#ffffff','Forms','Most of the time the scenes follow one another as the attractor wants. Now and then, for six to ten minutes, a FORM takes the sounds of the scene and arranges them as a composer would. SONG: intro, verse, chorus with a little hook, verse, chorus, bridge, last chorus, outro. RONDO: A B A C A. ARCH: A B C B A. JAZZ: the head, then each sound takes a solo while the others step back, then the head again and a tag. CONCERTO: one sound in front and the others accompanying, then a cadenza alone, then all together. ORCHESTRAL, after Wagner: a leitmotif, the sounds entering one by one into a long crescendo up to the tutti, where the leitmotif returns, then the transfiguration, as they leave one by one. Order calls the closed forms, the middle the jazz and the concerto, disorder the orchestral flood. On the screen, the name of each section.'],
   themes:['#ffe08a','Themes','Melodies everyone knows, played small and synthetic, on a music box, a toy piano, an old phone, an old video game, a little electric organ, a synthetic flute, in the key of the scene: Ode to Joy, Für Elise, the Gran Vals that became a ringtone, the Westminster chimes, Happy Birthday, Frère Jacques, Greensleeves, the Blue Danube, the Can-Can, the Entertainer, Gymnopédie, the Mountain King, Morning Mood… and in December and early January mostly Christmas: Jingle Bells, Silent Night, Deck the Halls, Carol of the Bells, We Wish You a Merry Christmas. Sometimes remembered wrong: slower, darker, on a wobbly tape. Only music in the public domain.'],
   techno:['#8f9bff','Techno, far away','Now and then, very far, in another room or another building, a deep techno, after the Roman deep techno and its masters: a straight four-on-the-floor kick with its rumble (the kick sent into a long dark reverb, which the next kick pushes down), a sub bass, a percussion in three, five or seven against the four. Then one of three ways: DUB, chords that echo and dissolve (Basic Channel, Wolfgang Voigt’s GAS); DEEP, an aquatic pad that undulates, timbre more than harmony (Luigi Tozzi); ACID, a slow resonant acid line, hypnotic (Donato Dozzy). Between 116 and 124 beats a minute. It is behind a wall: you hear the pulse more than the sounds, the highs never reach you. It comes in slowly and leaves slowly, after two to five minutes; sometimes a door opens a little, and for a few seconds it is a bit closer. A promise from far away.'],
   haunt:['#e8b0d8','Memory','What hauntology calls the memory of the present: music that sounds as if it had been left for years in a drawer, the past remembered wrong. From Boards of Canada, and from the Ghost Box records, The Caretaker and Burial (the music Mark Fisher wrote about), AMBIENET takes a few gestures. HAUNTED PAD: a few slow chords — sevenths, ninths, suspended — of detuned old synthesizers, dark, whose pitch sways like a tape that does not run straight, sometimes with a simple melody above. MEMORY: now and then the whole music goes onto that tape: the pitch wavers (wow, and a faint flutter), the highs wear away, a little saturation, the hiss of the tape and the crackle of a record; after one to three minutes it comes back, and sometimes it ends like an old tape machine switched off, slowing down to silence, before the music returns.'],
@@ -2810,7 +2893,7 @@ const GOV={level:0,base:0,speed:1,low:0,high:0,lastMove:0};
 const GOV_DROP=[
   [],
   ['arp','phase','data','netdry','netdelay','netverb','pingdry','pingdelay','pingverb','hum','city','airwaves','binaural','static','gen2','animals','classical','grains','loops','alap','tanpura','flute','koto','sho','gamelan','bowls','chant','phrase'],
-  ['radio','song','mantra','cosmos','winds','windsclean','guitar','jazz','animals','haunt','techno','themes','dub','sacred','organ','nature','remnant','live'],
+  ['radio','song','mantra','cosmos','winds','windsclean','guitar','jazz','animals','haunt','techno','themes','dub','violins','sacred','organ','nature','remnant','live'],
   ['earth','slogan','sloganbase']];
 function govDropped(k){for(let i=1;i<=GOV.level;i++)if(GOV_DROP[i].includes(k))return true;return false}
 function govApply(){if(!ctx)return;for(const k in T)if(govDropped(k)&&L[k]){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,2)}}
@@ -2856,7 +2939,7 @@ async function boot(){
   startWiki();pollQuakes(true);setTimeout(pollWind,4000);startBTC();setTimeout(breathe,8000);
   if(LITE){setTimeout(pianoTick,3000);archiveDeck(1000);remnantDeck();poesiaDeck();domandeDeck();bigDroneLoop();newEra();}else{
   setTimeout(pianoTick,3000);alapLoop();
-  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();windsDeck();windsCleanDeck();guitarDeck();jazzDeck();animalsDeck();hauntDeck();if(!LITE){memoryDeck();technoDeck();dubDeck()}themesDeck();strumDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
+  if(!NO_RADIO){radioDeck(3000);radioDeck(50000)}archiveDeck(1000);grainsDeck();spokenLoop();remnantDeck();organDeck();windsDeck();windsCleanDeck();guitarDeck();jazzDeck();animalsDeck();hauntDeck();if(!LITE){memoryDeck();technoDeck();dubDeck()}themesDeck();violinsDeck();strumDeck();cosmosDeck();mantraDeck();sacredDeck();gen2Loop();songDeck();gameLoop();errorLoop();overloadLoop();newEra();poesiaDeck();uniDeck();domandeDeck();filmDeck();automiDeck();emotionDeck();minimalDeck();staticLoop();netLoop();humLoop();fieldDeck('city','city','CITY');fieldDeck('nature','nature','NATURE · ARCHIVE');bigDroneLoop();natureLoop();fluteLoop();kotoLoop();shoLoop();gamelanLoop();if(!NO_RADIO)airDeck();phraseDeck();bowlsLoop();chantLoop();classicalDeck();animalsLoop();sloganLoop();binauralLoop();fieldDeck('animals','animals','ANIMALS · ARCHIVE');
   }
 }
 /* ?debug — a small panel with the state of the audio, to understand a silent phone */
