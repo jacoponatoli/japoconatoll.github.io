@@ -183,6 +183,8 @@ function setup(){
   UNI.inp.connect(TAPE.dl);TAPE.dl.connect(TAPE.lp);TAPE.lp.connect(TAPE.hs);TAPE.hs.connect(TAPE.dry);TAPE.hs.connect(TAPE.sh);TAPE.sh.connect(TAPE.wet);TAPE.dry.connect(TAPE.g);TAPE.wet.connect(TAPE.g);TAPE.noise.connect(TAPE.g);TAPE.g.connect(UNI.hp);
   UNI.hp.connect(UNI.lp);UNI.lp.connect(UNI.pk);UNI.pk.connect(UNI.pk2);UNI.pk2.connect(UNI.dry);UNI.dry.connect(UNI.out);
   {let n=UNI.pk2;for(let i=0;i<4;i++){const a=filt('allpass',[400,900,1600,2800][i],.7);UNI.lfoG.connect(a.frequency);n.connect(a);n=a;UNI.aps.push(a)}n.connect(UNI.wet);UNI.wet.connect(UNI.out)}
+  UNI.dubIn=ctx.createGain();UNI.dubIn.gain.value=0;UNI.dub=ctx.createDelay(2);UNI.dub.delayTime.value=.375;UNI.dubFb=ctx.createGain();UNI.dubFb.gain.value=.5;
+  {const h=filt('highpass',320,.6),l=filt('lowpass',1800,.6);UNI.pk2.connect(UNI.dubIn);UNI.dubIn.connect(h);h.connect(l);l.connect(UNI.dub);UNI.dub.connect(UNI.dubFb);UNI.dubFb.connect(UNI.dub);UNI.dub.connect(UNI.out)} /* the dub echo of deep techno, for ONE BODY: a send, only a gain in the loop */
   UNI.out.connect(lim);UNI.fx=ctx.createGain();UNI.fx.connect(lim);if(LITE){UNI.inp.disconnect();UNI.inp.connect(lim)}
   rider=ctx.createGain();rider.gain.value=.6;comp.connect(rider);rider.connect(UNI.inp);if(EMBED){window.__OUT=ctx.createGain();lim.connect(window.__OUT);window.__AMB={ctx,out:window.__OUT}}else lim.connect(phoneOut());
   postBus=ctx.createGain();postBus.gain.value=1;postBus.connect(UNI.inp); // after the leveller: what goes here is never pushed down with the music
@@ -1501,37 +1503,60 @@ async function windsDeck(){
     await sleep(rr(dur*.6,dur+60)*1000);
   }
 }
-/* ============ TECHNO, FAR AWAY: a deep, dub techno heard through a wall, a promise from far away ============
-   a straight kick, a sub, dub chords in a dotted-eighth echo (Basic Channel, GAS); everything behind a low-pass wall */
+/* ============ TECHNO, FAR AWAY: a deep techno heard through a wall, a promise from far away ============
+   three ways, from the Roman deep techno and its masters: DUB (Basic Channel, GAS: chords that echo and dissolve),
+   DEEP (Luigi Tozzi: an aquatic pad, timbre more than harmony), ACID (Donato Dozzy: a slow resonant acid line,
+   polyrhythms). Always: a straight kick, a sub, the RUMBLE (the kick sent into a long reverb, low-passed, ducked by
+   the kick itself), a percussion in 3, 5 or 7 against the 4, everything behind a low-pass wall */
+let RUMBLE_IR=null;
 async function technoDeck(){
   await sleep(rr(120,300)*1000);
   while(true){
     if(T.techno<.01){await sleep(8000);continue}
-    const bpm=rr(116,124),beat=60/bpm,dur=rr(120,300),fade=rr(35,60),t0=ctx.currentTime+.3,end=t0+dur;
+    const mode=wpick({dub:1,deep:1,acid:.8}),bpm=rr(116,124),beat=60/bpm,six=beat/4,dur=rr(150,320),fade=rr(35,60),t0=ctx.currentTime+.3,end=t0+dur;
     const wall=filt('lowpass',rr(320,520),.8),wall2=filt('lowpass',rr(900,1400),.5),room=ctx.createGain(),g=ctx.createGain();
     room.connect(wall);wall.connect(wall2);wall2.connect(g);g.connect(L.techno);const rs=ctx.createGain();rs.gain.value=rr(.7,1.1);wall2.connect(rs);rs.connect(reverb);
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(1,t0+fade);g.gain.setValueAtTime(1,end-fade);g.gain.linearRampToValueAtTime(0,end);
     /* the dub echo */
-    const dl=ctx.createDelay(2),fb=ctx.createGain(),dlp=filt('lowpass',1200,.6),dhp=filt('highpass',200);dl.delayTime.value=beat*.75;fb.gain.value=rr(.5,.62);dl.connect(dlp);dlp.connect(dhp);dhp.connect(fb);fb.connect(dl);dhp.connect(room);
+    const dl=ctx.createDelay(2),fb=ctx.createGain(),dlp=filt('lowpass',1200,.6),dhp=filt('highpass',200);dl.delayTime.value=beat*.75;fb.gain.value=rr(.5,.62);dlp.connect(dhp);dhp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(room);
+    /* the rumble */
+    if(!RUMBLE_IR)RUMBLE_IR=impulse(3.2,1.6);const rum=ctx.createConvolver();rum.buffer=RUMBLE_IR;const rlp=filt('lowpass',rr(140,220),1.2),rdk=ctx.createGain(),rin=ctx.createGain();rin.gain.value=.9;rin.connect(rum);rum.connect(rlp);rlp.connect(rdk);rdk.connect(room);
     const chord=[0,2,4,6].map(x=>mtof(deg(x+pick([0,0,1,3]),S.root+12)));const sub=mtof(S.root-12);
-    const pattern=pick([[1.5],[.5,2.5],[1.75,3.5],[.75,2.75],[2.5]]),hat=R()<.6;
-    log('TECHNO, FAR AWAY',`a deep techno behind a wall, ${Math.round(bpm)} bpm · a promise from far away`,dur);
+    const pattern=pick([[1.5],[.5,2.5],[1.75,3.5],[.75,2.75],[2.5]]),hat=R()<.6,poly=pick([3,5,7]),polyF=rr(160,260),polyOff=ri(0,poly-1);
+    let pad=null;
+    if(mode==='deep'){ /* the aquatic pad: two detuned voices per note, a low-pass that undulates very slowly */
+      pad=ctx.createGain();pad.gain.value=0;const pl=filt('lowpass',rr(400,700),3),lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=rr(.03,.07);lg.gain.value=rr(200,380);lf.connect(lg);lg.connect(pl.frequency);
+      pad.connect(pl);pl.connect(room);pl.connect(dlp);lf.start(t0);lf.stop(end+1);
+      for(const f of chord.slice(0,3))for(const det of [-10,9]){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f/2;o.detune.value=det;o.connect(pad);o.start(t0);o.stop(end+1)}
+      pad.gain.setValueAtTime(0,t0);pad.gain.linearRampToValueAtTime(.05,t0+fade*1.5);pad.gain.setValueAtTime(.05,end-fade);pad.gain.linearRampToValueAtTime(0,end)}
+    const acid=mode==='acid'?Array.from({length:16},()=>R()<.55?{d:pick([0,0,0,2,4,-3,7]),acc:R()<.3,slide:R()<.2}:null):null;
+    let acidF=null;if(acid){acidF=filt('lowpass',400,rr(10,16));const ag=ctx.createGain();ag.gain.value=.08;acidF.connect(ag);ag.connect(room);ag.connect(dlp);
+      const lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=rr(.015,.04);lg.gain.value=rr(250,500);lf.connect(lg);lg.connect(acidF.frequency);lf.start(t0);lf.stop(end+1)}
+    const MODE={dub:'dub chords that echo and dissolve',deep:'an aquatic pad, deep',acid:'a slow acid line, hypnotic'};
+    log('TECHNO, FAR AWAY',`a deep techno behind a wall, ${Math.round(bpm)} bpm · ${MODE[mode]} · a percussion in ${poly} against the 4 · a promise from far away`,dur);
     const door=R()<.45?t0+rr(dur*.35,dur*.65):0;if(door){wall.frequency.setValueAtTime(wall.frequency.value,door);wall.frequency.linearRampToValueAtTime(rr(1200,1800),door+rr(4,8));wall.frequency.setValueAtTime(wall.frequency.value,door+16);wall.frequency.linearRampToValueAtTime(rr(320,520),door+rr(22,30));
       setTimeout(()=>log('TECHNO, FAR AWAY','a door opens a little',14),(door-ctx.currentTime)*1000)}
-    let next=t0,b=0;
+    let next=t0,b=0,st=0;
     while(next<end&&T.techno>.005){
       while(next<ctx.currentTime+.4&&next<end){
         const bar=b%4;
-        { /* the kick */ const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(110,next);o.frequency.exponentialRampToValueAtTime(44,next+.11);og.gain.setValueAtTime(.0001,next);og.gain.exponentialRampToValueAtTime(.55,next+.004);og.gain.exponentialRampToValueAtTime(.001,next+.42);o.connect(og);og.connect(room);o.start(next);o.stop(next+.45)}
-        { /* the sub, on the off-beat */ const ts=next+beat/2,o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=sub;og.gain.setValueAtTime(.0001,ts);og.gain.exponentialRampToValueAtTime(.22,ts+.02);og.gain.exponentialRampToValueAtTime(.001,ts+beat*.45);o.connect(og);og.connect(room);o.start(ts);o.stop(ts+beat*.5)}
+        { /* the kick, and the rumble it leaves, ducked by the next kick */ const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(110,next);o.frequency.exponentialRampToValueAtTime(44,next+.11);og.gain.setValueAtTime(.0001,next);og.gain.exponentialRampToValueAtTime(.55,next+.004);og.gain.exponentialRampToValueAtTime(.001,next+.42);o.connect(og);og.connect(room);og.connect(rin);o.start(next);o.stop(next+.45);
+          rdk.gain.setTargetAtTime(.15,next,.01);rdk.gain.setTargetAtTime(1,next+.08,beat*.25)}
+        { /* the sub, on the off-beat */ const ts=next+beat/2,o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=sub;og.gain.setValueAtTime(.0001,ts);og.gain.exponentialRampToValueAtTime(.2,ts+.02);og.gain.exponentialRampToValueAtTime(.001,ts+beat*.45);o.connect(og);og.connect(room);o.start(ts);o.stop(ts+beat*.5)}
         if(hat){const ts=next+beat/2,n=ctx.createBufferSource();n.buffer=noiseBuf;const bp=filt('highpass',6000),ng=ctx.createGain();ng.gain.setValueAtTime(.05,ts);ng.gain.exponentialRampToValueAtTime(.001,ts+.05);n.connect(bp);bp.connect(ng);ng.connect(room);n.start(ts,R()*2,.06)}
-        if(bar===0)for(const pos of pattern){const ts=next+pos*beat,cl=filt('lowpass',rr(600,1100),2),cg=ctx.createGain();cg.gain.setValueAtTime(.0001,ts);cg.gain.exponentialRampToValueAtTime(.09,ts+.008);cg.gain.exponentialRampToValueAtTime(.001,ts+.16);cl.connect(cg);cg.connect(room);cg.connect(dl);
+        for(let k=0;k<4;k++){ /* the sixteenths: the percussion in 3, 5 or 7, and the acid line */
+          const ts=next+k*six;
+          if((st+polyOff)%poly===0){const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(polyF*1.4,ts);o.frequency.exponentialRampToValueAtTime(polyF,ts+.04);og.gain.setValueAtTime(.0001,ts);og.gain.exponentialRampToValueAtTime(.09,ts+.003);og.gain.exponentialRampToValueAtTime(.001,ts+.16);o.connect(og);og.connect(room);og.connect(dlp);o.start(ts);o.stop(ts+.18)}
+          if(acid){const a=acid[st%16];if(a){const o=ctx.createOscillator(),og=ctx.createGain();o.type=R()<.5?'sawtooth':'square';o.frequency.value=mtof(deg(a.d,S.root));const len=a.slide?six*1.8:six*.7;
+            og.gain.setValueAtTime(.0001,ts);og.gain.exponentialRampToValueAtTime(a.acc?.5:.3,ts+.005);og.gain.exponentialRampToValueAtTime(.001,ts+len);o.connect(og);og.connect(acidF);o.start(ts);o.stop(ts+len+.02)}}
+          st++}
+        if(mode==='dub'&&bar===0)for(const pos of pattern){const ts=next+pos*beat,cl=filt('lowpass',rr(600,1100),2),cg=ctx.createGain();cg.gain.setValueAtTime(.0001,ts);cg.gain.exponentialRampToValueAtTime(.09,ts+.008);cg.gain.exponentialRampToValueAtTime(.001,ts+.16);cl.connect(cg);cg.connect(room);cg.connect(dlp);
           for(const f of chord)for(const det of [-7,7]){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=det;o.connect(cl);o.start(ts);o.stop(ts+.18)}}
         next+=beat;b++;
       }
       await sleep(150);
     }
-    await sleep(Math.max(0,end-ctx.currentTime+6)*1000);setTimeout(()=>{try{g.disconnect();rs.disconnect();fb.disconnect()}catch(e){}},2000);
+    await sleep(Math.max(0,end-ctx.currentTime+6)*1000);setTimeout(()=>{try{g.disconnect();rs.disconnect();fb.disconnect();rdk.disconnect()}catch(e){}},2000);
     await sleep(rr(60,240)*1000);
   }
 }
@@ -1771,13 +1796,13 @@ async function loadPoems(){try{const j=await fetchJSON(POEM_BASE+'index.json?'+D
    VEIL (all behind a curtain, low-passed), THIN (the low end goes, as from a small loudspeaker far away), SWEEP (a
    soft resonance that wanders slowly up and down through everything), BREATH (the curtain opens and closes),
    VOWEL (everything says the same vowel), PHASE (all of it turns slowly on itself). The emotion leans the choice. */
-const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel',phase:'phase'};
+const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel',phase:'phase',aquatic:'aquatic (a resonant filter that undulates, after Dozzy and Tozzi)',pump:'pump (the whole breathes on a slow techno pulse)',dub:'dub echo'};
 async function uniDeck(){
   await sleep(rr(240,480)*1000);
   while(true){
     while(UNI_BUSY)await sleep(2000);
-    const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1)};
-    const a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(a==='veil'&&k==='thin')&&!(a==='thin'&&k==='veil'))));ks.push(b)}
+    const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1),aquatic:.9+1.2*EM.w.mistica,pump:.45+AX(0,.3,.6),dub:.6+.8*EM.w.nostalgia};
+    const LPK=['veil','thin','breath','aquatic'],a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(LPK.includes(a)&&LPK.includes(k)))));ks.push(b)}
     const now=ctx.currentTime,att=rr(15,35)/3,hold=rr(60,180),rel=rr(25,40)/3,U=UNI;UNI_BUSY=true;
     for(const k of ks){
       if(k==='veil')U.lp.frequency.setTargetAtTime(rr(650,1800),now,att);
@@ -1788,14 +1813,20 @@ async function uniDeck(){
       if(k==='vowel'){const v=pick(Object.values(VOWELS));U.pk.Q.value=4;U.pk2.Q.value=5;U.pk.frequency.setTargetAtTime(v[0],now,2);U.pk2.frequency.setTargetAtTime(v[1],now,2);U.pk.gain.setTargetAtTime(rr(6,9),now,att);U.pk2.gain.setTargetAtTime(rr(4,7),now,att)}
       if(k==='phase'){U.lfo.frequency.setTargetAtTime(rr(.03,.12),now,1);U.lfoG.gain.setTargetAtTime(rr(150,320),now,att);U.wet.gain.setTargetAtTime(.5,now,att);U.dry.gain.setTargetAtTime(.7,now,att)}
     }
+    /* deep techno (Donato Dozzy, Luigi Tozzi): AQUATIC — a resonant low-pass that undulates slowly, as if under water;
+       PUMP — the whole breathes on a slow techno pulse, a soft side-chain without a kick; DUB — everything thrown into a dark echo */
+    let aq=null;if(ks.includes('aquatic')){U.lp.Q.setTargetAtTime(rr(2.5,3.8),now,att);U.lp.frequency.setTargetAtTime(rr(500,1100),now,att);
+      aq=setInterval(()=>{const t=ctx.currentTime,f=U.lp.frequency.value;U.lp.frequency.cancelScheduledValues(t);U.lp.frequency.setValueAtTime(Math.max(200,f),t);U.lp.frequency.exponentialRampToValueAtTime(rr(380,1500),t+rr(5,9))},rr(6000,9000))}
+    if(ks.includes('pump')){const bt=60/rr(116,124),depth=rr(.55,.72),t1=now+att*2,t2=now+att*3+hold;for(let tb=t1,i=0;tb<t2;tb+=bt,i++){const d=1-(1-depth)*Math.min(1,i*bt/20,(t2-tb)/20);U.out.gain.setTargetAtTime(d,tb,.012);U.out.gain.setTargetAtTime(1,tb+.04,bt*.3)}}
+    if(ks.includes('dub')){U.dub.delayTime.setValueAtTime(pick([.75,.375,.5])*60/rr(116,124),now);U.dubFb.gain.setValueAtTime(rr(.45,.6),now);U.dubIn.gain.setTargetAtTime(rr(.3,.5),now,att)}
     /* the breath: the curtain opens and closes, slowly, around where it was led */
     let br=null;if(ks.includes('breath')){br=setInterval(()=>{U.lp.frequency.setTargetAtTime(R()<.5?rr(900,1600):rr(3000,6000),ctx.currentTime,rr(3,6))},rr(9000,15000))}
     log('ONE BODY',`all the sounds through one filter · ${ks.map(k=>UNI_EN[k]).join(' + ')} · ${Math.round(hold)} s`,hold+att*3);
-    await sleep((att*3+hold)*1000);if(br)clearInterval(br);
+    await sleep((att*3+hold)*1000);if(br)clearInterval(br);if(aq)clearInterval(aq);
     /* the way out is slow: everything takes its body back little by little, 45–90 s. The filters open on a
        logarithmic path (as the ear hears it), so the highs and the lows come back evenly, not all in the first seconds */
     const t2=ctx.currentTime,out=rr(45,90),hold2=(p,v)=>{p.cancelScheduledValues(t2);p.setValueAtTime(Math.max(1e-4,p.value),t2)};
-    [U.lp.frequency,U.hp.frequency,U.pk.gain,U.pk2.gain,U.pk.frequency,U.wet.gain,U.dry.gain,U.lfoG.gain].forEach(p=>hold2(p));
+    [U.lp.frequency,U.hp.frequency,U.pk.gain,U.pk2.gain,U.pk.frequency,U.wet.gain,U.dry.gain,U.lfoG.gain,U.lp.Q,U.dubIn.gain].forEach(p=>hold2(p));U.out.gain.cancelScheduledValues(t2);U.out.gain.setTargetAtTime(1,t2,.5);U.lp.Q.linearRampToValueAtTime(.5,t2+out*.7);U.dubIn.gain.linearRampToValueAtTime(0,t2+out*.6);
     U.lp.frequency.exponentialRampToValueAtTime(20000,t2+out);U.hp.frequency.exponentialRampToValueAtTime(10,t2+out*.85);
     U.pk.gain.linearRampToValueAtTime(0,t2+out*.8);U.pk2.gain.linearRampToValueAtTime(0,t2+out*.8);U.wet.gain.linearRampToValueAtTime(0,t2+out);U.dry.gain.linearRampToValueAtTime(1,t2+out);U.lfoG.gain.linearRampToValueAtTime(0,t2+out);
     log('ONE BODY',`leaving the filter slowly · ${Math.round(out)} s`,out);
@@ -2613,7 +2644,7 @@ const LEGEND={
   organ:['#d9a066','Organs','Organ music from the Internet Archive — chorales, chorale preludes, toccatas, passacaglias, Buxtehude, Frescobaldi, Sweelinck, the harmonium — treated like the piano remnants: cut and repeated like a tape loop, muffled, slowed, wavering, sometimes reversed, sometimes with a ghost an octave below.'],
   guitar:['#a9c1d9','Guitars','Slow electric guitars, the post-rock and drone side (Sunn O))), Mogwai, Mono as a direction). From the Internet Archive: post-rock, shoegaze, slowcore, drone metal, ambient guitar, ebow and feedback — a phrase cut out and slowed to a half, a third, a quarter, swelling in and out like a volume pedal, a little saturated, sometimes an octave below, far in the reverb. And strummed here: strings computed one by one in the key of the scene, open chords strummed very slowly through a warm distortion and a long echo.'],
   winds:['#9fd36b','Winds','Wind instruments from all of history and from the whole world, from the Internet Archive: aulos, shawms, crumhorns, cornetts and sackbuts, recorders, baroque flutes and oboes, the woodwinds and brass of the orchestra, horns, saxophones, brass bands — and shakuhachi, duduk, ney, bansuri, shehnai, suona, sheng, hichiriki, didgeridoo, quena, panpipes, bagpipes. Treated: a phrase cut and repeated, slowed, often reversed, sometimes with a ghost an octave below, breathing through a slow filter, far in the reverb.'],
-  techno:['#8f9bff','Techno, far away','Now and then, very far, in another room or another building, a deep techno: a straight four-on-the-floor kick, a sub bass, dub chords that echo and dissolve (after Basic Channel and Wolfgang Voigt’s GAS), between 116 and 124 beats a minute. It is behind a wall: you hear the pulse more than the sounds, the highs never reach you. It comes in slowly and leaves slowly, after two to five minutes; sometimes a door opens a little, and for a few seconds it is a bit closer. A promise from far away.'],
+  techno:['#8f9bff','Techno, far away','Now and then, very far, in another room or another building, a deep techno, after the Roman deep techno and its masters: a straight four-on-the-floor kick with its rumble (the kick sent into a long dark reverb, which the next kick pushes down), a sub bass, a percussion in three, five or seven against the four. Then one of three ways: DUB, chords that echo and dissolve (Basic Channel, Wolfgang Voigt’s GAS); DEEP, an aquatic pad that undulates, timbre more than harmony (Luigi Tozzi); ACID, a slow resonant acid line, hypnotic (Donato Dozzy). Between 116 and 124 beats a minute. It is behind a wall: you hear the pulse more than the sounds, the highs never reach you. It comes in slowly and leaves slowly, after two to five minutes; sometimes a door opens a little, and for a few seconds it is a bit closer. A promise from far away.'],
   haunt:['#e8b0d8','Memory','What hauntology calls the memory of the present: music that sounds as if it had been left for years in a drawer, the past remembered wrong. From Boards of Canada, and from the Ghost Box records, The Caretaker and Burial (the music Mark Fisher wrote about), AMBIENET takes a few gestures. HAUNTED PAD: a few slow chords — sevenths, ninths, suspended — of detuned old synthesizers, dark, whose pitch sways like a tape that does not run straight, sometimes with a simple melody above. MEMORY: now and then the whole music goes onto that tape: the pitch wavers (wow, and a faint flutter), the highs wear away, a little saturation, the hiss of the tape and the crackle of a record; after one to three minutes it comes back, and sometimes it ends like an old tape machine switched off, slowing down to silence, before the music returns.'],
   animals:['#c08552','Animals','Animals recorded in the field, from the Internet Archive: sometimes a single one — a nightingale, an owl, a wolf, a humpback whale, a frog, an elephant — sometimes many together: the dawn chorus, frogs in a pond, cicadas and crickets, a colony of penguins or seabirds, a flock, a pack, a hive. They stay for a minute or two, kept low. Mostly CLEAN, as they were recorded; sometimes SLOWED, to half speed or a little more, so that a bird becomes a slow voice and a whale a deep one, in a larger space.'],
   change:['#ffffff','Changes','Now and then the passage from one scene to the next is not a slow fade but a change of channel. TUNING: as if turning the dial of an old radio, the whole sound narrows to the band of a small speaker, drifts in and out of a soft hiss with a faint whistle, and lands on the next scene, which opens up again. ZAPPING: as if changing channels on a television, a few quick cuts, each to a different colour of the same sound, with a short blink of the screen, until the last one is the new scene.'],
