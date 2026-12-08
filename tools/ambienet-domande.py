@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AMBIENET — le domande.
 Una voce di macchina fa domande a chi ascolta: sull'intelletto, sull'intimità, sul profondo, sul rapporto tra la
-voce e chi la ascolta, su dove si è, e domande di mistica. Domande corte, scritte una per una (dicembre 2026: niente più grammatica, le combinazioni venivano banali). Una domanda già fatta non torna
+voce e chi la ascolta, su dove si è, e domande di mistica. Domande che non hanno ancora una risposta: i problemi aperti della matematica e della fisica (dicembre 2026). Una domanda già fatta non torna
 finché non ne sono passate molte altre.
 Voce: una voce di bambino, o di bambina — non si capisce quale (prima della pubertà le voci sono quasi uguali). Nasce da
 Piper (paola, italiana): altezza e timbro alzati insieme di circa quattro semitoni e mezzo (un corpo più piccolo), un poco più
@@ -233,68 +233,150 @@ def g_chiasmo():
 
 PGRAM = [g_contraddizione, g_questa_frase, g_chiasmo]
 
-# ——— le domande (dicembre 2026, riscritte): concrete, precise, inquietanti per esattezza e non per effetto.
-#     Il perturbante (Freud, 1919) è il familiare che si sposta di poco: la casa, le chiavi, la voce registrata, chi
-#     abitava qui prima, la macchina che ti parla. La terra è il corpo e ciò che lo tiene: le ossa, l'acqua, i morti
-#     della famiglia, chi ha fatto le cose che usi. Niente mostri, pagliacci, sogni e anime; niente «adesso».
-#     Solo domande scritte una per una: nessuna grammatica, perché le combinazioni venivano banali. ———
-PERTURBANTE = [
-  "Quante porte ci sono tra te e la strada?", "Chi ha una copia delle tue chiavi?", "Di chi era la casa dove sei, cento anni fa?",
-  "Chi ha dormito nel tuo letto, prima di te?", "Hai mai trovato in casa un oggetto che non era tuo?", "Quale stanza della tua infanzia non esiste più?",
-  "Chi ti ha fotografato senza che tu lo sapessi?", "Che cosa fa il tuo telefono mentre dormi?", "Conservi la voce registrata di qualcuno che è morto?",
-  "Qualcun altro, nella tua città, porta il tuo stesso nome?", "Ti è mai sembrato che uno sconosciuto ti riconoscesse?",
-  "Qual è l'ultima cosa che hai detto ad alta voce, da solo?", "Ti sei mai sentito chiamare in una stanza vuota?", "Chi abita sopra di te? L'hai mai visto in faccia?",
-  "Che rumore fa la tua casa, quando esci?", "Hai mai riascoltato la tua voce registrata senza riconoscerla?", "Da quanto tempo c'è quella crepa sul soffitto?",
-  "Quante persone conoscono la strada di casa tua?", "Chi ti ha visto dormire?", "Che cosa c'è nella scatola che non apri da anni?",
-  "Ti ricordi la faccia di chi ti ha dato le chiavi di questa casa?", "Perché, a volte, ti volti senza motivo?", "Chi ha scelto il colore delle tue pareti?",
-  "Quale oggetto, in casa tua, è più vecchio di te?", "Chi c'era nelle fotografie che hai buttato?", "Quanti specchi hai in casa?", "In quale specchio non ti guardi?",
-  "Che cosa fai ogni giorno, senza ricordarti di averlo fatto?", "Di chi è la grafia sulla busta che conservi?", "Se qualcuno imitasse la tua firma, te ne accorgeresti?",
-  "Hai mai sentito l'odore di qualcuno che non c'è più?", "Ti sei mai svegliato in una stanza che non riconoscevi?", "C'è una stanza della casa dove non entri volentieri?",
-  "Perché quella sedia resta sempre libera?", "Chi ha fatto il segno sul muro, all'altezza di un bambino?", "Di chi sono i passi che senti la notte, sopra il soffitto?",
-  "Quale numero di telefono sai ancora a memoria, anche se non risponde più nessuno?", "Quanti anni hai, nei sogni?", "Hai mai guardato la tua casa da fuori, di notte, con la luce accesa?",
-  "Ti hanno mai chiamato con un altro nome, e hai risposto?", "Che cosa sa di te la tua spazzatura?", "Chi conosce le tue password?", "Quante telecamere ti hanno visto, oggi?",
-  "Che cosa sa di te questa voce che ti parla?", "Chi leggerà i tuoi messaggi, dopo di te?", "Ti è mai arrivata una lettera per chi abitava qui prima di te?",
-  "Da quale stanza viene questa musica?", "Quanto è lontano il muro dietro di te?", "Se suonassero alla porta, apriresti?", "Chi sta ascoltando questa stessa musica, in un'altra casa?",
-  "Parli nel sonno? Chi te l'ha detto?", "Hai mai sognato una persona prima di conoscerla?", "Ricordi la casa di un amico d'infanzia meglio della tua?",
-  "Chi ha lasciato la luce accesa nella stanza in fondo?", "Hai mai contato i gradini di casa tua?", "C'è una chiave che non sai più che cosa apre?",
-  "Chi ti ha insegnato a chiudere la porta due volte?", "Che cosa senti, quando sei solo in casa e il frigorifero si spegne?",
-  "Di chi è il cappotto rimasto nell'armadio?", "Ti sei mai accorto di camminare al passo di qualcun altro?",
-  "Quante volte hai controllato il gas, prima di uscire?", "Che cosa c'è scritto sul retro della fotografia?", "Chi ha visto per ultimo la casa dei tuoi nonni, vuota?",
-  "Ti è mai sembrato che la tua ombra fosse in ritardo?", "Chi ha dipinto il quadro che non guardi più?", "Che cosa c'è nella stanza che tieni chiusa?",
-  "Riconosceresti il tuo passo, se lo sentissi sulle scale?", "Che cosa sentono i vicini, quando sei solo?", "Quante delle cose che hai in casa erano di un morto?",
-  "Hai mai preso l'ascensore con qualcuno che non ha premuto nessun piano?", "Che cosa hai detto a un estraneo, e a nessun altro?",
-  "Chi ti ha chiamato da un numero nascosto?", "Perché quella finestra, di fronte, è sempre illuminata?", "Che cosa ricorda di te la casa dove abitavi prima?",
-  "Hai mai sentito una canzone che conoscevi, senza averla mai ascoltata?", "Ti accorgi quando questa voce smette di parlare?", "Chi ha scritto queste domande?",
-  "Quanto tempo sei stato in silenzio, oggi?", "Hai mai aspettato qualcuno che non è venuto, senza sapere mai perché?",
-  "Chi è stato l'ultimo a toccare la maniglia della tua porta?"]
-
-TERRA = [
-  "Quanti anni ha la pietra della tua soglia?", "Che cosa c'era, prima, al posto della tua casa?", "Da dove viene l'acqua che hai bevuto oggi?",
-  "Chi ha raccolto la frutta che hai mangiato?", "Dove sono sepolti i tuoi nonni?", "Sapresti tornare a piedi nella casa dove sei nato?",
-  "Quale parte del tuo corpo hai visto solo allo specchio?", "Chi ti tagliava le unghie, da bambino?", "Che lavoro facevano le mani da cui vieni?",
-  "Quale lingua parlavano i tuoi bisnonni?", "Dove sono finiti i tuoi denti da latte?", "Chi ti ha insegnato a lavarti le mani?",
-  "Di che cosa è fatto il pavimento sotto i tuoi piedi?", "Su quale fiume è costruita la tua città?", "Chi sceglierà i vestiti per il tuo funerale?",
-  "Hai già deciso dove vuoi essere sepolto?", "Quanti morti conosci per nome?", "Hai mai sentito il cuore di un altro battere sotto la mano?",
-  "Che cosa resta nel letto, quando ti alzi?", "Che cosa ti è rimasto in tasca dall'inverno scorso?", "Che cosa sai fare con le mani, che sapevano fare anche i tuoi nonni?",
-  "Hai mai ucciso un animale?", "Chi ha ucciso l'animale che hai mangiato?", "Hai mai visto nascere qualcosa?", "Quanta della polvere di casa tua viene dal tuo corpo?",
-  "Che cosa ti fa male, quando cambia il tempo?", "Qual è la cosa più pesante che hai portato in braccio?", "Chi ti ha portato in braccio per ultimo?",
-  "Che cosa hai sotterrato, da bambino?", "Chi ha piantato l'albero più vicino a te?", "Ricordi il peso di un neonato tra le braccia?", "Di chi hai lavato il corpo?",
-  "Chi ti ha lavato, quando non potevi farlo da solo?", "Quanto è lontano il mare, da dove sei?", "Hai mai dormito per terra?", "Quanti anni ha il tuo letto?",
-  "Chi ha cucito i vestiti che porti?", "In quale paese è stata fatta la maglia che indossi?", "Chi ha chiuso gli occhi dei tuoi nonni?",
-  "Senti i tuoi piedi?", "In quale punto del corpo tieni la tensione?", "Che cosa hai mangiato, il giorno più felice della tua vita?", "Chi ha costruito la strada che fai ogni giorno?",
-  "Quante case hai abitato?", "In quale di quelle case vorresti morire?", "Hai la faccia di tuo padre o di tua madre?",
-  "Quale cicatrice ti ricorda un giorno preciso?", "Quante notti hai dormito, nella tua vita, accanto a qualcuno?", "Chi ha impastato il pane che mangi?",
-  "Che cosa fanno i tuoi polmoni, mentre ascolti?", "Quanto pesavi, quando sei nato?", "Chi c'era nella stanza, quando sei nato?",
-  "Dove andavano a prendere l'acqua, nel paese dei tuoi nonni?", "Che odore aveva la cucina della tua infanzia?", "Quale animale ti ha guardato più a lungo?",
-  "Che cosa sanno fare le tue mani, al buio?", "Chi raccoglierà le tue cose?", "Quanti passi ci sono dal tuo letto alla porta?",
-  "Ti ricordi la prima volta che hai visto un morto?", "Che cosa hai portato via dalla casa di chi è morto?"]
+# ——— le domande (dicembre 2026, terza versione): domande che non hanno ancora una risposta. Problemi aperti della
+#     matematica e della fisica (e dell'astronomia), scritti come domande semplici; sullo schermo, accanto, il nome del
+#     problema. Solo problemi ancora aperti alla fine del 2026: niente di già risolto (Poincaré, Fermat, Keplero, il divano…). ———
+MATEMATICA = [
+  ("Gli zeri della funzione zeta di Riemann stanno tutti sulla stessa retta?", "Ipotesi di Riemann, 1859"),
+  ("Ogni numero pari maggiore di due è la somma di due numeri primi?", "Congettura di Goldbach, 1742"),
+  ("I numeri primi gemelli sono infiniti?", "Congettura dei primi gemelli"),
+  ("Dimezzando i numeri pari e triplicando i dispari più uno, si arriva sempre a uno?", "Congettura di Collatz, 1937"),
+  ("Esiste un numero perfetto dispari?", "Numeri perfetti dispari"),
+  ("I numeri perfetti sono infiniti?", "Numeri perfetti"),
+  ("I numeri primi di Mersenne sono infiniti?", "Primi di Mersenne"),
+  ("Tra due quadrati consecutivi c'è sempre un numero primo?", "Congettura di Legendre"),
+  ("Esistono infiniti numeri primi uguali a un quadrato più uno?", "Quarto problema di Landau, 1912"),
+  ("Nelle cifre di pi greco ogni sequenza compare con la stessa frequenza?", "Normalità di pi greco"),
+  ("Pi greco più e è un numero irrazionale?", "Irrazionalità di π + e"),
+  ("Pi greco elevato a pi greco è un numero irrazionale?", "Irrazionalità di π^π"),
+  ("La costante di Eulero-Mascheroni è un numero irrazionale?", "Costante di Eulero-Mascheroni"),
+  ("La costante di Catalan è un numero irrazionale?", "Costante di Catalan"),
+  ("Zeta di cinque è un numero irrazionale?", "Irrazionalità di ζ(5)"),
+  ("Le cifre della radice di due sono distribuite in modo uniforme?", "Normalità di √2"),
+  ("Ogni problema la cui soluzione si verifica in fretta si può anche risolvere in fretta?", "P contro NP, 1971"),
+  ("Le equazioni dei fluidi hanno sempre soluzioni lisce, in tre dimensioni?", "Navier-Stokes, problema del millennio"),
+  ("La teoria quantistica di Yang-Mills ha davvero un salto di massa?", "Yang-Mills, problema del millennio"),
+  ("Il rango di una curva ellittica si legge nella sua funzione L?", "Congettura di Birch e Swinnerton-Dyer"),
+  ("Ogni classe di Hodge è una combinazione di cicli algebrici?", "Congettura di Hodge"),
+  ("Quanti colori servono per colorare il piano, se due punti a distanza uno devono avere colori diversi?", "Problema di Hadwiger-Nelson, 1950"),
+  ("Ogni curva chiusa del piano contiene i quattro vertici di un quadrato?", "Problema del quadrato inscritto, Toeplitz 1911"),
+  ("Esiste un mattone perfetto, con spigoli e diagonali tutti interi?", "Cuboide perfetto"),
+  ("Una famiglia di insiemi chiusa per unione ha sempre un elemento che sta in almeno metà degli insiemi?", "Congettura di Frankl, 1979"),
+  ("Qual è il gruppo più piccolo in cui ci sono sempre cinque amici o cinque sconosciuti?", "Numero di Ramsey R(5,5)"),
+  ("Quanto vale il sesto castoro indaffarato?", "Busy beaver BB(6)"),
+  ("Quanti punti servono perché sette di loro formino sempre un poligono convesso?", "Problema del lieto fine, Erdős-Szekeres"),
+  ("Se tanti corridori girano in tondo a velocità diverse, ognuno resta prima o poi da solo?", "Congettura del corridore solitario"),
+  ("Esiste una matrice di Hadamard di ogni ordine multiplo di quattro?", "Congettura di Hadamard"),
+  ("Ogni frazione quattro su n è la somma di tre frazioni con numeratore uno?", "Congettura di Erdős-Straus, 1948"),
+  ("Un polinomio con jacobiano costante è sempre invertibile?", "Congettura jacobiana, 1939"),
+  ("Ogni operatore su uno spazio di Hilbert lascia fermo un sottospazio?", "Problema del sottospazio invariante"),
+  ("Qual è il modo più fitto di impilare sfere in quattro dimensioni?", "Impacchettamento di sfere"),
+  ("Quante sfere uguali possono toccarne una, in cinque dimensioni?", "Numero di bacio in dimensione 5"),
+  ("I numeri primi di Fibonacci sono infiniti?", "Primi di Fibonacci"),
+  ("I numeri primi palindromi sono infiniti?", "Primi palindromi"),
+  ("I numeri primi di Sophie Germain sono infiniti?", "Primi di Sophie Germain"),
+  ("I numeri primi di Wieferich sono infiniti? Se ne conoscono soltanto due.", "Primi di Wieferich"),
+  ("I numeri primi di Wilson sono infiniti? Se ne conoscono soltanto tre.", "Primi di Wilson"),
+  ("I numeri primi regolari sono infiniti?", "Primi regolari, Kummer"),
+  ("Ogni intero che non lascia resto quattro o cinque diviso nove è somma di tre cubi?", "Somme di tre cubi"),
+  ("Le differenze ripetute tra numeri primi cominciano sempre con uno?", "Congettura di Gilbreath"),
+  ("Si può decidere in fretta se un nodo si può sciogliere?", "Problema del riconoscimento del nodo banale"),
+  ("Si può decidere in fretta se due grafi sono lo stesso grafo?", "Isomorfismo di grafi"),
+  ("Esiste un grafo di Moore di grado cinquantasette?", "Grafi di Moore"),
+  ("Esiste un modo di moltiplicare due matrici in tempo quadratico?", "Esponente della moltiplicazione di matrici"),
+  ("Nella successione di Kolakoski ci sono tanti uno quanti due?", "Successione di Kolakoski"),
+  ("Esiste un fattoriale più uno che sia un quadrato, oltre quelli di quattro, cinque e sette?", "Problema di Brocard"),
+  ("In ogni triangolo ottuso una palla da biliardo può tornare al punto di partenza?", "Orbite periodiche nei biliardi triangolari"),
+  ("Esiste un numero composto n per cui il totiente di n divide n meno uno?", "Problema del totiente di Lehmer, 1932"),
+  ("La distanza tra le radici di due primi consecutivi è sempre minore di uno?", "Congettura di Andrica"),
+  ("Quanto può essere lungo il vuoto tra due numeri primi?", "Congettura di Cramér, 1936"),
+  ("Se la somma degli inversi di un insieme diverge, ci sono progressioni lunghe quanto si vuole?", "Congettura di Erdős sulle progressioni aritmetiche"),
+  ("Sommando al centonovantasei il suo rovescio, si arriva mai a un palindromo?", "Il numero 196"),
+  ("Esiste un quadrato magico tre per tre fatto solo di quadrati perfetti?", "Quadrato magico di quadrati"),
+  ("La congettura di Poincaré liscia, in quattro dimensioni, è vera?", "Poincaré liscia in dimensione 4"),
+  ("La sfera a sei dimensioni ha una struttura complessa?", "Struttura complessa su S⁶"),
+  ("Esiste un polinomio con misura di Mahler più piccola di quello di Lehmer?", "Problema di Lehmer, 1933"),
+  ("Ogni grafo che richiede k colori contiene il grafo completo con k vertici come minore?", "Congettura di Hadwiger, 1943"),
+  ("Ogni albero ha un'etichettatura graziosa?", "Congettura degli alberi graziosi"),
+  ("Esistono coppie di numeri amicabili, uno pari e uno dispari?", "Numeri amicabili"),
+  ("Le coppie di numeri amicabili sono infinite?", "Numeri amicabili"),
+  ("Il numero dieci è un numero solitario?", "Numeri solitari"),
+  ("Esistono altri primi di Fermat, oltre ai cinque che conosciamo?", "Primi di Fermat"),
+  ("Esiste un algoritmo che fattorizza ogni numero in tempo polinomiale, su un computer normale?", "Fattorizzazione degli interi"),
+  ("La somma degli inversi dei primi gemelli è un numero irrazionale?", "Costante di Brun"),
+]
+FISICA = [
+  ("Che cos'è la materia oscura?", "Materia oscura"),
+  ("Che cos'è l'energia oscura?", "Energia oscura"),
+  ("Perché nell'universo c'è più materia che antimateria?", "Asimmetria barionica"),
+  ("Come si conciliano la gravità e la meccanica quantistica?", "Gravità quantistica"),
+  ("Che fine fa l'informazione che cade in un buco nero?", "Paradosso dell'informazione, Hawking 1976"),
+  ("Che cosa c'è davvero al centro di un buco nero?", "Singolarità"),
+  ("Perché la costante cosmologica è così piccola?", "Problema della costante cosmologica"),
+  ("Perché la gravità è così debole rispetto alle altre forze?", "Problema della gerarchia"),
+  ("Perché le particelle esistono in tre famiglie, e non in due o in quattro?", "Generazioni della materia"),
+  ("Da dove viene la massa dei neutrini?", "Massa dei neutrini"),
+  ("Il neutrino è l'antiparticella di se stesso?", "Neutrino di Majorana"),
+  ("Quale dei tre neutrini pesa di più?", "Gerarchia di massa dei neutrini"),
+  ("Il protone, prima o poi, decade?", "Decadimento del protone"),
+  ("Esistono i monopoli magnetici?", "Monopoli magnetici, Dirac 1931"),
+  ("Esiste il gravitone?", "Gravitone"),
+  ("Perché la forza forte rispetta la simmetria CP, quando potrebbe non farlo?", "Problema CP forte"),
+  ("Esistono gli assioni?", "Assioni"),
+  ("Esistono neutrini sterili?", "Neutrini sterili"),
+  ("Che cosa ha acceso l'inflazione, nei primi istanti dell'universo?", "Inflazione cosmica"),
+  ("C'era qualcosa prima del Big Bang?", "Origine dell'universo"),
+  ("L'universo è finito o infinito?", "Forma dell'universo"),
+  ("Perché l'universo è cominciato così ordinato?", "Ipotesi del passato, entropia iniziale"),
+  ("Perché il tempo va in una sola direzione?", "Freccia del tempo"),
+  ("Che cosa succede davvero quando si misura un sistema quantistico?", "Problema della misura"),
+  ("Lo spazio-tempo è continuo, o fatto di granelli?", "Struttura dello spazio-tempo"),
+  ("Le costanti della natura cambiano nel tempo?", "Variazione delle costanti"),
+  ("Perché le costanti della natura hanno proprio questi valori?", "Regolazione fine"),
+  ("Perché l'universo sembra espandersi a velocità diverse, secondo come lo misuriamo?", "Tensione di Hubble"),
+  ("Perché nelle stelle più antiche c'è meno litio del previsto?", "Problema del litio cosmologico"),
+  ("Da dove vengono i raggi cosmici di energia più alta?", "Raggi cosmici di altissima energia"),
+  ("Che cosa scalda la corona del Sole a milioni di gradi?", "Riscaldamento della corona solare"),
+  ("Come funzionano i superconduttori ad alta temperatura?", "Superconduttività dei cuprati, 1986"),
+  ("Come si può descrivere la turbolenza di un fluido?", "Turbolenza"),
+  ("Il vetro è un liquido lentissimo o un solido?", "Transizione vetrosa"),
+  ("Che cos'è un fulmine globulare?", "Fulmine globulare"),
+  ("Da dove vengono i lampi radio veloci?", "Lampi radio veloci, 2007"),
+  ("Perché i quark non si trovano mai da soli?", "Confinamento dei quark"),
+  ("Quante dimensioni ha davvero lo spazio?", "Dimensioni extra"),
+  ("Esistono singolarità nude, senza orizzonte attorno?", "Censura cosmica, Penrose 1969"),
+  ("Il vuoto in cui viviamo è stabile, o un giorno cambierà?", "Stabilità del vuoto di Higgs"),
+  ("Come hanno fatto le prime galassie a formarsi così presto?", "Galassie primordiali"),
+  ("Come sono cresciuti così in fretta i primi buchi neri giganti?", "Buchi neri supermassicci primordiali"),
+  ("Che cosa c'è dentro una stella di neutroni?", "Materia delle stelle di neutroni"),
+  ("Perché materia oscura e materia ordinaria sono quasi nella stessa quantità?", "Coincidenza cosmica"),
+  ("Esiste una sola teoria che spieghi tutte le forze?", "Teoria del tutto"),
+  ("Come nascono i campi magnetici delle galassie?", "Magnetismo cosmico"),
+  ("Come fa la polvere a diventare un pianeta?", "Formazione dei pianeti"),
+  ("Da dove veniva il segnale «Wow!» del 1977?", "Segnale Wow!, 1977"),
+  ("Se l'universo è così grande, perché non abbiamo ancora incontrato nessuno?", "Paradosso di Fermi"),
+  ("Da dove viene lo spin del protone?", "Crisi dello spin del protone"),
+  ("Perché le particelle hanno proprio queste masse?", "Masse dei fermioni"),
+  ("L'acqua calda gela davvero prima di quella fredda?", "Effetto Mpemba"),
+  ("Perché il ghiaccio è scivoloso?", "Scivolosità del ghiaccio"),
+  ("Esiste un nono pianeta oltre Nettuno?", "Pianeta Nove"),
+  ("Perché lo spazio ha tre dimensioni e il tempo una sola?", "Dimensioni dello spazio-tempo"),
+  ("Il bosone di Higgs è una particella elementare o composta?", "Natura del bosone di Higgs"),
+  ("Esiste la supersimmetria?", "Supersimmetria"),
+  ("La teoria delle stringhe descrive il nostro mondo?", "Teoria delle stringhe"),
+  ("La gravità segue la legge di Newton anche sotto il millimetro?", "Gravità a corta distanza"),
+  ("Esiste un fondo di onde gravitazionali dai primi istanti dell'universo?", "Onde gravitazionali primordiali"),
+  ("Perché il campo magnetico della Terra si inverte, e quando lo rifarà?", "Inversioni del campo geomagnetico"),
+  ("Che cosa fa durare per secoli la Grande Macchia Rossa di Giove?", "Grande Macchia Rossa"),
+  ("Perché il ciclo del Sole dura undici anni?", "Ciclo solare"),
+  ("Si può costruire un computer quantistico grande e senza errori?", "Correzione degli errori quantistici"),
+  ("La meccanica quantistica è completa?", "Completezza della meccanica quantistica, 1935"),
+]
 
 def one():
-    r = random.random()
-    if r < .1:   # ogni tanto un paradosso
-        return 'paradosso', (random.choice(PARADOSSI) if random.random() < .6 else random.choice(PGRAM)()), 'paradosso'
-    if r < .52: return 'terra', random.choice(TERRA), 'terra'
-    return 'perturbante', random.choice(PERTURBANTE), 'perturbante'
+    if random.random() < .52:
+        q, src = random.choice(MATEMATICA); return 'matematica', q, src
+    q, src = random.choice(FISICA); return 'fisica', q, src
 
 # ——— la voce ———
 MODEL = 'voices/it_IT-paola-medium.onnx'
@@ -335,7 +417,7 @@ idx = {'items': [], 'asked': []}
 if os.path.exists(f'{OUT}/index.json'):
     try: idx = json.load(open(f'{OUT}/index.json', encoding='utf-8')); idx.setdefault('asked', [])
     except Exception: pass
-idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 9 and it.get('kind') in ('terra', 'perturbante', 'paradosso')]   # solo la voce attuale e solo le domande perturbanti
+idx['items'] = [it for it in idx['items'] if it.get('voice') == 'bambino o bambina' and it.get('v') == 10 and it.get('kind') in ('matematica', 'fisica')]   # solo la voce attuale e solo le domande aperte
 N = max(N, 50 - len(idx['items']))   # se ne restano poche, se ne fanno di più
 asked = set(idx['asked']); stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); made = 0; tries = 0
 while made < N and tries < N * 40:
@@ -346,10 +428,10 @@ while made < N and tries < N * 40:
     try: eng, dur = render(q, f'{OUT}/{h}.mp3')
     except Exception as e: print('errore', e); continue
     asked.add(q); idx['asked'].append(q); made += 1
-    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 9, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
+    idx['items'].insert(0, {'f': f'q/{h}.mp3', 'q': q, 'kind': k, 'src': src, 'engine': eng, 'voice': 'bambino o bambina', 'v': 10, 'd': f'q/{h}_d.mp3', 'dur': dur, 'made': stamp})
     print(f'{k:9s} {dur:5.2f}s  {q}')
 idx['items'] = idx['items'][:KEEP]
-idx['asked'] = idx['asked'][-90:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
+idx['asked'] = idx['asked'][-100:]   # dopo molte altre, una domanda può tornare: l'uguale, diverso
 keep = {os.path.basename(it['f']) for it in idx['items']} | {os.path.basename(it['d']) for it in idx['items'] if it.get('d')}
 for fn in os.listdir(OUT):
     if fn.endswith('.mp3') and fn not in keep: os.remove(f'{OUT}/{fn}')
