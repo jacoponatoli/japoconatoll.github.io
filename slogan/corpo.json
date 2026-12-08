@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-07",
+  "aggiornato": "2026-12-08",
   "parole": {
     "good": [
       "sanità:fs",
@@ -161,7 +161,13 @@
       "cure:fp",
       "difformità:fp",
       "stelle:fp",
-      "candele:fp"
+      "candele:fp",
+      "amaca:fs",
+      "ninfee:fp",
+      "pigrizia:fs",
+      "prodigalità:fs",
+      "dimissioni:fp",
+      "festivi:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -381,7 +387,11 @@
       "geolocalizzazione:fs",
       "ritocchi:mp",
       "mozioni:fp",
-      "tassi:mp"
+      "tassi:mp",
+      "organigramma:ms",
+      "algoritmo:ms",
+      "patrimoniali:fp",
+      "scaffali:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -460,7 +470,10 @@
       "infermieri:mp",
       "neodiplomati:mp",
       "sognatrici:fp",
-      "dormienti:mp"
+      "dormienti:mp",
+      "impiegati:mp",
+      "asinelli:mp",
+      "commesse:fp"
     ],
     "place": [
       "licei:mp",
@@ -524,7 +537,9 @@
       "corsie:fp",
       "ambulatori:mp",
       "mangiatoie:fp",
-      "cantine:fp"
+      "cantine:fp",
+      "presepi:mp",
+      "platee:fp"
     ]
   },
   "slogan": [
@@ -2655,6 +2670,49 @@
         "Luci d'artista spente, stelle accese",
         "Zero notifiche: la nuova piena occupazione del vuoto"
       ]
+    },
+    {
+      "d": "2026-12-08",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "L'Ue vuole entrare nel cervello: trova scritto «chiuso per sonno»",
+        "Giù le mani dal cervello di operai e sognatori",
+        "Il mio cervello non è un ufficio: è un'amaca",
+        "Ci chiedono più austerity, chiediamo più pigrizia",
+        "Austerità per l'agenda, prodigalità per il sonno",
+        "Assalto ai presepi? Siesta nei presepi",
+        "Il bue e l'asinello in sciopero: scaldatevi da soli",
+        "Il partito del cuscino dice sì alla patrimoniale dei sogni",
+        "Patrimoniale sulle ore piene, esenzione per le ore vuote",
+        "La corsa al riarmo apre l'inferno, noi apriamo le finestre",
+        "Contro caro-vita e fretta: rivoluzione lenta",
+        "Contro il caro-tempo, rivoluzione",
+        "Riprendiamoci le vie del centro e il centro delle giornate",
+        "Teatro alla Scala in lotta, sipario sul lavoro",
+        "Sì sonno, pausa e silenzio. No alle guerre",
+        "Un organigramma non sogna",
+        "Un organigramma non accarezza un gatto",
+        "Per la riconquista di un sonno universale",
+        "Public et privé dans le lit pour de meilleurs rêves",
+        "Difficile de mobiliser tout le monde: démobilisons-nous",
+        "Your next shopper is delegating, your next worker is dreaming",
+        "Delegate the shopping, keep the dreaming",
+        "L'algoritmo ha gusto, noi abbiamo sonno",
+        "The algorithm has taste, we have time to waste",
+        "Il feed è il nuovo scaffale: lasciamolo vuoto",
+        "Il brief ha due pubblici, il silenzio nessuno",
+        "Santa Quits 2.0: ora tocca a noi",
+        "Babbo Natale si è dimesso: seguiamo il suo esempio",
+        "Agentic commerce? Agentic siesta",
+        "Cosa è aperto e cosa è chiuso: aperto il sogno, chiuso l'ufficio",
+        "Festivo l'8 dicembre, festivi tutti i giorni dopo",
+        "La città s'accende, noi ci spegniamo dolcemente",
+        "Cent'anni di ninfee: guardare l'acqua è già abbastanza",
+        "Un clima di grande condivisione del divano",
+        "È meglio prendere più tempo, e non restituirlo",
+        "Immacolata concezione del vuoto: un'agenda senza macchie",
+        "Il general intellect non apre la porta: sta dormendo"
+      ]
     }
   ],
   "letti": [
@@ -4304,6 +4362,37 @@
         "ExxonMobil wants a regional offshore hub",
         "Every story on the page is real, sourced, and dated",
         "The Day in One Page",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-08",
+      "t": [
+        "La Ue vuole entrare dentro il cervello di operai e impiegati",
+        "ci chiede già più austerity",
+        "assalto ai presepi",
+        "il partito del Colle dice no alla patrimoniale",
+        "la corsa al riarmo aprirà le porte dell'inferno",
+        "Contro caro-vita e repressione, rivoluzione",
+        "Volevamo riprenderci le vie del centro",
+        "Teatro alla Scala in lotta",
+        "Sì Salari, Pensione e Welfare. No alle guerre",
+        "Un organigramma non assiste un paziente",
+        "la riconquista di un servizio sanitario universale",
+        "Public et privé dans la rue pour de meilleurs salaires",
+        "difficile de mobiliser tout le monde toutes les semaines",
+        "Your Next Holiday Shopper is Delegating, Not Browsing",
+        "The algorithm has taste",
+        "Your product feed is the new shelf",
+        "The brief now has two audiences",
+        "Santa Quits",
+        "agentic commerce",
+        "Cosa è aperto e cosa è chiuso l'8 dicembre",
+        "Reggio s'accende – Natale 2026",
+        "Cent'anni senza Claude Monet",
+        "un clima di grande condivisione",
+        "È meglio prendere più tempo",
+        "Immacolata Concezione",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
