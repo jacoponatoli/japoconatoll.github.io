@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-08",
+  "aggiornato": "2026-12-09",
   "parole": {
     "good": [
       "sanità:fs",
@@ -167,7 +167,11 @@
       "pigrizia:fs",
       "prodigalità:fs",
       "dimissioni:fp",
-      "festivi:mp"
+      "festivi:mp",
+      "ripartenze:fp",
+      "palpebre:fp",
+      "modalità aereo:fs",
+      "soffitti:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -391,7 +395,12 @@
       "organigramma:ms",
       "algoritmo:ms",
       "patrimoniali:fp",
-      "scaffali:mp"
+      "scaffali:mp",
+      "onda nera:fs",
+      "tabù:mp",
+      "assedi:mp",
+      "autocertificazioni:fp",
+      "agenti di marketing:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -473,7 +482,8 @@
       "dormienti:mp",
       "impiegati:mp",
       "asinelli:mp",
-      "commesse:fp"
+      "commesse:fp",
+      "agenti dormienti:mp"
     ],
     "place": [
       "licei:mp",
@@ -539,7 +549,9 @@
       "mangiatoie:fp",
       "cantine:fp",
       "presepi:mp",
-      "platee:fp"
+      "platee:fp",
+      "salotti:mp",
+      "dischetti:mp"
     ]
   },
   "slogan": [
@@ -2713,6 +2725,52 @@
         "Immacolata concezione del vuoto: un'agenda senza macchie",
         "Il general intellect non apre la porta: sta dormendo"
       ]
+    },
+    {
+      "d": "2026-12-09",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Taglio delle bollette rinviato, taglio dell'orario subito",
+        "Condono con autocertificazione: autocertifico che sto dormendo",
+        "Autocertificazione d'ozio, firmata dal cuscino",
+        "La democrazia è forte, il sonno di più",
+        "Crolla un altro tabù: lavorare stanca",
+        "Cordone sanitario rotto? Cordone di cuscini",
+        "Contro l'onda nera, l'onda lunga del riposo",
+        "È caduto il muro: ora tocca alla sveglia",
+        "Mi aspetto che rispetti la Costituzione e il mio pisolino",
+        "Diventiamo incapaci di fare la guerra",
+        "Disimparare la guerra, imparare la siesta",
+        "Natale assediato da gente che non compra niente",
+        "Di cuore e di rabbia, di sonno e di nebbia",
+        "Il segnale della ripartenza è la pausa",
+        "Cena servita, lavoro sparecchiato",
+        "Siamo tutti antifascisti, e tutti in pigiama",
+        "Siamo duemila e sbadigliamo all'unisono",
+        "Débranchons tout, sauf les rêves",
+        "Débranchons le travail, rebranchons la sieste",
+        "Contre la smicardisation des vies, la sieste pour tous",
+        "Pouvoir d'achat? Pouvoir de ne rien faire",
+        "Grève générale: pas d'impact, que des rêves",
+        "Ce n'est pas suffisant: on veut toute la nuit",
+        "Proactive personal agent? Passive personal nap",
+        "AI visibility, human invisibility",
+        "Results-based pricing, dream-based living",
+        "Agent-to-agent advertising: noi siamo assenti",
+        "Human oversight: guardare il soffitto",
+        "Zero data retention, total dream retention",
+        "Le banche bloccano gli agenti, noi la sveglia",
+        "Record Cyber Monday, record lunedì a letto",
+        "Cyber Monday? Sleepy Tuesday",
+        "Agentic web? Ragnatela pigra",
+        "AI Mode? Airplane mode",
+        "La modalità aereo è la nuova assemblea",
+        "Marketing agents? Agenti dormienti",
+        "Cognitariato di tutto il mondo, spegnetevi",
+        "Moltitudine sì, multitasking no",
+        "Spazi di non pubblicità: il sonno, il bosco, il silenzio",
+        "Una notte senza schermo è una zona liberata"
+      ]
     }
   ],
   "letti": [
@@ -4393,6 +4451,43 @@
         "un clima di grande condivisione",
         "È meglio prendere più tempo",
         "Immacolata Concezione",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-09",
+      "t": [
+        "Taglio delle bollette rinviato",
+        "condono edilizio con autocertificazione",
+        "La democrazia è forte",
+        "Mi aspetto che rispetti la Costituzione",
+        "crolla un altro tabù della democrazia",
+        "l'onda nera",
+        "cordone sanitario",
+        "In Germania è caduto il muro, ora tocca al resto d'Europa",
+        "Diventiamo incapaci di circoscrivere la guerra",
+        "Natale assediato",
+        "Di cuore e di rabbia",
+        "il segnale della ripartenza",
+        "Cena servita",
+        "Siamo tutti antifascisti",
+        "Siamo duemila",
+        "Débranchons CNews",
+        "Smicardisation",
+        "pouvoir d'achat",
+        "pas d'impact",
+        "n'est pas suffisant",
+        "Google Envisions Search as a Proactive Personal AI Agent",
+        "AI visibility",
+        "results-based pricing",
+        "agent-to-agent advertising",
+        "human oversight",
+        "zero-data-retention",
+        "Banks Tighten Restrictions on Third-Party AI Agents",
+        "AI Referrals Deliver Stronger Conversion During Record Cyber Monday",
+        "agentic web",
+        "AI Mode",
+        "Netcore Introduces Marketing Agents",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
