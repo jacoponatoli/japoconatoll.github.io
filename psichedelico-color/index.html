@@ -73,7 +73,7 @@ const SEGNI_H = { acqua: [200, 230], mare: [235, 255, 215], fiume: [205, 225], f
   gioielli: [328, 142, 85, 264], colori: [0, 60, 120, 180, 240, 300], volti: [40, 20], corpo: [25, 15], creature: [150, 300], insetti: [100, 140], serpenti: [140, 90], architettura: [60, 250],
   cattedrale: [70, 264], inferno: [20, 300], folla: [30, 60], morte: [300, 0], cosmo: [270, 290, 250], stelle: [265, 280], estasi: [100, 328, 70], paura: [5, 300], musica: [180, 300],
   risata: [100, 328], ricordo: [55, 45], tempo: [240, 60], vuoto: [250], spirale: [300, 180], griglia: [0, 120, 240], geometria: [0, 105, 264], mandala: [328, 105, 195], tunnel: [264, 300], specchio: [195, 15], arte: [264, 29, 105], macchie: [0] };
-function tavolozza(o) {   // o: { segni, v (valenza), stessi (stessi toni), n }
+function tavolozza0(o) {   // o: { segni, v (valenza), stessi (stessi toni), n }
   const n = o.n || 4, out = [];
   if (o.stessi) {   // stessi toni: un colore solo, le sue luci e le sue saturazioni
     const h = o.h != null ? o.h : (o.segni && o.segni.length && Math.random() < .7 ? pick(SEGNI_H[pick(o.segni)] || [rnd(360)]) : BASE[pick(TINTE)].h) + rnd(-8, 8);
@@ -101,7 +101,7 @@ function nuovoViaggio() {
   const mom = part ? part.momenti.map(m => Object.assign({}, m)) : MOMENTI.map(k => ({ k, d: rnd(.6, 1.4), i: rnd(.3, .9), v: rnd(-.6, .8), s: [] }));
   const tot = mom.reduce((a, m) => a + (m.d || 1), 0); V.len = rnd(300, 660) * (Q.has('breve') ? .25 : 1); let acc = 0;
   mom.forEach(m => { m.a = acc / tot * V.len; acc += m.d || 1; m.b = acc / tot * V.len; });
-  Object.assign(V, { part, momenti: mom, t: 0, mi: 0 });
+  Object.assign(V, { part, momenti: mom, t: 0, mi: 0 }); nuoviPersonaggi();
 }
 const momento = () => V.momenti[V.mi] || { k: 'fioritura', i: .5, v: 0, s: [] };
 
@@ -126,7 +126,7 @@ function scegliLay(m, opz) { const W = opz || (/soglia|oceano|riverbero/.test(m.
   const tot = Object.values(W).reduce((a, b) => a + b, 0); let x = rnd(tot); for (const k in W) { x -= W[k]; if (x <= 0) return k; } return 'uno'; }
 const FRASI = {
   ritmo(m, dis) {   // un motivo su un ritmo euclideo, ripetuto e variato, disposto nelle celle
-    const n = pick([5, 7, 8, 9, 12, 13, 16]), k = clamp(Math.round(n * rnd(.3, .7)), 2, n - 1), pat = euclide(k, n, (rnd(n)) | 0), lay = scegliLay(m);
+    const pr = pers(), usa = pr && Math.random() < .6, n = usa ? pr.ritmo.n : pick([5, 7, 8, 9, 12, 13, 16]), k = usa ? pr.ritmo.k : clamp(Math.round(n * rnd(.3, .7)), 2, n - 1), pat = euclide(k, n, usa ? pr.ritmo.rot : (rnd(n)) | 0), lay = scegliLay(m);
     const pulse = rnd(.09, .3) / (.6 + m.i * .8 + dis * .6), motivo = tavolozza({ segni: m.s, v: m.v, n: 3 + ((dis * 3 + rnd(2)) | 0), stessi: Math.random() < .25 }), ev = [], reps = 3 + ((rnd(4) + (1 - dis) * 2) | 0); let p = pulse, j = 0;
     for (let r = 0; r < reps; r++) {
       for (let i = 0; i < n; i++) if (pat[i]) { let s2 = 1; while (!pat[(i + s2) % n] && s2 < n) s2++; ev.push({ c: spazio(lay, motivo, j++), d: s2 * p }); }
@@ -219,6 +219,8 @@ function nuovaFrase(dis) {
   if (!CONSENSO || CALMO) { delete W.flicker; delete W.benham; }
   if (CALMO) { delete W.battito; delete W.fusione; delete W.flickerlento; W.ritmo = (W.ritmo || 0) * .3; W.rotazione = (W.rotazione || 0) * .3; W.campo = (W.campo || 1) * 2; }
   const ul = P.ultime[P.ultime.length - 1]; if (ul && W[ul]) W[ul] *= .15;   // non due volte la stessa frase
+  for (const k of (SEGUE[P.tipo] || [])) if (W[k] != null) W[k] *= 3;   // la frase prima chiama le sue conseguenze
+  if (V.pers && V.mi === V.momenti.length - 1 && !V.ripresaFatta && Math.random() < .7) { P.ultime.push('ripresa'); const f = FRASI.ripresa(m, dis); f.tipo = 'ripresa'; return f; }
   const tot = Object.values(W).reduce((a, b) => a + b, 0); let x = rnd(tot), nome = 'fiume'; for (const k in W) { x -= W[k]; if (x <= 0) { nome = k; break; } }
   P.ultime.push(nome); if (P.ultime.length > 4) P.ultime.shift();
   const f = FRASI[nome](m, dis); f.tipo = nome; return f;
@@ -254,7 +256,7 @@ function forma(g, f, x, y, r, rot, n) {
   g.restore();
 }
 function composizione(m) {   // da una a sette forme, a volte simmetriche intorno al centro
-  const n = pick([1, 1, 2, 3, 4, 5, 7]), sim = Math.random() < .5, L = [], f0 = pick(FORME), cols = tavolozza({ segni: m.s, v: m.v, n: 4 }).map(c => K(clamp(c.l, .45, .85), Math.max(.18, c.c), c.h));
+  const n = pick([1, 1, 2, 3, 4, 5, 7]), sim = Math.random() < .5, L = [], f0 = formaDelRacconto(), cols = tavolozza({ segni: m.s, v: m.v, n: 4 }).map(c => K(clamp(c.l, .45, .85), Math.max(.18, c.c), c.h));
   for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + rnd(-.2, .2) * !sim, d = n === 1 ? 0 : rnd(.18, .32);
     L.push({ f: sim ? f0 : pick(FORME), x: .5 + Math.cos(a) * d * (innerHeight / innerWidth), y: .5 + Math.sin(a) * d, r: n === 1 ? rnd(.22, .36) : rnd(.08, .16), rot: sim ? a : rnd(6.28), n: pick([4, 5, 6, 7, 8, 12]), c: sim ? cols[0] : pick(cols) }); }
   return L;
@@ -297,7 +299,7 @@ Object.assign(FRASI, {
       { c: U(BASE.nero), d: rnd(6, 9), disegna: (g, w, h, u) => { g.fillStyle = grigioDi(K(.6, 0, 0)); g.fillRect(0, 0, w, h); disegnaComp(g, w, h, dopo, c => css(c)); fissa(g, w, h, u); } }] };
   },
   kanizsa(m) {   // forme illusorie: un triangolo, un quadrato, una stella che non sono disegnati
-    const k = pick([3, 3, 4, 5, 6]), fondo = pick(tavolozza({ segni: m.s, v: m.v, n: 2 })), col = css(pick(tavolozza({ segni: m.s, v: m.v, n: 3 }).filter(c => Math.abs(lum(c) - lum(fondo)) > .2).concat([lum(fondo) > .4 ? BASE.nero : BASE.bianco]))), giro = rnd(-.15, .15), seq = rnd(4, 8);
+    const k = kDaForma(formaDelRacconto()), fondo = pick(tavolozza({ segni: m.s, v: m.v, n: 2 })), col = css(pick(tavolozza({ segni: m.s, v: m.v, n: 3 }).filter(c => Math.abs(lum(c) - lum(fondo)) > .2).concat([lum(fondo) > .4 ? BASE.nero : BASE.bianco]))), giro = rnd(-.15, .15), seq = rnd(4, 8);
     return { nome: `forma illusoria a ${k} lati (Kanizsa)`, lay: 'uno', ev: [{ c: U(fondo), d: rnd(10, 18), f: .6, disegna: (g, w, h, u) => { const mm = Math.min(w, h), R = mm * .3, pr = mm * .085, rot = u * giro;
       g.fillStyle = col; for (let i = 0; i < k; i++) { const a = -Math.PI / 2 + i * 6.2832 / k + rot, x = w / 2 + Math.cos(a) * R, y = h / 2 + Math.sin(a) * R, intA = 6.2832 / k, dirc = a + Math.PI;
         const th = Math.PI - intA; g.beginPath(); g.moveTo(x, y); g.arc(x, y, pr, dirc + th / 2, dirc - th / 2 + 6.2832); g.closePath(); g.fill(); } } }] };
@@ -383,8 +385,8 @@ function disegnaImpossibile(g, w, h, P, wd, cols, sfondo) {
   for (let i = 1; i < B.length; i++) for (const F of facce(B[i][0], B[i][1])) poly(F);
   for (const F of facce(B[0][0], B[0][1])) poly(F);
 }
-function pathImpossibile() {   // il triangolo di Penrose, oppure poligoni impossibili inventati (6 o 9 travi che si chiudono solo nell'occhio)
-  const tipo = pick(['triangolo', 'triangolo', 'esagono', 'esagono', 'nove']);
+function pathImpossibile(tri) {   // il triangolo di Penrose, oppure poligoni impossibili inventati (6 o 9 travi che si chiudono solo nell'occhio)
+  const tipo = tri && Math.random() < .8 ? 'triangolo' : pick(['triangolo', 'triangolo', 'esagono', 'esagono', 'nove']);
   if (tipo === 'triangolo') { const a = rnd(4, 6); return { nome: 'triangolo impossibile (Penrose)', P: [[0, 0, 0], [a, 0, 0], [a, a, 0], [a, a, a]] }; }
   const k = tipo === 'esagono' ? 2 : 3, S = rnd(7, 10), parts = []; { let r = S; for (let i = 0; i < k - 1; i++) { const v = rnd(2.2, r - 2.2 * (k - 1 - i)); parts.push(v); r -= v; } parts.push(r); } const L = [0, 1, 2].map(() => parts);
   const P = [[0, 0, 0]]; for (let i = 0; i < k; i++) for (let ax = 0; ax < 3; ax++) { const p = P[P.length - 1].slice(); p[ax] += L[ax][i]; P.push(p); }
@@ -396,7 +398,7 @@ function toni(m) {   // tre toni di un colore, o tre colori di base: il minimo
 }
 Object.assign(FRASI, {
   vaso(m) {   // il vaso e i due profili, inventati: chi è la figura e chi lo sfondo si scambia
-    const PA = profilo(), PB = profilo(), oriz = Math.random() < .2, n = pick([1, 1, 1, 2, 3, 5]), cs = tavolozza({ segni: m.s, v: m.v, n: 2 }), a = css(Math.abs(lum(cs[0]) - lum(cs[1])) > .15 ? cs[0] : BASE.nero), b = css(cs[1]);
+    const PA = pers() && Math.random() < .65 ? pers().profilo : profilo(), PB = profilo(), oriz = Math.random() < .2, n = pick([1, 1, 1, 2, 3, 5]), cs = tavolozza({ segni: m.s, v: m.v, n: 2 }), a = css(Math.abs(lum(cs[0]) - lum(cs[1])) > .15 ? cs[0] : BASE.nero), b = css(cs[1]);
     const d = rnd(14, 24), sw = rnd(3.5, 6);
     return { nome: n > 1 ? 'vasi e profili in fila' : 'vaso o due profili', lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => { const sc = Math.floor(u / sw) % 2; disegnaVaso(g, w, h, PA, PB, .5 - .5 * Math.cos(u / d * Math.PI), sc ? b : a, sc ? a : b, oriz, n); } }] };
   },
@@ -418,7 +420,7 @@ Object.assign(FRASI, {
         [[V[5], V[0], V[1]], [V[1], V[2], V[3]], [V[3], V[4], V[5]]].forEach((R, k) => { g.fillStyle = T[pm[k]]; g.beginPath(); g.moveTo(cx, cy); R.forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); g.strokeStyle = T[pm[k]]; g.lineWidth = 1; g.stroke(); }); } } }] };
   },
   impossibile(m) {   // figure impossibili: travi che si chiudono solo nell'occhio
-    const { nome, P } = pathImpossibile(), T = toni(m), sf = css(Math.random() < .5 ? BASE.bianco : Math.random() < .5 ? BASE.nero : pick(tavolozza({ segni: m.s, v: m.v, n: 1 }))), d = rnd(12, 20), giro = Math.random() < .4;
+    const { nome, P } = pathImpossibile(formaDelRacconto() === 'triangolo'), T = toni(m), sf = css(Math.random() < .5 ? BASE.bianco : Math.random() < .5 ? BASE.nero : pick(tavolozza({ segni: m.s, v: m.v, n: 1 }))), d = rnd(12, 20), giro = Math.random() < .4;
     return { nome, lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => { const k = giro ? Math.floor(u / 4) % 3 : 0; disegnaImpossibile(g, w, h, P, 1, [T[k % 3], T[(k + 1) % 3], T[(k + 2) % 3]], sf); } }] };
   },
 });
@@ -432,6 +434,72 @@ const PESI_PAR = {
   riverbero: { blocchi: 1, vaso: 1 },
 };
 for (const k in PESI_PAR) Object.assign(PESI[k], PESI_PAR[k]);
+
+// ---------- IL RACCONTO: personaggi, raccordi, arco ----------
+// I PERSONAGGI: ogni viaggio sceglie un colore protagonista, una forma, un ritmo e un profilo; tornano in frasi diverse e si trasformano
+// (il colore deriva lungo il viaggio e alla fine torna com'era). I RACCORDI: ogni frase consegna qualcosa alla seguente (il colore, il
+// complementare visto nel bianco, la forma, una cella che si allarga, il punto da cui si apre l'immagine). L'ARCO: i sette momenti come storia
+// del vedere: colori veri, ritmi, colori che non ci sono, forme e spazi che non ci sono, il bianco, il volto, la ripresa.
+const INIETTA = { colore: null, usato: true, forma: null };
+const RAC = { forma: null, tela: false };
+function nuoviPersonaggi() {
+  const h = rnd(360), n = pick([5, 7, 8, 9, 12, 13]);
+  V.pers = { h0: h, colore0: K(rnd(.55, .72), rnd(.2, .3), h), forma: pick(['cerchio', 'triangolo', 'quadrato', 'stella', 'croce', 'anello', 'fiore', 'mezzaluna']),
+    ritmo: { n, k: clamp(Math.round(n * rnd(.3, .7)), 2, n - 1), rot: (rnd(n)) | 0 }, profilo: profilo(), deriva: rnd(60, 150) * pick([-1, 1]) };
+  V.ripresaFatta = false; INIETTA.colore = V.pers.colore0; INIETTA.usato = false;
+}
+function pers() { const p = V.pers; if (!p) return null; const u = clamp(V.t / Math.max(1, V.len), 0, 1), h = p.h0 + Math.sin(u * Math.PI) * p.deriva; return { colore: K(p.colore0.l, p.colore0.c, h), forma: p.forma, ritmo: p.ritmo, profilo: p.profilo }; }
+function tavolozza(o) {   // la tavolozza con dentro il colore consegnato dalla frase prima, o il colore protagonista
+  if (o.stessi && INIETTA.colore && !INIETTA.usato) o = Object.assign({}, o, { h: INIETTA.colore.h });
+  const out = tavolozza0(o);
+  if (INIETTA.colore && !INIETTA.usato) { out[0] = INIETTA.colore; INIETTA.usato = true; }
+  else if (V.pers && Math.random() < .45) { const pc = pers().colore; out[(rnd(out.length)) | 0] = o.stessi ? K(out[0].l, pc.c, pc.h) : pc; }
+  return out;
+}
+function formaDelRacconto() { let f; if (INIETTA.forma) { f = INIETTA.forma; INIETTA.forma = null; } else { const p = pers(); f = p && Math.random() < .6 ? p.forma : pick(FORME); } RAC.forma = f; return f; }
+const kDaForma = f => f === 'triangolo' ? 3 : f === 'quadrato' || f === 'croce' || f === 'rombo' ? 4 : f === 'stella' ? 5 : f === 'fiore' ? 6 : pick([3, 4, 5, 6]);
+const morbido = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const SNAP = document.createElement('canvas');
+function fotografa(prevTela, cols) {   // l'ultima immagine della frase che finisce, per aprirci dentro la nuova
+  SNAP.width = TELA.width; SNAP.height = TELA.height; const g = SNAP.getContext('2d'), w = SNAP.width, h = SNAP.height;
+  if (prevTela && TELA.style.display === 'block') g.drawImage(TELA, 0, 0); else cols.forEach((c, i) => { g.fillStyle = css(c); g.fillRect((i % 2) * w / 2, (i >> 1) * h / 2, w / 2 + 1, h / 2 + 1); });
+}
+function apertura(ev) {   // la nuova immagine si apre dal punto al centro, dentro la vecchia
+  const f0 = ev.disegna, T = rnd(1.2, 2.2);
+  ev.disegna = (g, w, h, u, e) => { if (u >= T) { f0(g, w, h, u, e); return; } g.drawImage(SNAP, 0, 0, w, h); g.save(); g.beginPath(); g.arc(w / 2, h / 2, Math.max(1, morbido(u / T) * Math.hypot(w, h) / 2), 0, 6.2832); g.clip(); f0(g, w, h, u, e); g.restore(); fissa(g, w, h, u); };
+}
+function zoomCella(cols, k) {   // una delle quattro celle si allarga fino a riempire lo schermo
+  const cs = cols.map(css), d = rnd(1, 1.8);
+  return { c: U(cols[k]), d, f: 0, disegna: (g, w, h, u) => { const t = morbido(clamp(u / d, 0, 1));
+    cs.forEach((c, i) => { if (i !== k) { g.fillStyle = c; g.fillRect((i % 2) * w / 2, (i >> 1) * h / 2, w / 2 + 1, h / 2 + 1); } });
+    const x0 = (k % 2) * w / 2, y0 = (k >> 1) * h / 2; g.fillStyle = cs[k]; g.fillRect(x0 * (1 - t), y0 * (1 - t), (w / 2) + (w / 2) * t + 1, (h / 2) + (h / 2) * t + 1); } };
+}
+// le conseguenze: che cosa chiama che cosa (una frase prepara, la seguente rivela)
+const SEGUE = { campo: ['fusione', 'complementari', 'respiro', 'fiume'], respiro: ['campo', 'omaggio', 'fiume'], fiume: ['ritmo', 'scala', 'omaggio'], omaggio: ['complementari', 'tassellatura', 'fiume'],
+  ritmo: ['rotazione', 'eco', 'poliritmo', 'fusione'], poliritmo: ['ritmo', 'girandola', 'rotazione'], rotazione: ['girandola', 'moto', 'fusione'], scala: ['ritmo', 'fiume'], eco: ['ritmo', 'moto'],
+  girandola: ['rotazione', 'fusione', 'moto'], battito: ['fusione', 'lilla'], fusione: ['complementari', 'battito', 'lilla', 'grigio'], complementari: ['postforma', 'grigio', 'troxler'],
+  postforma: ['grigio', 'kanizsa', 'troxler'], grigio: ['vaso', 'postforma'], lilla: ['troxler', 'moto'], troxler: ['campo', 'postforma'], stereo: ['impossibile', 'blocchi'],
+  kanizsa: ['impossibile', 'griglia', 'tassellatura'], griglia: ['blocchi', 'moto', 'flicker'], tassellatura: ['blocchi', 'vaso', 'kanizsa'], blocchi: ['impossibile', 'tassellatura', 'flicker'],
+  impossibile: ['blocchi', 'kanizsa', 'moto'], moto: ['impossibile', 'griglia', 'postforma'], flicker: ['benham', 'silenzio', 'moto', 'complementari'], benham: ['flicker', 'postforma'],
+  flickerlento: ['flicker', 'postforma'], vaso: ['grigio', 'tassellatura', 'omaggio'], silenzio: ['campo', 'flicker'], ripresa: ['campo'], bianco: [] };
+// l'arco: la storia del vedere
+const STORIA = {
+  soglia: { campo: 3, respiro: 3, fiume: 3, omaggio: 2.5, girandola: 1, scala: 1 },
+  geometria: { ritmo: 4, poliritmo: 3, rotazione: 3, scala: 2, eco: 2, girandola: 2, battito: 1 },
+  fioritura: { fusione: 3, complementari: 3, postforma: 3, grigio: 2.5, lilla: 2, battito: 2, stereo: 1.5, troxler: 1.5, ritmo: 1 },
+  dissoluzione: { kanizsa: 2.5, griglia: 2, tassellatura: 2.5, blocchi: 3, impossibile: 3, moto: 2, flicker: 3, benham: 1.5, fusione: 1, flickerlento: 1, silenzio: .8 },
+  oceano: { complementari: 3, troxler: 3, campo: 2.5, postforma: 2, respiro: 1.5 },
+  rientro: { vaso: 4, grigio: 2, tassellatura: 1.5, omaggio: 1.5, fiume: 1.5 },
+  riverbero: { postforma: 2, complementari: 2, campo: 1.5, vaso: 1, ripresa: 0 },
+};
+for (const k in STORIA) PESI[k] = STORIA[k];
+FRASI.ripresa = m => {   // la ripresa: il colore protagonista com'era all'inizio, la sua forma, poi il bianco
+  const p = V.pers, c0 = p.colore0, comp = K(clamp(c0.l + .1, .4, .9), c0.c, c0.h + 180); V.ripresaFatta = true;
+  return { nome: 'ripresa: il primo colore e la sua forma', lay: 'uno', ev: [{ c: U(c0), d: rnd(7, 11), f: 2 },
+    { c: U(c0), d: rnd(10, 14), disegna: (g, w, h, u) => { g.fillStyle = css(c0); g.fillRect(0, 0, w, h); g.fillStyle = css(comp); forma(g, p.forma, w / 2, h / 2, Math.min(w, h) * .3, 0, 6); g.fill('evenodd'); fissa(g, w, h, u); } },
+    { c: U(BASE.bianco), d: rnd(6, 9), disegna: (g, w, h, u) => fissa(g, w, h, u) }] };
+};
+
 const SATURE = /ritmo|rotazione|stereo|fusione|omaggio|poliritmo|fiume|scala|eco|girandola|tassellatura|blocchi|impossibile|vaso|battito|campo/;
 
 
@@ -451,8 +519,19 @@ function geometria(lay, gap) {
     if (gap === 0) { s.width = s.height = '50.2%'; } });
 }
 function prossimo(t, dis) {
-  if (!P.coda.length && SATURE.test(P.tipo || '') && P.tipo !== 'bianco' && Math.random() < .3) { P.coda = [{ c: U(Math.random() < .75 ? BASE.bianco : K(.86, .004, 90)), d: rnd(3, 6), f: Math.random() < .5 ? 0 : .3, disegna: Math.random() < .5 ? (g, w, h, u) => fissa(g, w, h, u) : null }]; P.frase = 'il bianco: postimmagine'; P.tipo = 'bianco'; P.nLay = 'uno'; P.nGap = 0; P.nuovaGeo = true; }
-  if (!P.coda.length) { const f = nuovaFrase(dis); P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; P.nLay = f.lay || 'uno'; P.nGap = f.gap != null ? f.gap : (f.lay === 'uno' || f.lay === 'omaggio' ? 0 : pick([0, 0, .4, 1.2, 2.5])); P.nuovaGeo = true; }
+  if (!P.coda.length) {   // il raccordo con la frase che finisce
+    const prevTela = RAC.tela, quad = ['4', '2v', '2h', 'diag'].includes(P.lay) && !prevTela, ora4 = P.ora.slice(), ultimo = prevTela ? (pers() ? pers().colore : ora4[0]) : ora4[(rnd(4)) | 0];
+    let racc = 'taglio', kz = (rnd(4)) | 0;
+    if (P.tipo && ultimo && ultimo.c > .12 && Math.random() < .33) { racc = 'postimmagine'; INIETTA.colore = K(clamp(ultimo.l, .45, .8), Math.max(.16, ultimo.c), ultimo.h + 180); INIETTA.usato = false; }
+    else if (quad && Math.random() < .5) { racc = 'zoom'; INIETTA.colore = ora4[kz]; INIETTA.usato = false; }
+    else if (Math.random() < .55 && ultimo) { racc = 'colore'; INIETTA.colore = ultimo; INIETTA.usato = false; }
+    if (RAC.forma && Math.random() < .5) INIETTA.forma = RAC.forma; RAC.forma = null;
+    fotografa(prevTela, ora4);
+    const f = nuovaFrase(dis), tela = f.ev.some(e => e.disegna);
+    if (racc === 'postimmagine') f.ev.unshift({ c: U(Math.random() < .8 ? BASE.bianco : K(.88, .004, 90)), d: rnd(3.5, 6), disegna: (g, w, h, u) => fissa(g, w, h, u) });
+    else if (racc === 'zoom') f.ev.unshift(zoomCella(ora4, kz));
+    if (racc !== 'postimmagine' && f.ev[0].disegna && Math.random() < .6) { apertura(f.ev[0]); if (racc === 'taglio') racc = 'apertura'; }
+    INIETTA.usato = true; P.racc = racc; RAC.tela = tela; P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; P.nLay = f.lay || 'uno'; P.nGap = f.gap != null ? f.gap : (f.lay === 'uno' || f.lay === 'omaggio' ? 0 : pick([0, 0, .4, 1.2, 2.5])); P.nuovaGeo = true; }
   const e = P.coda.shift();
   if (CALMO) { e.d = Math.max(e.d, 1.6); if (!e.f) e.f = .8; }
   if (!e.strobo && (!e.f || e.f < .5)) {   // la sicurezza: un taglio forte (in qualunque cella) arriva solo se è passato abbastanza dall'ultimo
@@ -482,7 +561,7 @@ function loop(now) {
   if (P.ev && P.ev.disegna) { if (TELA.style.display !== 'block') TELA.style.display = 'block'; TG.setTransform(1, 0, 0, 1, 0, 0); TG.clearRect(0, 0, TELA.width, TELA.height); try { P.ev.disegna(TG, TELA.width, TELA.height, T - P.t0, P.ev); } catch (er) { console.warn(er); } }
   else if (TELA.style.display !== 'none') TELA.style.display = 'none';
   if (avviso > 0) { avviso -= dt; nota.style.opacity = 1; nota.textContent = 'attenzione: cambi di colore rapidi · premi 0 per la versione calma'; if (avviso <= 0) nota.style.opacity = 0; }
-  else if (T < infoFino) { const m = momento(); nota.textContent = `${P.frase} · ${P.lay}\nmomento: ${m.k} · ordine/caos ${DIS.toFixed(2)}${CALMO ? ' · calmo' : ''}\n${V.part ? V.part.titolo + ' — ' + V.part.fonte : 'viaggio inventato'}`; }
+  else if (T < infoFino) { const m = momento(); nota.textContent = `${P.frase} · ${P.lay} · raccordo: ${P.racc || '-'}\npersonaggi: ${V.pers ? V.pers.forma + ', colore ' + Math.round(pers().colore.h) + '°' : '-'}\nmomento: ${m.k} · ordine/caos ${DIS.toFixed(2)}${CALMO ? ' · calmo' : ''}\n${V.part ? V.part.titolo + ' — ' + V.part.fonte : 'viaggio inventato'}`; }
   else if (nota.style.opacity !== '0') nota.style.opacity = 0;
 }
 geometria('uno', 0);
