@@ -7,12 +7,12 @@
 <meta name="description" content="PSICHEDELICO COLOR — un film senza fine fatto solo di campiture di colore a schermo intero e del loro ritmo. Jacopo Natoli, 2026.">
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
-  #campo { position: fixed; inset: 0; background: #000; }
+  .cella { position: fixed; background: #000; }
   #nota { position: fixed; left: 14px; bottom: 12px; font: 11px/1.4 ui-monospace, Menlo, monospace; color: #fff; mix-blend-mode: difference; white-space: pre; pointer-events: none; opacity: 0; transition: opacity .6s; }
 </style>
 </head>
 <body>
-<div id="campo"></div>
+<div class="cella" id="c0"></div><div class="cella" id="c1"></div><div class="cella" id="c2"></div><div class="cella" id="c3"></div>
 <div id="nota"></div>
 <script>
 /* PSICHEDELICO COLOR — Jacopo Natoli, 2026.
@@ -25,13 +25,18 @@
      il campo totale alla Ganzfeld che si consuma, i battimenti fra toni vicini che fanno tremare il colore;
    - la REGIA ORDINE–CAOS di PSICHEDELICO (un attrattore di Lorenz) e il VIAGGIO IN SETTE MOMENTI guidato dalle partiture dei trip report
      (viaggi.json): i segni dei resoconti diventano colori (il mare i blu, il fuoco i rossi e gli arancio, la paura il nero e il porpora).
+   Gli EFFETTI OTTICI: lo schermo può dividersi in due o in quattro campi (quattro cubi), o farsi quadrati annidati come negli Omaggi
+   al quadrato di Albers. Fusione cromatica (due colori della stessa luce alternati 15–24 volte al secondo: l'occhio vede un terzo colore
+   che sullo schermo non c'è, poi a volte il battito rallenta e li rivela), postimmagini a quattro colori (quattro complementari dipinti
+   dall'occhio sul bianco), rotazioni (il moto apparente del fenomeno phi), girandole di toni, cromostereopsi (rosso e blu che stanno a
+   profondità diverse), contrasto simultaneo nei quadrati annidati.
    Sicurezza: i cambi forti di luce o di rosso non superano mai tre al secondo; i battimenti veloci solo fra toni della stessa luce e mai sul
    rosso. Tasto 0: versione calma, solo cambi lenti. Tasto I: che cosa sta succedendo. Barra: pausa. F o doppio clic: schermo intero. */
 const Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const pick = a => a[(Math.random() * a.length) | 0];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const campo = document.getElementById('campo'), nota = document.getElementById('nota');
+const CELLE = [0, 1, 2, 3].map(i => document.getElementById('c' + i)), nota = document.getElementById('nota');
 
 // ---------- colore: OKLCH -> sRGB, luminanza ----------
 function okrgb(L, C, H) { const h = H * Math.PI / 180, a = C * Math.cos(h), b = C * Math.sin(h);
@@ -92,120 +97,168 @@ const momento = () => V.momenti[V.mi] || { k: 'fioritura', i: .5, v: 0, s: [] };
 // ---------- la grammatica: frasi di colore ----------
 // un evento: { c: colore, d: durata, f: dissolvenza in secondi (0 = taglio), alt: secondo colore per il respiro, per: periodo del respiro, deriva: [dl, dh] }
 const euclide = (k, n, rot = 0) => Array.from({ length: n }, (_, i) => ((i + rot) * k) % n < k);
+const U = c => [c, c, c, c];
+const ORARIO = [0, 1, 3, 2];   // le celle in senso orario: alto sinistra, alto destra, basso destra, basso sinistra
+function spazio(lay, m, j) {   // come un motivo si dispone nelle quattro celle
+  const n = m.length, g = i => m[((j + i) % n + n) % n];
+  if (lay === 'uno') return U(g(0));
+  if (lay === '2v') return [g(0), g(1), g(0), g(1)];
+  if (lay === '2h') return [g(0), g(0), g(1), g(1)];
+  if (lay === 'diag') return [g(0), g(1), g(1), g(0)];
+  if (lay === 'omaggio') return [g(0), g(1), g(2), g(3)];
+  const out = []; ORARIO.forEach((cel, q) => out[cel] = g(q)); return out;
+}
+function equalizza(c, Y) {   // stessa luce: si cerca la luminosità che dà la luminanza Y
+  let lo = 0, hi = 1; for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (lum(K(mid, c.c, c.h)) < Y) lo = mid; else hi = mid; } return K((lo + hi) / 2, c.c, c.h); }
+const nonRosso = h => { h = ((h % 360) + 360) % 360; return h > 55 && h < 330 ? h : rnd(70, 320); };
+function scegliLay(m, opz) { const W = opz || (/soglia|oceano|riverbero/.test(m.k) ? { uno: 3, '2v': 1, '2h': 1, omaggio: 1.5, '4': 1 } : { '4': 3.5, uno: 1.5, '2v': 1.2, '2h': 1.2, diag: 1.5, omaggio: 1 });
+  const tot = Object.values(W).reduce((a, b) => a + b, 0); let x = rnd(tot); for (const k in W) { x -= W[k]; if (x <= 0) return k; } return 'uno'; }
 const FRASI = {
-  ritmo(m, dis) {   // un motivo su un ritmo euclideo, ripetuto e variato
-    const n = pick([5, 7, 8, 9, 12, 13, 16]), k = clamp(Math.round(n * rnd(.3, .7)), 2, n - 1), pat = euclide(k, n, (rnd(n)) | 0);
-    const pulse = rnd(.12, .5) / (.6 + m.i * .8 + dis * .6), pal = tavolozza({ segni: m.s, v: m.v, n: 2 + ((dis * 4 + rnd(2)) | 0), stessi: Math.random() < .25 });
-    const motivo = pal.slice(), ev = [], reps = 2 + ((rnd(4) + (1 - dis) * 3) | 0); let p = pulse;
+  ritmo(m, dis) {   // un motivo su un ritmo euclideo, ripetuto e variato, disposto nelle celle
+    const n = pick([5, 7, 8, 9, 12, 13, 16]), k = clamp(Math.round(n * rnd(.3, .7)), 2, n - 1), pat = euclide(k, n, (rnd(n)) | 0), lay = scegliLay(m);
+    const pulse = rnd(.09, .3) / (.6 + m.i * .8 + dis * .6), motivo = tavolozza({ segni: m.s, v: m.v, n: 3 + ((dis * 3 + rnd(2)) | 0), stessi: Math.random() < .25 }), ev = [], reps = 3 + ((rnd(4) + (1 - dis) * 2) | 0); let p = pulse, j = 0;
     for (let r = 0; r < reps; r++) {
-      let j = 0, last = 0; for (let i = 0; i < n; i++) if (pat[i]) { const durSteps = (() => { let s2 = 1; while (!pat[(i + s2) % n] && s2 < n) s2++; return s2; })(); ev.push({ c: motivo[j % motivo.length], d: durSteps * p }); j++; }
-      const v = Math.random();   // la variazione della ripetizione
+      for (let i = 0; i < n; i++) if (pat[i]) { let s2 = 1; while (!pat[(i + s2) % n] && s2 < n) s2++; ev.push({ c: spazio(lay, motivo, j++), d: s2 * p }); }
+      const v = Math.random();
       if (v < .25) motivo.forEach((c, x) => motivo[x] = K(c.l, c.c, c.h + pick([30, 60, 120, 180, -45]))); else if (v < .4) motivo.reverse();
-      else if (v < .5) motivo.forEach((c, x) => motivo[x] = K(1 - c.l * .9, c.c, c.h + 180)); else if (v < .65) p *= pick([.75, 1.333, .5, 1.5]);
-      if (dis > .6 && Math.random() < dis * .4) motivo.push(pick(tavolozza({ segni: m.s, v: m.v, n: 1 })));
+      else if (v < .5) motivo.forEach((c, x) => motivo[x] = K(1 - c.l * .9, c.c, c.h + 180)); else if (v < .7) p *= pick([.75, 1.333, .5, .66]);
     }
-    return { nome: `ritmo euclideo ${k}/${n}`, ev };
+    return { nome: `ritmo euclideo ${k}/${n}`, lay, ev };
   },
-  campo(m) {   // un colore solo, a lungo: lo sguardo si consuma (Ganzfeld)
-    const c = tavolozza({ segni: m.s, v: m.v, n: 1 })[0], d = rnd(10, 32) * (1.2 - m.i * .4);
-    return { nome: 'campo', ev: [{ c, d, f: rnd(2, 6), deriva: [rnd(-.12, .12), rnd(-25, 25)] }] };
+  fusione(m) {   // due colori della stessa luce alternati velocissimi: l'occhio li fonde in un terzo colore che non c'è
+    const h = nonRosso(m.s && m.s.length && Math.random() < .5 ? pick(SEGNI_H[pick(m.s)] || [rnd(360)]) : rnd(360)), Y = rnd(.18, .45);
+    const a = equalizza(K(.6, rnd(.16, .3), h), Y), b = equalizza(K(.6, rnd(.16, .3), nonRosso(h + pick([180, 150, 120, -150]))), Y);
+    const lay = pick(['uno', 'uno', 'diag', '2v', '4']), rivela = Math.random() < .4, d = rnd(5, 11), ev = []; let t = 0, hz = rnd(14, 22);
+    while (t < d) { const f = rivela ? Math.max(3, hz * (1 - t / d) ** 1.5) : hz, x = ev.length % 2 ? b : a, y = ev.length % 2 ? a : b;
+      ev.push({ c: lay === 'uno' ? U(x) : lay === 'diag' ? [x, y, y, x] : lay === '2v' ? [x, y, x, y] : [x, y, y, x], d: 1 / (2 * f), fus: true }); t += 1 / (2 * f); }
+    return { nome: rivela ? 'fusione cromatica che si rivela' : 'fusione cromatica', lay, ev };
   },
-  postimmagine(m) {   // un colore saturo tenuto a lungo, poi il bianco: l'occhio dipinge il complementare
-    const c = Object.assign({}, BASE[pick(['rosso', 'verde', 'blu', 'giallo', 'magenta', 'ciano', 'arancio', 'viola'])]), w = Math.random() < .7 ? BASE.bianco : K(.82, .005, c.h + 180);
-    return { nome: 'postimmagine', ev: [{ c, d: rnd(14, 24), f: .6 }, { c: w, d: rnd(6, 10), f: 0 }] };
+  complementari(m) {   // quattro colori saturi a lungo, poi il bianco: l'occhio dipinge quattro complementari
+    const lay = pick(['4', '4', 'diag', '2v', 'omaggio']), cols = ['rosso', 'verde', 'blu', 'giallo', 'magenta', 'ciano', 'arancio', 'viola'].sort(() => Math.random() - .5).slice(0, 4).map(k => Object.assign({}, BASE[k]));
+    const w = Math.random() < .7 ? BASE.bianco : K(.8, .004, 90);
+    return { nome: 'postimmagine a quattro colori', lay, ev: [{ c: spazio(lay, cols, 0), d: rnd(12, 20), f: .5 }, { c: U(w), d: rnd(6, 9) }] };
   },
-  battito(m) {   // due toni vicini, della stessa luce, che si alternano veloci: il colore trema
-    let h = (m.s && m.s.length ? pick(SEGNI_H[pick(m.s)] || [rnd(360)]) : rnd(360)); if (h < 50 || h > 330) h = rnd(60, 320);   // mai sul rosso
-    const l = rnd(.45, .85), a = K(l, rnd(.12, .25), h), b = K(l + rnd(-.03, .03), rnd(.12, .25), h + pick([-1, 1]) * rnd(25, 70));
-    const hz = rnd(4, 9), d = rnd(3, 8), ev = []; for (let t = 0; t < d; t += 1 / hz) ev.push({ c: ev.length % 2 ? b : a, d: 1 / hz, battito: true });
-    return { nome: `battimento ${hz.toFixed(1)} Hz`, ev };
+  rotazione(m, dis) {   // i colori girano nelle quattro celle: il moto apparente (fenomeno phi), accelera e rallenta
+    const iso = Math.random() < .55, Y = rnd(.2, .5), nC = pick([2, 3, 4, 4]), pal = tavolozza({ segni: m.s, v: m.v, n: nC }).map(c => iso ? equalizza(K(c.l, Math.max(.14, c.c), nonRosso(c.h)), Y) : c);
+    const steps = 16 + ((rnd(32)) | 0), v0 = iso ? rnd(3, 6) : rnd(1.5, 3), v1 = iso ? rnd(6, 11) : 3, ev = [], acc = Math.random() < .5;
+    for (let i = 0; i < steps; i++) { const u = i / steps, v = acc ? v0 + (v1 - v0) * u : v1 + (v0 - v1) * u; ev.push({ c: spazio('4', pal, Math.random() < .15 ? -i : i), d: 1 / v }); }
+    return { nome: iso ? 'rotazione della stessa luce' : 'rotazione', lay: '4', gap: pick([0, .5, 1.5]), ev };
   },
-  scala(m, dis) {   // una scala di toni o di luci, in accelerando o ritardando
-    const h0 = rnd(360), dh = pick([30, 60, 90, 180, 300, -120]), steps = 5 + ((rnd(9)) | 0), lum0 = rnd(.3, .9), dl = rnd(-.5, .5), acc = pick([.82, .9, 1, 1.12, 1.25]);
-    let p = rnd(.35, 1.4) / (.6 + m.i); const ev = [];
-    for (let i = 0; i < steps; i++) { ev.push({ c: K(clamp(lum0 + dl * i / steps, .15, .97), rnd(.16, .3), h0 + dh * i / steps), d: p }); p *= acc; }
-    return { nome: acc < 1 ? 'scala in accelerando' : acc > 1 ? 'scala in ritardando' : 'scala', ev };
+  girandola(m) {   // i toni girano senza scatti nelle quattro celle, sfasati di un quarto
+    const L = rnd(.55, .85), C = rnd(.12, .22), v = rnd(30, 140) * pick([-1, 1]), d = rnd(8, 16), h0 = rnd(360), ev = [], passo = .12;
+    for (let t = 0; t < d; t += passo) { const c = []; ORARIO.forEach((cel, q) => c[cel] = K(L, C, h0 + v * t + q * 90)); ev.push({ c, d: passo, f: passo }); }
+    return { nome: 'girandola di toni', lay: '4', ev };
   },
-  fiume(m, dis) {   // colori che si sciolgono uno nell'altro, a velocità diverse
-    const pal = tavolozza({ segni: m.s, v: m.v, n: 3 + ((rnd(4)) | 0), stessi: Math.random() < .35 }), ev = [], n = 3 + ((rnd(6)) | 0), sp = rnd(.6, 6) / (.5 + m.i + dis * .5);
-    for (let i = 0; i < n; i++) ev.push({ c: pal[i % pal.length], d: sp * rnd(.6, 1.4), f: sp * rnd(.5, 1) });
-    return { nome: 'fiume', ev };
+  stereo(m) {   // rosso e blu saturi accanto: stanno a profondità diverse (cromostereopsi)
+    const R = BASE.rosso, B = K(.42, .3, 264), lay = pick(['diag', '2v', '4', 'omaggio']), ev = [], n = 3 + ((rnd(3)) | 0);
+    for (let i = 0; i < n; i++) ev.push({ c: lay === 'omaggio' ? (i % 2 ? [B, R, B, R] : [R, B, R, B]) : spazio(lay, i % 2 ? [B, R] : [R, B], 0), d: rnd(3, 6), f: Math.random() < .5 ? 0 : 1.2 });
+    return { nome: 'cromostereopsi', lay, gap: pick([0, 1.5, 3]), ev };
   },
-  poliritmo(m, dis) {   // il tono batte in 3, la luce in 2 (o 4 contro 3, 5 contro 4): due tempi in un colore solo
-    const [a, b] = pick([[3, 2], [4, 3], [5, 4], [5, 3], [7, 4]]), cic = rnd(1.2, 3.5) / (.6 + m.i * .6), reps = 2 + ((rnd(4)) | 0), pal = tavolozza({ segni: m.s, v: m.v, n: a });
-    const tA = [], tB = []; for (let r = 0; r < reps; r++) { for (let i = 0; i < a; i++) tA.push((r + i / a) * cic); for (let i = 0; i < b; i++) tB.push((r + i / b) * cic); }
-    const T = [...new Set(tA.concat(tB).map(x => +x.toFixed(4)))].sort((x, y) => x - y), ev = []; let ia = 0, ib = 0, lv = [rnd(.35, .55), rnd(.75, .95)];
-    T.forEach((t, i) => { if (tA.includes(t)) ia++; if (tB.includes(t)) ib++; const c = pal[(ia - 1 + pal.length) % pal.length]; ev.push({ c: K(lv[ib % 2], c.c, c.h), d: (T[i + 1] != null ? T[i + 1] : reps * cic) - t }); });
-    return { nome: `poliritmo ${a} contro ${b}`, ev };
+  omaggio(m) {   // quadrati annidati alla Albers: un quadrato alla volta cambia e tutti gli altri sembrano cambiare
+    const pal = tavolozza({ segni: m.s, v: m.v, n: 4, stessi: Math.random() < .6 }), ev = [], n = 3 + ((rnd(4)) | 0), c = pal.slice();
+    ev.push({ c: c.slice(), d: rnd(3, 6), f: 1 });
+    for (let i = 0; i < n; i++) { const q = (rnd(4)) | 0; c[q] = pick(tavolozza({ segni: m.s, v: m.v, n: 1, stessi: Math.random() < .5, h: c[q].h + rnd(-60, 60) })); ev.push({ c: c.slice(), d: rnd(2.5, 5), f: rnd(1, 3) }); }
+    return { nome: 'omaggio al quadrato', lay: 'omaggio', ev };
   },
-  silenzio(m) { const c = m.v < -.2 || Math.random() < .6 ? BASE.nero : BASE.bianco; return { nome: 'silenzio', ev: [{ c, d: rnd(.8, 3.5), f: Math.random() < .5 ? 0 : rnd(.5, 1.5) }] }; },
-  eco(m, dis) {   // un gesto di colore e la sua eco che si allunga
-    const pal = tavolozza({ segni: m.s, v: m.v, n: 2 + ((rnd(3)) | 0) }), ev = []; let p = rnd(.15, .4), rip = 3 + ((rnd(4)) | 0);
-    for (let r = 0; r < rip; r++) { pal.forEach(c => ev.push({ c: K(c.l * (1 - r * .07), c.c * (1 - r * .1), c.h + r * 6), d: p })); p *= rnd(1.3, 1.8); }
-    return { nome: 'eco', ev };
+  campo(m) { const c = tavolozza({ segni: m.s, v: m.v, n: 1 })[0]; return { nome: 'campo', lay: 'uno', ev: [{ c: U(c), d: rnd(6, 16) * (1.2 - m.i * .4), f: rnd(1, 3), deriva: [rnd(-.12, .12), rnd(-25, 25)] }] }; },
+  battito(m) {   // due toni vicini della stessa luce che si alternano: il colore trema; nelle celle in controfase
+    const h = nonRosso(m.s && m.s.length ? pick(SEGNI_H[pick(m.s)] || [rnd(360)]) : rnd(360)), Y = rnd(.2, .5), a = equalizza(K(.6, rnd(.12, .25), h), Y), b = equalizza(K(.6, rnd(.12, .25), nonRosso(h + pick([-1, 1]) * rnd(25, 70))), Y);
+    const lay = pick(['uno', 'diag', '4', '2h']), hz = rnd(4, 9), d = rnd(3, 7), ev = [];
+    for (let t = 0; t < d; t += 1 / hz) { const x = ev.length % 2 ? b : a, y = ev.length % 2 ? a : b; ev.push({ c: lay === 'uno' ? U(x) : lay === 'diag' ? [x, y, y, x] : lay === '2h' ? [x, x, y, y] : [x, y, x, y], d: 1 / hz, battito: true }); }
+    return { nome: `battimento ${hz.toFixed(1)} Hz`, lay, ev };
   },
-  respiro(m) {   // un colore che respira verso un altro, lentissimo
-    const pal = tavolozza({ segni: m.s, v: m.v, n: 2, stessi: Math.random() < .6 });
-    return { nome: 'respiro', ev: [{ c: pal[0], alt: pal[1], per: rnd(3, 9), d: rnd(10, 25), f: rnd(1, 3) }] };
+  scala(m) {
+    const h0 = rnd(360), dh = pick([30, 60, 90, 180, 300, -120]), steps = 6 + ((rnd(10)) | 0), lum0 = rnd(.3, .9), dl = rnd(-.5, .5), acc = pick([.8, .88, 1.15, 1.25]), lay = scegliLay(m), mot = [];
+    for (let i = 0; i < steps + 4; i++) mot.push(K(clamp(lum0 + dl * i / steps, .15, .97), rnd(.16, .3), h0 + dh * i / steps));
+    let p = rnd(.25, .9) / (.6 + m.i); const ev = []; for (let i = 0; i < steps; i++) { ev.push({ c: spazio(lay, mot, i), d: p }); p *= acc; }
+    return { nome: acc < 1 ? 'scala in accelerando' : 'scala in ritardando', lay, ev };
   },
+  fiume(m, dis) {
+    const pal = tavolozza({ segni: m.s, v: m.v, n: 4 + ((rnd(3)) | 0), stessi: Math.random() < .35 }), lay = scegliLay(m), ev = [], n = 4 + ((rnd(6)) | 0), sp = rnd(.4, 3) / (.5 + m.i + dis * .5);
+    for (let i = 0; i < n; i++) ev.push({ c: spazio(lay, pal, i), d: sp * rnd(.6, 1.4), f: sp * rnd(.5, 1) });
+    return { nome: 'fiume', lay, ev };
+  },
+  poliritmo(m) {   // il tono batte in 3, la luce in 2: due tempi in un colore solo
+    const [a, b] = pick([[3, 2], [4, 3], [5, 4], [5, 3], [7, 4]]), cic = rnd(.9, 2.4) / (.6 + m.i * .6), reps = 3 + ((rnd(4)) | 0), pal = tavolozza({ segni: m.s, v: m.v, n: a }), lay = scegliLay(m);
+    const tA = [], tB = []; for (let r = 0; r < reps; r++) { for (let i = 0; i < a; i++) tA.push(+((r + i / a) * cic).toFixed(4)); for (let i = 0; i < b; i++) tB.push(+((r + i / b) * cic).toFixed(4)); }
+    const Tt = [...new Set(tA.concat(tB))].sort((x, y) => x - y), ev = [], lv = [rnd(.35, .55), rnd(.75, .95)]; let ia = 0, ib = 0;
+    Tt.forEach((t, i) => { if (tA.includes(t)) ia++; if (tB.includes(t)) ib++; const mot = pal.map(c => K(lv[ib % 2], c.c, c.h)); ev.push({ c: spazio(lay, mot, ia - 1), d: (Tt[i + 1] != null ? Tt[i + 1] : reps * cic) - t }); });
+    return { nome: `poliritmo ${a} contro ${b}`, lay, ev };
+  },
+  silenzio(m) { const c = m.v < -.2 || Math.random() < .6 ? BASE.nero : BASE.bianco; return { nome: 'silenzio', lay: 'uno', ev: [{ c: U(c), d: rnd(.6, 2.5), f: Math.random() < .5 ? 0 : rnd(.4, 1) }] }; },
+  eco(m) { const pal = tavolozza({ segni: m.s, v: m.v, n: 2 + ((rnd(3)) | 0) }), lay = scegliLay(m), ev = []; let p = rnd(.1, .3), rip = 3 + ((rnd(4)) | 0), j = 0;
+    for (let r = 0; r < rip; r++) { const mot = pal.map(c => K(c.l * (1 - r * .07), c.c * (1 - r * .1), c.h + r * 6)); mot.forEach(() => ev.push({ c: spazio(lay, mot, j++), d: p })); p *= rnd(1.3, 1.7); }
+    return { nome: 'eco', lay, ev }; },
+  respiro(m) { const pal = tavolozza({ segni: m.s, v: m.v, n: 4, stessi: Math.random() < .6 }), lay = scegliLay(m);
+    return { nome: 'respiro', lay, ev: [{ c: spazio(lay, pal, 0), alt: spazio(lay, pal, 1), per: rnd(2.5, 6), d: rnd(6, 14), f: rnd(.8, 2) }] }; },
 };
-// quali frasi in quale momento del viaggio
 const PESI = {
-  soglia: { campo: 4, respiro: 4, fiume: 3, scala: 1, ritmo: .5, silenzio: .5 },
-  geometria: { ritmo: 5, scala: 3, poliritmo: 3, eco: 1.5, fiume: 1, silenzio: 1 },
-  fioritura: { ritmo: 4, fiume: 3, poliritmo: 2.5, eco: 2, battito: 1.5, scala: 1.5, respiro: 1 },
-  dissoluzione: { ritmo: 4, battito: 3, poliritmo: 3, silenzio: 2, eco: 1.5, scala: 1 },
-  oceano: { campo: 6, respiro: 4, postimmagine: 3, fiume: 1.5 },
-  rientro: { fiume: 4, scala: 2, respiro: 2.5, ritmo: 1.5, campo: 1.5, eco: 1 },
-  riverbero: { postimmagine: 4, campo: 3, respiro: 2.5, silenzio: 1.5, fiume: 1 },
+  soglia: { omaggio: 3, fiume: 2.5, respiro: 2, girandola: 2, campo: 1.2, complementari: 1.2, ritmo: 1 },
+  geometria: { ritmo: 4, rotazione: 4, poliritmo: 3, scala: 2, girandola: 2, stereo: 1.5, eco: 1.2, fusione: 1 },
+  fioritura: { ritmo: 4, rotazione: 3, fusione: 3, girandola: 2.5, battito: 2, poliritmo: 2, fiume: 2, omaggio: 1.5, eco: 1.5, stereo: 1 },
+  dissoluzione: { fusione: 4, ritmo: 4, rotazione: 3, battito: 3, poliritmo: 2, silenzio: 1.5, stereo: 1.5 },
+  oceano: { complementari: 4, campo: 2.5, respiro: 2, omaggio: 2, girandola: 1.2, fusione: 1 },
+  rientro: { fiume: 3, omaggio: 3, scala: 2, respiro: 2, complementari: 2, rotazione: 1.2, ritmo: 1 },
+  riverbero: { complementari: 4, omaggio: 2, campo: 1.5, girandola: 1.5, silenzio: 1, fusione: 1 },
 };
 function nuovaFrase(dis) {
   const m = momento(), W = Object.assign({}, PESI[m.k] || PESI.fioritura);
-  if (dis > .65) { W.ritmo = (W.ritmo || .5) * 1.6; W.battito = (W.battito || .3) * 1.5; W.campo = (W.campo || 0) * .5; }
-  if (dis < .3) { W.campo = (W.campo || .5) * 1.5; W.scala = (W.scala || .5) * 1.4; W.battito = (W.battito || 0) * .4; }
-  if (CALMO) { delete W.battito; W.ritmo = (W.ritmo || 0) * .3; W.campo = (W.campo || 1) * 2; }
-  if (P.ultime.length) W[P.ultime[P.ultime.length - 1]] = (W[P.ultime[P.ultime.length - 1]] || 0) * .2;   // non due volte la stessa frase
+  if (dis > .65) { W.ritmo = (W.ritmo || .5) * 1.5; W.fusione = (W.fusione || .5) * 1.5; W.rotazione = (W.rotazione || .5) * 1.4; W.campo = (W.campo || 0) * .4; }
+  if (dis < .3) { W.omaggio = (W.omaggio || .5) * 1.4; W.scala = (W.scala || .5) * 1.3; W.battito = (W.battito || 0) * .5; }
+  if (CALMO) { delete W.battito; delete W.fusione; W.ritmo = (W.ritmo || 0) * .3; W.rotazione = (W.rotazione || 0) * .3; W.campo = (W.campo || 1) * 2; }
+  const ul = P.ultime[P.ultime.length - 1]; if (ul && W[ul]) W[ul] *= .15;   // non due volte la stessa frase
   const tot = Object.values(W).reduce((a, b) => a + b, 0); let x = rnd(tot), nome = 'fiume'; for (const k in W) { x -= W[k]; if (x <= 0) { nome = k; break; } }
   P.ultime.push(nome); if (P.ultime.length > 4) P.ultime.shift();
   const f = FRASI[nome](m, dis); f.tipo = nome; return f;
 }
 
-// ---------- il motore e la sicurezza ----------
+// ---------- il motore, la geometria delle celle, la sicurezza ----------
 let CALMO = Q.has('calmo');
-const P = { coda: [], ev: null, t0: 0, prima: BASE.nero, ora: BASE.nero, ultimoLampo: -9, frase: '', ultime: [], pausa: false, cssUltimo: '' };
+const P = { coda: [], ev: null, t0: 0, prima: U(BASE.nero), ora: U(BASE.nero), ultimoLampo: -9, frase: '', tipo: '', ultime: [], pausa: false, css: ['', '', '', ''], lay: '', gap: -1 };
 const MIN_LAMPO = .34;   // cambi forti di luce o di rosso: mai più di tre al secondo
 function forte(a, b) { const dl = Math.abs(lum(a) - lum(b)); return dl > .08 || ((rosso(a) || rosso(b)) && (dl > .03 || Math.abs(((a.h - b.h + 540) % 360) - 180) > 20)); }
+function geometria(lay, gap) {
+  if (lay === P.lay && gap === P.gap) return; P.lay = lay; P.gap = gap; const g = gap + 'vmin', h = `calc(50% - ${gap / 2}vmin)`;
+  const q = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  CELLE.forEach((el, i) => { const s = el.style; s.zIndex = i;
+    if (lay === 'omaggio') {   // quadrati annidati, spostati un poco in basso come negli Omaggi di Albers
+      const k = [1, .78, .54, .3][i]; if (!i) { s.left = s.top = '0'; s.width = s.height = '100%'; return; }
+      s.width = s.height = `${k * 100}vmin`; s.left = `calc(50% - ${k * 50}vmin)`; s.top = `calc(50% - ${k * 50}vmin + ${(1 - k) * 9}vmin)`; return; }
+    s.width = h; s.height = h; s.left = q[i][0] ? `calc(50% + ${gap / 2}vmin)` : '0'; s.top = q[i][1] ? `calc(50% + ${gap / 2}vmin)` : '0';
+    if (gap === 0) { s.width = s.height = '50.2%'; } });
+}
 function prossimo(t, dis) {
-  if (!P.coda.length) { const f = nuovaFrase(dis); P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; }
+  if (!P.coda.length) { const f = nuovaFrase(dis); P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; P.nLay = f.lay || 'uno'; P.nGap = f.gap != null ? f.gap : (f.lay === 'uno' || f.lay === 'omaggio' ? 0 : pick([0, 0, .4, 1.2, 2.5])); P.nuovaGeo = true; }
   const e = P.coda.shift();
   if (CALMO) { e.d = Math.max(e.d, 1.6); if (!e.f) e.f = .8; }
-  // la sicurezza: un taglio forte arriva solo se è passato abbastanza dall'ultimo
-  if (!e.f || e.f < .5) { if (forte(P.ora, e.c)) { const att = P.ultimoLampo + MIN_LAMPO - t; if (att > 0 && P.ev) { P.ev.d += att; P.coda.unshift(e); return false; } P.ultimoLampo = t; } }
-  e.d = Math.max(e.d, e.battito ? .1 : .08);
+  if (!e.f || e.f < .5) {   // la sicurezza: un taglio forte (in qualunque cella) arriva solo se è passato abbastanza dall'ultimo
+    if (e.c.some((c, i) => forte(P.ora[i], c))) { const att = P.ultimoLampo + MIN_LAMPO - t; if (att > 0 && P.ev) { P.ev.d += att; P.coda.unshift(e); return false; } P.ultimoLampo = t; } }
+  e.d = Math.max(e.d, e.fus ? .02 : e.battito ? .1 : .06);
+  if (P.nuovaGeo) { geometria(P.nLay, P.nGap); P.nuovaGeo = false; }
   P.prima = P.ora; P.ev = e; P.t0 = t; return true;
 }
-function coloreAl(t) {
-  const e = P.ev; if (!e) return BASE.nero; const u = t - P.t0;
-  let c = e.f ? mix(P.prima, e.c, clamp(u / e.f, 0, 1) ** .9) : e.c;
-  if (e.deriva) { const k = clamp(u / e.d, 0, 1); c = K(clamp(c.l + e.deriva[0] * k, 0, 1), c.c, c.h + e.deriva[1] * k); }
-  if (e.alt && u > (e.f || 0)) { const k = .5 - .5 * Math.cos((u - (e.f || 0)) / e.per * 6.2832); c = mix(e.c, e.alt, k); }
-  return c;
+function coloriAl(t) {
+  const e = P.ev; if (!e) return U(BASE.nero); const u = t - P.t0;
+  return e.c.map((ci, i) => {
+    let c = e.f ? mix(P.prima[i], ci, clamp(u / e.f, 0, 1) ** .9) : ci;
+    if (e.deriva) { const k = clamp(u / e.d, 0, 1); c = K(clamp(c.l + e.deriva[0] * k, 0, 1), c.c, c.h + e.deriva[1] * k); }
+    if (e.alt && u > (e.f || 0)) { const k = .5 - .5 * Math.cos((u - (e.f || 0)) / e.per * 6.2832 + i * .8); c = mix(ci, e.alt[i], k); }
+    return c; });
 }
 let last = performance.now(), T = 0, DIS = .4, infoFino = 0, avviso = 4;
 function loop(now) {
   requestAnimationFrame(loop);
   let dt = Math.min(.1, (now - last) / 1000); last = now; if (P.pausa) return; T += dt;
   DIS = clamp(lorenz(dt) * .7 + (momento().i || .5) * .3, 0, 1);
-  // il viaggio
   if (!V.momenti.length || (V.t += dt) >= V.len) nuovoViaggio();
   while (V.mi < V.momenti.length - 1 && V.t >= V.momenti[V.mi].b) V.mi++;
-  if (!P.ev || T - P.t0 >= P.ev.d) { let n = 0; while (n++ < 3 && !prossimo(T, DIS)) {} }
-  P.ora = coloreAl(T); const s = css(P.ora); if (s !== P.cssUltimo) { campo.style.background = s; P.cssUltimo = s; }
+  let n = 0; while ((!P.ev || T - P.t0 >= P.ev.d) && n++ < 12) { const ok = prossimo(T, DIS); if (!ok) break; if (P.ev.d > .03) break; }
+  P.ora = coloriAl(T); P.ora.forEach((c, i) => { const s = css(c); if (s !== P.css[i]) { CELLE[i].style.background = s; P.css[i] = s; } });
   if (avviso > 0) { avviso -= dt; nota.style.opacity = 1; nota.textContent = 'attenzione: cambi di colore rapidi · premi 0 per la versione calma'; if (avviso <= 0) nota.style.opacity = 0; }
-  else if (T < infoFino) { const m = momento(); nota.textContent = `${P.frase}\nmomento: ${m.k} · ordine/caos ${DIS.toFixed(2)}${CALMO ? ' · calmo' : ''}\n${V.part ? V.part.titolo + ' — ' + V.part.fonte : 'viaggio inventato'}`; }
+  else if (T < infoFino) { const m = momento(); nota.textContent = `${P.frase} · ${P.lay}\nmomento: ${m.k} · ordine/caos ${DIS.toFixed(2)}${CALMO ? ' · calmo' : ''}\n${V.part ? V.part.titolo + ' — ' + V.part.fonte : 'viaggio inventato'}`; }
   else if (nota.style.opacity !== '0') nota.style.opacity = 0;
 }
-requestAnimationFrame(loop);
+geometria('uno', 0); requestAnimationFrame(loop);
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === '0') { CALMO = !CALMO; nota.style.opacity = 1; nota.textContent = CALMO ? 'versione calma: solo cambi lenti' : 'versione piena'; avviso = 2.5; }
@@ -214,10 +267,11 @@ addEventListener('keydown', e => {
   else if (k === 'f') schermo();
   else if (k === 'n') { P.coda = []; P.ev = null; }
   else if (k === 'arrowright') { V.t = V.momenti[V.mi] ? V.momenti[V.mi].b : V.len; }
+  else if (FRASI[k] !== undefined) {}
 });
 function schermo() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
 addEventListener('dblclick', schermo);
-window.__PC = { P, V, BASE, FRASI, lum, css, forte };
+window.__PC = { P, V, BASE, FRASI, lum, css, forte, forza: nome => { const f = FRASI[nome](momento(), DIS); f.tipo = nome; P.coda = f.ev; P.frase = f.nome; P.nLay = f.lay || 'uno'; P.nGap = f.gap || 0; P.nuovaGeo = true; P.ev = null; } };
 </script>
 </body>
 </html>
