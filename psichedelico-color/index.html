@@ -8,12 +8,23 @@
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
   .cella { position: fixed; background: #000; }
+  #tela { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; display: none; }
+  #porta { position: fixed; inset: 0; z-index: 30; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font: 15px/1.5 Georgia, serif; text-align: center; padding: 30px; cursor: default; }
+  #porta h1 { font: 400 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .3em; margin: 0 0 8px; }
+  #porta p { max-width: 34em; margin: 0; opacity: .85; }
+  #porta button { font: 13px ui-monospace, Menlo, monospace; letter-spacing: .1em; background: none; color: #fff; border: 1px solid #fff; padding: 10px 18px; margin: 0 6px; cursor: pointer; }
+  #porta button:hover { background: #fff; color: #000; }
   #nota { position: fixed; left: 14px; bottom: 12px; font: 11px/1.4 ui-monospace, Menlo, monospace; color: #fff; mix-blend-mode: difference; white-space: pre; pointer-events: none; opacity: 0; transition: opacity .6s; }
 </style>
 </head>
 <body>
 <div class="cella" id="c0"></div><div class="cella" id="c1"></div><div class="cella" id="c2"></div><div class="cella" id="c3"></div>
+<canvas id="tela"></canvas>
 <div id="nota"></div>
+<div id="porta"><h1>PSICHEDELICO COLOR</h1>
+<p>Un film di colori e di immagini che non ci sono.<br>Può contenere luce stroboscopica in bianco e nero e a colori, da 4 a 25 lampi al secondo, pericolosa per chi soffre di epilessia fotosensibile.</p>
+<div><button id="conflicker">entra con il flicker</button><button id="senzaflicker">entra senza flicker</button></div>
+<p style="font-size:12px;opacity:.55">senza scelta, fra qualche secondo il film comincia senza flicker</p></div>
 <script>
 /* PSICHEDELICO COLOR — Jacopo Natoli, 2026.
    Variazione di PSICHEDELICO fatta solo di campiture di colore a schermo intero e del loro ritmo.
@@ -205,12 +216,125 @@ function nuovaFrase(dis) {
   const m = momento(), W = Object.assign({}, PESI[m.k] || PESI.fioritura);
   if (dis > .65) { W.ritmo = (W.ritmo || .5) * 1.5; W.fusione = (W.fusione || .5) * 1.5; W.rotazione = (W.rotazione || .5) * 1.4; W.campo = (W.campo || 0) * .4; }
   if (dis < .3) { W.omaggio = (W.omaggio || .5) * 1.4; W.scala = (W.scala || .5) * 1.3; W.battito = (W.battito || 0) * .5; }
-  if (CALMO) { delete W.battito; delete W.fusione; W.ritmo = (W.ritmo || 0) * .3; W.rotazione = (W.rotazione || 0) * .3; W.campo = (W.campo || 1) * 2; }
+  if (!CONSENSO || CALMO) { delete W.flicker; delete W.benham; }
+  if (CALMO) { delete W.battito; delete W.fusione; delete W.flickerlento; W.ritmo = (W.ritmo || 0) * .3; W.rotazione = (W.rotazione || 0) * .3; W.campo = (W.campo || 1) * 2; }
   const ul = P.ultime[P.ultime.length - 1]; if (ul && W[ul]) W[ul] *= .15;   // non due volte la stessa frase
   const tot = Object.values(W).reduce((a, b) => a + b, 0); let x = rnd(tot), nome = 'fiume'; for (const k in W) { x -= W[k]; if (x <= 0) { nome = k; break; } }
   P.ultime.push(nome); if (P.ultime.length > 4) P.ultime.shift();
   const f = FRASI[nome](m, dis); f.tipo = nome; return f;
 }
+
+// ---------- LE ILLUSIONI: colori e immagini che non ci sono ----------
+// postimmagini di forme (con il punto da fissare), i colori nel grigio (Sadowski), il cacciatore lilla (il punto verde che non c'è),
+// lo svanire di Troxler, il moto consecutivo (la cascata), le forme illusorie di Kanizsa, la griglia scintillante (i punti neri che non ci sono),
+// il flicker in bianco e nero (Conrad, Kubelka, la Dreamachine di Gysin, il Ganzflicker) e il disco di Benham (colori da bianco e nero che gira).
+// Il flicker veloce e il disco di Benham solo se chi guarda lo ha scelto entrando (o con ?flicker in una mostra, con l'avviso esposto).
+const TELA = document.getElementById('tela'), TG = TELA.getContext('2d');
+function telaMisura() { TELA.width = Math.round(innerWidth * Math.min(1.5, devicePixelRatio || 1)); TELA.height = Math.round(innerHeight * Math.min(1.5, devicePixelRatio || 1)); }
+telaMisura(); addEventListener('resize', telaMisura);
+const rgbDi = c => lin2rgb(c).map(x => Math.round(gam(x) * 255));
+const rgbS = a => `rgb(${a[0]},${a[1]},${a[2]})`;
+const negativo = c => rgbS(rgbDi(c).map(x => 255 - x));
+const grigioDi = c => { const g = Math.round(gam(lum(c)) * 255); return `rgb(${g},${g},${g})`; };
+function fissa(g, w, h, u) {   // il punto da fissare: piccolo, pulsa appena
+  const m = Math.min(w, h), r = m * (.006 + .0015 * Math.sin(u * 3)); g.beginPath(); g.arc(w / 2, h / 2, r * 1.9, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(w / 2, h / 2, r, 0, 6.2832); g.fillStyle = '#000'; g.fill(); }
+const FORME = ['cerchio', 'quadrato', 'stella', 'croce', 'anello', 'triangolo', 'fiore', 'rombo', 'mezzaluna', 'concentrici'];
+function forma(g, f, x, y, r, rot, n) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.beginPath();
+  if (f === 'cerchio') g.arc(0, 0, r, 0, 6.2832);
+  else if (f === 'quadrato') g.rect(-r * .85, -r * .85, r * 1.7, r * 1.7);
+  else if (f === 'rombo') { g.moveTo(0, -r); g.lineTo(r * .75, 0); g.lineTo(0, r); g.lineTo(-r * .75, 0); g.closePath(); }
+  else if (f === 'triangolo') { for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * 2.0944; i ? g.lineTo(Math.cos(a) * r, Math.sin(a) * r) : g.moveTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }
+  else if (f === 'stella') { const k = n || 5; for (let i = 0; i < 2 * k; i++) { const a = -Math.PI / 2 + i * Math.PI / k, rr = i % 2 ? r * .42 : r; i ? g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : g.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); }
+  else if (f === 'croce') { const s = r * .32; g.rect(-s, -r, 2 * s, 2 * r); g.rect(-r, -s, 2 * r, 2 * s); }
+  else if (f === 'anello') { g.arc(0, 0, r, 0, 6.2832); g.arc(0, 0, r * .55, 0, 6.2832, true); }
+  else if (f === 'fiore') { const k = n || 6; for (let i = 0; i < k; i++) { const a = i * 6.2832 / k; g.moveTo(Math.cos(a) * r * .5 + r * .45, Math.sin(a) * r * .5); g.arc(Math.cos(a) * r * .5, Math.sin(a) * r * .5, r * .45, 0, 6.2832); } }
+  else if (f === 'mezzaluna') { g.arc(0, 0, r, 0, 6.2832); g.arc(r * .4, -r * .1, r * .82, 0, 6.2832, true); }
+  else if (f === 'concentrici') { for (let i = 4; i > 0; i -= 2) { g.arc(0, 0, r * i / 4, 0, 6.2832); g.arc(0, 0, r * (i - 1) / 4, 0, 6.2832, true); } }
+  g.restore();
+}
+function composizione(m) {   // da una a sette forme, a volte simmetriche intorno al centro
+  const n = pick([1, 1, 2, 3, 4, 5, 7]), sim = Math.random() < .5, L = [], f0 = pick(FORME), cols = tavolozza({ segni: m.s, v: m.v, n: 4 }).map(c => K(clamp(c.l, .45, .85), Math.max(.18, c.c), c.h));
+  for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + rnd(-.2, .2) * !sim, d = n === 1 ? 0 : rnd(.18, .32);
+    L.push({ f: sim ? f0 : pick(FORME), x: .5 + Math.cos(a) * d * (innerHeight / innerWidth), y: .5 + Math.sin(a) * d, r: n === 1 ? rnd(.22, .36) : rnd(.08, .16), rot: sim ? a : rnd(6.28), n: pick([4, 5, 6, 7, 8, 12]), c: sim ? cols[0] : pick(cols) }); }
+  return L;
+}
+function disegnaComp(g, w, h, L, colore) { const m = Math.min(w, h); for (const F of L) { g.fillStyle = colore(F.c); forma(g, F.f, F.x * w, F.y * h, F.r * m, F.rot, F.n); g.fill('evenodd'); } }
+let CONSENSO = Q.has('flicker');
+Object.assign(FRASI, {
+  postforma(m) {   // forme sature tenute a lungo, poi il bianco (o un'altra immagine): l'occhio ci dipinge le forme complementari
+    const L = composizione(m), fondo = Math.random() < .5 ? BASE.nero : pick(tavolozza({ segni: m.s, v: m.v, n: 2 })), dopo = pick(['bianco', 'bianco', 'grigio', 'altra']), L2 = dopo === 'altra' ? composizione(m) : null;
+    const ev = [{ c: U(fondo), d: rnd(12, 20), f: .4, disegna: (g, w, h, u) => { disegnaComp(g, w, h, L, c => css(c)); fissa(g, w, h, u); } }];
+    const sfondo = dopo === 'grigio' ? K(.62, 0, 0) : BASE.bianco;
+    ev.push({ c: U(sfondo), d: rnd(6, 9), disegna: (g, w, h, u) => { if (L2) disegnaComp(g, w, h, L2, c => grigioDi(c)); fissa(g, w, h, u); } });
+    return { nome: dopo === 'altra' ? 'postimmagine di forme su un\'altra immagine' : 'postimmagine di forme', lay: 'uno', ev };
+  },
+  grigio(m) {   // i colori nel grigio: il negativo a colori, poi la stessa immagine in grigio, e la si vede a colori
+    const L = composizione(m), fondo = pick(tavolozza({ segni: m.s, v: m.v, n: 2 }));
+    return { nome: 'colori nel grigio', lay: 'uno', ev: [
+      { c: U(BASE.nero), d: rnd(14, 20), f: .3, disegna: (g, w, h, u) => { g.fillStyle = negativo(fondo); g.fillRect(0, 0, w, h); disegnaComp(g, w, h, L, negativo); fissa(g, w, h, u); } },
+      { c: U(BASE.nero), d: rnd(7, 10), disegna: (g, w, h, u) => { g.fillStyle = grigioDi(fondo); g.fillRect(0, 0, w, h); disegnaComp(g, w, h, L, grigioDi); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(1, Math.min(w, h) * .002); for (const F of L) { forma(g, F.f, F.x * w, F.y * h, F.r * Math.min(w, h), F.rot, F.n); g.stroke(); } fissa(g, w, h, u); } }] };
+  },
+  lilla(m) {   // il cacciatore lilla: un punto sparisce a giro, e appare un punto complementare che non c'è; poi spariscono tutti
+    const h = pick([328, 300, 270, 200, 140, 60, 30]), cr = rgbDi(K(.68, .2, h)), col = rgbS(cr), col0 = `rgba(${cr},0)`, fondo = K(.78, 0, 0), n = 12, passo = rnd(.09, .13), giro = rnd(.26, .36);
+    return { nome: 'il punto che non c\'è', lay: 'uno', ev: [{ c: U(fondo), d: rnd(16, 26), f: .6, disegna: (g, w, h2, u) => { const mm = Math.min(w, h2), R = mm * giro, r = mm * .045, k = Math.floor(u / passo) % n;
+      for (let i = 0; i < n; i++) { if (i === k) continue; const a = i / n * 6.2832, x = w / 2 + Math.cos(a) * R, y = h2 / 2 + Math.sin(a) * R, gr = g.createRadialGradient(x, y, 0, x, y, r * 1.6); gr.addColorStop(0, col); gr.addColorStop(.35, col); gr.addColorStop(1, col0); g.fillStyle = gr; g.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); }
+      g.strokeStyle = '#000'; g.lineWidth = mm * .004; g.beginPath(); g.moveTo(w / 2 - mm * .015, h2 / 2); g.lineTo(w / 2 + mm * .015, h2 / 2); g.moveTo(w / 2, h2 / 2 - mm * .015); g.lineTo(w / 2, h2 / 2 + mm * .015); g.stroke(); } }] };
+  },
+  troxler(m) {   // macchie di colore sfumate: se fissi il punto, svaniscono
+    const fondo = pick([K(.8, 0, 0), K(.7, .03, rnd(360)), K(.9, .02, 90)]), cols = tavolozza({ segni: m.s, v: m.v, n: 5 }), B = Array.from({ length: 4 + ((rnd(5)) | 0) }, () => ({ x: rnd(.12, .88), y: rnd(.12, .88), r: rnd(.12, .26), c: rgbDi(pick(cols)) }));
+    return { nome: 'lo svanire (Troxler)', lay: 'uno', ev: [{ c: U(fondo), d: rnd(16, 26), f: 1, disegna: (g, w, h, u) => { const mm = Math.min(w, h);
+      for (const b of B) { const x = b.x * w, y = b.y * h, r = b.r * mm, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${b.c},.95)`); gr.addColorStop(1, `rgba(${b.c},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      fissa(g, w, h, u); } }] };
+  },
+  moto(m) {   // il moto consecutivo: anelli che si allargano (o una spirale che gira) a lungo, poi un'immagine ferma che sembra muoversi al contrario
+    const spir = Math.random() < .5, pal = tavolozza({ segni: m.s, v: m.v, n: 2 }).map(css), a = Math.random() < .4 ? '#000' : pal[0], b = Math.random() < .4 ? '#fff' : pal[1], bracci = pick([2, 3, 4]), giri = rnd(.3, 2.4 / bracci) * pick([-1, 1]), vel = rnd(.7, 1.4), dopo = composizione(m);
+    return { nome: spir ? 'spirale e moto consecutivo' : 'cascata e moto consecutivo', lay: 'uno', ev: [
+      { c: U(BASE.nero), d: rnd(15, 22), disegna: (g, w, h, u) => { const mm = Math.min(w, h), cx = w / 2, cy = h / 2, R = Math.hypot(w, h) / 2;
+        if (spir) { g.fillStyle = a; g.fillRect(0, 0, w, h); g.fillStyle = b; const rot = u * giri * 6.2832; for (let k = 0; k < bracci; k++) { g.beginPath(); for (let t = 0; t <= 1; t += .01) { const ang = rot + k * 6.2832 / bracci + t * 12, rr = t * R; g.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); } for (let t = 1; t >= 0; t -= .01) { const ang = rot + k * 6.2832 / bracci + t * 12 + Math.PI / bracci, rr = t * R; g.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); } g.fill(); } }
+        else { const W = mm * .06, off = (u * W * 2 * vel) % (2 * W); for (let i = Math.ceil((R + 2 * W) / W); i >= 0; i--) { const r = i * W + off - 2 * W; if (r <= 0) continue; g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.fillStyle = i % 2 ? a : b; g.fill(); } }
+        fissa(g, w, h, u); } },
+      { c: U(BASE.nero), d: rnd(6, 9), disegna: (g, w, h, u) => { g.fillStyle = grigioDi(K(.6, 0, 0)); g.fillRect(0, 0, w, h); disegnaComp(g, w, h, dopo, c => css(c)); fissa(g, w, h, u); } }] };
+  },
+  kanizsa(m) {   // forme illusorie: un triangolo, un quadrato, una stella che non sono disegnati
+    const k = pick([3, 3, 4, 5, 6]), fondo = pick(tavolozza({ segni: m.s, v: m.v, n: 2 })), col = css(pick(tavolozza({ segni: m.s, v: m.v, n: 3 }).filter(c => Math.abs(lum(c) - lum(fondo)) > .2).concat([lum(fondo) > .4 ? BASE.nero : BASE.bianco]))), giro = rnd(-.15, .15), seq = rnd(4, 8);
+    return { nome: `forma illusoria a ${k} lati (Kanizsa)`, lay: 'uno', ev: [{ c: U(fondo), d: rnd(10, 18), f: .6, disegna: (g, w, h, u) => { const mm = Math.min(w, h), R = mm * .3, pr = mm * .085, rot = u * giro;
+      g.fillStyle = col; for (let i = 0; i < k; i++) { const a = -Math.PI / 2 + i * 6.2832 / k + rot, x = w / 2 + Math.cos(a) * R, y = h / 2 + Math.sin(a) * R, intA = 6.2832 / k, dirc = a + Math.PI;
+        const th = Math.PI - intA; g.beginPath(); g.moveTo(x, y); g.arc(x, y, pr, dirc + th / 2, dirc - th / 2 + 6.2832); g.closePath(); g.fill(); } } }] };
+  },
+  griglia(m) {   // la griglia scintillante: punti neri che lampeggiano negli incroci, e non ci sono
+    const sc = Math.random() < .6, fondo = pick([K(.15, 0, 0), ...tavolozza({ segni: m.s, v: m.v, n: 2 }).map(c => K(clamp(c.l, .2, .45), c.c, c.h))]), linea = sc ? K(.55, 0, 0) : BASE.bianco, n = pick([7, 9, 11, 13]), z = rnd(-.02, .02);
+    return { nome: sc ? 'griglia scintillante' : 'griglia di Hermann', lay: 'uno', ev: [{ c: U(fondo), d: rnd(9, 16), f: .5, disegna: (g, w, h, u) => { const mm = Math.min(w, h), p = mm / n * (1 + z * u), lw = p * .16, ox = (w / 2) % p, oy = (h / 2) % p;
+      g.fillStyle = css(linea); for (let x = ox; x < w + p; x += p) g.fillRect(x - lw / 2, 0, lw, h); for (let y = oy; y < h + p; y += p) g.fillRect(0, y - lw / 2, w, lw);
+      if (sc) { g.fillStyle = '#fff'; for (let x = ox; x < w + p; x += p) for (let y = oy; y < h + p; y += p) { g.beginPath(); g.arc(x, y, lw * .62, 0, 6.2832); g.fill(); } } } }] };
+  },
+  flickerlento(m) {   // bianco e nero lento, dentro il limite di sicurezza: le postimmagini si accendono e si spengono
+    const ev = [], n = 6 + ((rnd(10)) | 0), p = rnd(.4, .9); for (let i = 0; i < n; i++) ev.push({ c: U(i % 2 ? BASE.nero : BASE.bianco), d: p * rnd(.8, 1.3) });
+    return { nome: 'flicker lento in bianco e nero', lay: 'uno', ev };
+  },
+  flicker(m) {   // il flicker vero: bianco e nero (o rosso e nero, come il Ganzflicker) tra 4 e 25 lampi al secondo; nella banda alfa (8–13 Hz) molti vedono geometrie e colori
+    const tipo = pick(['alfa', 'alfa', 'alfa', 'spazzata', 'conrad', 'teta', 'beta']), rossoNero = Math.random() < .2, a = rossoNero ? K(.55, .23, 27) : BASE.bianco, b = BASE.nero, d = rnd(8, 20), duty = pick([.5, .5, .5, .35, .65, .2]);
+    const f0 = tipo === 'alfa' ? rnd(8, 13) : tipo === 'teta' ? rnd(4, 7) : tipo === 'beta' ? rnd(15, 25) : rnd(4, 20), f1 = tipo === 'spazzata' ? rnd(4, 20) : f0;
+    const conrad = tipo === 'conrad' ? Array.from({ length: 8 }, () => pick([4, 6, 8, 10, 12, 16, 18, 24])) : null;   // come in The Flicker: frasi di frequenze diverse
+    return { nome: `flicker ${rossoNero ? 'rosso e nero' : 'bianco e nero'} · ${tipo}`, lay: 'uno', ev: [{ c: U(b), d, strobo: true, flick: { a, b, duty, hz: u => conrad ? conrad[Math.floor(u / d * conrad.length) % conrad.length] : f0 + (f1 - f0) * (u / d) } }] };
+  },
+  benham(m) {   // il disco di Benham: bianco, nero e archi che girano; si vedono colori pallidi che non ci sono
+    const v = rnd(5, 9) * pick([-1, 1]);
+    return { nome: 'disco di Benham', lay: 'uno', ev: [{ c: U(K(.85, 0, 0)), d: rnd(10, 16), strobo: true, disegna: (g, w, h, u) => { const mm = Math.min(w, h), R = mm * .42, cx = w / 2, cy = h / 2, rot = u * v * 6.2832;
+      g.save(); g.translate(cx, cy); g.rotate(rot); g.beginPath(); g.arc(0, 0, R, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, Math.PI, 6.2832); g.closePath(); g.fillStyle = '#000'; g.fill();
+      g.strokeStyle = '#000'; g.lineWidth = R * .035; for (let q = 0; q < 4; q++) for (let j = 0; j < 3; j++) { const r = R * (.3 + q * .17 + j * .05); g.beginPath(); g.arc(0, 0, r, q * Math.PI / 4, (q + 1) * Math.PI / 4); g.stroke(); } g.restore(); } }] };
+  },
+});
+const PESI_ILL = {
+  soglia: { troxler: 2, postforma: 2, griglia: 1, flickerlento: .8 },
+  geometria: { flicker: 3, griglia: 2.5, kanizsa: 2.5, benham: 1.5, moto: 1.5, flickerlento: 1 },
+  fioritura: { grigio: 2.5, kanizsa: 2, lilla: 2, postforma: 2, flicker: 1.5, moto: 1.5, benham: 1 },
+  dissoluzione: { flicker: 4, benham: 2, moto: 2, lilla: 1, flickerlento: 1.5 },
+  oceano: { postforma: 2.5, troxler: 2.5, grigio: 2 },
+  rientro: { grigio: 2, lilla: 1.5, kanizsa: 1.5, postforma: 1.5, troxler: 1 },
+  riverbero: { postforma: 3, moto: 2, troxler: 1.5, grigio: 1.5 },
+};
+for (const k in PESI_ILL) Object.assign(PESI[k], PESI_ILL[k]);
 
 // ---------- il motore, la geometria delle celle, la sicurezza ----------
 let CALMO = Q.has('calmo');
@@ -231,7 +355,7 @@ function prossimo(t, dis) {
   if (!P.coda.length) { const f = nuovaFrase(dis); P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; P.nLay = f.lay || 'uno'; P.nGap = f.gap != null ? f.gap : (f.lay === 'uno' || f.lay === 'omaggio' ? 0 : pick([0, 0, .4, 1.2, 2.5])); P.nuovaGeo = true; }
   const e = P.coda.shift();
   if (CALMO) { e.d = Math.max(e.d, 1.6); if (!e.f) e.f = .8; }
-  if (!e.f || e.f < .5) {   // la sicurezza: un taglio forte (in qualunque cella) arriva solo se è passato abbastanza dall'ultimo
+  if (!e.strobo && (!e.f || e.f < .5)) {   // la sicurezza: un taglio forte (in qualunque cella) arriva solo se è passato abbastanza dall'ultimo
     if (e.c.some((c, i) => forte(P.ora[i], c))) { const att = P.ultimoLampo + MIN_LAMPO - t; if (att > 0 && P.ev) { P.ev.d += att; P.coda.unshift(e); return false; } P.ultimoLampo = t; } }
   e.d = Math.max(e.d, e.fus ? .02 : e.battito ? .1 : .06);
   if (P.nuovaGeo) { geometria(P.nLay, P.nGap); P.nuovaGeo = false; }
@@ -239,6 +363,7 @@ function prossimo(t, dis) {
 }
 function coloriAl(t) {
   const e = P.ev; if (!e) return U(BASE.nero); const u = t - P.t0;
+  if (e.flick) { const F = e.flick, hz = F.hz(u), ph = (u * hz) % 1; return U(ph < F.duty ? F.a : F.b); }   // il flicker: acceso per una parte del periodo, spento per il resto
   return e.c.map((ci, i) => {
     let c = e.f ? mix(P.prima[i], ci, clamp(u / e.f, 0, 1) ** .9) : ci;
     if (e.deriva) { const k = clamp(u / e.d, 0, 1); c = K(clamp(c.l + e.deriva[0] * k, 0, 1), c.c, c.h + e.deriva[1] * k); }
@@ -254,14 +379,20 @@ function loop(now) {
   while (V.mi < V.momenti.length - 1 && V.t >= V.momenti[V.mi].b) V.mi++;
   let n = 0; while ((!P.ev || T - P.t0 >= P.ev.d) && n++ < 12) { const ok = prossimo(T, DIS); if (!ok) break; if (P.ev.d > .03) break; }
   P.ora = coloriAl(T); P.ora.forEach((c, i) => { const s = css(c); if (s !== P.css[i]) { CELLE[i].style.background = s; P.css[i] = s; } });
+  if (P.ev && P.ev.disegna) { if (TELA.style.display !== 'block') TELA.style.display = 'block'; TG.setTransform(1, 0, 0, 1, 0, 0); TG.clearRect(0, 0, TELA.width, TELA.height); try { P.ev.disegna(TG, TELA.width, TELA.height, T - P.t0, P.ev); } catch (er) { console.warn(er); } }
+  else if (TELA.style.display !== 'none') TELA.style.display = 'none';
   if (avviso > 0) { avviso -= dt; nota.style.opacity = 1; nota.textContent = 'attenzione: cambi di colore rapidi · premi 0 per la versione calma'; if (avviso <= 0) nota.style.opacity = 0; }
   else if (T < infoFino) { const m = momento(); nota.textContent = `${P.frase} · ${P.lay}\nmomento: ${m.k} · ordine/caos ${DIS.toFixed(2)}${CALMO ? ' · calmo' : ''}\n${V.part ? V.part.titolo + ' — ' + V.part.fonte : 'viaggio inventato'}`; }
   else if (nota.style.opacity !== '0') nota.style.opacity = 0;
 }
-geometria('uno', 0); requestAnimationFrame(loop);
+geometria('uno', 0);
+let partito = false; const porta = document.getElementById('porta');
+function entra(flick) { if (partito) return; partito = true; if (flick) CONSENSO = true; porta.remove(); last = performance.now(); requestAnimationFrame(loop); if (flick !== null) schermo(); }
+document.getElementById('conflicker').onclick = () => entra(true); document.getElementById('senzaflicker').onclick = () => entra(false);
+if (Q.has('flicker') || Q.has('subito')) entra(null); else setTimeout(() => entra(null), 9000);
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
-  if (k === '0') { CALMO = !CALMO; nota.style.opacity = 1; nota.textContent = CALMO ? 'versione calma: solo cambi lenti' : 'versione piena'; avviso = 2.5; }
+  if (k === '0') { CALMO = !CALMO; if (CALMO && P.ev && P.ev.strobo) { P.ev.d = 0; P.coda = []; } nota.style.opacity = 1; nota.textContent = CALMO ? 'versione calma: solo cambi lenti' : 'versione piena'; avviso = 2.5; }
   else if (k === 'i') { infoFino = T + 6; nota.style.opacity = 1; }
   else if (k === ' ') P.pausa = !P.pausa;
   else if (k === 'f') schermo();
