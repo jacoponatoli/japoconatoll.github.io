@@ -238,8 +238,8 @@ const rgbDi = c => lin2rgb(c).map(x => Math.round(gam(x) * 255));
 const rgbS = a => `rgb(${a[0]},${a[1]},${a[2]})`;
 const negativo = c => rgbS(rgbDi(c).map(x => 255 - x));
 const grigioDi = c => { const g = Math.round(gam(lum(c)) * 255); return `rgb(${g},${g},${g})`; };
-function fissa(g, w, h, u) {   // il punto da fissare: piccolo, pulsa appena
-  const m = Math.min(w, h), r = m * (.006 + .0015 * Math.sin(u * 3)); g.beginPath(); g.arc(w / 2, h / 2, r * 1.9, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(w / 2, h / 2, r, 0, 6.2832); g.fillStyle = '#000'; g.fill(); }
+function fissa(g, w, h, u) {   // il punto da fissare: piccolo e fermo
+  const m = Math.min(w, h), r = m * .006;   /* fermo: per le postimmagini lo sguardo deve restare immobile */ g.beginPath(); g.arc(w / 2, h / 2, r * 1.9, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(w / 2, h / 2, r, 0, 6.2832); g.fillStyle = '#000'; g.fill(); }
 const FORME = ['cerchio', 'quadrato', 'stella', 'croce', 'anello', 'triangolo', 'fiore', 'rombo', 'mezzaluna', 'concentrici'];
 function forma(g, f, x, y, r, rot, n) {
   g.save(); g.translate(x, y); g.rotate(rot); g.beginPath();
