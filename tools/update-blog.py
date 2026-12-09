@@ -84,7 +84,11 @@ def main(src=FEED):
         presenti = {p["url"] for p in posts}
         for p in json.load(open(LOCALI, encoding="utf-8")):
             if p.get("url") not in presenti:
-                posts.append({"title": p["title"], "date": p.get("date", ""), "url": p["url"], "excerpt": p.get("excerpt", "")})
+                voce = {"title": p["title"], "date": p.get("date", ""), "url": p["url"], "excerpt": p.get("excerpt", "")}
+                # titoli che cambiano nella lista del blog (es. NON C'È PIÙ TEMPO)
+                if p.get("titles"):
+                    voce["titles"] = p["titles"]
+                posts.append(voce)
     posts.sort(key=quando, reverse=True)
     body = "// Generato da tools/update-blog.py a partire da " + FEED + " (non modificare a mano)\nwindow.POSTS = " + json.dumps(posts, ensure_ascii=False, indent=1) + ";\n"
     old = open(OUT, encoding="utf-8").read() if __import__("os").path.exists(OUT) else ""

@@ -56,6 +56,7 @@ li a:focus-visible { outline: none; }
 .sub { margin: 28px 0 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 .sub a { color: var(--muted); }
 .sub a:hover, .sub a:focus-visible { color: var(--hc, var(--red)); outline: none; }
+.name.gira { white-space: nowrap; overflow: hidden; text-wrap: nowrap; display: block; height: 1em; }
 .ex { grid-column: 1 / -1; color: var(--muted); max-width: 70ch; }
 </style>
 </head>
@@ -80,9 +81,27 @@ li a:focus-visible { outline: none; }
     ul.innerHTML = P.map(function (p) {
       // articoli con una pagina sul sito: si aprono qui; gli altri su Substack in una nuova scheda
       var esterno = /^https?:/.test(p.url || "");
-      return '<li><a href="' + esc(p.url) + '"' + (esterno ? ' target="_blank" rel="noopener"' : '') + '><span class="name disp">' + esc(p.title) + '</span>' +
+      return '<li><a href="' + esc(p.url) + '"' + (esterno ? ' target="_blank" rel="noopener"' : '') + '><span class="name disp' + (p.titles ? ' gira' : '') + '"' + (p.titles ? ' data-i="' + P.indexOf(p) + '"' : '') + '>' + esc(p.title) + '</span>' +
              '<span class="meta">' + esc(p.date) + (esterno ? ' ↗' : ' →') + '</span>' + (p.excerpt ? '<span class="ex">' + esc(p.excerpt) + '</span>' : '') + '</a></li>';
     }).join("");
+    // articoli con più titoli (es. NON C'È PIÙ TEMPO): il titolo cambia veloce, sempre su una riga
+    var gira = ul.querySelectorAll(".gira");
+    if (!gira.length || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    gira.forEach(function (el) {
+      var T = P[+el.dataset.i].titles.slice(), bag = [];
+      function fit() {
+        el.style.fontSize = "";
+        var box = el.clientWidth, size = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > box && size > 10) { size -= 1; el.style.fontSize = size + "px"; }
+      }
+      function next() {
+        if (!bag.length) bag = T.slice().sort(function () { return Math.random() - 0.5; });
+        el.textContent = bag.pop(); fit();
+      }
+      fit();
+      setInterval(next, 1700);
+      window.addEventListener("resize", fit);
+    });
   };
   document.head.appendChild(sc);
 })();

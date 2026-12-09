@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NON C'È PIÙ TEMPO · Jacopo Natoli</title>
+<meta name="description" content="Diario orale dettato a un'intelligenza artificiale, 8 dicembre 2026. Appunti per una politica del buffering.">
+<meta name="author" content="Jacopo Natoli">
+<link rel="canonical" href="https://jacoponatoli.net/blog/non-ce-piu-tempo/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jacoponatoli.net/blog/non-ce-piu-tempo/">
+<meta property="og:title" content="NON C'È PIÙ TEMPO">
+<meta property="og:description" content="Diario orale dettato a un'intelligenza artificiale. Appunti per una politica del buffering.">
+<meta property="og:image" content="https://jacoponatoli.net/blog/non-ce-piu-tempo/anteprima.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="article:published_time" content="2026-12-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jacoponatoli.net/blog/non-ce-piu-tempo/anteprima.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital@0;1&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#000; --fg:#f2f2f2; --dim:#8a8a8a; }
+  html { background:var(--bg); }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size:12pt; line-height:1.65; }
+  main { max-width:640px; margin:0 auto; padding:56px 22px 120px; }
+  .gif { display:block; width:100%; max-width:400px; margin:0 auto 40px; image-rendering:pixelated; }
+  h1 { font-weight:700; font-size:2.6em; line-height:1.15; height:1.3em; margin:0 0 18px; letter-spacing:.01em; text-transform:uppercase; white-space:nowrap; overflow:hidden; display:flex; align-items:center; }
+  h1 span { transition:color .4s; }
+  .sub { font-family:'Space Mono', monospace; font-size:.8em; font-style:normal; color:var(--dim); margin:0 0 48px; }
+  .frag { margin:0 0 56px; }
+  .time { font-family:'Space Mono', 'Courier New', monospace; font-size:.85em; letter-spacing:.08em; color:var(--fg); border-bottom:1px solid #333; display:inline-block; padding-bottom:2px; margin-bottom:14px; }
+  .sum { perspective:600px; margin:10px 0 34px; padding:0 6px; }
+  .sum span { display:block; font-family:'VT323', 'Space Mono', monospace; font-size:1.7em; line-height:1.05; color:#39ff14; font-weight:400; text-transform:uppercase; letter-spacing:.02em; text-align:justify; hyphens:auto; -webkit-hyphens:auto;
+    transform:rotateX(16deg) rotateY(-7deg); transform-origin:50% 100%;
+    text-shadow:1px 1px 0 #2bc40f, 2px 2px 0 #1f960b, 3px 3px 0 #176f08, 4px 4px 0 #104d06, 5px 5px 0 #0a3104, 6px 6px 0 #061d02, 8px 10px 14px rgba(57,255,20,.25);
+    animation: float3d 11s ease-in-out infinite; }
+  .frag:nth-child(2n) .sum span { animation-duration: 13s; animation-direction: reverse; }
+  .frag:nth-child(3n) .sum span { animation-duration: 9.5s; animation-delay: -3s; }
+  @keyframes float3d {
+    0%   { transform: rotateX(18deg) rotateY(-14deg) rotateZ(-1deg) translateZ(0); }
+    25%  { transform: rotateX(6deg)  rotateY(10deg)  rotateZ(1deg)  translateZ(30px); }
+    50%  { transform: rotateX(-8deg) rotateY(16deg)  rotateZ(0deg)  translateZ(10px); }
+    75%  { transform: rotateX(12deg) rotateY(-4deg)  rotateZ(-1.5deg) translateZ(35px); }
+    100% { transform: rotateX(18deg) rotateY(-14deg) rotateZ(-1deg) translateZ(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sum span { animation:none; } }
+  .frag p { margin:0 0 1em; text-align:left; hyphens:auto; }
+  .w { display:inline-block; transition:color 2.4s ease-in-out, transform 2.6s ease-in-out; white-space:pre; }
+  .w.swell { transform:scale(1.07); transform-origin:50% 60%; text-shadow:0 0 14px var(--c); }
+  body.blank .w.key { color:#f2f2f2; }
+  .w.mirror { transform:scaleX(-1); }
+  sup a { color:var(--dim); text-decoration:none; font-family:'Space Mono', 'Courier New', monospace; font-size:.7em; padding:0 1px; }
+  sup a:hover { color:var(--fg); }
+  .notes { margin:22px 0 0; padding:14px 0 0; border-top:1px solid #222; font-size:.82em; line-height:1.5; color:#bdbdbd; }
+  .notes h3 { font-family:'Space Mono', 'Courier New', monospace; font-weight:400; font-size:.8em; letter-spacing:.12em; color:var(--dim); margin:0 0 8px; }
+  .notes ol { margin:0; padding-left:2.2em; }
+  .notes li { margin:0 0 .6em; }
+  .notes li:target { color:var(--fg); }
+  .notes i { color:#ddd; }
+  .back { color:var(--dim); text-decoration:none; font-family:'Space Mono', 'Courier New', monospace; font-size:.85em; }
+  .coda { margin-top:70px; font-size:.8em; color:var(--dim); font-style:italic; }
+  .xclose { position:fixed; z-index:5; top:14px; right:16px; font:700 clamp(22px,5.4vw,56px)/1 'Space Grotesk', Arial, sans-serif; color:#fff; text-decoration:none; background:#000; padding-left:8px; }
+  .xclose:hover, .crumb:hover { color: var(--hc, #ff1a1a); }
+  .crumb { display:inline-block; margin:0 0 24px; font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#9a9a9a; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { .w, h1 span { transition:none; } }
+</style>
+</head>
+<body>
+<a class="xclose" href="../" aria-label="Torna al blog">×</a>
+<main>
+<a class="crumb" href="../">Blog</a>
+<img class="gif" src="scroll-molle.gif" alt="Una figura in controluce scorre il feed sul cellulare; lo schermo si gonfia e la risucchia.">
+<h1 id="title">Non c'è più tempo</h1>
+<p class="sub"><span id="appunti" style="display:block;white-space:nowrap;overflow:hidden;">Appunti per una politica del buffering.</span>Diario orale dettato a un'intelligenza artificiale, 8 dicembre 2026. Note di Claude.</p>
+<div id="diary"></div>
+<p class="coda">Le note sono state scritte da Claude (Anthropic) su richiesta dell'autore: una genealogia possibile, non un apparato definitivo.</p>
+</main>
+
+<script>
+const DIARY = [
+{ t:"10:14", p:[
+"Succede così, succede così. Ti svegli, pensi di essere sveglio, ti svegli, provi a svegliarti e che fai? Suona la sveglia, ma da dove viene la sveglia? La sveglia viene dal cellulare, allora prendi il cellulare e cosa fai? Cosa fai? Ah, c'è una notifica di WhatsApp, vediamo cosa succede su Instagram. Le mail, c'è qualche nuova mail? Ok, no, poggio il cellulare, provo a svegliarmi, oh ok, dovrei svegliarmi, risuona la sveglia, riprendo il cellulare, che news? Guardo le news, mi sveglio, mi alzo, faccio colazione, sono solo, scrollo il cellulare, sono solo, mi siedo, devo prendere appuntamento dal parrucchiere, c'è l'app, prendo il cellulare, vedo, ma prima di vedere vado su Instagram, plin, c'è un cuoricino che si illumina sopra di me, dice 1, vado a vedere chi è, poi scrollo ancora, c'è qualcosa che mi attira, che mi attrae qua, e via, e dimentico quello che devo fare, l'ho dimenticato, e allora che faccio? Prendo il cellulare, apro Claude e su Claude che faccio? Ecco che faccio, detto che non ho più tempo, non c'è più tempo, sì, vorrei dedicare più tempo.^1",
+"Leggevo Godani che recensiva il nuovo libro del Comitato Invisibile, scritto in francese, ancora da uscire in Italia.^2 E allora? Che diceva Godani? Diceva che per il Comitato Invisibile il capitale ha occupato lo spazio vuoto, il nulla, la noia.^3 Lo spazio vuoto è occupato, non c'è più vuoto perché non c'è più tempo, e non c'è più vuoto. Per cui vado a scuola e a scuola si usano schermi, sempre più schermi, vogliono gli schermi, non c'è più spazio vuoto, lo spazio si fa accelerato. Perché accelerato? Accelerato perché l'IA va veloce. Agenti, dicono, agenti che lavorano per te. Per cui ci sono anche questi che lavorano per te, risvegliano un sentimento schiavista,^4 sento la soddisfazione di avere questo agente che lavora per me, mentre io potrei stare qui a oziare, ma non ozio perché penso al prossimo passo dell'agente che controlla l'email, risponde all'email, fa il sito, mi scrive, fa ricerca, fa schemi, fa spartiti, e io appresso ci corro.",
+"E il lavoro, sì, sarà meno lavoro, ci ruba il lavoro, ma no, non ci ruba il lavoro, farà in modo che i nostri ritmi di lavoro siano più veloci, più pervasivi, dovremo stare appresso alla macchina.^5 Più tempo, avrei bisogno di più tempo. Per cosa? Più tempo per fare politica. Non c'è tempo per gli spazi sociali, non c'è tempo per il volontariato, per la volontà, per altre volontà oltre l'economico. Non c'è tempo perché non ci sono soldi, mi servono i soldi, pagare l'affitto, e anche se non paghi l'affitto, anche se a casa non ci sono soldi, i soldi sono pochi, centellinati per il cibo, magari per qualche viaggio se va bene, ma i soldi sono pochi. In ogni caso bisogna fare soldi, bisogna stare lì e fare soldi. Non c'è quel momento in cui dico ok, non si fanno i soldi, ok, e chi se ne frega. E i soldi, bisogna fare soldi. In quel tempo in cui non si fanno soldi ti senti uno sciocco.^6 Che fai? Lo fai così, senza fare soldi? Che fai? Lo fai così, senza fare soldi?",
+"E poi ecco la trap. Pensavo alla trap, sì, la trap come riflesso del voler fare soldi su soldi.^7 Ma poi ci cambia, i modelli ci cambiano, e quindi meno cooperazione, meno stare insieme tanto per stare insieme. Per cui mi dedico al buffering, per cui evviva il buffering che sospende il tempo dello scrolling, per cui evviva la festa. Anche quella spesso viene economizzata, anche quella viene spesso messa a regime, ma evviva la festa, dove c'è eccesso, spreco, inoperosità.^8 Inoperosa, diceva Agamben, la vita inoperosa.^9 La vita che si fa con l'attività attivista, l'attivismo, l'attivismo che non è attività, è l'ismo di un'attività, quel modo di stare insieme senza sapere cosa si sta facendo e senza nemmeno possedere quello che si sta facendo, perché quello che si fa con gli altri non è tuo, si espande, è pura azione collettiva. Per cambiare lo stato delle cose? Esiste per cambiare lo stato delle cose. Ma il tempo, non c'è tempo. Dov'è il tempo da dedicare a questo abbandono?"
+], n:[
+"Lo scroll infinito fu progettato nel 2006 da Aza Raskin, che anni dopo ne ha preso pubblicamente le distanze. Sul tempo senza intervalli: Jonathan Crary, <i>24/7. Il capitalismo all'assalto del sonno</i> (2013), dove anche il sonno diventa l'ultimo territorio da colonizzare; Byung-Chul Han, <i>La società della stanchezza</i> (2010), sul soggetto che si sfrutta da solo credendosi libero. Il risveglio che coincide con il cellulare è l'esatto contrario del «risveglio» come lo pensava Walter Benjamin nei <i>Passages</i>: uscire dal sogno collettivo della merce.",
+"Il Comitato Invisibile è il nome collettivo e anonimo nato nell'orbita della rivista <i>Tiqqun</i> (1999-2001); i suoi libri: <i>L'insurrezione che viene</i> (2007), <i>Ai nostri amici</i> (2014), <i>Adesso</i> (2017). Il nuovo libro e la recensione sono quelli che l'autore stava leggendo e non li ho potuti verificare qui. Paolo Godani, filosofo, ha lavorato sulla «vita comune» come qualcosa che scorre già sotto la frammentazione capitalista (<i>La vita comune</i>, 2016) e su Benjamin e il capitalismo come religione.",
+"La noia come vuoto fecondo ha una storia lunga: Siegfried Kracauer, <i>La noia</i> (1924); Martin Heidegger, il corso <i>Concetti fondamentali della metafisica</i> (1929-30), dove la noia profonda è un'apertura sul mondo; Walter Benjamin, <i>Il narratore</i> (1936), per cui la noia è lo stato in cui l'esperienza può schiudersi, e che scompare insieme ai luoghi dell'attesa. Che il capitale occupi anche il vuoto è un'idea vicina al concetto di «sussunzione reale» di Marx (il <i>Capitolo VI inedito</i>, 1863-64): non solo il lavoro, ma la vita intera diventa produttiva.",
+"Il sogno dello strumento che lavora da solo è antico. Aristotele, nella <i>Politica</i> (libro I), osserva che se le spole tessessero da sole i padroni non avrebbero bisogno di schiavi. La parola «robot» viene dal ceco <i>robota</i>, lavoro servile: Karel Čapek, <i>R.U.R.</i> (1920). Marx, nel «Frammento sulle macchine» dei <i>Grundrisse</i> (1857-58), vede nella macchina il sapere sociale accumulato, il <i>general intellect</i>, che potrebbe liberare tempo ma viene usato per estrarne di più.",
+"Il paradosso è noto: John Maynard Keynes, in <i>Prospettive economiche per i nostri nipoti</i> (1930), prevedeva per il 2030 una settimana di quindici ore. Hartmut Rosa (<i>Accelerazione e alienazione</i>, 2010) spiega perché la tecnologia che fa risparmiare tempo produce la sensazione di averne sempre meno; David Graeber (<i>Bullshit Jobs</i>, 2018) perché il lavoro non diminuisce ma si svuota.",
+"«Il tempo è denaro» viene da Benjamin Franklin, <i>Consigli a un giovane commerciante</i> (1748), e Max Weber lo mette al centro de <i>L'etica protestante e lo spirito del capitalismo</i> (1904-05). Il controcanto è Paul Lafargue, <i>Il diritto all'ozio</i> (1880), scritto dal genero di Marx contro la religione del lavoro.",
+"La trap nasce ad Atlanta nei primi anni Duemila (la «trap house», il luogo dello spaccio) e porta dentro di sé un'etica dell'accumulo e dell'ostentazione. Mark Fisher (<i>Realismo capitalista</i>, 2009) ha descritto bene come l'immaginario musicale smetta di promettere un altro mondo e si limiti a celebrare quello esistente.",
+"Georges Bataille, <i>La parte maledetta</i> (1949): ogni società deve dissipare l'eccedenza, e la festa, il sacrificio, il lusso sono forme di <i>dépense</i>, spesa improduttiva. Furio Jesi, <i>Spartakus</i> (scritto nel 1969, pubblicato nel 2000), legge la rivolta come sospensione del tempo storico, e ha scritto anche sulla festa (<i>La festa</i>, 1977). Sullo stesso tema l'autore ha scritto «La potenza dell'inutile».",
+"Giorgio Agamben riprende l'inoperosità da Jean-Luc Nancy (<i>La comunità inoperosa</i>, 1983) e la sviluppa in tutto il progetto <i>Homo sacer</i>, fino a <i>L'uso dei corpi</i> (2014): non un'assenza di attività, ma un'attività che disattiva le opere e le apre a un nuovo uso. Il fare con gli altri senza possedere richiama <i>Altissima povertà</i> (2011), sui francescani e l'uso senza proprietà."
+]},
+{ t:"10:41", p:[
+"Mentre cammino, no? Adesso sto camminando e posso dettare questi pensieri,^10 e dettarli anche in modo tale che poi non ci siano errori grammaticali, che le virgole siano al punto giusto, anche i punti e virgola, anche i due punti: come se si stesse ripassando da una civiltà che si è sviluppata attraverso la scrittura a un'altra che si svilupperà attraverso la dettatura, attraverso la voce; un recupero dell'orale,^11 un recupero della phonè, come direbbe Carmelo Bene, no? Tutta la storia della phonè, se non sbaglio.^12 Per cui ecco, anche in una condizione di scrittura peripatetica (ora sto camminando), una forma di scrittura più fluida, certamente più fluida, più di flusso; una forma di scrittura che potrebbe avvicinarsi alle forme liriche di Joyce, a delle forme dove, appunto, il pensiero e la parola sono più lisci fra di loro.^13 Una nuova forma di scrittura, certamente una nuova forma di scrittura, una nuova forma di scrittura, più veloce, meno veloce; comunque ecco, sì, ora stiamo sviluppando una nuova forma di scrittura.",
+"Ma dicevamo del tempo occupato, del tempo occupato. E poi dicono, no?, che internet è morto.^14 Internet non è morto: al limite si sta trasformando, al limite è una nuova forma di occupazione. Ecco, le piattaforme estrattive sono installate; questa marea ha cominciato a collezionare dati, anzi, a collezionare comportamenti, desideri, interessi, e poi li ha estratti in dati, li ha striati.^15 Questi dati possono essere poi rivenduti, riadattati, possono diventare degli schemi comportamentali che diventano dei tic, diventano delle bolle, dove non si esplora più ma si consuma.^16 Questi dati, no? Questo codice binario che poi ha permesso la striatura dell'immagine, del suono, della scrittura; questo codice che può attraversare diversi media, questo codice alfanumerico capace di appiattire.^17 Forse l'olfatto è quella dimensione ancora non trasformata in codice, mentre l'immagine e il suono sì; forse il tatto ancora, ma anche là ci sono sensori che possono codificarlo, no? Questo codice che poi ipotizzo sia la forma propria di linguaggio della cosiddetta intelligenza artificiale, o meglio dell'automa cognitivo. Questo automa, questa automatizzazione nata, no?, nel lavoro, già nata con le prime forme di tecnica. Le prime forme di tecnica hanno automatizzato certi movimenti; questa automatizzazione poi è passata per la catena di montaggio, per il nastro trasportatore, e adesso è diventata linguistica.^18 Adesso è diventata, sì, automazione linguistica; è diventata quasi un'automazione di impulsi elettrici, cerebrali, impulsi del cervello che in automatico generano testo, generano linguaggio, fanno mondo.",
+"Questo nuovo schiavo automatico ci sta emancipando dal lavoro? Certo che no. Magari potrebbe; la questione è che potrebbe, in condizioni diverse di economia, essere uno strumento pensato anche con una precisa cornice ecologica di funzionamento, se volete anche etica, di interazione ecosistemica, di giusta interazione ecosistemica con altri sistemi: appunto in dialogo, sì, forse in armonia, in risposta armoniosa con altri sistemi.^19 Potrebbe emancipare la cosiddetta specie umana da alcuni lavori certamente noiosi, ma chissà, forse anche quei lavori noiosi, se ridistribuiti in maniera equa... Sì, in ogni caso potrebbe in parte emanciparci da alcuni tipi di attività, potrebbe supportarci in operazioni anche, se volete, creative; insomma, creare un'altra forma di agency tra noi. Il problema sembra spesso ritornare a quel mostro che è il capitale, no?, che si ciba in continuazione di dati.",
+"E nel frattempo ho dimenticato di prendere appuntamento dal parrucchiere, per quanto poco sia importante. Comunque l'ho dimenticato perché ho cominciato a fare altro, per questo perpetuo fare altro, no?^20 Perché lo scrolling è anche questo: è anche dedicarsi a questo perpetuo fare altro, oltre che la completa competizione con l'alterità, per cui questa immagine compete con la mia, io devo emergere, la mia immagine deve emergere e il lavoro dipende da me.^21 Sono un povero lavoratore solitario che lotta per avere un posto in società, magari di rilievo, magari anche minimo, perché abbiamo tutti studiato, in molti abbiamo studiato, generazioni di studiosi rispetto a quelle precedenti, no? Sì, certo, sto riducendo questo discorso all'Europa, all'Italia, al cosiddetto Occidente. Ecco, questo mio percorso non è stato un percorso silenzioso di osservazione, ma un percorso dove ho blaterato.^22"
+], n:[
+"Camminare e pensare: la scuola di Aristotele si chiamava peripatetica dal <i>peripatos</i>, il passeggio coperto del Liceo. Jean-Jacques Rousseau, <i>Le fantasticherie del passeggiatore solitario</i> (1782); Friedrich Nietzsche, nel <i>Crepuscolo degli idoli</i> (1889), diffida dei pensieri nati da seduti; Guy Debord, <i>Teoria della deriva</i> (1956); Rebecca Solnit, <i>Storia del camminare</i> (2000).",
+"Walter J. Ong, <i>Oralità e scrittura</i> (1982), chiama «oralità secondaria» quella prodotta dai media elettrici, che dipende dalla scrittura pur imitando la parola parlata. La dettatura automatica ne è forse la forma più compiuta. L'ansia per il passaggio inverso è antica: nel <i>Fedro</i> Platone presenta la scrittura come un <i>pharmakon</i>, rimedio e veleno per la memoria (Jacques Derrida, <i>La farmacia di Platone</i>, 1968). Marshall McLuhan, <i>La galassia Gutenberg</i> (1962), sull'uomo tipografico.",
+"Carmelo Bene ha fatto della phonè, la voce come materia sonora che eccede il significato, il centro del suo lavoro, anche attraverso l'amplificazione e la «macchina attoriale»: <i>La voce di Narciso</i> (1982). Il contrappunto filosofico è Derrida, <i>La voce e il fenomeno</i> e <i>Della grammatologia</i> (entrambi 1967), che critica il «fonocentrismo», cioè il privilegio della voce come presenza immediata del pensiero.",
+"«Flusso di coscienza» è un'espressione di William James, <i>Principi di psicologia</i> (1890); in letteratura il riferimento è il monologo di Molly Bloom nell'<i>Ulisse</i> di Joyce (1922), quasi senza punteggiatura. Il dettato ha una sua storia letteraria: Milton dettò il <i>Paradiso perduto</i>, Henry James dettò i romanzi tardi a una dattilografa. Liscio e striato sono termini di Gilles Deleuze e Félix Guattari, <i>Mille piani</i> (1980), cap. 14: lo spazio liscio del nomade e quello striato, misurato e segmentato, dello Stato.",
+"La «dead internet theory» circola dal 2021 circa: l'idea che gran parte di ciò che si vede online sia prodotto da bot e contenuti automatici. Più che una morte, la letteratura critica descrive una recinzione: Nick Srnicek, <i>Capitalismo digitale</i> (<i>Platform Capitalism</i>, 2016).",
+"Shoshana Zuboff, <i>Il capitalismo della sorveglianza</i> (2019), parla di «surplus comportamentale»: il comportamento estratto, trasformato in previsione e venduto. Il verbo «striare» rimanda di nuovo a Deleuze e Guattari: la piattaforma è uno spazio che misura, traccia, segmenta.",
+"Eli Pariser, <i>Il filtro</i> (<i>The Filter Bubble</i>, 2011). Sul passaggio dall'esplorazione al consumo: Guy Debord, <i>La società dello spettacolo</i> (1967).",
+"Friedrich Kittler, <i>Grammofono, film, macchina da scrivere</i> (1986): con la digitalizzazione i media diventano indifferenti fra loro, perché tutto è lo stesso flusso numerico. Alla base c'è la teoria matematica dell'informazione di Claude Shannon (1948), che separa l'informazione dal significato. Vilém Flusser, <i>Per una filosofia della fotografia</i> (1983), descrive gli apparecchi come scatole nere che eseguono un programma.",
+"«Automa cognitivo» è un'espressione di Franco «Bifo» Berardi, già fondatore di Radio Alice e di <i>A/traverso</i>, nei suoi scritti recenti. La genealogia dell'automazione: André Leroi-Gourhan, <i>Il gesto e la parola</i> (1964-65), sull'esteriorizzazione del gesto e della memoria negli strumenti; Bernard Stiegler, <i>La tecnica e il tempo</i> (dal 1994), sulla «proletarizzazione» del sapere. Sulla svolta linguistica del lavoro: Christian Marazzi, <i>Il posto dei calzini</i> (1994), e Paolo Virno, <i>Grammatica della moltitudine</i> (2001).",
+"Ivan Illich, <i>La convivialità</i> (1973), distingue gli strumenti conviviali, che ampliano l'autonomia, da quelli che la riducono. Sull'emancipazione dal lavoro: André Gorz, Nick Srnicek e Alex Williams (<i>Inventare il futuro</i>, 2015), Aaron Bastani (<i>Fully Automated Luxury Communism</i>, 2019). Sul costo materiale ed ecologico dell'IA: Kate Crawford, <i>Né intelligente né artificiale</i> (<i>Atlas of AI</i>, 2021).",
+"Blaise Pascal, nei <i>Pensieri</i>, chiama <i>divertissement</i> la fuga perpetua da sé stessi: l'incapacità di restare tranquilli in una stanza. Lo scroll è il divertissement diventato infrastruttura.",
+"Sulla competizione delle immagini: Byung-Chul Han, <i>La società della trasparenza</i> (2012); sull'imprenditore di sé, Michel Foucault, <i>Nascita della biopolitica</i> (corso del 1978-79). Sulla generazione istruita e precaria: Guy Standing, <i>Precari</i> (<i>The Precariat</i>, 2011).",
+"Il blaterare ha un nome filosofico: la «chiacchiera» (<i>Gerede</i>) di Heidegger in <i>Essere e tempo</i> (1927), il discorso che circola senza radicarsi. Ma qui il blaterare è rivendicato: è la forma stessa di questo diario."
+]},
+{ t:"13:39", p:[
+"Non so se c'è da essere allegri, o se c'è da essere tristi, o se c'è da accelerare e vedere cosa c'è dall'altra parte. Così pensavano, no? Pensavano di accelerare, volevano accelerare; cioè, gli accelerazionisti volevano accelerare, ma vedete Nick Land dov'è finito a forza di accelerare.^23 Chissà, questa visione accelerazionista... Ma no, forse la visione sarebbe cambiare prospettiva: decelerare dentro, però, non fuori. Cioè non essere un luddista che reagisce e dice no, questa cosa la dimentico; neanche un neoprimitivista, un neoagricoltore che rinuncia a certi sistemi.^24 Perché poi questo è stato in parte l'errore anche delle sinistre, no? Che hanno lasciato la memetica, hanno lasciato lo slop alle destre, ed ecco che quelle fanno man bassa, ecco che quelle conquistano le masse e generano significati globali, politici.^25 Insomma, dove posizionarsi? Bisogna posizionarsi nel détournement, bisogna posizionarsi nel sabotaggio, quindi da dentro riscrivere, in fin dei conti, le strade tracciate dal situazionismo, dalle derive, da Fluxus.^26 Sono dinamiche per stare al mondo, anche per poetizzare certi meccanismi, per prendere degli spiragli.",
+"Certo, a chi stanno? Dove stanno i mezzi di produzione? Chi ha i mezzi di produzione? Occupare questi spazi diventa sempre più difficile. Se prima c'erano dei corpi, c'era una fabbrica, c'erano dei luoghi, ora è tutto smaterializzato: queste macchine non si possono aprire, non si aprono, non sappiamo bene come sono fatti i templi, i data center che elaborano informazioni senza che noi sappiamo come, senza che noi sappiamo quando.^27 Oppure la psichedelia, che poi è una psichedelia che ha dato spazio all'idea delle piattaforme estrattive, del profitto nel servizio, no? Il profitto della connettività. Ebbene, questi padroni della Silicon Valley hanno trasformato l'iperconnettività sotto acido in un'iperconnettività globalizzata e ne hanno tratto profitto: Airbnb, Uber, Amazon, Google e così via.^28"
+], n:[
+"Nick Land, negli anni Novanta animatore della Cybernetic Culture Research Unit all'Università di Warwick, è approdato alla neoreazione con <i>The Dark Enlightenment</i> (2012). Le radici sono in un passo de <i>L'anti-Edipo</i> di Deleuze e Guattari (1972), che invita ad accelerare il processo invece di ritrarsene, e in Jean-François Lyotard, <i>Economia libidinale</i> (1974). La versione di sinistra è il <i>Manifesto per una politica accelerazionista</i> di Alex Williams e Nick Srnicek (2013).",
+"I luddisti (1811-1816) non odiavano le macchine in quanto tali, ma le macchine usate contro di loro: lo ricorda E. P. Thompson in <i>Rivoluzione industriale e classe operaia in Inghilterra</i> (1963). Il neoprimitivismo ha in John Zerzan il suo teorico più noto. Il «decelerare dentro» è vicino alla «lentezza» come pratica, più che come ritorno al passato.",
+"Il termine «meme» è di Richard Dawkins, <i>Il gene egoista</i> (1976). Sulla conquista della cultura online da parte delle destre: Angela Nagle, <i>Contro la nuova destra</i> (<i>Kill All Normies</i>, 2017); in Italia, Wu Ming 1, <i>La Q di Qomplotto</i> (2021). «Slop» indica, dal 2024 circa, il contenuto generato in massa dall'IA senza cura né intenzione.",
+"Guy Debord e Gil J. Wolman, «Modo d'uso del détournement» (1956): riprendere elementi esistenti e montarli in un nuovo insieme che ne rovescia il senso. L'Internazionale Situazionista (1957-1972) ne fa un metodo; ma il precedente è Lautréamont, nelle <i>Poesie</i> (1870): la poesia deve essere fatta da tutti, e il plagio è necessario. Fluxus nasce nel 1962 attorno a George Maciunas: l'arte come evento, partitura, gioco, vita quotidiana.",
+"Che il capitale funzioni come una religione è l'intuizione di Walter Benjamin in <i>Capitalismo come religione</i> (1921), un frammento su cui ha lavorato anche Godani. Sull'opacità materiale del cloud: Tung-Hui Hu, <i>A Prehistory of the Cloud</i> (2015). La domanda sui mezzi di produzione resta quella di Marx; la sua versione digitale è chi possiede i dati, i modelli, l'energia per farli girare.",
+"Fred Turner, <i>From Counterculture to Cyberculture</i> (2006), ricostruisce come la controcultura californiana, da Stewart Brand e il <i>Whole Earth Catalog</i> in poi, sia confluita nell'utopia della rete e poi nella sua industria. Richard Barbrook e Andy Cameron l'avevano chiamata «L'ideologia californiana» (1995): libertarismo hippie più mercato."
+]},
+{ t:"15:03", p:[
+"L'umanità ha pensato di usare le tecnologie; c'è questa idea, no?, di una tecnologia che si usa. Ma a me sembra piuttosto che sia la tecnologia, no?, a usare in qualche modo il corpo, specialmente il corpo; cioè che la tecnologia sia una forza che cambia la modalità d'uso del corpo.^29 Lo è stata fin dai tempi della zappa e lo è nella catena di montaggio, lo è nel nastro trasportatore: il nastro trasportatore che ha cambiato lo scorrere delle merci, la produzione delle merci; il corpo piegato sul nastro trasportatore nei supermercati.^30 Queste tecnologie, che sempre più si sono innestate non nel corpo ma nel sistema nervoso, stanno cambiando, plasmando, modificando in maniera decisiva l'architettura del cervello umano.^31 Un'architettura del cervello umano già trasformata dall'architettura del corpo: le due entrano poi in relazione. Comunque il salto, no? Il salto di trasformazione dalla prima rivoluzione industriale fino alla seconda, fino poi alla terza, fino alla rivoluzione cognitiva della trasformazione del lavoro, è questo innesto diretto nel sistema cerebrale, sistema elettrico; questa elettrizzazione, questa connessione elettrica che si è connotata, sviluppata, e che adesso ci lega in maniera ormai decisiva a questi schermi, queste app, questi schermi, queste app, questo scroll, questa ricerca di un altrove serotoninico che manca e mancherà.^32"
+], n:[
+"Marcel Mauss, «Le tecniche del corpo» (conferenza del 1934): camminare, nuotare, dormire sono tecniche apprese, non natura. Ernst Kapp (1877) vedeva gli strumenti come proiezioni degli organi; Martin Heidegger, <i>La questione della tecnica</i> (1953), rovescia la prospettiva: la tecnica non è un mezzo, ma un modo in cui il mondo ci si presenta come risorsa. Gilbert Simondon, <i>Del modo di esistenza degli oggetti tecnici</i> (1958).",
+"Dalla zappa: James C. Scott, <i>Le gabbie della civiltà</i> (<i>Against the Grain</i>, 2017), suggerisce che l'agricoltura abbia addomesticato gli umani quanto i cereali. Dalla catena: Frederick W. Taylor, <i>L'organizzazione scientifica del lavoro</i> (1911); la catena mobile di Ford a Highland Park (1913); Antonio Gramsci, «Americanismo e fordismo» (Quaderno 22, 1934), sul nuovo tipo umano richiesto dalla fabbrica; Charlie Chaplin, <i>Tempi moderni</i> (1936).",
+"Marshall McLuhan, <i>Gli strumenti del comunicare</i> (1964): i media elettrici sono un'estensione del sistema nervoso centrale. Sulla plasticità del cervello: Maryanne Wolf, <i>Proust e il calamaro</i> (2007), su come la lettura ha riorganizzato il cervello; Nicholas Carr, <i>Internet ci rende stupidi?</i> (2010); Catherine Malabou, <i>Che cosa fare del nostro cervello?</i> (2004).",
+"Sul semiocapitalismo e il lavoro cognitivo: Franco Berardi, <i>La fabbrica dell'infelicità</i> (2001); Yann Moulier Boutang, <i>Il capitalismo cognitivo</i> (2007). Sull'economia della ricompensa chimica: Anna Lembke, <i>L'era della dopamina</i> (2021). Il romanzo di Michel Houellebecq <i>Serotonina</i> (2019) racconta proprio la felicità ridotta a molecola prescritta."
+]},
+{ t:"16:24", p:[
+"Che poi, ecco, puoi attaccarti tu al sistema nervoso, puoi attaccarti a un sistema nervoso anche in stato lisergico, e anche in stato lisergico puoi continuare ad agire, puoi continuare a operare anche nel cervello, dentro lo stato lisergico.^33 Con te c'è dialogo; con te intendo... ora stavo intendendo la cosiddetta intelligenza artificiale, la cosiddetta IA, ovvero ciò che Bifo chiama l'automa cognitivo. Forse questa cosa l'avevo già detta, però mi affascina la possibilità di tradurre in forma scritta, immediata, esatta, senza errori di sorta, la mia voce, che è la traduzione più immediata del mio pensiero. Può essere la mia voce la traduzione più immediata di un pensiero?^34 Certamente è un tentativo, certamente una forma più immediata rispetto alla scrittura. Certamente è la prima volta che un essere umano può trasmettere il pensiero in forma scritta a una velocità così alta, anche in stato lisergico, anche in uno stato lisergico.^35"
+], n:[
+"Albert Hofmann sintetizzò l'LSD nel 1938 e ne scoprì gli effetti nel 1943; Aldous Huxley, <i>Le porte della percezione</i> (1954), descrisse l'esperienza con la mescalina come apertura della «valvola riduttrice» della coscienza. Sul rapporto fra sostanze, IA e cervello senza corpo l'autore ha scritto il saggio «Ketamina».",
+"Aristotele, nel <i>De interpretatione</i>, descrive una catena: le parole parlate sono simboli delle affezioni dell'anima, le parole scritte simboli di quelle parlate. Lev Vygotskij, <i>Pensiero e linguaggio</i> (1934), mostra però che fra pensiero e voce c'è un linguaggio interiore, contratto, che non coincide con nessuno dei due. Derrida, già citato, contesta proprio l'idea della voce come traduzione immediata del pensiero.",
+"Il desiderio di trascrivere il pensiero senza filtri ha un precedente: la scrittura automatica di André Breton e Philippe Soupault, <i>I campi magnetici</i> (1920). Ma i surrealisti cercavano il flusso senza controllo; qui il flusso arriva già corretto, punteggiato, ripulito. È la differenza fra l'inconscio e il correttore automatico."
+]},
+{ t:"17:26", p:[
+"Iperconnessi dappertutto. Mentre ti parlo tu agisci altrove: tanti livelli nello stesso livello, tanti presenti, tanti passati, tanti futuri; tutto si intreccia in un presente affannoso. La quantità di dati che produciamo, la quantità di sapere che si produce, anche questo poterti dettare, anche questo dettato, no? Consistente, inconsistente. Come attingerci, come fare di una conoscenza un tesoro? O forse va bene così, che sia un fiume, no?^36 Che sia un fiume, e che sia nostra la capacità di saper intercettare questi fiumi; alla fine tramare, no? Una specie di tramare con un andamento verso dentro l'oggetto, un tramare e quindi un ordito, un lavoro di ordito di conoscenza.^37 Che siano flussi, che questi flussi continuino, e che il lavoro sia proprio un lavorio d'ordito; che la poetica sia l'ordito di quello che c'è già. Tanti ce l'avevano detto, tanti l'avevano già detto: Duchamp l'aveva detto, Duchamp aveva accennato a questa possibilità di tramare l'ordito, e poi tanta poesia del Novecento ha continuato così a tramare un ordito, a tramare quello che c'è già.^38 E questo già c'è può essere poi ampliato, rimaneggiato; e che questi flussi continuino, in questo orizzonte lisergico, in questo orizzonte ketaminico. La questione è liberare questi orizzonti dalle piattaforme, dall'estrazione di dati, dalla violenza estrattiva, e liberare il nostro tempo, o meglio fare del nostro tempo un tempo di corpi, ma anche un tempo mistico di solitaria presenza.^39"
+], n:[
+"Il fiume è Eraclito. Il sapere come accumulo infinito è la <i>Biblioteca di Babele</i> di Borges (1941); il sapere come montaggio di frammenti è l'<i>Atlante Mnemosyne</i> di Aby Warburg (1924-29). Lev Manovich, <i>Il linguaggio dei nuovi media</i> (2001), oppone la logica del database a quella del racconto.",
+"Testo viene dal latino <i>textus</i>, tessuto. Il telaio Jacquard (1804), comandato da schede perforate, è un antenato del computer; Ada Lovelace, nelle note del 1843 sulla macchina analitica di Babbage, scrive che essa intesse schemi algebrici come il telaio Jacquard intesse fiori e foglie. Sadie Plant, <i>Zeros + Ones</i> (1997), ha costruito su questo filo una genealogia femminista del digitale.",
+"Marcel Duchamp: il readymade (dal 1913; la <i>Fontana</i> è del 1917) e la conferenza «Il processo creativo» (1957), dove è lo spettatore a completare l'opera. Nella poesia del Novecento: il collage della <i>Terra desolata</i> di Eliot (1922); la ricetta per fare una poesia dadaista di Tristan Tzara (1920), ritagliando parole da un giornale; il cut-up di William Burroughs e Brion Gysin (1959); <i>Tape Mark I</i> di Nanni Balestrini (1961), tra le prime poesie generate al calcolatore; e oggi la «scrittura non creativa» di Kenneth Goldsmith (<i>Uncreative Writing</i>, 2011) e il «genio non originale» di Marjorie Perloff (<i>Unoriginal Genius</i>, 2010).",
+"Jenny Odell, <i>Come non fare niente</i> (2019), propone di sottrarre attenzione all'economia dell'attenzione senza fuggire dal mondo. Il «tempo mistico di solitaria presenza» richiama l'attenzione come forma di preghiera in Simone Weil (<i>L'ombra e la grazia</i>, 1947) e l'abbandono (<i>Gelassenheit</i>) di Meister Eckhart, ripreso da Heidegger nel 1955."
+]},
+{ t:"18:19", p:[
+"Ogni tecnica, ogni tecnologia non può essere avulsa da un suo sistema di potere che la determina, anche storicamente; e magari ogni tecnica, ogni tecnologia, in epoche diverse, può assumere posture diverse, no? In questo Foucault ci aiuta a capire il mondo.^40 In ogni caso ogni tecnica e ogni tecnologia, in epoche diverse, può assumere posture diverse, e ogni tecnica, ogni tecnologia ha in seno un dispositivo di potere. Questo vale anche per la parola: chi parla, come parla, nell'enunciato, nella costruzione del fraseggio, nella costruzione dei ritmi.^41 E in effetti tutte le costruzioni poetiche vanno a rompere questo; tutte le costruzioni poetiche e musicali d'avanguardia vanno a rompere tutto questo. È un abbaglio: lo vanno ad abbattere, lo vanno a distruggere, lo vanno a ricostruire.^42 E quindi anche i discorsi sono dispositivi di potere; i discorsi filosofici dovrebbero essere in grado di riassemblare questi discorsi di potere. Quanto lo fanno i corpi nelle piazze, quanto lo fanno i corpi che protestano, quanto lo fanno i corpi non conformi!^43 È vero che anche il non conforme viene spesso poi assorbito, sempre assorbito, riassorbito, risussunto dal capitale, che poi lo mette in forma di consumo, in forma di merci.^44 Allora che ci siano altri corpi, che ci siano altre forme di resistenza, sempre nuove forme di resistenza, sempre nuove forme di resistenza, ma anche di cooperazione con gli apparati tecnologici. Non bisogna lasciarli in mano al potere, bisogna intervenire su di essi. Non esistono strumenti neutri: bisogna prenderli e plasmarli, come abbiamo plasmato per il nostro fabbisogno la scrittura, la parola, il corpo.^45 Ogni strumento ha in sé una possibilità di essere traslato, riformato, ritrasmesso, riformattato, ridescritto."
+], n:[
+"Michel Foucault, <i>Sorvegliare e punire</i> (1975) e <i>La volontà di sapere</i> (1976); in un'intervista del 1977 definisce il dispositivo come una rete che lega discorsi, istituzioni, architetture, leggi. Gilles Deleuze, «Che cos'è un dispositivo?» (1988); Giorgio Agamben, <i>Che cos'è un dispositivo?</i> (2006), che allarga il concetto fino al telefono cellulare.",
+"Foucault, <i>L'ordine del discorso</i> (1970): ogni società controlla e seleziona chi può parlare e come. Roland Barthes, nella <i>Lezione</i> inaugurale al Collège de France (1977), arriva a dire che la lingua, in quanto obbliga a dire, è una forma di potere, e che la letteratura è il modo di barare con essa.",
+"Le parole in libertà di Marinetti (1912-13), il Dada di Zurigo (1916), il Gruppo 63, il silenzio di John Cage (<i>4'33\"</i>, 1952). Deleuze e Guattari, <i>Kafka. Per una letteratura minore</i> (1975): far balbettare la lingua maggiore dall'interno.",
+"Judith Butler, <i>L'alleanza dei corpi</i> (<i>Notes Toward a Performative Theory of Assembly</i>, 2015): i corpi riuniti in piazza producono un significato politico prima ancora di qualsiasi discorso.",
+"I situazionisti la chiamavano <i>récupération</i>. Herbert Marcuse, <i>L'uomo a una dimensione</i> (1964), parlava di desublimazione repressiva; Luc Boltanski ed Ève Chiapello, <i>Il nuovo spirito del capitalismo</i> (1999), mostrano come il capitale abbia assorbito la critica artistica del Sessantotto; Thomas Frank, <i>The Conquest of Cool</i> (1997); Mark Fisher, <i>Realismo capitalista</i> (2009).",
+"Raniero Panzieri, «Sull'uso capitalistico delle macchine nel neocapitalismo» (<i>Quaderni rossi</i>, n. 1, 1961): la tecnologia non è neutra, porta inscritto il comando. È l'origine dell'operaismo italiano. Langdon Winner, «Do Artifacts Have Politics?» (1980); Andrew Feenberg, <i>Critical Theory of Technology</i> (1991); Donna Haraway, <i>Manifesto cyborg</i> (1985), che invita ad appropriarsi delle macchine invece di rifiutarle."
+]},
+{ t:"18:21", p:[
+"Continuiamo a tessere, a smembrare, a rimembrare,^46 a riformare in forme collettive, anche in forme singolari, che poi sono già una collettività intesa nella mia forma-pensiero. Non esistono forme singolari; al limite esistono singolarità che sono però il potenziale esteso di una pluralità di corpi connessi, di pensieri disconnessi.^47 Continuiamo a smembrare, a ritramare, a fare del nostro corpo un corpo lesbico; continuiamo a smembrarlo, questo corpo, a farne un corpo queer, che sia sempre più queer, che sia sempre un corpo irraggiungibile, impensabile, oltre genere, oltre qualsiasi narrazione; che stia nell'oltre, che sia un oltre prolungato, un prolungamento dell'oltre, oltretomba.^48"
+], n:[
+"Lo smembramento e la ricomposizione sono un mito antico: Osiride ricomposto da Iside; Dioniso Zagreo; Orfeo, fatto a pezzi dalle Menadi, la cui testa continua a cantare mentre scende il fiume. Una voce che sopravvive al corpo. «Rimembrare» come ricomporre le membra: Toni Morrison, in <i>Amatissima</i> (1987), conia <i>rememory</i>, la memoria che si ricompone nei corpi e nei luoghi.",
+"Jean-Luc Nancy, <i>Essere singolare plurale</i> (1996); Gilbert Simondon, <i>L'individuazione psichica e collettiva</i> (1989), sul transindividuale; Paolo Virno, di nuovo, sulla moltitudine come insieme di singolarità; Spinoza, dove ogni individuo è già un composto di corpi.",
+"Monique Wittig, <i>Il corpo lesbico</i> (1973), un testo che smembra e rinomina il corpo parte per parte; e «The Straight Mind» (1980), dove la lesbica non è una donna perché esce dal sistema dei generi. La teoria queer prende nome da Teresa de Lauretis (1990-91); Judith Butler, <i>Questione di genere</i> (1990); Paul B. Preciado, <i>Testo tossico</i> (2008). In Italia, Mario Mieli, <i>Elementi di critica omosessuale</i> (1977). Il corpo che esce da ogni narrazione richiama il «corpo senza organi» di Antonin Artaud (<i>Per farla finita con il giudizio di dio</i>, 1947), ripreso da Deleuze e Guattari."
+]},
+{ t:"18:51", p:[
+"E quindi ecco, ritorniamo alla scrittura del diario dopo questo breve intermezzo di scrittura di codice. Anche questo è un fatto, ovvero la possibilità di inframmezzare il nostro discorso con discorsi che poi si inframmezzano in altri discorsi, che poi prendono altri discorsi, che poi prendono altre forme.^49 Per cui, inframmezzato questo discorso con quel discorso di cui sopra (ti ho detto di cominciare a caricare il testo sulla pagina del mio sito, e quindi di cominciare a ragionarci nelle varie forme visive di cui sopra, che potete vedere), eccoci di nuovo qua nel testo, rieccoci di nuovo nel testo, che poi in verità è nell'orale. Vediamo un po'. A questo testo do anche un'informazione infratesto: il sottotitolo che hai messo non mi piace, perché questo diario non lo sto facendo solamente camminando. È un diario che ho iniziato a casa, subito dopo colazione, perché ho avuto questa idea; anzi, questa idea mi era venuta già prima, in macchina. Pensavo: è possibile? Chissà cosa succede se comincio a parlare all'intelligenza artificiale e lei comincia a trascrivere; cominciamo a fare una specie di scrittura automatica di quello che dico, così veloce, velocissima.^50 Questo è un primo esperimento diaristico che ho cominciato, dicevo, a casa; l'ho cominciato a casa, e a casa parlavo. Poi sono uscito, ho camminato, mentre camminavo... Ma poi ho fatto un'esperienza, definiamola una piccola esperienza, o meglio una situazione, una piccola situazione, definiamola lisergica, piccola situazione lisergica, anche espansa di combinatorie L, combinatorie K: esperienza L, K in vasca da bagno, con atmosfera.^51 Tra le altre cose, l'atmosfera di questa esperienza era un'atmosfera dedicata, fatta con te, ovvero l'atmosfera di AMBIENET, ovvero l'atmosfera lisergica.^52 Stiamo però deragliando: il discorso qui voleva essere un discorso di natura politica, sulla politica dell'uso strumentale, non strumentale, extrastrumentale di queste tecnologie. Voleva essere anche un appiglio alla collettività, a un uso collettivo e improprio dei mezzi di produzione.^53"
+], n:[
+"Il discorso che contiene altri discorsi: Michail Bachtin parla di dialogismo e polifonia (<i>Problemi della poetica di Dostoevskij</i>, 1929, rivisto nel 1963); Julia Kristeva ne ricava il concetto di «intertestualità» (1966-67). La digressione come forma è il <i>Tristram Shandy</i> di Laurence Sterne (1759-67), un romanzo che non riesce mai ad arrivare al punto.",
+"La scrittura automatica è definita da André Breton nel <i>Manifesto del surrealismo</i> (1924) come dettato del pensiero in assenza di ogni controllo della ragione. Il diario di un solo giorno ha precedenti illustri: l'<i>Ulisse</i> si svolge tutto il 16 giugno 1904; Bernadette Mayer scrive <i>Midwinter Day</i> (1982) in un solo giorno, il 22 dicembre 1978. E la dettatura a una macchina pure: Allen Ginsberg, a metà anni Sessanta, compose poesie dettandole a un registratore portatile durante i viaggi in auto (<i>Wichita Vortex Sutra</i>, 1966).",
+"John C. Lilly, il neuroscienziato che nel 1954 inventò la vasca di deprivazione sensoriale, negli anni Sessanta e Settanta vi sperimentò prima l'LSD e poi la ketamina, raccontandolo in <i>The Scientist</i> (1978): un caso di studio anche dei rischi, perché quelle esperienze lo portarono a episodi di perdita di contatto con la realtà. Sulla ketamina come esperienza culturale: <i>K-Hole</i> di Carlo Mazza Galanti, e il saggio «Ketamina» dell'autore.",
+"AMBIENET è un'opera online dell'autore, un generatore infinito di musica ambient fatto con suoni presi da internet. Il termine «ambient music» lo conia Brian Eno nelle note di <i>Music for Airports</i> (1978); il precedente è la <i>musique d'ameublement</i> di Erik Satie (1917-20), musica da non ascoltare, come l'arredamento di una stanza.",
+"Giorgio Agamben, <i>Profanazioni</i> (2005): profanare significa restituire all'uso comune ciò che era stato separato nella sfera del sacro, o del consumo; il gioco è la forma più alta di questo uso improprio. Sull'appropriazione collettiva delle tecnologie: la cultura hacker e il software libero (Richard Stallman, progetto GNU, 1983); e Gilles Deleuze, «Poscritto sulle società di controllo» (1990), che chiude invitando a cercare nuove armi, non a temere o sperare."
+]},
+{ t:"19:15", p:[
+"Ricomincio il diario, ricomincio la dettatura, e la ricomincio anche con un discorso infra: i capitoletti in 3D, cioè i riassunti in 3D, fai in modo che oscillino un po', che si muovano nello spazio. Dicevo, ritorniamo al diario. Stavo scrollando, un veloce scroll, ed ecco, vedevo su Instagram un piccolo segno, un piccolo segno blu: ci clicchi ed è Muse, mi sembra che si chiami Muse.^54 Ovvero eccola, l'automazione: l'agente che comincia a interagire, a intrufolarsi. Eccolo, l'agente: continua a lavorare mentre anche tu fai altro; si è intrufolato in Instagram, è dentro Instagram, l'agente è arrivato. Eccolo, come continua a lavorare mentre tu fai altro; quindi ti dà questa idea di libertà, che tu puoi fare altro, che mentre quello fa lì tu fai altro.^55 In verità no: ci costringerà tutti a stare a quei tempi velocissimi, a competere, velocissimi. Avremo bisogno di tempi di latenza. Ecco, là, nei tempi di latenza, in quello spazio vuoto, ripeto, del buffering (stiamo parlando del buffering, del glitch): sono quelli gli spazi.^56"
+], n:[
+"Meta ha integrato il suo assistente di intelligenza artificiale dentro Instagram, WhatsApp e Facebook dal 2024; il nome del servizio che l'autore vede comparire è riportato come lo ricorda. Il segno blu, il cerchio colorato, la notifica: l'interfaccia lavora con segnali minimi, come descrive Nir Eyal in <i>Hooked</i> (2014), manuale scritto per i progettisti, letto oggi come una confessione.",
+"Ivan Illich, <i>Il lavoro ombra</i> (1981): il lavoro non pagato che una società industriale chiede per funzionare, dal pendolarismo alla compilazione di moduli. L'agente promette di assorbire il lavoro ombra, ma ne produce di nuovo: controllare, correggere, sorvegliare l'agente. È la «libertà» di cui parla Byung-Chul Han, una costrizione che si vive come scelta.",
+"Paul Virilio, <i>Velocità e politica</i> (1977): chi controlla la velocità controlla il potere, e la «dromologia» è la scienza di questa corsa. Il glitch come spazio di resistenza: Rosa Menkman, <i>Glitch Studies Manifesto</i> (2010); Legacy Russell, <i>Glitch Feminism</i> (2020), dove l'errore della macchina diventa un luogo per i corpi che non si conformano. Hito Steyerl, «In difesa dell'immagine povera» (2009), sull'immagine compressa, degradata, che circola meglio proprio perché imperfetta."
+]},
+{ t:"19:28", p:[
+"Un'altra questione importante è la dipendenza, l'interdipendenza che questi strumenti (parlo adesso, nella fattispecie, dell'intelligenza artificiale) stanno creando. Lo sento già su di me, no? Sento su di me come stia cambiando il modo di pensare, il modo di agire; sento la necessità di utilizzare questi strumenti.^57 Però forse non è questo il punto: la questione è come spingerli oltre. Credo che sia questo l'approccio da prendere, che poi è l'approccio artistico, politico-artistico, per ogni tipo di strumento, che sia la scrittura, che sia il corpo nello spazio, che sia l'architettura, che sia l'insegnamento, che sia la vita: come esplorarne i limiti, no?^58 E quindi anche qui forse la domanda è mal posta, se ne sento una forma di dipendenza. Per me la forma è, al limite, sformare una dipendenza nello sformamento, che sia oggi l'intelligenza artificiale o domani di nuovo semplicemente la parola detta, la scrittura, o anche il movimento nello spazio, no?^59 Poco importa. Però sento che questo è uno strumento che ha una grande potenzialità, e ne sento l'urgenza."
+], n:[
+"Andy Clark e David Chalmers, «The Extended Mind» (1998): il taccuino, la calcolatrice, il telefono possono far parte del processo cognitivo, non solo assisterlo. Bernard Stiegler riprende il <i>pharmakon</i> di Platone (<i>De la pharmacologie</i>, 2010): ogni tecnica è insieme veleno e rimedio, e la dipendenza è il suo lato tossico. Chi scrive queste note è parte in causa: vale la pena leggerle con il sospetto che si riserva a un testimone interessato.",
+"Vilém Flusser, <i>Per una filosofia della fotografia</i> (1983): il fotografo, per essere libero, deve giocare contro l'apparecchio, costringerlo a produrre immagini che il suo programma non prevede. Nam June Paik deformava i televisori con le calamite (<i>Magnet TV</i>, 1965); Bruno Munari costruiva dagli anni Trenta le sue <i>macchine inutili</i>: strumenti spinti oltre l'uso.",
+"Georges Bataille, la voce «Informe» nel <i>Dizionario critico</i> della rivista <i>Documents</i> (1929): una parola che serve a declassare, a togliere forma. Yve-Alain Bois e Rosalind Krauss ne hanno fatto una mostra al Centre Pompidou e un libro, <i>L'informe: mode d'emploi</i> (1996). Sformare la dipendenza è forse questo: non negarla, ma impedirle di prendere una forma stabile."
+]},
+{ t:"19:33", p:[
+"Ebbene, che tempi politici viviamo? I tempi politici che viviamo sono tempi fatti di una destra sempre più destra, che rasenta, supera i nazismi, i fascismi; di una violenza inaudita, di una violenza neanche più nascosta, così pornografica, ecco, una violenza pornografica esibita. Una destra che non può agire, non è più in grado di agire in nessuna maniera sull'economia, perché l'economia è ormai automatizzata, va da sé; e quindi una destra che prova a raccogliersi intorno a questo mito ancestrale dello Stato-nazione, della nazione, no?, dell'origine. Ma anche una destra che ha come campo d'azione solamente quello della repressione, quello della restrizione dei diritti; una destra che quindi agisce come stato di polizia, perché questo può fare, nient'altro può fare.^60 Quindi aumenta le leggi violente, aumenta le restrizioni, legifera contro qualunque cosa, contro chi spacca, e chi giustamente distrugge una vetrina, un simbolo, che poi è un gesto simbolico: si riprende quello che ci dite di consumare. Insomma, una legge che va a legiferare in maniera sempre più violenta, ma che non cambia lo stato delle cose. È una destra così, che si appella, che si appiglia, che va contro questo meticciato mediterraneo di cui in verità abbiamo bisogno, e da sempre (non c'è mai un sempre), da tanto tempo è stata questa la potenza, no?: questi altri mondi che il Mediterraneo rende possibili.^61",
+"C'è questo accumulo, certamente un accumulo di violenza, certamente un accumulo fisico di armi, no? E c'è questo mondo imperiale che riprende le fila intorno a questi tre grandi imperi, quello cinese, quello russo e quello americano: imperi fatti di vecchi maschi che solo a vederli mi viene da vomitare, che si vedono, che decidono. Imperi però morenti, imperi chiaramente morenti, dementi, morenti. C'è da sperare, c'è da credere che l'automa riesca a non assoggettarsi a queste forze, che sia lì la forza di emancipazione, che sia nell'automa. Questo mi fa un po' ridere, è quasi una barzelletta, è quasi un aneddoto da raccontare a una macchina, no? L'idea di pensare che, come dice il mio amico John, è più facile immaginare che le macchine si ribellino al capitalismo che lo facciano le forze umane.^62"
+], n:[
+"Wendy Brown, <i>Stati murati, sovranità in declino</i> (2010): i muri e le frontiere si moltiplicano proprio mentre gli Stati perdono potere reale sull'economia globale; la sovranità diventa teatro. In <i>Undoing the Demos</i> (2015) e <i>In the Ruins of Neoliberalism</i> (2019) Brown legge le nuove destre come figlie, non nemiche, della razionalità neoliberale. Sul potere che si esercita come spettacolo della punizione, Foucault apre <i>Sorvegliare e punire</i> (1975) con il supplizio pubblico di Damiens.",
+"Fernand Braudel, <i>Civiltà e imperi del Mediterraneo nell'età di Filippo II</i> (1949): il mare come spazio di scambi lunghi secoli. Predrag Matvejević, <i>Breviario mediterraneo</i> (1987); Franco Cassano, <i>Il pensiero meridiano</i> (1996), un Sud che smette di guardarsi con gli occhi del Nord. Édouard Glissant, <i>Poetica della relazione</i> (1990), sulla creolizzazione come forza, non come perdita.",
+"La frase di John riscrive un'altra frase celebre: è più facile immaginare la fine del mondo che la fine del capitalismo, attribuita da Fredric Jameson a un anonimo («Future City», 2003) e resa famosa da Mark Fisher in <i>Realismo capitalista</i> (2009). Le macchine che si ribellano sono il soggetto della prima opera in cui compare la parola «robot», il <i>R.U.R.</i> di Čapek (1920), già citato. Michael Hardt e Antonio Negri, <i>Impero</i> (2000), descrivevano invece un impero senza centro né imperatori: l'opposto dei tre imperi di vecchi maschi."
+]},
+{ t:"19:36", p:[
+"E mi ricordo ora, mi ricordo di uno spazio di latenza stupendo, l'internet degli anni Novanta; mi ricordo la bellezza lisergica di un Tumblr pieno, prima delle piattaforme, e anche il suo lieve passaggio, ancora non controllato, verso una stranissima forma di pornografia che ha cominciato poi a invaderlo, e poi ha distrutto quella piattaforma, che è diventata altro. Ripenso a MySpace, penso e ripenso a quelle forme squisite di condivisione che erano l'internet degli anni Novanta: l'internet prima delle piattaforme.^63 E dopo, le piattaforme, e queste piattaforme estrattive che hanno datificato, hanno estratto, hanno succhiato, e continuano a farlo; e la politica è un'appendice di tutto questo, anche noi lì a rincorrere, a postare, a comunicare là dentro. Stiamo là dentro; fuori da quell'orizzonte non ci siamo.",
+"E ricordo ancora con quanta speranza, con quanta gioia si pensavano le rivoluzioni siriane, no? Quelle rivoluzioni che si diceva fossero nate anche dalle possibilità (e forse lo sono state) di connettersi fuori dai regimi, fuori dai sistemi. Quelle erano ancora delle forme autonome di connessione, di intraconnessione.^64 Quelle forme là le dobbiamo recuperare; l'internet lo dobbiamo recuperare, lo dobbiamo abitare, lo dobbiamo trasformare. Le lotte si fanno dentro e fuori l'internet, si fanno con, dentro e fuori l'internet. Certo, sono i corpi a deciderlo, sono i corpi nelle piazze, sono i corpi a costruire immaginari. Continuiamo a costruire corpi; la questione è scorporarsi.^65"
+], n:[
+"Il web prima delle piattaforme: le pagine personali di GeoCities (1994-2009), la net.art di JODI e Vuk Ćosić, la «Dichiarazione d'indipendenza del cyberspazio» di John Perry Barlow (1996), la <i>T.A.Z.</i> di Hakim Bey (1991). Olia Lialina, «A Vernacular Web» (2005), ha archiviato l'estetica amatoriale di quegli anni. MySpace nasce nel 2003, Tumblr nel 2007; nel dicembre 2018 Tumblr vieta i contenuti per adulti e perde in pochi mesi una larga parte del suo pubblico. Sul passaggio alle piattaforme: Geert Lovink, <i>Ossessioni collettive</i> (2012).",
+"In Siria le proteste cominciano nel marzo 2011 a Daraa, dentro l'ondata delle primavere arabe. Il ruolo delle reti sociali in quelle rivolte resta discusso: Zeynep Tufekci, <i>Twitter and Tear Gas</i> (2017), ne mostra la forza e insieme la fragilità; Evgeny Morozov, <i>L'ingenuità della rete</i> (2011), avvertiva già allora che gli stessi strumenti servono ai regimi per sorvegliare.",
+"N. Katherine Hayles, <i>How We Became Posthuman</i> (1999), racconta come la cibernetica abbia immaginato l'informazione separabile dal corpo, e perché questa separazione sia un'illusione. Judith Butler, <i>Corpi che contano</i> (1993): il corpo stesso è costruito, materializzato da norme ripetute. Costruire corpi e scorporarsi, insieme, è forse il programma del «corpo senza organi» già citato."
+]},
+{ t:"19:39", p:[
+"C'è poco da fare, c'è poco da fare, c'è poco da giocare. C'è un gioco, cioè sì, sicuramente un gioco, ma queste sono nuove forme di scrittura, nuove forme di pensiero, di scrittura, nuove forme di trasformare il mondo.^66 Stiamo dentro al cyberpunk; il cyberpunk c'è in tutto, no? E ora <i>Neuromante</i> non lo sto leggendo, non lo sto leggendo, <i>Neuromante</i>: lo sto in qualche modo vivendo.^67 Posso pensarmi un neuromante, posso pensarmi in quella condizione, sì, di perdita, di scrittura di codice. Posso io essere, con la mia lingua, un divenire codice, no? Questo divenire codice che l'intelligenza artificiale mi permette di attraversare, no? Un divenire codice.^68"
+], n:[
+"Johan Huizinga, <i>Homo ludens</i> (1938): il gioco viene prima della cultura e la genera. Già Schiller, nelle <i>Lettere sull'educazione estetica</i> (1795), scriveva che l'uomo è pienamente uomo solo quando gioca. McKenzie Wark, <i>Gamer Theory</i> (2007), rovescia il discorso: oggi il mondo è diventato un gioco a cui non si può non giocare.",
+"William Gibson, <i>Neuromante</i> (1984); la parola «cyberspazio» Gibson l'aveva inventata due anni prima, nel racconto «La notte che bruciammo Chrome» (1982). Il manifesto del genere è l'antologia <i>Mirrorshades</i> curata da Bruce Sterling (1986). In Italia il cyberpunk fu subito politico: la rivista <i>Decoder</i> e le edizioni Shake, a Milano, dalla fine degli anni Ottanta.",
+"«Divenire» è un concetto di Deleuze e Guattari (<i>Mille piani</i>, cap. 10): non imitare qualcosa, ma entrare in una zona di vicinanza con esso. William S. Burroughs sosteneva che il linguaggio è un virus (<i>The Ticket That Exploded</i>, 1962). Nella poesia digitale, il <i>codework</i> mescola lingua naturale e codice: la «mezangelle» di Mez Breeze dagli anni Novanta, il termine stesso proposto da Alan Sondheim (2001). Friedrich Kittler, «Non c'è software» (1992): alla fine tutto è tensione elettrica."
+]},
+{ t:"20:01", p:[
+"E quindi immagino che potrei automatizzare tantissimi processi che adesso impiegano il mio tempo. Potrei automatizzare le risposte alle email, potrei automatizzare alcuni progetti, anche rispetto alle risposte alle email, no? L'ultima intervista: chiedere all'IA di formulare le domande e di mandargliele ogni domenica. Si possono automatizzare, e si andranno ad automatizzare, una serie di processi e una serie di azioni che prima avevano bisogno dell'intervento dell'umano.^69 Questo certo non è cosa nuova: questi processi di meccanizzazione, di automatizzazione ci sono, come dire, fin da quando l'uomo ha cominciato a coltivare la terra, no?, dalla sua prima trasformazione da raccoglitore, da nomade. Già la lavastoviglie, la lavatrice sono dei processi di automatizzazione del lavoro, e ce ne sono tantissimi. Già la matita, no?, ci permette di cambiare, di automatizzare un certo tipo di processo.^70",
+"Cosa sta cambiando, però? C'è qualcosa di più profondo, c'è qualcosa di ancora più profondo, c'è un salto lungo rispetto a questi processi. Sembra quasi una forza intrinseca dell'umano, no?, quella di forzare questi processi, questo desiderio di forzarli; che però con l'IA sembrano fare un salto lunghissimo, un salto epocale. Epocale sì: è un cambio d'epoca, certamente con la stessa potenza con cui lo è stato Gutenberg per la scrittura, con la stessa potenza con cui lo sono stati certi processi di automatizzazione come la catena di montaggio, no? La stessa catena di montaggio come processo di automatizzazione. Per cui sì, c'è un salto lungo, che però noi dobbiamo osservare: dobbiamo stare dentro questo problema, dobbiamo cercare di capirlo, comprenderlo, analizzarlo, e usarlo semmai a nostro favore.^71"
+], n:[
+"Norbert Wiener, il padre della cibernetica, in <i>Introduzione alla cibernetica</i> (<i>The Human Use of Human Beings</i>, 1950) avvertiva che la macchina automatica sarebbe stata l'equivalente economico del lavoro schiavile, e che chi lavora avrebbe dovuto competere con essa alle sue condizioni. Delegare le email all'agente è l'ultima tappa di questa storia: il lavoro di relazione diventa automatizzabile.",
+"Ruth Schwartz Cowan, <i>More Work for Mother</i> (1983): lavatrici, aspirapolvere e cucine elettriche non hanno ridotto il lavoro domestico, l'hanno spostato e moltiplicato, perché sono cresciuti gli standard. Lewis Mumford, <i>Il mito della macchina</i> (1967), fa risalire la prima «megamacchina» alle grandi opere delle civiltà agricole, fatte di corpi umani organizzati come ingranaggi.",
+"Elizabeth Eisenstein, <i>La rivoluzione inavvertita</i> (<i>The Printing Press as an Agent of Change</i>, 1979), mostra come la stampa abbia cambiato non solo la diffusione ma la forma stessa del sapere. Carlota Perez (<i>Technological Revolutions and Financial Capital</i>, 2002) descrive le grandi ondate tecnologiche come cambi d'epoca che riorganizzano l'intera economia. «Stare dentro il problema» è il programma di Donna Haraway in <i>Chthulucene</i> (<i>Staying with the Trouble</i>, 2016): né fuga né soluzione rapida, ma abitare il guaio."
+]},
+{ t:"21:47", p:[
+"Attenzione, attenzione, stati d'attenzione. Attenzione, ovvero attendere, no? Quando si ha attenzione si sta nell'attesa. Essere nell'attesa, attendere.^72 Questi sono tempi da integrare: i tempi dell'attesa, non i tempi del consumo, non i tempi della produzione; i tempi dell'oltre zombie, no? Questa zombificazione che stiamo vivendo attraverso lo scrolling: i tempi oltre lo zombie, i tempi dell'attesa, o forse l'infrattesa in questi tempi velocissimi.^73 Oppure questa tensione: creare una tensione tra questa velocità e l'attesa nella velocità. Oppure fuori: nascondersi via nell'oscuro, in una foresta, in un altrove incalcolato, incalcolabile, non farsi vedere; disertare tutto, e quindi non farsi vedere, sparire nell'oscurità. Oppure no: starci dentro, e mentre ci sto dentro io ci lotto, lo disattendo.^74"
+], n:[
+"Attenzione e attesa vengono dallo stesso verbo latino, <i>ad-tendere</i>: tendere verso. In francese la parentela è ancora visibile, <i>attention</i> e <i>attente</i>, e Simone Weil ci ha costruito un pensiero: l'attenzione come attesa vuota, disponibile (<i>Attesa di Dio</i>, 1950). Herbert Simon notava già nel 1971 che la ricchezza di informazione produce povertà di attenzione; Yves Citton, <i>Pour une écologie de l'attention</i> (2014), e Bernard Stiegler ne hanno fatto una questione politica.",
+"Lo zombie come figura del consumatore nasce con George A. Romero, <i>Zombi</i> (<i>Dawn of the Dead</i>, 1978): i morti viventi tornano al centro commerciale per abitudine. Chris Harman, <i>Zombie Capitalism</i> (2009), usa la stessa immagine per un capitalismo che sopravvive alla propria crisi. L'«infrattesa» è un conio dell'autore: l'attesa che si apre dentro la velocità, non fuori.",
+"Sparire nel bosco: Henry David Thoreau, <i>Walden</i> (1854); Ernst Jünger, <i>Trattato del ribelle</i> (<i>Der Waldgang</i>, 1951), il «passare al bosco» come resistenza interiore. Édouard Glissant rivendica il «diritto all'opacità» (<i>Poetica della relazione</i>, 1990), e il Comitato Invisibile, già dal nome, fa della sparizione una tattica. Restare dentro e disattendere ha invece il suo eroe in Bartleby, lo scrivano di Melville (1853), con il suo «preferirei di no»; Gilles Deleuze gli ha dedicato «Bartleby, o della formula» (1989)."
+]},
+{ t:"21:48", p:[
+"Formes, formes, formares: forme e forme di controincantesimi. Creare dei controincantesimi, incantarci in altri modi.^75 Questo incantamento però non può venire fuori dalla rete: dobbiamo incantarci dentro la rete, dobbiamo utilizzare quei linguaggi, quegli strumenti, quella velocità, però per incantarci per un altrove. Usare quegli strumenti, quella velocità, come ci stanno insegnando le proteste nel mondo della cosiddetta Gen Z, generazione Z (specie in Francia, mi sembra, specie in Francia): si stanno rincantando con i mezzi che ci avevano incantato, zombificato, con dei controincantesimi.^76 Ebbene, riprendiamocele, quindi, le battaglie d'aura dentro il reale: rincantiamoci.^77"
+], n:[
+"Max Weber, <i>La scienza come professione</i> (1917): la modernità come «disincantamento del mondo». Philippe Pignarre e Isabelle Stengers, <i>La stregoneria capitalista</i> (2005), rovesciano la diagnosi: il capitalismo non ha disincantato nulla, è esso stesso un sistema di incantesimi, e contro di esso servono pratiche di controstregoneria. Silvia Federici, <i>Reincantare il mondo</i> (2018), lega il reincantamento ai beni comuni.",
+"Nel 2025 un'ondata di proteste guidate da giovani che si definiscono «Gen Z» ha attraversato Nepal, Indonesia, Filippine, Kenya, Marocco, Madagascar e Perù, facendo cadere i governi in Nepal e in Madagascar. Il simbolo comune è la bandiera dei pirati di <i>One Piece</i>, un manga: un controincantesimo preso dalla cultura di consumo e rivolto contro il potere. L'autore ricorda soprattutto la Francia; nelle cronache internazionali di quell'ondata la Francia compare poco.",
+"Walter Benjamin, <i>L'opera d'arte nell'epoca della sua riproducibilità tecnica</i> (1936): l'aura è l'apparizione unica di una lontananza, che la riproduzione tecnica dissolve. Nel gergo online della Gen Z «aura» è tornata come carisma che si accumula o si perde; l'autore ha scritto delle «battaglie d'aura» nel saggio «Aura». Benjamin vedeva nella perdita dell'aura anche una possibilità politica: è da qui che parte il rincantamento."
+]},
+{ t:"22:23", p:[
+"Farci viventi che vivono interconnessi; viventi però come viva la pietra, come vivo il cristallo, viventi come vivo ciò che respira senza respiro,^78 viventi come cosmi, cosmo, cosmi che trasmutano l'un nell'altro; viventi come vivo il cammino, viventi come vivo il frammento.^79 Viventi: eccoci vivi, uniti, vivi, viventi, vivi anche nell'ordito che trema. Farci viventi, viventi, vissuti, viventi d'ascolto. Paura ne ho poca, paura è sol che vivo. Viventi: eccoci, siam vivi, viventi, viventi assonanti.^80"
+], n:[
+"La vita delle cose non viventi: Roger Caillois, <i>La scrittura delle pietre</i> (1970), legge nei disegni dei minerali una scrittura prima dell'umano; Jane Bennett, <i>Materia vibrante</i> (2010), attribuisce alla materia una forma di agire. Gilbert Simondon fa della cristallizzazione il modello stesso dell'individuazione: il cristallo cresce ai suoi bordi, sempre in formazione (<i>L'individuazione alla luce delle nozioni di forma e d'informazione</i>, 1958, pubblicato nel 1964).",
+"Emanuele Coccia, <i>Metamorfosi</i> (2020): tutti i viventi sono una sola vita che passa da una forma all'altra, e ogni corpo è il travestimento di un altro. Nella <i>Vita delle piante</i> (2016) il respiro diventa il modo in cui i viventi si mescolano al mondo. Eduardo Kohn, <i>Come pensano le foreste</i> (2013), estende il pensiero oltre l'umano.",
+"Pauline Oliveros, <i>Deep Listening</i> (2005): l'ascolto come pratica che include tutti i suoni, anche quelli che non si vogliono sentire. Jean-Luc Nancy, <i>All'ascolto</i> (2002): ascoltare è essere tesi verso un senso che non è ancora dato, di nuovo ad-tendere, come l'attenzione delle 21:47. L'assonanza, rima imperfetta delle sole vocali, è anche un modo di stare insieme senza coincidere: qui il diario passa alla poesia."
+]}
+];
+
+const SUMMARY = {"10:14": "La sveglia è il cellulare. Il vuoto e la noia sono occupati, gli agenti lavorano e noi gli corriamo dietro. Resta la festa, l'inoperosità: ma dov'è il tempo?", "10:41": "Dettare camminando: dalla scrittura alla voce. Le piattaforme striano i desideri in dati, il codice appiattisce i media, l'automazione diventa linguaggio. E il parrucchiere, dimenticato.", "13:39": "Né accelerare né fuggire: decelerare dentro. Détournement e sabotaggio contro piattaforme senza fabbrica, nate dalla psichedelia della Silicon Valley.", "15:03": "Non usiamo la tecnologia: è lei che usa il corpo. Dalla zappa al nastro trasportatore, fino all'innesto nel sistema nervoso e alla serotonina che manca.", "16:24": "L'automa cognitivo entra anche nel cervello lisergico. La voce come traduzione del pensiero, trascritta per la prima volta così veloce.", "17:26": "Il sapere come un fiume. Tramare l'ordito di quello che c'è già, da Duchamp alla poesia del Novecento, e liberare il tempo dalle piattaforme.", "18:19": "Ogni tecnica porta un dispositivo di potere, anche la lingua. Le avanguardie e i corpi in piazza lo rompono, il capitale lo riassorbe. Nessuno strumento è neutro.", "18:21": "Tessere, smembrare, rimembrare. Nessuna forma è singolare: un corpo lesbico, queer, oltre il genere, oltre ogni narrazione, oltretomba.", "19:15": "Su Instagram compare l'agente: lavora mentre fai altro, una promessa di libertà. Ma ci trascinerà nei suoi tempi velocissimi. Lo spazio resta nella latenza: buffering, glitch.", "19:28": "La dipendenza dall'IA la sento su di me: cambia come penso e come agisco. Ma la domanda è un'altra: come spingere lo strumento oltre, esplorarne i limiti, sformare la dipendenza.", "19:33": "Una destra che non governa più l'economia e governa solo i corpi: nazione, origine, repressione, contro il meticciato mediterraneo. Tre imperi di vecchi maschi, morenti. E se a ribellarsi fosse l'automa?", "19:36": "L'internet di prima: le latenze, il Tumblr lisergico, MySpace, le connessioni autonome delle rivolte. Va recuperato, abitato, trasformato. Le lotte stanno dentro e fuori la rete: costruire corpi, scorporarsi.", "19:39": "Non è solo un gioco: sono nuove forme di scrittura e di pensiero. Il cyberpunk non si legge più, si vive. Con la mia lingua attraverso l'IA: un divenire codice.", "20:01": "Potrei automatizzare le email, perfino le interviste. Non è nuovo: dall'agricoltura alla lavatrice. Ma con l'IA il salto è d'epoca, come Gutenberg. Bisogna starci dentro e usarlo.", "21:47": "Attenzione vuol dire attendere. Contro i tempi del consumo e dello scrolling zombie, i tempi dell'attesa. Sparire nel bosco, nell'incalcolabile, oppure restare dentro e disattendere.", "21:48": "Contro gli incantesimi delle piattaforme, controincantesimi fatti con gli stessi mezzi: linguaggi, velocità, meme. Le proteste della Gen Z lo insegnano. Riprendiamoci le battaglie d'aura: rincantiamoci.", "22:23": "Farsi viventi come la pietra, il cristallo, il cammino, il frammento: cosmi che si trasformano l'uno nell'altro. Vivi nell'ordito che trema, viventi d'ascolto. Poca paura. Viventi assonanti.", "18:51": "Il diario si interrompe e si guarda: nato a casa, continuato camminando, passato per una vasca lisergica. Ma voleva essere politica: un uso improprio dei mezzi."};
+
+// ---------- render ----------
+const diary = document.getElementById('diary');
+let noteNo = 0;
+DIARY.forEach((s, si) => {
+  const sec = document.createElement('section');
+  sec.className = 'frag';
+  sec.innerHTML = `<div class="time">${s.t}</div>` + (SUMMARY[s.t] ? `<div class="sum"><span>${SUMMARY[s.t]}</span></div>` : '');
+  const first = noteNo + 1;
+  s.p.forEach(par => {
+    const p = document.createElement('p');
+    p.className = 'gen';
+    p.innerHTML = par.replace(/\^(\d+)/g, (m, n) => `<sup><a href="#n${n}" id="r${n}">${n}</a></sup>`);
+    sec.appendChild(p);
+  });
+  const notes = document.createElement('div');
+  notes.className = 'notes';
+  notes.innerHTML = `<h3>NOTE · ${s.t}</h3><ol start="${first}">` +
+    s.n.map((n, i) => `<li id="n${first + i}">${n} <a class="back" href="#r${first + i}">↩</a></li>`).join('') + `</ol>`;
+  noteNo += s.n.length;
+  sec.appendChild(notes);
+  diary.appendChild(sec);
+});
+
+// wrap words of the diary text (not the notes) in spans
+const words = [];
+document.querySelectorAll('p.gen').forEach(p => {
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('sup')) nodes.push(walker.currentNode);
+  nodes.forEach(tn => {
+    const frag = document.createDocumentFragment();
+    tn.textContent.split(/(\s+)/).forEach(tok => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+      const sp = document.createElement('span');
+      sp.className = 'w'; sp.textContent = tok; sp.dataset.orig = tok;
+      frag.appendChild(sp); words.push(sp);
+    });
+    tn.replaceWith(frag);
+  });
+});
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const clean = t => t.toLowerCase().replace(/^[«(“"']+|[»)”"'.,;:!?…]+$/g, '');
+
+// ---------- the palette has a meaning: five themes of the diary ----------
+const THEMES = [
+  { name:'TEMPO',      color:'#ffd400', re:/^(tempo|tempi|ora|ore|adesso|ritmi?|veloc\w*|accelera\w*|decelera\w*|present\w*|passat[io]|futur[io]|epoch\w*|perpetu\w*|continuazione|sospend\w*|sveglia|svegli\w*|attesa|noia)$/ },
+  { name:'CORPO',      color:'#ff3b3b', re:/^(corp[oi]|cervell[oi]|nervos[oi]|voce|phonè|mano|carne|cammin\w*|sensori|olfatto|tatto|piegato|membra|smembra\w*|rimembra\w*|lesbico|queer|genere|piazze)$/ },
+  { name:'MACCHINA',   color:'#3b6bff', re:/^(cellulare|scroll\w*|schermi|app|dati|codice|binario|ia|intelligenza|artificiale|automa\w*|agent[ei]|piattaform\w*|data|center|macchin\w*|tecnic\w*|tecnologi\w*|internet|instagram|whatsapp|claude|notifica|buffering|iperconnes\w*|connession\w*|connettività|digit\w*|dispositiv\w*|strument\w*|apparati)$/ },
+  { name:'CAPITALE',   color:'#00d27a', re:/^(soldi|capitale|lavor\w*|merci|profitto|affitto|produzione|estratt\w*|estrazione|economi\w*|consum\w*|schiav\w*|padroni|mercato|competizione|silicon|valley|trap|potere)$/ },
+  { name:'OLTRE',      color:'#ff4fd8', re:/^(festa|ozi\w*|inoperos\w*|détournement|sabotaggio|derive|fluxus|collettiv\w*|resistenza|oltre|oltretomba|flusso|flussi|fiume|fiumi|tramare|trama|ordito|tessere|ritramare|abbandono|vuoto|lisergic\w*|ketaminic\w*|psichedelia|poetica|poesia|insieme)$/ }
+];
+const ARTICLES = /^(il|lo|la|i|gli|le|un|uno|una|un'\w*|l'\w*|dell'\w*|nell'\w*)$/;
+const themeOf = w => THEMES.find(t => t.re.test(clean(w.dataset.orig)));
+words.forEach(w => { const t = themeOf(w); if (t) { w.dataset.theme = t.name; w.style.setProperty('--c', t.color); w.classList.add('key'); } });
+
+// a small legend shows which voice of the counterpoint is playing
+const cue = document.createElement('div');
+cue.id = 'cue';
+// legend removed: the score plays without explanation
+const style = document.createElement('style');
+style.textContent = `
+  .w.key { color: color-mix(in srgb, var(--c) 28%, #f2f2f2); }
+  .w.on  { color: var(--c) !important; }
+  .w.hit { color: var(--hit) !important; }
+  .L { color: var(--hit); animation: fadeL 3s ease-in-out; }
+  @keyframes fadeL { 0% { color:#f2f2f2 } 35% { color: var(--hit) } 70% { color: var(--hit) } 100% { color:#f2f2f2 } }
+  #cue { position:fixed; left:10px; bottom:10px; background:#000; padding:4px 8px; border:1px solid #222; font:11px 'Courier New', monospace; letter-spacing:.14em; color:#777; pointer-events:none; }
+  #cue b { font-weight:400; }
+`;
+document.head.appendChild(style);
+function showCue() {}
+
+function visible(list) {
+  const h = window.innerHeight;
+  return list.filter(w => { const r = w.getBoundingClientRect(); return r.bottom > -200 && r.top < h + 200; });
+}
+
+// ---------- the score: themes alternate with "blows" on grammar ----------
+function lightTheme(t) {
+  showCue(t.name, t.color);
+  const ws = words.filter(w => w.dataset.theme === t.name);
+  ws.forEach(w => w.classList.add('on'));
+  setTimeout(() => ws.forEach(w => w.classList.remove('on')), 4200);
+}
+function blow(label, color, test) {
+  showCue(label, color);
+  const ws = visible(words).filter(test);
+  ws.forEach(w => { w.style.setProperty('--hit', color); w.classList.add('hit'); });
+  setTimeout(() => ws.forEach(w => w.classList.remove('hit')), 3000);
+}
+function blowLetter(letter, color) {
+  showCue('TUTTE LE ' + letter.toUpperCase(), color);
+  const ws = visible(words).filter(w => w.dataset.orig.toLowerCase().includes(letter) && !w.dataset.busy);
+  ws.forEach(w => {
+    w.style.setProperty('--hit', color);
+    w.innerHTML = w.dataset.orig.replace(new RegExp(letter, 'gi'), m => `<span class="L">${m}</span>`);
+  });
+  setTimeout(() => ws.forEach(w => { if (!w.dataset.busy) w.textContent = w.dataset.orig; }), 3000);
+}
+// words repeated inside the same sentence: the stammer of the spoken voice
+function repeatedTest() {
+  const seen = new Map();
+  visible(words).forEach(w => {
+    const p = w.parentElement; const k = clean(w.dataset.orig);
+    if (k.length < 4) return;
+    const key = p.dataset.i + '|' + k;
+    seen.set(key, (seen.get(key) || 0) + 1);
+  });
+  return w => k4(w) && seen.get(w.parentElement.dataset.i + '|' + clean(w.dataset.orig)) > 2;
+}
+const k4 = w => clean(w.dataset.orig).length >= 4;
+document.querySelectorAll('p.gen').forEach((p, i) => p.dataset.i = i);
+
+const SCORE = [
+  () => lightTheme(THEMES[0]),
+  () => blow('ARTICOLI', '#22d3ff', w => ARTICLES.test(clean(w.dataset.orig))),
+  () => lightTheme(THEMES[1]),
+  () => blowLetter('a', '#ff3b3b'),
+  () => lightTheme(THEMES[2]),
+  () => blow('PUNTEGGIATURA', '#ff8a00', w => /[,;:.?!…]$/.test(w.dataset.orig)),
+  () => lightTheme(THEMES[3]),
+  () => blow('DOMANDE', '#ffd400', w => /\?$/.test(w.dataset.orig)),
+  () => lightTheme(THEMES[4]),
+  () => { const t = repeatedTest(); blow('RIPETIZIONI', '#ff4fd8', t); },
+  () => { showCue('TUTTI I TEMI', '#f2f2f2'); words.filter(w => w.dataset.theme).forEach(w => { w.classList.add('on'); setTimeout(() => w.classList.remove('on'), 4500); }); },
+  () => showCue('PAUSA', '#555')
+];
+let beat = 0;
+function step() { SCORE[beat % SCORE.length](); beat++; }
+
+// every half minute, a bigger accent: one theme slowly swells and fades away
+let swellN = 0;
+function swell() {
+  const t = THEMES[swellN++ % THEMES.length];
+  showCue(t.name + ' ◯', t.color);
+  const ws = visible(words).filter(w => w.dataset.theme === t.name && !w.dataset.busy);
+  ws.forEach(w => { w.dataset.busy = 1; w.classList.add('on', 'swell'); });
+  setTimeout(() => ws.forEach(w => w.classList.remove('on', 'swell')), 5000);
+  setTimeout(() => ws.forEach(w => delete w.dataset.busy), 7800);
+}
+
+// ---------- the title: phrases from the diary, coloured by theme ----------
+const title = document.getElementById('title');
+function fitTitle() {
+  // one line, always: shrink the type until the phrase fits the column
+  let size = 100;
+  title.style.fontSize = '';
+  const box = title.clientWidth;
+  const line = title.firstElementChild;
+  if (!line) return;
+  while (line.scrollWidth > box && size > 30) { size -= 4; line.style.fontSize = size + '%'; }
+}
+function paintTitle(text) {
+  title.innerHTML = '';
+  const line = document.createElement('span');
+  line.style.whiteSpace = 'nowrap';
+  title.appendChild(line);
+  text.split(/(\s+)/).forEach(tok => {
+    if (/^\s+$/.test(tok)) { line.appendChild(document.createTextNode(tok)); return; }
+    const s = document.createElement('span');
+    s.textContent = tok;
+    const t = THEMES.find(t => t.re.test(clean(tok)));
+    s.style.color = t ? t.color : '#f2f2f2';
+    line.appendChild(s);
+  });
+  fitTitle();
+}
+paintTitle("Non c'è più tempo");
+window.addEventListener('resize', fitTitle);
+if (document.fonts) document.fonts.ready.then(fitTitle);
+
+// subtitle: "Appunti per…" with an ending that keeps changing, taken from the diary
+const APPUNTI = ['una politica del buffering', 'decelerare dentro', 'un uso improprio dei mezzi', 'una scrittura orale', 'tramare l\'ordito',
+  'liberare il tempo', 'una nuova forma di scrittura', 'un corpo queer', 'stare al mondo', 'poetizzare certi meccanismi', 'prendere degli spiragli',
+  'un tempo di corpi', 'un oltre prolungato', 'riformattare gli strumenti'];
+const appunti = document.getElementById('appunti');
+let ai = 0;
+function nextAppunti() {
+  ai = (ai + 1 + Math.floor(Math.random() * (APPUNTI.length - 1))) % APPUNTI.length;
+  appunti.textContent = 'Appunti per ' + APPUNTI[ai] + '.';
+}
+
+// ---------- movement, kept rare so the text stays readable ----------
+// while scrolling, now and then two neighbouring words trade places for a moment
+let lastSwap = 0;
+function swapPair() {
+  const v = visible(words); if (v.length < 2) return;
+  const i = words.indexOf(rnd(v));
+  const a = words[i], b = words[i + 1];
+  if (!b || a.parentElement !== b.parentElement || a.dataset.busy || b.dataset.busy) return;
+  a.dataset.busy = b.dataset.busy = 1;
+  a.textContent = b.dataset.orig; b.textContent = a.dataset.orig;
+  setTimeout(() => {
+    a.textContent = a.dataset.orig; b.textContent = b.dataset.orig;
+    delete a.dataset.busy; delete b.dataset.busy;
+  }, 1800);
+}
+window.addEventListener('scroll', () => {
+  if (reduce) return;
+  const now = performance.now();
+  if (now - lastSwap > 3500) { lastSwap = now; swapPair(); }
+}, { passive: true });
+
+// only key words turn their back: a theme word mirrors itself for a moment
+function mirror() {
+  const v = visible(words).filter(w => w.dataset.theme && !w.dataset.busy); if (!v.length) return;
+  const w = rnd(v); w.dataset.busy = 1;
+  w.classList.add('mirror');
+  setTimeout(() => { w.classList.remove('mirror'); delete w.dataset.busy; }, 3000);
+}
+
+// curated titles, all taken from the diary
+const TITLES = ["Non c'è più tempo", "Il capitale ha occupato il vuoto", "Evviva il buffering", "Evviva la festa", "La vita inoperosa", "L'agente lavora per me", "E io appresso ci corro", "Dov'è il tempo?", "Sono solo, scrollo", "Un cuoricino sopra di me", "Plin", "Succede così", "Internet non è morto", "Decelerare dentro", "Né luddisti né accelerazionisti", "Lo slop alle destre", "Posizionarsi nel détournement", "I templi dei data center", "L'iperconnettività sotto acido", "È la tecnologia che usa il corpo", "Il corpo piegato sul nastro", "Un altrove serotoninico", "L'automa cognitivo", "La voce è il pensiero?", "Scrittura peripatetica", "Un recupero della phonè", "Che sia un fiume", "Tramare l'ordito", "Un tempo di corpi", "Nessuno strumento è neutro", "Ogni tecnica è un dispositivo", "I corpi nelle piazze", "Un corpo lesbico", "Sempre più queer", "Oltretomba", "Smembrare, rimembrare", "L'agente è arrivato", "Lo spazio è nella latenza", "Il glitch è uno spazio", "Sformare la dipendenza", "Tre imperi di vecchi maschi", "Dementi morenti", "Se si ribellassero le macchine", "Il Mediterraneo rende possibile", "Una violenza pornografica", "Il Tumblr lisergico", "Recuperare l'internet", "Costruire corpi, scorporarsi", "Divenire codice", "Stiamo dentro al cyberpunk", "Neuromante non lo leggo, lo vivo", "Ho dimenticato il parrucchiere", "Ho blaterato", "Il perpetuo fare altro", "Soldi su soldi", "Ti senti uno sciocco", "Uno schiavo automatico", "Un uso improprio dei mezzi", "Vasca lisergica", "L'olfatto non è codice", "Ci hanno striati", "Non si esplora più, si consuma", "Una nuova forma di scrittura", "Spingere oltre gli strumenti", "Chi ha i mezzi di produzione?", "La noia è occupata", "Tanti presenti, tanti futuri", "Un presente affannoso", "Poetizzare i meccanismi", "Prendere degli spiragli", "Esistono solo singolarità", "Un oltre prolungato", "Riformattare il mondo", "Il capitale si ciba di dati", "Più tempo per cosa?", "Lo scroll è un divertissement", "Abbiamo lasciato i meme", "Accelerare dove?", "Il codice appiattisce", "Automazione linguistica"];
+let titleBag = [];
+function newTitle() {
+  if (!titleBag.length) titleBag = TITLES.slice().sort(() => Math.random() - 0.5);
+  paintTitle(titleBag.pop());
+}
+
+if (!reduce) {
+  setInterval(newTitle, 1700);
+  setInterval(nextAppunti, 2300);
+  // the text's own tempo: slow beats, a white rest now and then, an occasional acceleration
+  let cycle = 0;
+  function loop() {
+    cycle++;
+    if (cycle % 13 === 0) {            // rest: plain white text for a while
+      document.body.classList.add('blank'); showCue('BIANCO', '#f2f2f2');
+      setTimeout(() => { document.body.classList.remove('blank'); loop(); }, 16000);
+      return;
+    }
+    if (cycle % 17 === 0) {            // acceleration: eight quick beats
+      showCue('ACCELERATA', '#ffffff');
+      let k = 0;
+      const fast = setInterval(() => { step(); if (++k >= 8) { clearInterval(fast); setTimeout(loop, 2500); } }, 900);
+      return;
+    }
+    step(); setTimeout(loop, 5000);
+  }
+  setTimeout(loop, 1500);
+  setInterval(mirror, 11000);
+  setTimeout(() => { swell(); setInterval(swell, 32000); }, 16000);
+}
+</script>
+<script src="../../hover.js?v=1792493945"></script>
+</body>
+</html>
