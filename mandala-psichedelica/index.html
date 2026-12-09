@@ -2583,11 +2583,12 @@ const QUAL = { liv: /leggero/.test(location.search) ? 2 : 0, ft: 0, n: 0, buoni:
   px: [300000, 200000, 130000, 85000], gl: [1, .75, .55, .42] };
 function qualTick(ft) {
   if (QUAL.fisso) return; QUAL.ft += ft; if (++QUAL.n < 60) return; const m = QUAL.ft / QUAL.n; QUAL.ft = 0; QUAL.n = 0;
-  if (m > 26 && QUAL.liv < 3) { QUAL.liv++; QUAL.buoni = 0; if (!FLU.on) resize(); }
+  if (m > 24 && QUAL.liv < 3) { QUAL.liv++; QUAL.buoni = 0; if (!FLU.on) resize(); }
   else if (m < 11) { if (++QUAL.buoni >= 5 && QUAL.liv > (/leggero/.test(location.search) ? 2 : 0)) { QUAL.liv--; QUAL.buoni = 0; if (!FLU.on) resize(); } } else QUAL.buoni = 0;
 }
 const glScala = () => QUAL.gl[QUAL.liv];
 function fluido(on) {
+  if (on && MANDALA) return;
   if (on === undefined) on = !FLU.on;
   if (on === FLU.on) return false;
   passaggio(rnd(.5, 1.2));   // il cambio di grana passa dentro un passaggio, non si vede lo scatto
@@ -2603,7 +2604,7 @@ const echoC = document.createElement('canvas'); const ectx = echoC.getContext('2
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   view.width = innerWidth * dpr; view.height = innerHeight * dpr;
-  const s = Math.min(1, Math.sqrt((FLU.on ? Math.min(FLU.px, QUAL.px[QUAL.liv]) : QUAL.px[QUAL.liv]) / (innerWidth * innerHeight)));
+  const s = Math.min(1, Math.sqrt((FLU.on ? Math.min(FLU.px, QUAL.px[QUAL.liv]) : QUAL.px[QUAL.liv]) * (MANDALA ? .45 : 1) / (innerWidth * innerHeight)));
   W = Math.max(160, Math.round(innerWidth * s)); H = Math.max(100, Math.round(innerHeight * s)); N = W * H;
   for (const c of [work, snap, echoC]) { c.width = W; c.height = H; }
   label = new Int32Array(N); prevColor = new Uint8Array(N).fill(255);
@@ -6186,6 +6187,7 @@ function lottaMemoria(dt) {   // ogni pochi secondi una fotografia del flusso, p
   c.getContext('2d').drawImage(view, 0, 0, c.width, c.height); c.t = performance.now(); LT.mem.push(c);
 }
 function lotta(modo) {
+  if (MANDALA) return false;   // pesante: non nel mandala
   if (LT.on || !view.width) return false;
   for (const c of [LT.src, LT.tmp]) if (c.width !== view.width || c.height !== view.height) { c.width = view.width; c.height = view.height; }
   const vecchi = LT.mem.filter(c => performance.now() - c.t > 10000), g = LT.src.getContext('2d');
@@ -6367,7 +6369,7 @@ function macchiaDraw(dt) {
 const SC = { on: false, t: 0, cv: document.createElement('canvas') };
 function scenaInizia(tipo, o) {
   if (SC.on || MONO.phase || RIT.phase || TD.phase || !view.width) return false;
-  const f = o.piena ? view.width / Math.min(view.width, QUAL.liv >= 2 ? 800 : QUAL.liv ? 1100 : 1440) : 2;   // gli spezzoni veri a piena risoluzione
+  const f = o.piena ? view.width / Math.min(view.width, MANDALA ? 640 : QUAL.liv >= 2 ? 800 : QUAL.liv ? 1100 : 1440) : 2;   // gli spezzoni veri a piena risoluzione
   SC.cv.width = Math.round(view.width / f); SC.cv.height = Math.round(view.height / f);
   LN.on = false; MC.on = false; TR.on = false;
   Object.assign(SC, { on: true, t: 0, tipo, o, tin: rnd(.7, 1.3), hold: o.hold || rnd(5, 9), tout: rnd(.7, 1.3) }); return true;
@@ -6659,6 +6661,7 @@ function trStrato(tipo) {
   return s;
 }
 function trasparenza(modo, vecchio) {
+  if (MANDALA) return false;   // pesante: non nel mandala
   if (TR.on || SC.on || !view.width || QUAL.liv >= 2) return false;
   const d = REGIA.dis, n = vecchio ? 1 + ((Math.random() * 2) | 0) : Math.max(1, Math.round(d < .3 ? rnd(1, 2.4) : d > .7 ? rnd(3, 5.4) : rnd(2, 3.6)));
   const tipi = d < .3 ? ['venn', 'venn', 'piani', 'forma'] : d > .7 ? ['piani', 'bande', 'venn', 'ricordo', 'forma', 'piani'] : ['piani', 'venn', 'forma', 'bande', 'ricordo'];
@@ -6823,6 +6826,7 @@ function teschioMesh(T) {
   return { V, F };
 }
 function teschio() {
+  if (MANDALA || QUAL.liv >= 2) return false;   // pesante: non nel mandala, non sui computer lenti
   const P = currentPalette().c.map(c => c.slice(0, 3)), n = Math.random() < .75 ? 1 : pick([2, 3, 5]);
   const nuovo = () => { let T, k = 0, sig; do {
     T = { cw: rnd(.92, 1.08), ch: rnd(.92, 1.1), cl: rnd(.92, 1.08), od: rnd(.9, 1.12), oy: rnd(-.05, .05), os: rnd(.85, 1.2), ns: rnd(.85, 1.25), zw: rnd(.5, 1.5), jl: rnd(.8, 1.2), jw: rnd(.3, .8), denti: 10 + 2 * ((Math.random() * 4) | 0),
@@ -7066,6 +7070,7 @@ const rotM = (yaw, pitch, roll) => { const cy = Math.cos(yaw), sy = Math.sin(yaw
   const M = mul(Rz, mul(Rx, Ry)); return new Float32Array([M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]]); };
 const POSE = { aperta: [.05, .05, .05, .08, .05], indica: [.05, 1.1, 1.2, 1.2, .9], creazione: [.15, .3, .45, .55, .3], rilassata: [.35, .45, .55, .65, .4], pugno: [1.3, 1.35, 1.35, 1.3, 1], due: [.05, .05, 1.2, 1.2, .9], artiglio: [.8, .8, .8, .8, .5] };
 function mani() {
+  if (MANDALA || QUAL.liv >= 2) return false;   // pesante: non nel mandala, non sui computer lenti
   if (!maniGLInit()) return false;
   const P = currentPalette().c.map(c => c.slice(0, 3)), skinT = pick([[.93, .74, .62], [.86, .62, .48], [.72, .5, .36], [.55, .36, .25], [.4, .26, .18], [.95, .8, .7], [.8, .66, .56]]);
   const tinta = Math.random() < .25 ? pick(P).map(v => v / 255) : null, n = Math.random() < .8 ? 2 : 1;
@@ -7111,6 +7116,7 @@ setTimeout(() => boschCarica(3), 9000); setInterval(() => { if (BOSCH.img.length
 function bosch(k) {
   if (!BOSCH.img.length) { boschCarica(2); return false; }
   const d = REGIA.dis; k = k || pick(d < .3 ? ['quadro', 'viaggio', 'mandala', 'viaggio'] : d > .7 ? ['viaggio', 'psiche', 'mosaico', 'mandala', 'psiche'] : ['quadro', 'viaggio', 'viaggio', 'psiche', 'mandala', 'mosaico']);
+  if (MANDALA && k === 'psiche') k = 'viaggio';
   const im = pick(BOSCH.img), punti = Array.from({ length: 4 }, () => [rnd(.1, .9), rnd(.1, .9)]);
   return scenaInizia('bosch', { k, im, punti, z0: rnd(2.2, 4.5), z1: rnd(3, 6.5), n: pick([6, 8, 8, 10, 12, 16]), sd: rnd(1000), hold: k === 'viaggio' ? rnd(8, 13) : rnd(6, 10), tiles: Array.from({ length: 12 }, () => [pick(BOSCH.img), rnd(.05, .85), rnd(.05, .85), rnd(.08, .2), rnd(1, 4)]) });
 }
@@ -7213,7 +7219,7 @@ const FI = { ok: !/senzafilm/.test(location.search), archivio: [], pronti: [], v
   vt: document.createElement('video'), tc: document.createElement('canvas') };
 FI.tc.width = FI.tc.height = 4; FI.tg = FI.tc.getContext('2d', { willReadFrequently: true });
 function filmSorgente(vi) {   // la versione ricodificata più adatta (480p o 720p), che questo browser sa leggere
-  const max = QUAL.liv >= 2 ? 400 : QUAL.liv ? 540 : 760;
+  const max = MANDALA || QUAL.liv >= 2 ? 400 : QUAL.liv ? 540 : 760;
   const d = (vi.derivatives || []).filter(x => /^video\//.test(x.type || '') && x.height >= 240 && x.height <= max && FI.vt.canPlayType(x.type)).sort((a, b) => b.height - a.height);
   if (d.length) return d[0].src;
   if (/^video\/(webm|mp4)/.test(vi.mime || '') && vi.size < 25e6 && (vi.height || 0) <= 1080 && FI.vt.canPlayType(vi.mime)) return vi.url;
@@ -7235,7 +7241,7 @@ async function filmCandidati(tema) {   // una ricerca su Commons per parole dell
 }
 function filmArchivia(clips) {   // dopo l'uso lo spezzone torna in archivio: rivedrà la luce con altre sembianze
   for (const c of clips) { try { c.v.pause(); c.v.loop = false; } catch (e) {} c.inUso = false; c.usi = (c.usi || 0) + 1; if (!FI.archivio.includes(c)) FI.archivio.push(c); }
-  const max = QUAL.liv >= 2 ? 3 : 7; while (FI.archivio.length > max) { const i = FI.archivio.findIndex(c => !c.inUso); if (i < 0) break; filmLibera(FI.archivio.splice(i, 1)[0].v); }
+  const max = MANDALA || QUAL.liv >= 2 ? 3 : 7; while (FI.archivio.length > max) { const i = FI.archivio.findIndex(c => !c.inUso); if (i < 0) break; filmLibera(FI.archivio.splice(i, 1)[0].v); }
 }
 function filmAvvia(c) { const v = c.v; if (c.rev) { v.pause(); return; } try { v.playbackRate = Math.min(8, c.vel); } catch (e) { v.playbackRate = 1; } v.play().catch(() => {}); }
 function filmPasso(c, dt) {   // al contrario: il tempo si riavvolge fotogramma per fotogramma
@@ -7270,7 +7276,7 @@ function filmTick(dt) {
   if ((FI.tick -= dt) > 0) return; FI.tick = 1.5;
   if (FI.ok && !FI.velo && !(SC.on && SC.tipo === 'film') && FI.pronti.length + FI.archivio.length >= 1 && REGIA.on) { const M = vgMomento(); if (Math.random() < .12 * (M ? Math.max(.5, pesoDi(M.pesi, 'velo') / 2.5) : 1)) film(null, false, true); }   // il mondo vero affiora da solo, spesso
   if (!FI.ok || FI.caricando >= 2 || performance.now() < FI.pausa) return;
-  const ora = filmTemiOra(), poi = vgProssimo() ? vgProssimo().film : [], max = QUAL.liv >= 2 ? 2 : 4;
+  const ora = filmTemiOra(), poi = vgProssimo() ? vgProssimo().film : [], max = MANDALA || QUAL.liv >= 2 ? 2 : 4;
   if (FI.pronti.length >= max) { if (!FI.pronti.some(p => ora.includes(p.tema))) { const i = FI.pronti.findIndex(p => !poi.includes(p.tema)); filmLibera(FI.pronti.splice(Math.max(0, i), 1)[0].v); } else return; }
   const voluti = ora.concat(ora, poi), mancano = voluti.filter(t => !FI.pronti.some(p => p.tema === t));
   filmPrepara(pick(mancano.length ? mancano : voluti));
@@ -7305,10 +7311,11 @@ function film(tema, breve, velo) {
   const mix = velo ? pick(['pieno', 'alfa', 'alfa', 'fusione', 'fusione', 'fusione', 'maschera', 'maschera']) : pick(['pieno', 'pieno', 'pieno', 'pieno', 'pieno', 'alfa', 'fusione', 'fusione', 'maschera']);   // a volte il reale sostituisce tutto, a volte si mescola
   o.blend = mix === 'fusione' ? pick(['screen', 'multiply', 'difference', 'overlay', 'luminosity', 'luminosity', 'color', 'hard-light', 'exclusion', 'lighten', 'darken']) : 'source-over';
   o.alfa = mix === 'alfa' ? rnd(.35, .7) : mix === 'fusione' ? rnd(.7, 1) : mix === 'pieno' ? 1 : velo ? rnd(.6, .9) : 1;
-  if (mix === 'maschera') { o.maschera = pick(['chiare', 'scure', 'tinta']); o.soglia = rnd(.35, .65); }
+  if (mix === 'maschera' && !MANDALA) { o.maschera = pick(['chiare', 'scure', 'tinta']); o.soglia = rnd(.35, .65); }
+  if (MANDALA && o.tratt === 'fasce') o.tratt = 'colore';
   if (o.tratt === 'caleido' || Math.random() < .12) { o.tratt = o.tratt === 'vero' ? 'caleido' : o.tratt; } o.spicchi = pick([3, 4, 5, 6, 8]); o.giro = rnd(-.08, .08);
   if (velo) {   // il velo: lo spezzone si posa sopra il film che continua, la regia non si ferma
-    const f = view.width / Math.min(view.width, QUAL.liv >= 2 ? 800 : QUAL.liv ? 1100 : 1440);
+    const f = view.width / Math.min(view.width, MANDALA ? 560 : QUAL.liv >= 2 ? 800 : QUAL.liv ? 1100 : 1440);
     if (!FI.vcv) FI.vcv = document.createElement('canvas'); FI.vcv.width = Math.round(view.width / f); FI.vcv.height = Math.round(view.height / f);
     Object.assign(o, { velo: true, t: 0, tin: rnd(1.5, 3), hold: rnd(8, 18), tout: rnd(1.5, 3), entrata: pick(['taglio', 'pixel', 'grana', 'tendina', 'iride', 'veneziana', 'bruciatura']), uscita: pick(['taglio', 'pixel', 'grana', 'tendina', 'bruciatura']) });
     if (o.entrata === 'taglio') o.tin = .05; if (o.uscita === 'taglio') o.tout = .05;
@@ -7325,7 +7332,7 @@ SCENE.film = (g, w, h, t, dt, o) => {
   { const c = o.clips[o.i]; filmPasso(c, dt);
     if (o.ripeti && !c.v.seeking) { const R = o.ripeti; if (R.a == null) R.a = c.v.currentTime;   // ripetere lo stesso frammento cambiando sembianze
       if (c.rev ? c.v.currentTime < R.a - R.L * Math.min(3, c.vel) : c.v.currentTime > R.a + R.L * Math.min(3, c.vel)) { c.v.currentTime = R.a; R.n++;
-        o.filtro = pick(FILM_FILTRI_K.filter(f => f !== o.filtro)); if (Math.random() < .5) o.tratt = pick(['vero', 'specchio', 'caleido', 'fasce', 'onda', 'negativo', 'colore', 'eco']);
+        o.filtro = pick(FILM_FILTRI_K.filter(f => f !== o.filtro)); if (Math.random() < .5) o.tratt = pick(MANDALA ? ['vero', 'specchio', 'onda', 'negativo', 'colore'] : ['vero', 'specchio', 'caleido', 'fasce', 'onda', 'negativo', 'colore', 'eco']);
         if (Math.random() < .5) { c.vel = pick([.3, .5, 1, 2.5, 4]); if (!c.rev) c.v.playbackRate = c.vel; } o.hue = rnd(360); o.P = currentPalette().c.map(x => x.slice(0, 3)); } } }
   const v = o.clips[o.i].v, m = Math.min(w, h); if (!o.fc) { o.fc = document.createElement('canvas'); o.fc.width = w; o.fc.height = h; o.fx = o.fc.getContext('2d', { willReadFrequently: o.tratt === 'fasce' }); }
   if (v.readyState >= 2 && v.videoWidth) {
@@ -7529,12 +7536,12 @@ function mandalaDraw(dt) {
   MD.t += dt; const t = MD.t;
   if (REGIA.n !== MD.lastCut) { MD.lastCut = REGIA.n; if (Math.random() < .3) mdSvolta(); }
   if ((MD.prossimo -= dt) <= 0) { MD.prossimo = rnd(3, 12) / (REGIA.tempo === 'frenesia' ? 3 : REGIA.tempo === 'veloce' ? 1.8 : 1); mdSvolta(); }
-  const W = view.width, H = view.height, S = Math.round(Math.min(H, W) * (QUAL.liv >= 2 ? .55 : QUAL.liv ? .75 : 1)), half = S / 2;
-  if (!MD.src || MD.src.width !== S) { for (const k of ['src', 'out', 'sp', 'src2']) { MD[k] = document.createElement('canvas'); MD[k].width = MD[k].height = S; } MD.sp.width = Math.ceil(S * .6) + 2; MD.src2.width = MD.src2.height = 2 * S; }
+  const W = view.width, H = view.height, S = Math.min(Math.round(Math.min(H, W)), [600, 480, 380, 300][QUAL.liv]), half = S / 2;
+  if (!MD.out || MD.out.width !== S) { for (const k of ['src', 'out', 'sp', 'src2']) { MD[k] = document.createElement('canvas'); MD[k].width = MD[k].height = S; } MD.sp.width = Math.ceil(S * .6) + 2; MD.src.width = MD.src.height = S / 2; }
   // il film di questo fotogramma, così com'è: la materia del mandala
-  const sg = MD.src.getContext('2d'), Q = Math.min(W, H); sg.drawImage(view, (W - Q) / 2, (H - Q) / 2, Q, Q, 0, 0, S, S);
+  const sg = MD.src.getContext('2d'), Q = Math.min(W, H), s1 = S / 2; sg.drawImage(view, (W - Q) / 2, (H - Q) / 2, Q, Q, 0, 0, s1, s1);
   const s2 = MD.src2.getContext('2d');   // il film specchiato tutto intorno, così lo spicchio non esce mai nel vuoto
-  for (let iy = -1; iy <= 1; iy++) for (let ix = -1; ix <= 1; ix++) { s2.save(); s2.translate(S / 2 + ix * S + (ix ? S / 2 : 0) * 0, S / 2 + iy * S); if (ix) { s2.translate(S, 0); s2.scale(-1, 1); } if (iy) { s2.translate(0, S); s2.scale(1, -1); } s2.drawImage(MD.src, 0, 0); s2.restore(); }
+  for (let iy = -1; iy <= 1; iy++) for (let ix = -1; ix <= 1; ix++) { s2.save(); s2.translate(s1 / 2 + ix * s1, s1 / 2 + iy * s1); if (ix) { s2.translate(s1, 0); s2.scale(-1, 1); } if (iy) { s2.translate(0, s1); s2.scale(1, -1); } s2.drawImage(MD.src, 0, 0); s2.restore(); }
   const og = MD.out.getContext('2d'); og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'source-over'; og.globalAlpha = 1; og.filter = 'none'; og.fillStyle = '#000'; og.fillRect(0, 0, S, S);
   const breath = 1 + .025 * Math.sin(t * .9) + .012 * Math.sin(t * 2.3), Rm = half * .985 * breath;
   const A = MD.anelli;
@@ -7543,16 +7550,18 @@ function mandalaDraw(dt) {
     const R = Rm * a.r; if (R < 3) return; a.ang += a.vel * dt;
     // lo spicchio: un triangolo di film preso da un punto che vaga
     const k = a.k, al = Math.PI / k, sp = MD.sp, pg = sp.getContext('2d'), Rw = Math.min(sp.width - 1, Math.ceil(R * 1.12));
-    pg.setTransform(1, 0, 0, 1, 0, 0); pg.filter = 'none'; pg.clearRect(0, 0, sp.width, sp.height); pg.save();
+    pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, Rw + 2, Math.min(sp.height, Math.ceil(Math.tan(al + .006) * Rw) + 4)); pg.save();
     pg.beginPath(); pg.moveTo(0, 0); pg.lineTo(Rw, 0); pg.lineTo(Rw, Math.tan(al + .006) * Rw + 1); pg.closePath(); pg.clip();
-    const fx = half + Math.sin(t * a.wx + a.fx) * half * .45, fy = half + Math.sin(t * a.wy + a.fy) * half * .45, sc = a.sc * (1 + .15 * Math.sin(t * .21 + a.ph));
-    pg.rotate(Math.sin(t * .05 + a.ph) * .6); pg.scale(sc, sc); if (a.hue) pg.filter = `hue-rotate(${(t * 25) % 360}deg) saturate(1.3)`;
-    pg.drawImage(MD.src2, -fx - S / 2, -fy - S / 2); pg.restore();
+    const fx = S / 4 + (half + Math.sin(t * a.wx + a.fx) * half * .3) / 2, fy = S / 4 + (half + Math.sin(t * a.wy + a.fy) * half * .3) / 2, sc = 2 * Math.max(.8, a.sc) * (1 + .1 * Math.sin(t * .21 + a.ph));
+    pg.rotate(Math.sin(t * .05 + a.ph) * .6); pg.scale(sc, sc);
+    pg.drawImage(MD.src2, -fx, -fy); pg.restore();
     og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.clip();
     og.fillStyle = '#000'; og.fill();
     og.translate(half, half); og.rotate(a.ang);
-    for (let j = 0; j < k; j++) { og.save(); og.rotate(2 * j * al); og.drawImage(sp, 0, 0); og.restore(); og.save(); og.rotate((2 * j + 2) * al); og.scale(1, -1); og.drawImage(sp, 0, 0); og.restore(); }   // spicchi specchiati: i bordi combaciano
+    const hW = Math.min(sp.height, Math.ceil(Math.tan(al + .006) * Rw) + 2);   // si copia solo il rettangolo dello spicchio
+    for (let j = 0; j < k; j++) { og.save(); og.rotate(2 * j * al); og.drawImage(sp, 0, 0, Rw, hW, 0, 0, Rw, hW); og.restore(); og.save(); og.rotate((2 * j + 2) * al); og.scale(1, -1); og.drawImage(sp, 0, 0, Rw, hW, 0, 0, Rw, hW); og.restore(); }   // spicchi specchiati: i bordi combaciano
     og.restore();
+    if (a.hue) { og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.globalCompositeOperation = 'hue'; og.globalAlpha = .55; og.fillStyle = `hsl(${(t * 25) % 360},90%,50%)`; og.fill(); og.restore(); }   // il centro che cambia colore piano
     og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.lineWidth = Math.max(1.5, S * .004); og.strokeStyle = '#000'; og.stroke(); og.restore();   // il confine nero fra gli anelli
   });
   // fuori dal cerchio il nero; il mandala al centro dello schermo
@@ -7575,7 +7584,7 @@ function attArco() {   // un nuovo viaggio: una partitura (o un viaggio inventat
   let acc = 0; for (const m of momenti) { m.a = acc / tot * len; acc += m.d; m.b = acc / tot * len; }
   const dis = momenti.filter(m => m.k === 'dissoluzione'), cm = (dis.length ? dis : momenti.filter(m => m.k === 'fioritura')).sort((x, y) => y.i - x.i)[0] || momenti[Math.floor(momenti.length / 2)];
   const climaxT = cm.a + (cm.b - cm.a) * rnd(.4, .7), primo = momenti[1] ? Math.min(momenti[1].a, climaxT * .5) : len * .1;
-  const filo = pick(['mani', 'mostro', 'teschio', 'bosch', 'domande', 'specchio', 'mani', 'domande'].filter(f => !ATT.fili.slice(-2).includes(f)));
+  const fl = ['mani', 'mostro', 'teschio', 'bosch', 'domande', 'specchio', 'mani', 'domande'].filter(f => !MANDALA || f === 'bosch' || f === 'domande'), filo = pick(fl.filter(f => !ATT.fili.slice(-2).includes(f)).concat(MANDALA ? fl : []));
   ATT.fili.push(filo); const n = 3 + ((Math.random() * 3) | 0), capitoli = Array.from({ length: n }, (_, i) => primo + Math.max(0, climaxT - primo - 4) * (i + rnd(.2, .8)) / n).concat([climaxT]);
   ATT.arco = { t0: ATT.t, len, climax: climaxT / len, filo, capitoli, fatti: 0, n: capitoli.length, oggetto: pick(DOM_OGGETTI), T: null, bosch: null, bp: Array.from({ length: 8 }, () => [rnd(.1, .9), rnd(.1, .9)]), momenti, part, mi: -1, dopo: null };
 }
@@ -7615,6 +7624,7 @@ SCENE.domanda = (g, w, h, t, dt, o) => {
 };
 // --- lo specchio: chi guarda entra nel film (la telecamera; niente viene registrato né inviato)
 async function camAuto() {
+  if (MANDALA) return;
   if (CAM.on || CAM.chiesta || !window.isSecureContext || !navigator.mediaDevices) return; CAM.chiesta = true;
   try { const st = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false }); CAM.stream = st;
     if (!CAM.video) { const v = CAM.video = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none'; document.body.appendChild(v); }
@@ -7623,6 +7633,7 @@ async function camAuto() {
 if (ATT.on && !/senzacamera/.test(location.search)) setTimeout(camAuto, 4000);
 function camPronta() { return CAM.on && CAM.video && CAM.video.videoWidth > 10; }
 function specchio(k) {
+  if (MANDALA) return false;   // pesante: non nel mandala
   if (!camPronta()) return false;
   return scenaInizia('specchio', { k: k || pick(['poster', 'poster', 'mandala', 'doppio', 'pixel']), P: currentPalette().c.map(c => c.slice(0, 3)), L: 3 + ((Math.random() * 3) | 0), hold: rnd(3.5, 6), n: pick([6, 8, 12]) });
 }
@@ -7758,6 +7769,7 @@ void main(){
   gl_FragColor = vec4(col, a);
 }`;
 function orbe() {
+  if (MANDALA || QUAL.liv >= 2) return false;   // pesante: non nel mandala, non sui computer lenti
   if (!ORBGL) ORBGL = glScena(ORB_FS, ['ang', 'zoom', 'R', 'c1', 'c2', 'dentro', 'mz']); if (!ORBGL) return false;
   const P = currentPalette().c.map(c => c.slice(0, 3).map(v => v / 255)), rosso = Math.random() < .55, asse = pick(['4', '3', '2', '3']);
   return scenaInizia('orbe', { asse, dentro: Math.random() < .3, c1: rosso ? [.85, .05, .05] : pick(P), c2: rosso ? [0, 0, 0] : pick(P), fondo: rosso ? '#000' : pick(palCss()), v: rnd(.05, .2) * (Math.random() < .5 ? -1 : 1), mz: rnd(1.4, 3), zoom: rnd(.9, 1.3), hold: rnd(7, 11), deriva: Math.random() < .4 });
@@ -7843,6 +7855,7 @@ void main(){ vec2 uv = (gl_FragCoord.xy * 2. - res) / res.y; vec3 ro = vec3(0., 
   vec3 p = ro + rd * tt, n = nor(p); float ao = 0.; for (int i = 1; i < 5; i++) ao += (float(i) * .04 - mappa(p + n * float(i) * .04)); ao = clamp(1. - ao * 8., 0., 1.);
   float dif = max(0., dot(n, normalize(vec3(-.5, .8, .6)))); gl_FragColor = vec4(col * (.25 + .8 * dif) * (.35 + .65 * ao), 1.); }`;
 function sferaAlterata() {
+  if (MANDALA || QUAL.liv >= 2) return false;   // pesante: non nel mandala, non sui computer lenti
   if (!SFGL) SFGL = glScena(SF_FS, ['gen', 'adatta', 't', 'col', 'tipo']); if (!SFGL) return false;
   const P = currentPalette().c.map(c => c.slice(0, 3).map(v => v / 255));
   return scenaInizia('sfera', { col: Math.random() < .6 ? [.93, .93, .95] : pick(P), fondo: Math.random() < .6 ? '#0b0b0c' : pick(palCss()), tipo: Math.random() < .6 ? 1 : 0, ad: rnd(-.5, .5), hold: rnd(8, 12) });
@@ -8035,6 +8048,7 @@ function mostroPasso(attivo) {   // fa girare MOSTRAI: a ogni fotogramma quando 
 }
 setTimeout(mostroPrepara, 1500);
 function mostro() {
+  if (MANDALA) return false;   // pesante: non nel mandala
   if (MO.phase || TD.phase || MONO.phase || RIT.phase) return false;
   if (!mostroSrc()) { mostroPrepara(); return false; }   // il generatore non è ancora pronto: riproverà
   const d = REGIA.dis, sg = () => (Math.random() < .5 ? -1 : 1);
