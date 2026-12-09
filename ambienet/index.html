@@ -2002,13 +2002,13 @@ async function loadPoems(){try{const j=await fetchJSON(POEM_BASE+'index.json?'+D
    VEIL (all behind a curtain, low-passed), THIN (the low end goes, as from a small loudspeaker far away), SWEEP (a
    soft resonance that wanders slowly up and down through everything), BREATH (the curtain opens and closes),
    VOWEL (everything says the same vowel), PHASE (all of it turns slowly on itself). The emotion leans the choice. */
-const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel',phase:'phase',aquatic:'aquatic (a resonant filter that undulates, after Dozzy and Tozzi)',pump:'pump (the whole breathes on a slow techno pulse)',dub:'dub echo'};
+const UNI_EN={veil:'veil',thin:'thin',sweep:'sweep',breath:'breath',vowel:'vowel',phase:'phase',aquatic:'aquatic (a resonant filter that undulates, after Dozzy and Tozzi)',vapor:'vaporwave (everything slowed in pitch, dimmed, in a large reverb, on a VHS tape)',pump:'pump (the whole breathes on a slow techno pulse)',dub:'dub echo'};
 async function uniDeck(){
   await sleep(rr(240,480)*1000);
   while(true){
     while(UNI_BUSY)await sleep(2000);
-    const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1),aquatic:.9+1.2*EM.w.mistica,pump:.45+AX(0,.3,.6),dub:.6+.8*EM.w.nostalgia};
-    const LPK=['veil','thin','breath','aquatic'],a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(LPK.includes(a)&&LPK.includes(k)))));ks.push(b)}
+    const w={veil:1+2*EM.w.terra+1.5*EM.w.nostalgia,thin:.7+1.5*EM.w.aria,sweep:.8+AX(0,.5,1.2),breath:.8+EM.w.nostalgia,vowel:.6+2*EM.w.mistica,phase:.7+1.5*EM.w.aria+AX(0,.4,1),aquatic:.9+1.2*EM.w.mistica,pump:.45+AX(0,.3,.6),dub:.6+.8*EM.w.nostalgia,vapor:.7+1.2*EM.w.nostalgia};
+    const LPK=['veil','thin','breath','aquatic'],a=wpick(w);let ks=[a];if(R()<.35){const b=wpick(Object.fromEntries(Object.entries(w).filter(([k])=>k!==a&&!(LPK.includes(a)&&LPK.includes(k))&&!([a,k].includes('vapor')&&[a,k].includes('phase')))));ks.push(b)}
     const now=ctx.currentTime,att=rr(15,35)/3,hold=rr(60,180),rel=rr(25,40)/3,U=UNI;UNI_BUSY=true;
     for(const k of ks){
       if(k==='veil')U.lp.frequency.setTargetAtTime(rr(650,1800),now,att);
@@ -2025,6 +2025,9 @@ async function uniDeck(){
       aq=setInterval(()=>{const t=ctx.currentTime,f=U.lp.frequency.value;U.lp.frequency.cancelScheduledValues(t);U.lp.frequency.setValueAtTime(Math.max(200,f),t);U.lp.frequency.exponentialRampToValueAtTime(rr(380,1500),t+rr(5,9))},rr(6000,9000))}
     if(ks.includes('pump')){const bt=60/rr(116,124),depth=rr(.55,.72),t1=now+att*2,t2=now+att*3+hold;for(let tb=t1,i=0;tb<t2;tb+=bt,i++){const d=1-(1-depth)*Math.min(1,i*bt/20,(t2-tb)/20);U.out.gain.setTargetAtTime(d,tb,.012);U.out.gain.setTargetAtTime(1,tb+.04,bt*.3)}}
     if(ks.includes('dub')){U.dub.delayTime.setValueAtTime(pick([.75,.375,.5])*60/rr(116,124),now);U.dubFb.gain.setValueAtTime(rr(.45,.6),now);U.dubIn.gain.setTargetAtTime(rr(.3,.5),now,att)}
+    /* VAPORWAVE: what that genre does to the songs of the eighties and the smooth jazz of the malls, done to everything:
+       slowed in pitch (2 to 4 semitones down), the highs dimmed, a chorus, a large reverb, the wobble of a VHS tape */
+    let vap=null;if(ks.includes('vapor'))vap=vaporOn(now,att);
     /* the breath: the curtain opens and closes, slowly, around where it was led */
     let br=null;if(ks.includes('breath')){br=setInterval(()=>{U.lp.frequency.setTargetAtTime(R()<.5?rr(900,1600):rr(3000,6000),ctx.currentTime,rr(3,6))},rr(9000,15000))}
     log('ONE BODY',`all the sounds through one filter · ${ks.map(k=>UNI_EN[k]).join(' + ')} · ${Math.round(hold)} s`,hold+att*3);
@@ -2035,10 +2038,32 @@ async function uniDeck(){
     [U.lp.frequency,U.hp.frequency,U.pk.gain,U.pk2.gain,U.pk.frequency,U.wet.gain,U.dry.gain,U.lfoG.gain,U.lp.Q,U.dubIn.gain].forEach(p=>hold2(p));U.out.gain.cancelScheduledValues(t2);U.out.gain.setTargetAtTime(1,t2,.5);U.lp.Q.linearRampToValueAtTime(.5,t2+out*.7);U.dubIn.gain.linearRampToValueAtTime(0,t2+out*.6);
     U.lp.frequency.exponentialRampToValueAtTime(20000,t2+out);U.hp.frequency.exponentialRampToValueAtTime(10,t2+out*.85);
     U.pk.gain.linearRampToValueAtTime(0,t2+out*.8);U.pk2.gain.linearRampToValueAtTime(0,t2+out*.8);U.wet.gain.linearRampToValueAtTime(0,t2+out);U.dry.gain.linearRampToValueAtTime(1,t2+out);U.lfoG.gain.linearRampToValueAtTime(0,t2+out);
-    log('ONE BODY',`leaving the filter slowly · ${Math.round(out)} s`,out);
+    log('ONE BODY',`leaving the filter slowly · ${Math.round(out)} s`,out);if(vap)vap.off(t2,out);
     await sleep((out+3)*1000);UNI_BUSY=false;
     await sleep(rr(360,840)*AX(1.4,1,.7)*1000);
   }
+}
+/* the vaporwave of ONE BODY: a delay-line pitch shifter (two taps whose delay grows like a saw, crossfaded), then the
+   dimming, a chorus and a large reverb; built only for the episode and taken apart after */
+let VAP_IR=null;
+function vaporOn(now,att){
+  const U=UNI,sr=ctx.sampleRate,semis=pick([-2,-3,-3,-4,-5]),r=Math.pow(2,semis/12),D=.08,P=D/(1-r),n=Math.round(P*sr);
+  const ramp=ctx.createBuffer(1,n,sr),win=ctx.createBuffer(1,n,sr),a=ramp.getChannelData(0),w=win.getChannelData(0);for(let i=0;i<n;i++){a[i]=i/n;w[i]=Math.sin(Math.PI*i/n)}
+  const vin=ctx.createGain();vin.gain.value=0;const sum=ctx.createGain(),srcs=[];
+  for(let j=0;j<2;j++){const dl=ctx.createDelay(.5);dl.delayTime.value=.005;const m=ctx.createBufferSource();m.buffer=ramp;m.loop=true;const mg=ctx.createGain();mg.gain.value=D;m.connect(mg);mg.connect(dl.delayTime);
+    const tg=ctx.createGain();tg.gain.value=0;const f=ctx.createBufferSource();f.buffer=win;f.loop=true;f.connect(tg.gain);vin.connect(dl);dl.connect(tg);tg.connect(sum);
+    m.start(now,j*P/2);f.start(now,j*P/2);srcs.push(m,f)}
+  const lp=filt('lowpass',rr(3200,4800),.6),hs=filt('highshelf',2500,.7);hs.gain.value=-4;const lo=filt('peaking',220,.8);lo.gain.value=2.5;
+  const ch=ctx.createDelay(.1);ch.delayTime.value=.018;const co=ctx.createOscillator(),cg=ctx.createGain();co.frequency.value=rr(.3,.7);cg.gain.value=.003;co.connect(cg);cg.connect(ch.delayTime);co.start(now);srcs.push(co);
+  if(!VAP_IR)VAP_IR=impulse(5,1.8);const rv=ctx.createConvolver();rv.buffer=VAP_IR;const rg=ctx.createGain();rg.gain.value=rr(.5,.8);
+  const out=ctx.createGain();out.gain.value=1.1;sum.connect(lp);lp.connect(hs);hs.connect(lo);lo.connect(out);lo.connect(ch);const chg=ctx.createGain();chg.gain.value=.6;ch.connect(chg);chg.connect(out);lo.connect(rg);rg.connect(rv);rv.connect(out);
+  U.pk2.connect(vin);out.connect(U.out);
+  vin.gain.setTargetAtTime(1,now,att);U.dry.gain.setTargetAtTime(.15,now,att);
+  const tapeOn=TAPE&&!MEM_ON;if(tapeOn){TAPE.wowG.gain.setTargetAtTime(rr(.0008,.0016),now,att);TAPE.wow.frequency.setValueAtTime(rr(.4,.8),now)} /* the VHS */
+  log('ONE BODY',`vaporwave · ${semis} semitones, slowed in pitch, dimmed, in a large reverb${tapeOn?', on a VHS tape':''}`,att*3);
+  return{off(t2,outT){vin.gain.cancelScheduledValues(t2);vin.gain.setValueAtTime(vin.gain.value,t2);vin.gain.linearRampToValueAtTime(0,t2+outT*.8);
+    if(tapeOn&&!MEM_ON){TAPE.wowG.gain.cancelScheduledValues(t2);TAPE.wowG.gain.setValueAtTime(TAPE.wowG.gain.value,t2);TAPE.wowG.gain.linearRampToValueAtTime(0,t2+outT*.8)}
+    setTimeout(()=>{srcs.forEach(x=>{try{x.stop()}catch(e){}});try{U.pk2.disconnect(vin);out.disconnect()}catch(e){}},(outT+6)*1000)}}
 }
 /* ============ AURA: the voices inside the trip ============
    every voice — poems, questions, the dark entity, films, the archive, the emotions — stays clear in front, but it is
