@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AMBIENT S</title>
+<title>AMBIENET S</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&display=swap" rel="stylesheet">
@@ -30,11 +30,11 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 <div id="tap">touch anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div>
-<div id="foot">AMBIENT S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
+<div id="foot">AMBIENET S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
 <div id="pop" role="tooltip"></div>
 <script>
 'use strict';
-/* AMBIENT S — an endless ambient composed only with sensors.
+/* AMBIENET S — an endless ambient composed only with sensors.
    Everything that sounds comes from an instrument already installed somewhere in the world and already connected
    to the internet: seismometers, hydrophones, open microphones, magnetometers, anemometers, rain gauges, wave
    buoys, tide gauges, river gauges, the satellites that watch the Sun, the space station, the small sensors that
@@ -928,7 +928,7 @@ function phoneUnlock(c){
 const UNLOCK_EVENTS=['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'];
 
 const tapEl=document.getElementById('tap');
-nowEl.textContent='AMBIENT S · listening to the sensors of the planet';
+nowEl.textContent='AMBIENET S · listening to the sensors of the planet';
 /* starts at once, no click: the sensors are read and the music is composed from the first second. If the browser
    keeps the sound locked until the first touch (phones, Safari, Chrome without permission), a small note asks for
    one touch anywhere; installed as an object (kiosk), it sounds by itself. */

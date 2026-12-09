@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMBIENT + PSICHEDELICO</title>
+<title>AMBIENET + PSICHEDELICO</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
   canvas{display:block;width:100vw;height:100vh}
@@ -7494,6 +7494,71 @@ function vgEntra(M, P0) {   // le soglie fra un momento e l'altro
 function vgSalta() {   // (tasto) il momento successivo
   const A = ATT.arco; if (!A || !A.momenti) return; const M = A.momenti[A.mi + 1]; if (!M) { attArco(); return; } A.t0 = ATT.t - M.a - .01; }
 
+/* =================== MANDALA PSICHEDELICA: tutto intorno a un centro ===================
+   Variazione di PSICHEDELICO (pagina /mandala-psichedelica/, oppure ?mandala). Tutto quello che il film produce (il flusso stocastico,
+   le scene, gli spezzoni veri, i mostri, le lettere, i teschi, Bosch) passa per un mandala circolare: anelli concentrici, ognuno con il suo
+   numero di spicchi specchiati e il suo verso di rotazione. Il mandala è organico e cangiante: i bordi degli anelli sono petali che
+   respirano, il punto del film da cui ogni anello attinge vaga lentamente (così il contenuto scorre dentro la forma), il centro cambia
+   colore piano, e a ogni svolta della regia un anello cambia il numero dei suoi spicchi. Fuori dal cerchio, il nero. */
+const MANDALA = !!window.MANDALA || /mandala/.test(location.search);
+const MD = { t: 0, prossimo: 3, anelli: null, src: null, out: null, sp: null, z: 1, lastCut: 0 };
+function mdAnello(i, n) {   // un anello: raggio esterno (0..1), spicchi, petali del bordo, velocità, punto del film da cui attinge
+  return { r: 1 - i / n * rnd(.85, 1.05), rT: 0, k: pick([3, 4, 5, 6, 6, 8, 8, 10, 12, 16]), pet: pick([0, 5, 6, 8, 9, 12, 16, 24]), amp: rnd(.015, .06), vel: rnd(.02, .12) * pick([-1, 1]),
+    ang: rnd(6.28), fx: rnd(6.28), fy: rnd(6.28), wx: rnd(.05, .18), wy: rnd(.04, .16), sc: rnd(.7, 1.3), ph: rnd(6.28), hue: i === n - 1 && Math.random() < .6 };
+}
+function mdNuovo() { const n = 3 + ((Math.random() * 4) | 0); MD.anelli = Array.from({ length: n }, (_, i) => mdAnello(i, n)); MD.anelli.forEach(a => { a.rT = a.r; }); }
+function mdSvolta() {   // a ogni svolta: un anello cambia spicchi o petali, a volte nasce o muore un anello, a volte tutto si riorganizza
+  const A = MD.anelli, x = Math.random();
+  if (x < .08) { mdNuovo(); return; }
+  if (x < .2 && A.length < 7) { const a = mdAnello(A.length, A.length + 1); a.r = 0; a.rT = rnd(.08, .2); A.push(a); }
+  else if (x < .28 && A.length > 2) A.splice(1 + ((Math.random() * (A.length - 1)) | 0), 1);
+  const a = pick(A); if (Math.random() < .6) a.k = pick([3, 4, 5, 6, 8, 10, 12, 16, 20].filter(k => k !== a.k)); else a.pet = pick([0, 5, 6, 8, 12, 16, 24]);
+  if (Math.random() < .3) a.vel = -a.vel;
+  // i raggi si ridistribuiscono, con calma
+  const n = A.length; A.forEach((b, i) => { b.rT = i ? clamp((1 - i / n) * rnd(.8, 1.1), .06, .97) : 1; });
+}
+function mdPath(g, cx, cy, R, a, t) {   // il bordo dell'anello: un cerchio con petali che respirano
+  const N = Math.max(48, a.pet * 8);
+  for (let i = 0; i <= N; i++) { const th = i / N * 6.2832, rr = R * (1 + (a.pet ? a.amp * Math.sin(th * a.pet + a.ph + t * .7) * (.6 + .4 * Math.sin(t * .37 + a.ph)) : 0)); const X = cx + Math.cos(th) * rr, Y = cy + Math.sin(th) * rr; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+  g.closePath();
+}
+function mandalaDraw(dt) {
+  if (!MANDALA) return;
+  if (!MD.anelli) mdNuovo();
+  MD.t += dt; const t = MD.t;
+  if (REGIA.n !== MD.lastCut) { MD.lastCut = REGIA.n; if (Math.random() < .3) mdSvolta(); }
+  if ((MD.prossimo -= dt) <= 0) { MD.prossimo = rnd(3, 12) / (REGIA.tempo === 'frenesia' ? 3 : REGIA.tempo === 'veloce' ? 1.8 : 1); mdSvolta(); }
+  const W = view.width, H = view.height, S = Math.round(Math.min(H, W) * (QUAL.liv >= 2 ? .55 : QUAL.liv ? .75 : 1)), half = S / 2;
+  if (!MD.src || MD.src.width !== S) { for (const k of ['src', 'out', 'sp', 'src2']) { MD[k] = document.createElement('canvas'); MD[k].width = MD[k].height = S; } MD.sp.width = Math.ceil(S * .6) + 2; MD.src2.width = MD.src2.height = 2 * S; }
+  // il film di questo fotogramma, così com'è: la materia del mandala
+  const sg = MD.src.getContext('2d'), Q = Math.min(W, H); sg.drawImage(view, (W - Q) / 2, (H - Q) / 2, Q, Q, 0, 0, S, S);
+  const s2 = MD.src2.getContext('2d');   // il film specchiato tutto intorno, così lo spicchio non esce mai nel vuoto
+  for (let iy = -1; iy <= 1; iy++) for (let ix = -1; ix <= 1; ix++) { s2.save(); s2.translate(S / 2 + ix * S + (ix ? S / 2 : 0) * 0, S / 2 + iy * S); if (ix) { s2.translate(S, 0); s2.scale(-1, 1); } if (iy) { s2.translate(0, S); s2.scale(1, -1); } s2.drawImage(MD.src, 0, 0); s2.restore(); }
+  const og = MD.out.getContext('2d'); og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'source-over'; og.globalAlpha = 1; og.filter = 'none'; og.fillStyle = '#000'; og.fillRect(0, 0, S, S);
+  const breath = 1 + .025 * Math.sin(t * .9) + .012 * Math.sin(t * 2.3), Rm = half * .985 * breath;
+  const A = MD.anelli;
+  for (const a of A) a.r += (a.rT - a.r) * Math.min(1, dt * .6);
+  A.forEach((a, i) => {   // dal più esterno al più interno: ogni anello copre il precedente dentro il suo bordo
+    const R = Rm * a.r; if (R < 3) return; a.ang += a.vel * dt;
+    // lo spicchio: un triangolo di film preso da un punto che vaga
+    const k = a.k, al = Math.PI / k, sp = MD.sp, pg = sp.getContext('2d'), Rw = Math.min(sp.width - 1, Math.ceil(R * 1.12));
+    pg.setTransform(1, 0, 0, 1, 0, 0); pg.filter = 'none'; pg.clearRect(0, 0, sp.width, sp.height); pg.save();
+    pg.beginPath(); pg.moveTo(0, 0); pg.lineTo(Rw, 0); pg.lineTo(Rw, Math.tan(al + .006) * Rw + 1); pg.closePath(); pg.clip();
+    const fx = half + Math.sin(t * a.wx + a.fx) * half * .45, fy = half + Math.sin(t * a.wy + a.fy) * half * .45, sc = a.sc * (1 + .15 * Math.sin(t * .21 + a.ph));
+    pg.rotate(Math.sin(t * .05 + a.ph) * .6); pg.scale(sc, sc); if (a.hue) pg.filter = `hue-rotate(${(t * 25) % 360}deg) saturate(1.3)`;
+    pg.drawImage(MD.src2, -fx - S / 2, -fy - S / 2); pg.restore();
+    og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.clip();
+    og.fillStyle = '#000'; og.fill();
+    og.translate(half, half); og.rotate(a.ang);
+    for (let j = 0; j < k; j++) { og.save(); og.rotate(2 * j * al); og.drawImage(sp, 0, 0); og.restore(); og.save(); og.rotate((2 * j + 2) * al); og.scale(1, -1); og.drawImage(sp, 0, 0); og.restore(); }   // spicchi specchiati: i bordi combaciano
+    og.restore();
+    og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.lineWidth = Math.max(1.5, S * .004); og.strokeStyle = '#000'; og.stroke(); og.restore();   // il confine nero fra gli anelli
+  });
+  // fuori dal cerchio il nero; il mandala al centro dello schermo
+  vctx.save(); vctx.setTransform(1, 0, 0, 1, 0, 0); vctx.globalAlpha = 1; vctx.globalCompositeOperation = 'source-over'; vctx.filter = 'none'; vctx.fillStyle = '#000'; vctx.fillRect(0, 0, W, H);
+  const D = Math.min(W, H); vctx.imageSmoothingEnabled = true; vctx.drawImage(MD.out, (W - D) / 2, (H - D) / 2, D, D); vctx.restore();
+}
+
 /* =================== REGIA DELL'ATTENZIONE =================== */
 // sopra il flusso tra ordine e caos, una regia più lenta che tiene lo sguardo:
 // un ARCO (circa 10 minuti, ogni volta diverso: apertura ordinata, sviluppo, culmine, coda lenta) che poi ricomincia con altri attrattori;
@@ -8267,7 +8332,7 @@ function frame(t, dt) {
   vctx.imageSmoothingEnabled = !glitching || Math.random() < .5; vctx.imageSmoothingQuality = 'high';
   if (FLU.on && FLU.scia < 1) { vctx.imageSmoothingEnabled = true; vctx.globalAlpha = FLU.scia; vctx.drawImage(work, 0, 0, view.width, view.height); vctx.globalAlpha = 1; }   // la scia
   else vctx.drawImage(work, 0, 0, view.width, view.height);
-  passaggioDraw(); trasparenzaDraw(Math.min(.1, dt || .033)); scenaDraw(Math.min(.1, dt || .033)); veloDraw(Math.min(.1, dt || .033)); macchiaDraw(Math.min(.1, dt || .033)); lineeDraw(Math.min(.1, dt || .033)); lottaDraw(Math.min(.1, dt || .033)); pixelDraw(Math.min(.1, dt || .033)); attDraw(Math.min(.1, dt || .033)); lottaMemoria(Math.min(.1, dt || .033));
+  passaggioDraw(); trasparenzaDraw(Math.min(.1, dt || .033)); scenaDraw(Math.min(.1, dt || .033)); veloDraw(Math.min(.1, dt || .033)); macchiaDraw(Math.min(.1, dt || .033)); lineeDraw(Math.min(.1, dt || .033)); lottaDraw(Math.min(.1, dt || .033)); pixelDraw(Math.min(.1, dt || .033)); attDraw(Math.min(.1, dt || .033)); lottaMemoria(Math.min(.1, dt || .033)); mandalaDraw(Math.min(.1, dt || .033));
   if (MONO.a > 0) { if (MONO.mode === 'rorschach' && MONO.phase !== 'out') drawInk(); drawMono(MONO.a); }
   fosfeniDraw();
 }
@@ -8280,8 +8345,8 @@ function loop(t) {
   if (paused || t - last < (FLU.on ? 12 : 33)) return;
   const dt = Math.min(.1, (t - last) / 1000); last = t;
   if (MONO.phase) {
-    if (MONO.phase === 'in') { MONO.a = Math.min(1, MONO.a + dt / (MONO.fin || (REGIA.on ? .35 : 1.4))); if (MONO.a >= 1) { MONO.phase = 'ferma'; MONO.t = 0; drawMono(1); } }
-    else if (MONO.phase === 'ferma') { MONO.t += dt; if (MONO.t > MONO.hold) { MONO.phase = 'out'; } if (MONO.mode === 'rorschach') { drawInk(); drawMono(1); } return; }   // pagina immobile (la macchia si trasforma piano)
+    if (MONO.phase === 'in') { MONO.a = Math.min(1, MONO.a + dt / (MONO.fin || (REGIA.on ? .35 : 1.4))); if (MONO.a >= 1) { MONO.phase = 'ferma'; MONO.t = 0; drawMono(1); if (MANDALA) mandalaDraw(0); } }
+    else if (MONO.phase === 'ferma') { MONO.t += dt; if (MONO.t > MONO.hold) { MONO.phase = 'out'; } if (MONO.mode === 'rorschach') { drawInk(); drawMono(1); } if (MANDALA) { if (MONO.mode !== 'rorschach') drawMono(1); mandalaDraw(dt); } return; }   // nel mandala anche la pagina immobile gira   // pagina immobile (la macchia si trasforma piano)
     else { MONO.a -= dt / (MONO.fout || (REGIA.on ? .5 : 1.8)); if (MONO.a <= 0) { MONO.a = 0; MONO.phase = ''; MONO.fin = MONO.fout = 0; } }
   }
   const fermo = performance.now() < FERMO.until, still = rituale(dt) || fermo;   // la sosta breve sull'immagine ambigua
@@ -8400,11 +8465,11 @@ S.palTo = S.palFrom = pick(PALETTES); newBands();
 if (FL.ok) setTimeout(() => note('attenzione: contiene luci lampeggianti — premi 0 per disattivarle'), 400);
 if (REGIA.on) { S.tscale = S.tscaleT = 2; enter(motoreNuovo()); } else enter(); active[0].p = 1; active[0].shape = 'tutto';
 requestAnimationFrame(loop);
-window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, MZ, mostro, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, teschio, escher, twinpeaks, mani, bosch, drago, BOSCH, ATT, domanda, specchio, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, VIAGGI, vgMomento, vgSalta, attArco }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
+window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, MZ, mostro, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, teschio, escher, twinpeaks, mani, bosch, drago, BOSCH, ATT, domanda, specchio, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, VIAGGI, vgMomento, vgSalta, attArco, MD, mdSvolta, mdNuovo }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
 }
 </script>
 <script>
-/* =================== AMBIENT + PSICHEDELICO: il suono segue le immagini ===================
+/* =================== AMBIENET + PSICHEDELICO: il suono segue le immagini ===================
    AMBIENET gira dentro la pagina (../ambienet/?embed) e la sua uscita passa per una catena di effetti
    che ascolta la regia di PSICHEDELICO: il tempo del montaggio, ogni taglio, i colori, le simmetrie,
    le soste (mandala: campane e accordo fermo; lettera: quasi silenzio e un solo suono secco), il 3D, il glitch, il lampeggio. */
@@ -8429,7 +8494,7 @@ window.__S = S; window.__active = active; window.__enter = enter; window.__P = P
     const w = fr.contentWindow; if (!w || !w.__AMB) return setTimeout(aggancia, 200);
     A = w.__AMB; costruisci();
     const prova = () => { A.ctx.resume().catch(() => {}); setTimeout(() => { if (A.ctx.state === 'running') liberato(); }, 120); };
-    ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'].forEach(ev => w.addEventListener(ev, prova, true));
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => w.addEventListener(ev, prova));
     // i tasti premuti mentre l'iframe ha il fuoco vanno a PSICHEDELICO
     w.addEventListener('keydown', e => { if (e.key === 'f') return; dispatchEvent(new KeyboardEvent('keydown', { key: e.key })); });
     w.addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(() => {}); } });
