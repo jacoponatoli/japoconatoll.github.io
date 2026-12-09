@@ -335,6 +335,105 @@ const PESI_ILL = {
   riverbero: { postforma: 3, moto: 2, troxler: 1.5, grigio: 1.5 },
 };
 for (const k in PESI_ILL) Object.assign(PESI[k], PESI_ILL[k]);
+// ---------- IMMAGINI PARADOSSALI E IMPOSSIBILI, sempre a campiture ----------
+// il vaso e i profili (Rubin) inventati ogni volta, le divisioni del piano alla Escher (due figure che sono lo sfondo l'una dell'altra,
+// e la metamorfosi dal quadrato alla figura), i cubi che si ribaltano (blocchi che cadono), le figure impossibili (il triangolo di Penrose
+// e poligoni impossibili inventati, fatti di travi che si chiudono solo nell'occhio). Due o tre colori al massimo.
+function cr(P, t) {   // Catmull-Rom su una lista di [y, x]
+  const n = P.length - 1, s = clamp(t, 0, 1) * n, i = Math.min(n - 1, Math.floor(s)), f = s - i, p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n, i + 2)];
+  return [0, 1].map(k => .5 * (2 * p1[k] + (-p0[k] + p2[k]) * f + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * f * f + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * f * f * f));
+}
+function profilo() {   // un profilo inventato: fronte, sopracciglio, naso, labbra, mento, collo (distanza dal centro del vaso)
+  const j = (v, a) => v * (1 + rnd(-a, a));
+  return [[0, j(.31, .2)], [j(.18, .15), j(.27, .15)], [j(.3, .1), j(.31, .15)], [j(.43, .06), j(.1, .45)], [j(.5, .05), j(.25, .2)], [j(.55, .05), j(.19, .3)],
+    [j(.6, .04), j(.24, .2)], [j(.64, .04), j(.18, .3)], [j(.72, .05), j(.16, .35)], [j(.8, .05), j(.31, .15)], [1, j(.27, .2)]];
+}
+function disegnaVaso(g, w, h, PA, PB, t, cF, cV, oriz, n) {
+  const W = oriz ? h : w, H = oriz ? w : h; g.save(); if (oriz) { g.translate(w, 0); g.rotate(Math.PI / 2); }
+  g.fillStyle = cF; g.fillRect(0, 0, W, H); g.fillStyle = cV;
+  const passo = W / n, sc = H * Math.min(1, passo / H * 1.25);
+  for (let k = 0; k < n; k++) { const cx = passo * (k + .5); g.beginPath();
+    for (let i = 0; i <= 60; i++) { const q = i / 60, a = cr(PA, q), b = cr(PB, q), x = a[1] + (b[1] - a[1]) * t, y = (a[0] + (b[0] - a[0]) * t) * H; i ? g.lineTo(cx + x * sc, y) : g.moveTo(cx + x * sc, y); }
+    for (let i = 60; i >= 0; i--) { const q = i / 60, a = cr(PA, q), b = cr(PB, q), x = a[1] + (b[1] - a[1]) * t, y = (a[0] + (b[0] - a[0]) * t) * H; g.lineTo(cx - x * sc, y); }
+    g.closePath(); g.fill(); }
+  g.restore();
+}
+function bordo() { const k = 1 + ((rnd(3)) | 0), A = Array.from({ length: k }, (_, i) => [rnd(.5, 1) * pick([-1, 1]) / (i + 1), rnd(6.28)]); return t => A.reduce((s, [a, ph], i) => s + a * Math.sin((i + 1) * Math.PI * t) * (.7 + .3 * Math.cos(ph)), 0); }
+function tessera(s, A, fL, fT) {   // un quadrato con i bordi deformati: il destro è il sinistro traslato, il basso è l'alto traslato (Escher)
+  const P = [], N = 14;
+  for (let i = 0; i <= N; i++) { const t = i / N; P.push([t * s, fT(t) * A * s]); }
+  for (let i = 1; i <= N; i++) { const t = i / N; P.push([s + fL(t) * A * s, t * s]); }
+  for (let i = N - 1; i >= 0; i--) { const t = i / N; P.push([t * s, s + fT(t) * A * s]); }
+  for (let i = N - 1; i > 0; i--) { const t = i / N; P.push([fL(t) * A * s, t * s]); }
+  return P;
+}
+function travi(P, wd) {   // le travi fra gli spigoli: ognuna possiede il cubo d'arrivo; la prima anche quello di partenza
+  const B = []; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], ax = [0, 1, 2].find(k => a[k] !== b[k]), lo = a.slice(), hi = a.map(v => v + wd); hi[ax] = b[ax] + wd; if (i > 0) lo[ax] = a[ax] + wd; B.push([lo, hi]); } return B;
+}
+function facce(lo, hi, senzaX) { const [x0, y0, z0] = lo, [x1, y1, z1] = hi, F = [];
+  if (!senzaX) F.push([1, [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]]]);
+  F.push([2, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]]]); F.push([0, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]]); return F; }
+function disegnaImpossibile(g, w, h, P, wd, cols, sfondo) {
+  const pr = p => [(p[0] - p[1]) * .866, (p[0] + p[1]) * .5 - p[2]], B = travi(P, wd);
+  let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9; for (const [lo, hi] of B) for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) { const q = pr([x, y, z]); mnx = Math.min(mnx, q[0]); mxx = Math.max(mxx, q[0]); mny = Math.min(mny, q[1]); mxy = Math.max(mxy, q[1]); }
+  const sc = Math.min(w / (mxx - mnx), h / (mxy - mny)) * .72, ox = w / 2 - (mnx + mxx) / 2 * sc, oy = h / 2 - (mny + mxy) / 2 * sc;
+  g.fillStyle = sfondo; g.fillRect(0, 0, w, h);
+  const poly = (F) => { g.fillStyle = cols[F[0]]; g.beginPath(); F[1].forEach((p, i) => { const q = pr(p); i ? g.lineTo(ox + q[0] * sc, oy + q[1] * sc) : g.moveTo(ox + q[0] * sc, oy + q[1] * sc); }); g.closePath(); g.fill(); g.strokeStyle = cols[F[0]]; g.lineWidth = 1; g.stroke(); };
+  // la chiusura impossibile: tutte le travi in ordine, poi la prima di nuovo davanti a tutte (davanti all'ultima, che dovrebbe coprirla)
+  for (let i = 1; i < B.length; i++) for (const F of facce(B[i][0], B[i][1])) poly(F);
+  for (const F of facce(B[0][0], B[0][1])) poly(F);
+}
+function pathImpossibile() {   // il triangolo di Penrose, oppure poligoni impossibili inventati (6 o 9 travi che si chiudono solo nell'occhio)
+  const tipo = pick(['triangolo', 'triangolo', 'esagono', 'esagono', 'nove']);
+  if (tipo === 'triangolo') { const a = rnd(4, 6); return { nome: 'triangolo impossibile (Penrose)', P: [[0, 0, 0], [a, 0, 0], [a, a, 0], [a, a, a]] }; }
+  const k = tipo === 'esagono' ? 2 : 3, S = rnd(7, 10), parts = []; { let r = S; for (let i = 0; i < k - 1; i++) { const v = rnd(2.2, r - 2.2 * (k - 1 - i)); parts.push(v); r -= v; } parts.push(r); } const L = [0, 1, 2].map(() => parts);
+  const P = [[0, 0, 0]]; for (let i = 0; i < k; i++) for (let ax = 0; ax < 3; ax++) { const p = P[P.length - 1].slice(); p[ax] += L[ax][i]; P.push(p); }
+  return { nome: tipo === 'esagono' ? 'esagono impossibile' : 'stella impossibile', P };
+}
+function toni(m) {   // tre toni di un colore, o tre colori di base: il minimo
+  if (Math.random() < .6) { const h = pick(tavolozza({ segni: m.s, v: m.v, n: 1 })).h, c = rnd(.08, .22); return [K(.9, c * .6, h), K(.62, c, h), K(.34, c, h)].map(css); }
+  return ['giallo', 'rosso', 'blu', 'verde', 'magenta', 'ciano', 'arancio', 'viola'].sort(() => Math.random() - .5).slice(0, 3).map(k => css(BASE[k]));
+}
+Object.assign(FRASI, {
+  vaso(m) {   // il vaso e i due profili, inventati: chi è la figura e chi lo sfondo si scambia
+    const PA = profilo(), PB = profilo(), oriz = Math.random() < .2, n = pick([1, 1, 1, 2, 3, 5]), cs = tavolozza({ segni: m.s, v: m.v, n: 2 }), a = css(Math.abs(lum(cs[0]) - lum(cs[1])) > .15 ? cs[0] : BASE.nero), b = css(cs[1]);
+    const d = rnd(14, 24), sw = rnd(3.5, 6);
+    return { nome: n > 1 ? 'vasi e profili in fila' : 'vaso o due profili', lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => { const sc = Math.floor(u / sw) % 2; disegnaVaso(g, w, h, PA, PB, .5 - .5 * Math.cos(u / d * Math.PI), sc ? b : a, sc ? a : b, oriz, n); } }] };
+  },
+  tassellatura(m) {   // la divisione del piano: due figure uguali, ognuna sfondo dell'altra; a volte nascono dal quadrato (metamorfosi)
+    const fL = bordo(), fT = bordo(), A = rnd(.22, .36), cs = tavolozza({ segni: m.s, v: m.v, n: 2 }), c1 = css(cs[0]), c2 = css(Math.abs(lum(cs[0]) - lum(cs[1])) > .12 ? cs[1] : (lum(cs[0]) > .4 ? BASE.nero : BASE.bianco)), meta = Math.random() < .5, n = pick([3, 4, 5, 6, 7]), d = rnd(14, 24), vx = rnd(-.04, .04), vy = rnd(-.04, .04);
+    return { nome: meta ? 'metamorfosi del piano' : 'divisione del piano', lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => {
+      const s = Math.min(w, h) / n, a = meta ? A * clamp((u - 1) / (d * .55), 0, 1) : A, T = tessera(s, a, fL, fT), ox = ((u * vx * s * 4) % s + s) % s - s, oy = ((u * vy * s * 4) % s + s) % s - s;
+      g.fillStyle = c2; g.fillRect(0, 0, w, h); g.fillStyle = c1;
+      for (let i = -1; i * s < w + s; i++) for (let j = -1; j * s < h + s; j++) { if ((i + j) & 1) continue; g.beginPath(); T.forEach((p, k) => k ? g.lineTo(ox + i * s + p[0], oy + j * s + p[1]) : g.moveTo(ox + i * s + p[0], oy + j * s + p[1])); g.closePath(); g.fill(); } } }] };
+  },
+  blocchi(m) {   // cubi che si ribaltano: basta scambiare le luci delle facce e il pieno diventa vuoto
+    const T = toni(m), n = pick([5, 7, 9, 12]), onda = Math.random() < .5, d = rnd(14, 24), per = rnd(3, 6), dir = rnd(6.28);
+    const PERM = [[0, 1, 2], [2, 1, 0], [1, 2, 0], [0, 2, 1]];
+    return { nome: onda ? 'cubi che si ribaltano a onda' : 'cubi che si ribaltano', lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => {
+      const r = Math.min(w, h) / n, dx = Math.sqrt(3) * r, dy = 1.5 * r;
+      for (let j = -1; j * dy < h + r; j++) for (let i = -1; i * dx < w + dx; i++) { const cx = i * dx + (j & 1) * dx / 2, cy = j * dy;
+        const fase = onda ? Math.floor((u - (cx * Math.cos(dir) + cy * Math.sin(dir)) / Math.min(w, h) * per * 1.2) / per) : Math.floor(u / per), pm = PERM[((fase % PERM.length) + PERM.length) % PERM.length];
+        const V = [-90, -30, 30, 90, 150, 210].map(a => [cx + Math.cos(a * Math.PI / 180) * r, cy + Math.sin(a * Math.PI / 180) * r]);
+        [[V[5], V[0], V[1]], [V[1], V[2], V[3]], [V[3], V[4], V[5]]].forEach((R, k) => { g.fillStyle = T[pm[k]]; g.beginPath(); g.moveTo(cx, cy); R.forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); g.strokeStyle = T[pm[k]]; g.lineWidth = 1; g.stroke(); }); } } }] };
+  },
+  impossibile(m) {   // figure impossibili: travi che si chiudono solo nell'occhio
+    const { nome, P } = pathImpossibile(), T = toni(m), sf = css(Math.random() < .5 ? BASE.bianco : Math.random() < .5 ? BASE.nero : pick(tavolozza({ segni: m.s, v: m.v, n: 1 }))), d = rnd(12, 20), giro = Math.random() < .4;
+    return { nome, lay: 'uno', ev: [{ c: U(BASE.nero), d, f: .4, disegna: (g, w, h, u) => { const k = giro ? Math.floor(u / 4) % 3 : 0; disegnaImpossibile(g, w, h, P, 1, [T[k % 3], T[(k + 1) % 3], T[(k + 2) % 3]], sf); } }] };
+  },
+});
+const PESI_PAR = {
+  soglia: { vaso: 1.5, tassellatura: 1 },
+  geometria: { tassellatura: 3, blocchi: 3, impossibile: 2.5 },
+  fioritura: { vaso: 2.5, tassellatura: 2.5, impossibile: 2, blocchi: 1.5 },
+  dissoluzione: { blocchi: 2, impossibile: 1.5 },
+  oceano: { vaso: 1.5 },
+  rientro: { vaso: 2, impossibile: 1.5, tassellatura: 1 },
+  riverbero: { blocchi: 1, vaso: 1 },
+};
+for (const k in PESI_PAR) Object.assign(PESI[k], PESI_PAR[k]);
+const SATURE = /ritmo|rotazione|stereo|fusione|omaggio|poliritmo|fiume|scala|eco|girandola|tassellatura|blocchi|impossibile|vaso|battito|campo/;
+
 
 // ---------- il motore, la geometria delle celle, la sicurezza ----------
 let CALMO = Q.has('calmo');
@@ -352,6 +451,7 @@ function geometria(lay, gap) {
     if (gap === 0) { s.width = s.height = '50.2%'; } });
 }
 function prossimo(t, dis) {
+  if (!P.coda.length && SATURE.test(P.tipo || '') && P.tipo !== 'bianco' && Math.random() < .3) { P.coda = [{ c: U(Math.random() < .75 ? BASE.bianco : K(.86, .004, 90)), d: rnd(3, 6), f: Math.random() < .5 ? 0 : .3, disegna: Math.random() < .5 ? (g, w, h, u) => fissa(g, w, h, u) : null }]; P.frase = 'il bianco: postimmagine'; P.tipo = 'bianco'; P.nLay = 'uno'; P.nGap = 0; P.nuovaGeo = true; }
   if (!P.coda.length) { const f = nuovaFrase(dis); P.coda = f.ev; P.frase = f.nome; P.tipo = f.tipo; P.nLay = f.lay || 'uno'; P.nGap = f.gap != null ? f.gap : (f.lay === 'uno' || f.lay === 'omaggio' ? 0 : pick([0, 0, .4, 1.2, 2.5])); P.nuovaGeo = true; }
   const e = P.coda.shift();
   if (CALMO) { e.d = Math.max(e.d, 1.6); if (!e.f) e.f = .8; }
