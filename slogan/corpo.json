@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-09",
+  "aggiornato": "2026-12-10",
   "parole": {
     "good": [
       "sanità:fs",
@@ -171,7 +171,10 @@
       "ripartenze:fp",
       "palpebre:fp",
       "modalità aereo:fs",
-      "soffitti:mp"
+      "soffitti:mp",
+      "tamburi:mp",
+      "rivalutazione:fs",
+      "quiete:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -400,7 +403,11 @@
       "tabù:mp",
       "assedi:mp",
       "autocertificazioni:fp",
-      "agenti di marketing:mp"
+      "agenti di marketing:mp",
+      "cinepanettone:ms",
+      "asta:fs",
+      "paletti:mp",
+      "picco:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -483,7 +490,9 @@
       "impiegati:mp",
       "asinelli:mp",
       "commesse:fp",
-      "agenti dormienti:mp"
+      "agenti dormienti:mp",
+      "ferrovieri:mp",
+      "ballerine:fp"
     ],
     "place": [
       "licei:mp",
@@ -551,7 +560,8 @@
       "presepi:mp",
       "platee:fp",
       "salotti:mp",
-      "dischetti:mp"
+      "dischetti:mp",
+      "cuccette:fp"
     ]
   },
   "slogan": [
@@ -2771,6 +2781,62 @@
         "Spazi di non pubblicità: il sonno, il bosco, il silenzio",
         "Una notte senza schermo è una zona liberata"
       ]
+    },
+    {
+      "d": "2026-12-10",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Stipendio da un dollaro? Sonno da un milione",
+        "Rinuncia a 189 milioni di azioni: noi a tutte le azioni",
+        "I padroni dell'IA gridano al lupo, noi sbadigliamo alla luna",
+        "Il futuro ci chiama ancora: non rispondiamo",
+        "Il futuro ci chiama ancora: segreteria, sto sognando",
+        "Così non lo votiamo, così non lo lavoriamo",
+        "Il silenzio ha senso: occupiamolo",
+        "Il senso ha silenzio, il silenzio ha sonno",
+        "Farsa in bilancio, sogno in bilico",
+        "La pausa che non passa: per fortuna",
+        "Diritto di scegliere: di non fare niente",
+        "Ricomincio da qui: da sotto le coperte",
+        "Il decreto non basta: maxi aumenti di sonno per le famiglie",
+        "Il virus accelera, noi rallentiamo",
+        "Picco tra Natale e l'Epifania: di sbadigli",
+        "Rivalutazione piena della pausa",
+        "Esclusi dalla sanatoria: i sogni, già in regola",
+        "Oggi ci metterebbero in galera per una siesta",
+        "Oscar di Bilancio? Oscar di Bilico",
+        "Twin Transition? Twin Siesta",
+        "Le risorse per il futuro sono le ore vuote",
+        "Fastlane 2030? Slowlane adesso",
+        "Question time? Quiet time",
+        "Agente da assumere come un nuovo collega: noi ci licenziamo dal sogno altrui",
+        "Nessuno sa fermare un agente, tutti sanno fermarsi",
+        "App Store per agenti IA, Nap Store per noi",
+        "Lascia che l'agente compri: tu dormi",
+        "Trovano risparmi? Noi risparmiamo il tempo, non lo spendiamo",
+        "Governed agentic automation? Ungoverned human siesta",
+        "Generally available? Generally asleep",
+        "Un periodo d'attesa per l'IA, un'eternità d'attesa per noi",
+        "Fight for our futures, not their wars, and for our naps",
+        "L'austerità stanca, l'ozio riposa",
+        "Ci prenderemo il sonno, se nessuno ce lo dà",
+        "Se il governo non ci ascolta, faremo silenzio lo stesso",
+        "On n'a plus de quoi rêver dignement",
+        "On n'attendra pas 2027 pour dormir",
+        "Faible participation, grande somnolence",
+        "Tambours, slogans et sieste bon enfant",
+        "Seule la sieste arrêtera la mobilisation",
+        "Il faut qu'on aille jusqu'au bout du lit",
+        "De nouvelles siestes avant Noël",
+        "La Fed rialza i tassi, noi abbassiamo le palpebre",
+        "Il cinepanettone al governo, la siesta all'opposizione",
+        "Computer quantistico: ozio in sovrapposizione di stati",
+        "Il gatto di Schrödinger dorme e non dorme: comunque sciopera",
+        "Indagine congiunturale: la congiuntura è favorevole al cuscino",
+        "Quantum-safe encryption: nessuno decifrerà i miei sogni",
+        "Il vuoto non si rivaluta: si abita",
+        "Spazio vuoto, non affittabile, non indicizzabile"
+      ]
     }
   ],
   "letti": [
@@ -4488,6 +4554,58 @@
         "agentic web",
         "AI Mode",
         "Netcore Introduces Marketing Agents",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-10",
+      "t": [
+        "Nvidia, stipendio da un dollaro",
+        "E rinuncia a 189 milioni in azioni",
+        "I padroni dell'intelligenza artificiale e il curioso vizio di gridare al lupo",
+        "Ad Atreju la destra celebra il cinepanettone",
+        "Oggi ci metterebbero in galera",
+        "Influenza, il virus accelera",
+        "Picco tra Natale e l'Epifania",
+        "Pensioni, rivalutazione piena",
+        "Condono, i paletti del governo",
+        "escluse dalla sanatoria",
+        "La Fed rialza i tassi",
+        "Atreju 2026 'Il futuro ci chiama ancora'",
+        "cerimonia dell'Oscar di Bilancio",
+        "Twin Transition",
+        "Le risorse per il futuro",
+        "Fastlane 2030",
+        "presentazione del computer quantistico",
+        "Indagine Congiunturale",
+        "Question time",
+        "Così non lo votiamo",
+        "Farsa in bilancio",
+        "Il passato che non passa",
+        "Diritto di scegliere",
+        "Il silenzio ha senso",
+        "Ricomincio da qui",
+        "Il decreto non basta, maxi aumenti per le famiglie",
+        "an enterprise agent you onboard like a new hire",
+        "most organizations cannot quickly stop a compromised AI agent",
+        "governed agentic automation",
+        "Apple considers an App Store for third-party AI agents",
+        "let AI agents buy on their behalf",
+        "agentic finance teams that find and act on savings",
+        "generally available",
+        "Waiting Period to Slow AI Self-Improvement",
+        "Quantum-Safe Encryption",
+        "Fight for our futures not their wars",
+        "Austerity is social violence",
+        "We will take freedom if no one gives it to us",
+        "If the government does not listen to us, we cannot remain silent",
+        "On n'a plus de quoi vivre dignement",
+        "On n'attendra pas 2027 pour gagner",
+        "Faible participation mais grande détermination",
+        "Tambours, slogans et une ambiance bon enfant",
+        "seule la réponse à nos revendications arrêtera la mobilisation",
+        "Il faut qu'on aille jusqu'au bout",
+        "De nouvelles mobilisations avant Noël",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
