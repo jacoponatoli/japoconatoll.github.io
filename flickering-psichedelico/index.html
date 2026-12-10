@@ -26,7 +26,7 @@
   <p>Un film di luce intermittente per vedere fosfeni: forme e colori che non sono sullo schermo ma nascono nell'occhio e nel cervello di chi guarda. Si può guardare a occhi aperti o chiusi, al buio, vicino allo schermo.</p>
   <p class="avviso">Attenzione: luce stroboscopica continua, da 1 a 30 lampi al secondo, anche colorata e su tutto lo schermo. Può provocare crisi a chi soffre di epilessia fotosensibile, anche a chi non sa di soffrirne. Se avverti malessere, capogiro o disturbi della vista, chiudi gli occhi, distogli lo sguardo e premi 0.</p>
   <div><button id="entra">entra (flicker e suono)</button><button id="muto">entra senza suono</button><button id="lento">versione lenta, senza flicker</button></div>
-  <p class="piccolo">I: che cosa sta succedendo · N: movimento successivo · S: suono · F: schermo intero · 0: ferma il flicker · barra: pausa</p>
+  <p class="piccolo">I: che cosa sta succedendo · N: capitolo successivo · T: titoli sì/no · S: suono · F: schermo intero · 0: ferma il flicker · barra: pausa</p>
 </div>
 <script>
 /* FLICKERING PSICHEDELICO — Jacopo Natoli, 2026.
@@ -195,6 +195,72 @@ function prossimo() {
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
   M.passaggio = S.txDur ? `entra campo per campo (${o})` : 'taglio';
+  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
+}
+
+// ---------- i titoli: partiture secche, come Conrad e Kubelka ----------
+// un numero che non torna mai, la partitura vera del capitolo, una parola sola. Il numero viene dall'orologio: il film va in onda
+// dal 10 dicembre 2026 (mezzanotte a Roma), un capitolo ogni 30 secondi circa, anche quando nessuno guarda.
+const NASCITA = Date.UTC(2026, 11, 9, 23, 0, 0), PASSO = 30000;
+const numeroOrologio = () => Math.max(1, Math.floor((Date.now() - NASCITA) / PASSO) + 1);
+const hz = f => { const x = Math.round(f * 100) / 100; return String(x).replace('.', ','); };
+const migliaia = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const PAROLE = {
+  anelli: ['IL POZZO', 'IL BERSAGLIO', "L'OCCHIO", 'LA PUPILLA', 'IL SASSO', 'LO STAGNO', "L'ECO", 'IL TRONCO', 'LA LUNA', 'LA CONCHIGLIA', "L'IRIDE"],
+  settori: ['LA RUOTA', 'IL SOLE', 'LA GIRANDOLA', 'IL FARO', "L'OROLOGIO", 'IL VENTAGLIO', 'LA STELLA', 'IL MULINO', 'LA BUSSOLA', "L'ELICA"],
+  polare: ['LA SPIRALE', 'IL VORTICE', 'LA CHIOCCIOLA', 'IL GORGO', 'LA GALASSIA', 'IL GOMITOLO', 'IL CICLONE', 'IL LABIRINTO'],
+  molte: ['LE FINESTRE', 'LA CITTÀ', 'IL CONDOMINIO', 'LA SCACCHIERA', 'IL QUADERNO', 'IL MURO', 'LE PIASTRELLE', "L'ARCHIVIO", 'LA FOLLA', 'IL CRUCIVERBA'],
+  poche: ['LA PORTA', 'LO SPECCHIO', 'IL DITTICO', 'LA FINESTRA', 'LE DUE STANZE', 'IL LIBRO', 'LA CROCE', 'IL QUADRATO'],
+  righe: ['LE SBARRE', 'LE PERSIANE', 'LE RIGHE', "L'ORIZZONTE", 'IL CODICE', 'LA STRADA', 'I BINARI', 'LA RINGHIERA'],
+  intreccio: ['IL TELAIO', 'LA TRAMA', "L'ORDITO", 'IL TESSUTO', 'LA RETE', 'IL CESTO', 'IL TAPPETO', 'LA STUOIA'],
+  esagoni: ['LA CERA', "L'ALVEARE", 'LE API', 'IL FAVO', 'IL BASALTO', 'IL MIELE', 'LA LIBELLULA'],
+  intero: ['LA PALPEBRA', 'LA SOGLIA', 'IL LAMPO', 'LA FEBBRE', 'LA LAMPADA', 'IL RISVEGLIO', 'LA SERA', 'IL TEMPORALE', 'LA FIAMMA'],
+  ganzfeld: ['LA NEBBIA', 'IL LATTE', 'IL CIELO', 'LA NEVE', 'IL VELO', 'IL SONNO', 'IL SOGNO'],
+  buio: ['LA NOTTE', 'IL BUIO', 'IL NIENTE', 'LA FINE', 'IL SILENZIO'],
+  seme: ['IL SEME', 'IL GERMOGLIO', 'IL FIORE', 'IL NOCCIOLO', 'IL RAGGIO', 'IL POLLINE'],
+  poliritmo: ['IL CUORE', 'IL PASSO', 'IL TRENO', 'LA CORSA', 'IL BATTITO', 'IL GALOPPO'],
+  rumore: ['LA PIOGGIA', 'LA GRANDINE', 'IL FRUSCIO', 'LA SABBIA', 'IL BRUSIO', 'LA NEVE'],
+  franke: ['LA LUCCIOLA', 'LA SCINTILLA', 'IL FIAMMIFERO', 'LA STELLA', 'IL FULMINE'],
+  kubelka: ['LA NOTTE', 'IL GIORNO', 'IL METRO', 'LA PARTITURA', "L'ALFABETO", 'IL SEGNALE'],
+  scala: ['LA SCALA', 'IL PENDIO', 'LA CASCATA', 'LA SALITA', 'LA DISCESA', 'IL POZZO', 'LA TORRE'],
+};
+const usate = [];
+function parola(M) {
+  const L = M.lay, n = M.celle.length, T = M.tipo;
+  const k = T === 'buio' ? 'buio' : T === 'ganzfeld' ? 'ganzfeld' : T === 'intreccio' ? 'intreccio' : T === 'seme' ? 'seme' : T === 'poliritmo' ? 'poliritmo' : T === 'rumore' ? 'rumore' : T === 'franke' ? 'franke' : T === 'kubelka' ? 'kubelka' : T === 'esagoni' || L.t === 'esagoni' ? 'esagoni'
+    : T === 'scala' && Math.random() < .4 ? 'scala' : L.t === 'anelli' ? 'anelli' : L.t === 'settori' ? 'settori' : L.t === 'polare' ? 'polare' : L.t === 'raggi' ? 'seme' : n === 1 ? 'intero' : (L.c === 1 || L.r === 1) && n > 2 ? 'righe' : n <= 4 ? 'poche' : 'molte';
+  let lista = PAROLE[k];
+  if (k === 'scala') { const fs = M.voci.map(v => v.f), giu = fs[0] > fs[fs.length - 1]; lista = lista.filter(w => w !== (giu ? 'LA SALITA' : 'LA DISCESA')); }
+  const scelte = lista.filter(w => !usate.includes(w)), w = pick(scelte.length ? scelte : lista); usate.push(w); if (usate.length > 12) usate.shift();
+  if (Math.random() < .12) { const [art, ...resto] = w.includes("'") ? [w.slice(0, w.indexOf("'") + 1), w.slice(w.indexOf("'") + 1)] : w.split(' '); return (art.endsWith("'") ? art : art + ' ') + [...resto.join(' ')].join(':'); }   // alla Sharits
+  return w;
+}
+function partitura(M) {
+  const T = M.tipo, L = M.lay, fs = M.voci.map(v => v.f), f = fs[0], n = M.celle.length, uniche = [...new Set(fs.map(hz))];
+  const div = L.t === 'griglia' ? (n === 1 ? null : `${L.c} × ${L.r}`) : L.t === 'settori' ? `${L.n} SETTORI` : L.t === 'anelli' ? `${L.n} ANELLI` : L.t === 'raggi' ? `${L.n} RAGGI` : L.t === 'polare' ? `${L.n} × ${L.r}` : `${n} ESAGONI`;
+  const sweep = v => v.f1 !== v.f && v.f0 == null ? `${hz(v.f)} → ${hz(v.f1)} HZ` : null;
+  const rap = (M.nome.match(/(\d+):(\d+)/) || [])[0];
+  if (T === 'buio') return ['0 HZ'];
+  if (T === 'rumore') return [div, '1/F'].filter(Boolean);
+  if (T === 'poliritmo') return [rap, `${hz(fs[0])} / ${hz(fs[1])} HZ`];
+  if (T === 'kubelka') return [rap, div].filter(Boolean);
+  if (T === 'franke') return ['1 FOTOGRAMMA', sweep(M.voci[0]) || `${hz(f)} HZ`];
+  if (T === 'intreccio') { const op = /ordito o trama/.test(M.nome) ? 'XOR' : /ordito e trama/.test(M.nome) ? 'AND' : 'OR'; return [div, op]; }
+  if (T === 'scala') return [div, uniche.length <= 4 ? uniche.join(' · ') + ' HZ' : `${uniche[0]} → ${uniche[uniche.length - 1]} HZ`];
+  if (T === 'divisione' && /stonati/.test(M.nome)) return [div, `${hz(f)} ± ${hz(Math.max(...fs) - f)} HZ`];
+  if (T === 'divisione' && /scacchiera/.test(M.nome)) return [div, `${hz(f)} HZ`, '1:1'];
+  if (uniche.length > 1) return [div, uniche.slice(0, 4).join(' · ') + ' HZ'].filter(Boolean);
+  return [div, sweep(M.voci[0]) || `${hz(f)} HZ`].filter(Boolean);
+}
+function titolo(M, num) { const r = [migliaia(num) + '.', ...partitura(M).map(x => x + '.')]; if (Math.random() > .08) r.push(parola(M) + '.'); return r; }
+let TITOLI = !Q.has('senzatitoli');
+function cartello(righe) {   // bianco su nero, ogni riga riempie la larghezza dello schermo
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = W * .05, my = H * .06, larg = W - 2 * mx, alt = H - 2 * my, gap = .08;
+  g.font = `900 100px ${F}`; const sz = righe.map(t => 100 * larg / g.measureText(t).width);
+  let tot = sz.reduce((a, b) => a + b * .76, 0) + gap * (righe.length - 1) * Math.min(...sz) * .5;
+  const k = Math.min(1, alt / tot); let y = my + (alt - tot * k) / 2;
+  righe.forEach((t, i) => { const z = sz[i] * k; g.font = `900 ${z}px ${F}`; y += z * .76; g.fillText(t, mx, y); y += gap * Math.min(...sz) * .5 * k; });
 }
 
 // ---------- il suono: un clic per ogni lampo della voce principale e un bordone basso ----------
@@ -221,14 +287,15 @@ function loop(now) {
   requestAnimationFrame(loop); if (!partito || S.pausa) return;
   const dt = Math.min(.1, (now - (ultimo || now)) / 1000); ultimo = now; S.n++; S.t += dt;
   if (!S.m || S.m.t >= S.m.dur) prossimo();
+  if (S.cartello) { cartello(S.cartello.righe); S.cartello.t += dt; if (S.cartello.t >= S.cartello.dur) S.cartello = null; if (now < infoFino) nota.style.display = 'none'; return; }
   const M = S.m; avanza(M, dt); if (S.prev && S.tx < S.txDur) avanza(S.prev, dt);
   // il passaggio campo per campo
-  if (S.prev && S.tx < S.txDur) { S.tx += dt; disegna(S.prev, S.prev.t, S.n); const soglia = S.tx / S.txDur; disegna(M, M.t, S.n, i => S.ordine[i] <= soglia || soglia >= 1); }
+  if (S.tx < S.txDur) { S.tx += dt; if (S.prev) disegna(S.prev, S.prev.t, S.n); else { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); } const soglia = S.tx / S.txDur; disegna(M, M.t, S.n, i => S.ordine[i] <= soglia || soglia >= 1); }
   else { S.prev = null; disegna(M, M.t, S.n); }
   // il suono batte con la voce principale
   if (SUONO && M.voci[0] && M.voci[0].modo !== '1/f') { const v = M.voci[0], ph = ((v.ph % 1) + 1) % 1, prevPh = ph - v.f / R; if (prevPh < 0) suona(1); }
   if (S.bordone && AC) S.bordone.o.frequency.value = 40 + (M.voci[0] ? (M.voci[0].fAttuale || M.voci[0].f) : 10) * 2;
-  if (now < infoFino) { nota.style.display = 'block'; nota.textContent = `${S.fase} · ${M.nome}\n${nomeLay(M.lay)} · colori: ${M.colori} · ${M.passaggio}\nfrequenze: ${[...new Set(M.voci.map(v => (v.fAttuale || v.f).toFixed(1)))].slice(0, 12).join(', ')} Hz\nschermo ${R} Hz · flicker massimo ${FMAX().toFixed(1)} Hz${SICURO ? ' · versione lenta' : ''}${SUONO ? ' · suono' : ''}`; }
+  if (now < infoFino) { nota.style.display = 'block'; nota.textContent = `${M.titolo ? M.titolo.join(' ') + '\n' : ''}${S.fase} · ${M.nome}\n${nomeLay(M.lay)} · colori: ${M.colori} · ${M.passaggio}\nfrequenze: ${[...new Set(M.voci.map(v => (v.fAttuale || v.f).toFixed(1)))].slice(0, 12).join(', ')} Hz\nschermo ${R} Hz · flicker massimo ${FMAX().toFixed(1)} Hz${SICURO ? ' · versione lenta' : ''}${SUONO ? ' · suono' : ''}`; }
   else if (nota.style.display !== 'none') nota.style.display = 'none';
 }
 async function entra(flicker, suono) {
@@ -247,6 +314,7 @@ addEventListener('keydown', e => {
   else if (k === 'n') { if (S.m) S.m.t = S.m.dur; }
   else if (k === 's') { if (!AC) audio(); SUONO = !!AC && !SUONO; if (S.bordone) S.bordone.gg.gain.value = SUONO ? .02 : 0; }
   else if (k === 'f') schermo();
+  else if (k === 't') TITOLI = !TITOLI;
   else if (k === ' ') S.pausa = !S.pausa;
 });
 function schermo() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
