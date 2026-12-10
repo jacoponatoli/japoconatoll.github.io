@@ -60,20 +60,22 @@ addEventListener('resize', () => misura());
 let R = 60;
 function misuraSchermo() { return new Promise(res => { const t = []; let last = 0; const f = now => { if (last) t.push(now - last); last = now; if (t.length < 50) requestAnimationFrame(f); else { t.sort((a, b) => a - b); const dt = t[t.length >> 1]; const hz = 1000 / dt; R = [50, 60, 75, 90, 100, 120, 144, 165, 240].reduce((b, x) => Math.abs(x - hz) < Math.abs(b - hz) ? x : b, 60); res(R); } }; requestAnimationFrame(f); }); }
 const esatte = (lo, hi) => { const L = []; for (let p = 2; p <= R * 2; p++) { const f = R / p; if (f >= lo && f <= hi) L.push(f); } return L.length ? L : [clamp(lo, 1, R / 2)]; };
-const FMAX = () => SICURO ? 2.5 : R / 2;
-const fE = (lo, hi) => pick(esatte(Math.min(lo, FMAX()), Math.min(hi, FMAX())));
-const vicina = f => esatte(.5, FMAX()).reduce((b, x) => Math.abs(x - f) < Math.abs(b - f) ? x : b, 1);
+const FMAX = () => SICURO ? 1.2 : R / 2;   // la versione lenta: luce che respira, al massimo poco più di un respiro al secondo
+const FV = () => R / 2;   // le voci si scrivono sempre con le frequenze vere; la versione lenta poi le divide per dieci
+const fE = (lo, hi) => pick(esatte(Math.min(lo, FV()), Math.min(hi, FV())));
+const vicina = f => esatte(.5, FV()).reduce((b, x) => Math.abs(x - f) < Math.abs(b - f) ? x : b, 1);
 
 // ---------- colori ----------
 function hsl(h, s, l) { h = ((h % 360) + 360) % 360 / 360; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const t = x => { x = (x + 1) % 1; return x < 1 / 6 ? p + (q - p) * 6 * x : x < .5 ? q : x < 2 / 3 ? p + (q - p) * (2 / 3 - x) * 6 : p; }; return [t(h + 1 / 3) * 255, t(h) * 255, t(h - 1 / 3) * 255]; }
 const BIANCO = [255, 255, 255], NERO = [0, 0, 0];
+function noRosso(c) { const [r, g2, b] = c, s = r + g2 + b; if (s > 60 && r / s >= .78) return [r, r / .72 - r - b, b]; return c; }   // niente rosso saturo che lampeggia: diventa vermiglio
 // un modo di colore restituisce, per una cella e un istante, il colore acceso e quello spento
 const COLORI = {
   bianconero: () => [BIANCO, NERO],
   colore: (c, t, M) => [hsl(M.h + t * M.hv + c.k * M.hs, 1, .5), NERO],   // il lampo colorato, il tono che sfuma
   fondo: (c, t, M) => [BIANCO, hsl(M.h + t * M.hv + c.k * M.hs, .9, .28)],   // il lampo bianco su un fondo che sfuma
   complementari: (c, t, M) => { const h = M.h + t * M.hv + c.k * M.hs; return [hsl(h, 1, .5), hsl(h + 180, 1, .45)]; },
-  rossonero: () => [[255, 20, 10], NERO],   // come il Ganzflicker
+  rossonero: () => [[230, 75, 40], NERO],   // come il Ganzflicker, ma vermiglio
   arcobaleno: (c, t, M) => [hsl(c.k * 360 / Math.max(1, M.celle.length) + t * M.hv * 3, 1, .52), NERO],
   doppio: (c, t, M) => [hsl(M.h + t * M.hv, 1, .55), hsl(M.h + 120 + t * M.hv, .8, .2)],
 };
@@ -84,8 +86,8 @@ function costruisci(L) {
   const add = (p, x, y, extra) => celle.push(Object.assign({ p, x, y, k: celle.length }, extra));
   if (L.t === 'griglia') { const cw = W / L.c, rh = H / L.r; for (let j = 0; j < L.r; j++) for (let i = 0; i < L.c; i++) { const p = new Path2D(); p.rect(Math.floor(i * cw), Math.floor(j * rh), Math.ceil(cw) + 1, Math.ceil(rh) + 1); add(p, (i + .5) / L.c, (j + .5) / L.r, { col: i, row: j, ang: Math.atan2((j + .5) / L.r - .5, (i + .5) / L.c - .5), rad: Math.hypot((i + .5) / L.c - .5, (j + .5) / L.r - .5) }); } }
   else if (L.t === 'settori') { for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832 + (L.rot || 0), a1 = (i + 1) / L.n * 6.2832 + (L.rot || 0), p = new Path2D(); p.moveTo(cx, cy); p.arc(cx, cy, Rm, a0, a1 + .002); p.closePath(); add(p, .5 + Math.cos((a0 + a1) / 2) * .3, .5 + Math.sin((a0 + a1) / 2) * .3, { col: i, row: 0, ang: (a0 + a1) / 2, rad: .5 }); } }
-  else if (L.t === 'anelli') { const r0 = L.dentro ? m * L.dentro : Rm; for (let i = 0; i < L.n; i++) { const ra = r0 * (i + 1) / L.n, rb = r0 * i / L.n, p = new Path2D(); p.arc(cx, cy, ra, 0, 6.2832); if (rb > 0) p.arc(cx, cy, rb, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: i, ang: 0, rad: (i + .5) / L.n }); } if (L.dentro) { const p = new Path2D(); p.rect(0, 0, W, H); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: L.n, ang: 0, rad: 1, intorno: true }); } }
-  else if (L.t === 'raggi') { const r0 = m * L.dentro; for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832, a1 = (i + 1) / L.n * 6.2832, p = new Path2D(); p.moveTo(cx, cy); p.arc(cx, cy, r0, a0, a1 + .002); p.closePath(); add(p, .5, .5, { col: i, row: 0, ang: (a0 + a1) / 2, rad: .3 }); } const p = new Path2D(); p.rect(0, 0, W, H); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: 1, ang: 0, rad: 1, intorno: true }); }
+  else if (L.t === 'anelli') { const r0 = L.dentro ? m * L.dentro : Rm; for (let i = 0; i < L.n; i++) { const ra = r0 * (i + 1) / L.n, rb = r0 * i / L.n, p = new Path2D(); p.moveTo(cx + ra, cy); p.arc(cx, cy, ra, 0, 6.2832); if (rb > 0) { p.moveTo(cx + rb, cy); p.arc(cx, cy, rb, 0, 6.2832, true); } add(p, .5, .5, { col: 0, row: i, ang: 0, rad: (i + .5) / L.n }); } if (L.dentro) { const p = new Path2D(); p.rect(0, 0, W, H); p.moveTo(cx + r0, cy); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: L.n, ang: 0, rad: 1, intorno: true }); } }
+  else if (L.t === 'raggi') { const r0 = m * L.dentro; for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832, a1 = (i + 1) / L.n * 6.2832, p = new Path2D(); p.moveTo(cx, cy); p.arc(cx, cy, r0, a0, a1 + .002); p.closePath(); add(p, .5, .5, { col: i, row: 0, ang: (a0 + a1) / 2, rad: .3 }); } const p = new Path2D(); p.rect(0, 0, W, H); p.moveTo(cx + r0, cy); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: 1, ang: 0, rad: 1, intorno: true }); }
   else if (L.t === 'polare') { for (let j = 0; j < L.r; j++) for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832, a1 = (i + 1) / L.n * 6.2832, ra = Rm * (j + 1) / L.r, rb = Rm * j / L.r, p = new Path2D(); p.arc(cx, cy, ra, a0, a1 + .002); p.arc(cx, cy, rb, a1 + .002, a0, true); p.closePath(); add(p, .5, .5, { col: i, row: j, ang: (a0 + a1) / 2, rad: (j + .5) / L.r }); } }
   else if (L.t === 'esagoni') { const r = m / L.n, dx = Math.sqrt(3) * r, dy = 1.5 * r; let j = 0; for (let y = -r; y < H + r; y += dy, j++) { let i = 0; for (let x = -dx + (j & 1) * dx / 2; x < W + dx; x += dx, i++) { const p = new Path2D(); for (let q = 0; q < 6; q++) { const a = Math.PI / 6 + q * Math.PI / 3; q ? p.lineTo(x + Math.cos(a) * r * 1.01, y + Math.sin(a) * r * 1.01) : p.moveTo(x + Math.cos(a) * r * 1.01, y + Math.sin(a) * r * 1.01); } p.closePath(); add(p, x / W, y / H, { col: i, row: j, ang: Math.atan2(y / H - .5, x / W - .5), rad: Math.hypot(x / W - .5, y / H - .5) }); } } }
   return celle;
@@ -121,8 +123,8 @@ const MOV = {
   },
   scala() {   // una scala di frequenze attraverso i campi: 1, 5, 10, 25, in salita o in discesa, che a volte scorre
     const lay = pick([{ t: 'griglia', c: pick([4, 6, 8, 12]), r: 1 }, { t: 'griglia', c: 1, r: pick([4, 6, 8]) }, { t: 'anelli', n: pick([4, 6, 8]) }, { t: 'settori', n: pick([4, 6, 8, 12]) }, { t: 'griglia', c: 4, r: 4 }]);
-    const n = lay.t === 'griglia' ? lay.c * lay.r : lay.n, serie = pick(['1-5-10-25', 'lineare', 'armonica', 'alfa']), lo = SICURO ? .5 : 1, hi = Math.min(FMAX(), 25);
-    const fs = Array.from({ length: n }, (_, i) => { const u = n > 1 ? i / (n - 1) : 0; return serie === '1-5-10-25' ? [1, 5, 10, 25][Math.min(3, Math.floor(u * 4))] : serie === 'armonica' ? Math.min(hi, 2.5 * (i + 1)) : serie === 'alfa' ? 8 + u * 5 : lo + (hi - lo) * u; }).map(f => Math.min(f, FMAX()));
+    const n = lay.t === 'griglia' ? lay.c * lay.r : lay.n, serie = pick(['1-5-10-25', 'lineare', 'armonica', 'alfa']), lo = SICURO ? .5 : 1, hi = Math.min(FV(), 25);
+    const fs = Array.from({ length: n }, (_, i) => { const u = n > 1 ? i / (n - 1) : 0; return serie === '1-5-10-25' ? [1, 5, 10, 25][Math.min(3, Math.floor(u * 4))] : serie === 'armonica' ? Math.min(hi, 2.5 * (i + 1)) : serie === 'alfa' ? 8 + u * 5 : lo + (hi - lo) * u; }).map(f => Math.min(f, FV()));
     if (Math.random() < .5) fs.reverse(); const scorre = Math.random() < .5;
     const M = base(`scala ${serie} su ${nomeLay(lay)}${scorre ? ', che scorre' : ''}`, lay, fs.map(f => voce(f, { ph: 0 })), cel => ({ v: cel.k % fs.length, po: 0 }), rnd(20, 34)); M.scorre = scorre ? rnd(2.5, 6) : 0; return M;
   },
@@ -134,7 +136,7 @@ const MOV = {
   },
   intreccio() {   // ordito e trama: ogni colonna e ogni riga ha la sua frequenza; la cella si accende dove non sono d'accordo (o dove lo sono entrambe)
     const [c, r] = pick([[4, 3], [6, 4], [8, 6], [12, 8], [16, 12], [8, 8]]), op = pick(['xor', 'xor', 'and', 'or']), stile = pick(['due', 'scala', 'alfa']);
-    const fc = Array.from({ length: c }, (_, i) => stile === 'due' ? (i % 2 ? fE(8, 12) : fE(12, 20)) : stile === 'scala' ? vicina(3 + i * (FMAX() - 3) / Math.max(1, c - 1)) : vicina(8 + (i % 5))), fr = Array.from({ length: r }, (_, j) => stile === 'due' ? (j % 2 ? fE(5, 8) : fE(9, 12)) : stile === 'scala' ? vicina(2 + j * 2) : vicina(9 + (j % 4)));
+    const fc = Array.from({ length: c }, (_, i) => stile === 'due' ? (i % 2 ? fE(8, 12) : fE(12, 20)) : stile === 'scala' ? vicina(3 + i * (FV() - 3) / Math.max(1, c - 1)) : vicina(8 + (i % 5))), fr = Array.from({ length: r }, (_, j) => stile === 'due' ? (j % 2 ? fE(5, 8) : fE(9, 12)) : stile === 'scala' ? vicina(2 + j * 2) : vicina(9 + (j % 4)));
     const voci = fc.map(f => voce(f)).concat(fr.map(f => voce(f)));
     return base(`intreccio ${c}×${r} (${op === 'xor' ? 'ordito o trama' : op === 'and' ? 'ordito e trama' : 'ordito oppure trama'}), ${stile}`, { t: 'griglia', c, r }, voci, cel => ({ a: cel.col, b: c + cel.row, op }), rnd(22, 36));
   },
@@ -145,7 +147,7 @@ const MOV = {
       cel => cel.intorno ? { v: 1, po: 0 } : { v: 0, po: (anelli ? cel.row : cel.col) & 1 ? .5 : 0 }, rnd(22, 34), pick(['bianconero', 'bianconero', 'colore', 'fondo']));
   },
   poliritmo() {   // pochi campi in rapporti semplici: 2:3, 3:4, 4:5
-    const [a, b] = pick([[2, 3], [3, 4], [4, 5], [2, 5], [3, 5]]), unita = pick(esatte(2, Math.min(5, FMAX() / 5))), lay = pick([{ t: 'griglia', c: 2, r: 1 }, { t: 'griglia', c: 1, r: 2 }, { t: 'griglia', c: 2, r: 2 }, { t: 'settori', n: 4 }]);
+    const [a, b] = pick([[2, 3], [3, 4], [4, 5], [2, 5], [3, 5]]), unita = pick(esatte(2, Math.min(5, FV() / 5))), lay = pick([{ t: 'griglia', c: 2, r: 1 }, { t: 'griglia', c: 1, r: 2 }, { t: 'griglia', c: 2, r: 2 }, { t: 'settori', n: 4 }]);
     return base(`poliritmo ${a}:${b} (${(unita * a).toFixed(1)} e ${(unita * b).toFixed(1)} Hz)`, lay, [voce(unita * a, { ph: 0 }), voce(unita * b, { ph: 0 })], cel => ({ v: (cel.col + cel.row) & 1, po: 0 }), rnd(18, 30));
   },
   rumore() {   // rumore frattale 1/f: lampi aperiodici, la risonanza stocastica
@@ -154,7 +156,7 @@ const MOV = {
     return base(`rumore 1/f su ${nomeLay(lay)}`, lay, voci, cel => ({ v: cel.k % 3, po: cel.k * .13 }), rnd(16, 26));
   },
   franke() {   // lampi brevissimi (un fotogramma) che salgono e scendono, come in Seeing with the Eyes Closed
-    const su = Math.random() < .5, f0 = su ? fE(4, 8) : FMAX() * .9, f1 = su ? FMAX() * .9 : fE(4, 8);
+    const su = Math.random() < .5, f0 = su ? fE(4, 8) : FV() * .9, f1 = su ? FV() * .9 : fE(4, 8);
     return base(`lampi brevissimi ${su ? 'in salita' : 'in discesa'} (${f0.toFixed(0)}→${f1.toFixed(0)} Hz)`, { t: 'griglia', c: 1, r: 1 }, [voce(f0, { f1, d: .01 })], () => ({ v: 0, po: 0 }), rnd(18, 30), pick(['bianconero', 'colore', 'rossonero']));
   },
   kubelka() {   // una partitura metrica di luce e buio, come in Arnulf Rainer: frasi di fotogrammi
@@ -187,7 +189,8 @@ function prossimo() {
   if (tipo === 'divisione') { S.div = clamp(S.div + (fi >= 8 ? -pick([2, 3]) : pick([1, 1, 2])), 1, GRIGLIE.length - 1); }
   const M = MOV[tipo](S); M.tipo = tipo; M.celle = costruisci(M.lay); M.t = 0;
   if (fi === 7) M.voci.forEach(v => { v.f1 = Math.max(.8, v.f * .25); });   // la discesa: tutte le frequenze scendono
-  if (SICURO) M.voci.forEach(v => { v.f = Math.min(v.f, FMAX()); v.f1 = Math.min(v.f1, FMAX()); v.modo = 'seno'; });   // la versione lenta: la luce respira, sotto i tre cambi al secondo
+  if (fi === 6 && (tipo === 'onda' || tipo === 'intreccio')) M.voci.forEach(v => { v.f = v.f1 = vicina(Math.max(v.f, rnd(15, 24))); }), M.nome += ' · spinta al culmine';   // il culmine: verso i 20 Hz della Dreamachine e del nido d'ape
+  if (SICURO) M.voci.forEach(v => { v.f = clamp(v.f / 10, .12, FMAX()); v.f1 = clamp(v.f1 / 10, .12, FMAX()); v.modo = 'seno'; });   // la versione lenta: la luce respira, le frequenze divise per dieci e al massimo 1,2 Hz
   // il passaggio: il nuovo movimento entra campo per campo (in ordine, dal centro, a caso) oppure con un taglio
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
@@ -204,13 +207,14 @@ function suona(v) { if (!AC || !SUONO) return; const s = AC.createBufferSource()
 let SICURO = Q.has('lento'), partito = false, t0 = 0, infoFino = 0, ultimo = 0;
 function coloreCella(M, c, t, n) {
   const m = M.mappa(c); let x;
-  if (m.op) { const a = stato(M.voci[m.a], 0, n) > .5, b = stato(M.voci[m.b], 0, n) > .5; x = (m.op === 'xor' ? a !== b : m.op === 'and' ? a && b : a || b) ? 1 : 0; }
+  if (m.op) { const sa = stato(M.voci[m.a], 0, n), sb = stato(M.voci[m.b], 0, n); if (SICURO) x = (sa + sb) / 2; else { const a = sa > .5, b = sb > .5; x = (m.op === 'xor' ? a !== b : m.op === 'and' ? a && b : a || b) ? 1 : 0; } }
   else { const vi = M.scorre ? (m.v + Math.floor(t / M.scorre)) % M.voci.length : m.v; x = stato(M.voci[vi], m.po || 0, n); }
-  const [on, off] = COLORI[M.colori](c, t, M);
+  let [on, off] = COLORI[M.colori](c, t, M); on = noRosso(on); off = noRosso(off);
   return x >= 1 ? on : x <= 0 ? off : [off[0] + (on[0] - off[0]) * x, off[1] + (on[1] - off[1]) * x, off[2] + (on[2] - off[2]) * x];
 }
 function disegna(M, t, n, filtro) {
-  for (let i = 0; i < M.celle.length; i++) { const c = M.celle[i]; if (filtro && !filtro(i)) continue; const col = coloreCella(M, c, t, n); g.fillStyle = `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`; g.fill(c.p); }
+  g.lineWidth = 1.6; g.lineJoin = 'round';
+  for (let i = 0; i < M.celle.length; i++) { const c = M.celle[i]; if (filtro && !filtro(i)) continue; const col = coloreCella(M, c, t, n), st = `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`; g.fillStyle = st; g.fill(c.p); if (M.celle.length > 1) { g.strokeStyle = st; g.stroke(c.p); } }
 }
 function avanza(M, dt) { const u = clamp(M.t / M.dur, 0, 1); for (const v of M.voci) { if (v.f1 !== v.f && v.f0 == null) v.f0 = v.f; const f = v.f0 != null ? v.f0 + (v.f1 - v.f0) * u : v.f; v.fAttuale = f; v.ph += f / R; if (v.modo !== '1/f') v.f = f; } M.t += dt; }
 function loop(now) {
