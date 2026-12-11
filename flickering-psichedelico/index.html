@@ -227,7 +227,7 @@ function prossimo() {
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
   M.passaggio = S.txDur ? `entra campo per campo (${o})` : 'taglio';
-  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: [BIANCO, NERO], t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
+  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: [BIANCO, NERO], t: 0, dur: 2.5 + .7 * M.titolo.length + M.titolo.join('').length * .02 + (tipo === 'buio' ? 1 : 0) }; /* il tempo di leggere: più righe, più tempo */ S.prev = null; if (S.txDur > 3) S.txDur = 3; }
 }
 
 // ---------- i titoli: partiture secche, come Conrad e Kubelka ----------
