@@ -234,14 +234,26 @@ function prossimo() {
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
   M.passaggio = S.txDur ? `entra campo per campo (${o})` : 'taglio';
-  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: [BIANCO, NERO], t: 0, dur: 2.5 + .7 * M.titolo.length + M.titolo.join('').length * .02 + (tipo === 'buio' ? 1 : 0) }; /* il tempo di leggere: più righe, più tempo */ S.prev = null; if (S.txDur > 3) S.txDur = 3; }
+  if (window.SPARTITO) { S.num = (S.num || 0) + 1; } else { S.num = null; const mio = M; chiediNumero().then(({ n, comune }) => { mio.num = n; mio.comune = comune; if (mio.titolo) mio.titolo[0] = migliaia(n) + '.'; if (S.cartello && S.cartello.M === mio) S.cartello.pronto = true; }); }
+  if (TITOLI) { M.titolo = titolo(M, S.num == null ? 0 : S.num); if (S.num == null) M.titolo[0] = ''; S.cartello = { M, pronto: !!window.SPARTITO, attesa: 0, righe: M.titolo, colori: [BIANCO, NERO], t: 0, dur: 2.5 + .7 * M.titolo.length + M.titolo.join('').length * .02 + (tipo === 'buio' ? 1 : 0) }; /* il tempo di leggere: più righe, più tempo */ S.prev = null; if (S.txDur > 3) S.txDur = 3; }
 }
 
 // ---------- i titoli: partiture secche, come Conrad e Kubelka ----------
-// un numero che non torna mai, la partitura vera del capitolo, una parola sola. Il numero viene dall'orologio: il film va in onda
-// dal 10 dicembre 2026 (mezzanotte a Roma), un capitolo ogni 30 secondi circa, anche quando nessuno guarda.
-const NASCITA = Date.UTC(2026, 11, 9, 23, 0, 0), PASSO = 30000;
-const numeroOrologio = () => Math.max(1, Math.floor((Date.now() - NASCITA) / PASSO) + 1);
+// un numero che non torna mai, la partitura vera del capitolo, una parola sola. Il numero conta i capitoli trasmessi davvero (vedi IL NUMERO).
+/* IL NUMERO: conta solo i capitoli trasmessi davvero, da chiunque, ovunque. Ogni capitolo che va in onda chiede il numero successivo
+   a un contatore unico e condiviso (Abacus, abacus.jasoncameron.dev): il capitolo 213 è esistito una volta sola, su uno schermo, e non c'è più.
+   Se il contatore non risponde entro un secondo e mezzo, lo schermo conta da sé a partire dall'ultimo numero che conosce, e riprende il conto
+   comune appena il contatore torna. */
+const CONTATORE = 'https://abacus.jasoncameron.dev/hit/jacoponatoli-net/flickering-psichedelico';
+const ultimoNoto = () => { try { return +localStorage.getItem('fp_ultimo') || 0; } catch (e) { return 0; } };
+const segnaNoto = n => { try { localStorage.setItem('fp_ultimo', String(n)); } catch (e) {} };
+function chiediNumero() {
+  return new Promise(res => {
+    let fatto = false; const fine = (n, comune) => { if (fatto) return; fatto = true; segnaNoto(Math.max(n, ultimoNoto())); res({ n, comune }); };
+    setTimeout(() => fine(ultimoNoto() + 1, false), 1500);
+    fetch(CONTATORE, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => fine(+j.value, true)).catch(() => fine(ultimoNoto() + 1, false));
+  });
+}
 const hz = f => { const x = Math.round(f * 100) / 100; return String(x).replace('.', ','); };
 const migliaia = n => String(n);   // senza punto delle migliaia: 2601, non 2.601, che sembrava un decimale
 /* ---------- la parola finale: un piccolo generatore poetico ----------
@@ -399,6 +411,7 @@ function loop(now) {
   requestAnimationFrame(loop); if (!partito || S.pausa) return;
   const dt = Math.min(.1, (now - (ultimo || now)) / 1000); ultimo = now; S.n++; S.t += dt;
   if (!S.m || S.m.t >= S.m.dur) prossimo();
+  if (S.cartello && !S.cartello.pronto) { S.cartello.attesa += dt; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); if (S.cartello.attesa < 2) return; S.cartello.pronto = true; }   /* aspetta il numero, al buio */
   if (S.cartello) { cartello(S.cartello); S.cartello.t += dt; if (S.cartello.t >= S.cartello.dur) S.cartello = null; if (now < infoFino) nota.style.display = 'none'; return; }
   const M = S.m; avanza(M, dt); if (S.prev && S.tx < S.txDur) avanza(S.prev, dt);
   // il passaggio campo per campo
@@ -472,7 +485,7 @@ function spartito() {
     <p><b>FLICKERING PSICHEDELICO</b> è un film stroboscopico senza fine, generato in tempo reale nel browser. Non mostra immagini: mostra luce intermittente, da 1 a 30 lampi al secondo, e lascia che le immagini le faccia chi guarda. A certe frequenze il cervello vede forme che sullo schermo non ci sono, i fosfeni: griglie, nidi d'ape, anelli, spirali, colori.</p>
     <p>Il lavoro parte dalla ricerca sui fosfeni indotti dal flicker stroboscopico (J. Natoli, <i>Introduzione al fenomeno dei fosfeni</i>, 2017) e dalla tradizione che va dalla Dreamachine di Gysin e Sommerville a Tony Conrad, Peter Kubelka, Paul Sharits, al Gruppo MID e a Ivana Franke.</p>
     <p>Quello che aggiunge è l'intreccio. Lo schermo si divide in campi (2, 4, 8, 12, fino a 192; settori, anelli, esagoni, campi ineguali) e ogni campo lampeggia con la sua frequenza, la sua fase, il suo colore: tutti insieme, in controfase, appena stonati così che battono, in scala da 1 a 25 Hz, come onde che viaggiano, come ordito e trama.</p>
-    <p>Il film è diviso in capitoli e segue un arco: soglia, divisione, scala, onde, intreccio, seme, culmine, discesa, ricomposizione, Ganzfeld, buio. Ogni capitolo si apre con un titolo che è la sua partitura secca. Il numero viene dall'orologio: il film va in onda dal 10 dicembre 2026, un capitolo ogni trenta secondi circa, anche quando nessuno guarda. Le combinazioni sono decine di miliardi per capitolo: nessuno potrà vederle tutte.</p>
+    <p>Il film è diviso in capitoli e segue un arco: soglia, divisione, scala, onde, intreccio, seme, culmine, discesa, ricomposizione, Ganzfeld, buio. Ogni capitolo si apre con un titolo che è la sua partitura secca. Il numero conta i capitoli trasmessi davvero, su qualsiasi schermo: ogni capitolo che va in onda prende il numero successivo di un conto unico, e non torna più. Le combinazioni sono decine di miliardi per capitolo: nessuno potrà vederle tutte.</p>
   </div>`;
   let corpo = '', faseOra = '';
   cap.forEach(c => { if (c.fase !== faseOra) { faseOra = c.fase; corpo += `<div class="fase">${c.fase.toUpperCase()}</div>`; }
@@ -481,7 +494,7 @@ function spartito() {
       <div></div><div class="dati">${c.M.nome} · ${nomeLay(c.M.lay)}${c.M.comp.testo.length ? ' · ' + c.M.comp.testo.join(' · ') : ''} · ${c.M.passaggio} · cartello ${c.cart.toFixed(1)} s · capitolo ${Math.round(c.M.dur)} s</div></div>`; });
   document.body.innerHTML = css + `<div class="pag"><h1>FLICKERING<br>PSICHEDELICO</h1><div class="sotto">JACOPO NATOLI, 2026 · SPARTITO · <a href="../">IL FILM</a></div>${abs}
     <h2>SPARTITO DI UN CICLO POSSIBILE</h2>
-    <p class="nota">Ogni volta che si apre questa pagina lo spartito cambia: è uno dei cicli che il film potrebbe suonare, scritto con le stesse regole. Durata ${mm(tot)}, ${cap.length} capitoli. Sopra, la frequenza principale nel tempo (scala logaritmica, da 1 a 30 Hz; in grigio i cartelli). Sotto, capitolo per capitolo: il titolo, quattro fotogrammi in sequenza nell'arco di un lampo, i dati. Le partiture si possono eseguire anche con altre luci: lampade, torce, strobo.</p>
+    <p class="nota">Ogni volta che si apre questa pagina lo spartito cambia: è uno dei cicli che il film potrebbe suonare, scritto con le stesse regole. Durata ${mm(tot)}, ${cap.length} capitoli. Qui i numeri sono solo la posizione nel ciclo: nel film ogni capitolo trasmesso prende il numero successivo di un conto unico, comune a tutti gli schermi, e non torna più. Sopra, la frequenza principale nel tempo (scala logaritmica, da 1 a 30 Hz; in grigio i cartelli). Sotto, capitolo per capitolo: il titolo, quattro fotogrammi in sequenza nell'arco di un lampo, i dati. Le partiture si possono eseguire anche con altre luci: lampade, torce, strobo.</p>
     <svg viewBox="-24 -6 1030 126" style="width:100%;height:auto;margin:0 0 8px">${fasi}${griglia}<path d="${linea}" stroke="#000" stroke-width="2" fill="none"/></svg>
     ${corpo}<p class="pie">Il film: <a href="../">jacoponatoli.net/flickering-psichedelico</a>. Luce stroboscopica: leggere l'avviso all'ingresso.</p></div>`;
   cap.forEach(c => { const box = document.getElementById('f' + c.M.titolo[0].replace('.', '')); for (let j = 0; j < 4; j++) box.appendChild(fot(c.M, j)); });
