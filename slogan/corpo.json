@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-10",
+  "aggiornato": "2026-12-11",
   "parole": {
     "good": [
       "sanità:fs",
@@ -174,7 +174,12 @@
       "soffitti:mp",
       "tamburi:mp",
       "rivalutazione:fs",
-      "quiete:fs"
+      "quiete:fs",
+      "pietà:fs",
+      "equità:fs",
+      "maggese:ms",
+      "voce:fs",
+      "tende:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -407,7 +412,13 @@
       "cinepanettone:ms",
       "asta:fs",
       "paletti:mp",
-      "picco:ms"
+      "picco:ms",
+      "veti:mp",
+      "autocensura:fs",
+      "censura:fs",
+      "definizioni:fp",
+      "agitazione:fs",
+      "trattative:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -492,7 +503,8 @@
       "commesse:fp",
       "agenti dormienti:mp",
       "ferrovieri:mp",
-      "ballerine:fp"
+      "ballerine:fp",
+      "pompieri:mp"
     ],
     "place": [
       "licei:mp",
@@ -561,7 +573,9 @@
       "platee:fp",
       "salotti:mp",
       "dischetti:mp",
-      "cuccette:fp"
+      "cuccette:fp",
+      "campi:mp",
+      "ferrovie:fp"
     ]
   },
   "slogan": [
@@ -2837,6 +2851,71 @@
         "Il vuoto non si rivaluta: si abita",
         "Spazio vuoto, non affittabile, non indicizzabile"
       ]
+    },
+    {
+      "d": "2026-12-11",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Più tempo per il condono, più tempo per noi",
+        "Condono per i sogni abusivi",
+        "Finisce un'era: comincia l'era della siesta",
+        "Veto alla sveglia",
+        "Bilancio Ue bloccato? Sblocchiamo il bilancio del tempo libero",
+        "Euro digitale? Ozio analogico",
+        "Ponte sullo Stretto? Ponte sul letto, tutto l'anno",
+        "Agentic OS? Siesta OS 1.0",
+        "Agent ID: il mio documento è un sogno",
+        "Token misuse detector: rilevato uso improprio del sonno, proseguire",
+        "Ordina l'agente, il disordine è nostro",
+        "Revocare l'accesso del lavoro ai sogni: entro un'ora",
+        "Non solo prompt testing: piano d'emergenza per la noia",
+        "In caso di emergenza, sdraiarsi",
+        "Copilot Fusion? Pilota spento, fusione col divano",
+        "Standard per i dati degli agenti, nessuno standard per i sogni",
+        "L'agente Muse arriva in Europa, le muse vere sono in ferie",
+        "Agenti proattivi, umani contemplativi",
+        "L'adozione supera la governance, l'ozio supera tutti",
+        "Viva il collo di bottiglia: lì il tempo rallenta",
+        "Centinaia di agenti logistici, un umano che guarda le nuvole",
+        "L'identità dell'agente è verificata, la mia è in sciopero",
+        "Non chiediamo privilegi, ma ozio e pari dignità",
+        "Stato di agitazione? Stato di contemplazione",
+        "Il riposo non può essere una lotteria",
+        "Chi assicura il sogno pubblico merita risposte concrete",
+        "Pari trattamento tra chi produce e chi sogna",
+        "Ingiusta e sbagliata: la sveglia, la vogliamo cambiare",
+        "In quale giorno cadrà il riposo? In tutti",
+        "Weekend lungo per tutti, sette giorni su sette",
+        "Agricoltori a Bruxelles, campi a riposo: maggese per tutti",
+        "Indagine fiscale sulle ville, nessuna sulle amache",
+        "Tant que le gouvernement ne répondra pas, la sieste va rester",
+        "L'abolition de Parcoursup, l'abolition du réveil",
+        "Faible productivité mais grande sérénité",
+        "Save higher education, save deeper sleep",
+        "Fight for our futures, not their deadlines",
+        "Be lazy, but feed the dreams",
+        "Lo spazio vuoto non ha bisogno di un'identità digitale"
+      ]
+    },
+    {
+      "d": "2026-12-11",
+      "tipo": "lessico di una newsletter",
+      "fonte": "IL DISERTORE, newsletter di Franco Berardi (Bifo): Dal 9 dicembre, pubblicare questo testo è illegale",
+      "t": [
+        "Pensare non è ancora un reato",
+        "Vietato pensare? Pensiamo più piano, più a lungo",
+        "La pietà non è un reato",
+        "Possiamo dirlo? Lo diciamo",
+        "Pubblicare è illegale? Leggiamo ad alta voce",
+        "Contro l'autocensura, il pensiero ad alta voce",
+        "Criticare uno stato non è odiare un popolo",
+        "Ogni definizione è una gabbia: apriamo le parole",
+        "Una giornata buia per l'espressione: accendiamo le voci",
+        "Ci prenderemo la parola, se nessuno ce la dà",
+        "Il dolore non chiede il permesso",
+        "Pensare dopo è un dovere, non un divieto",
+        "Il silenzio lo scegliamo noi, non la legge"
+      ]
     }
   ],
   "letti": [
@@ -4607,6 +4686,52 @@
         "Il faut qu'on aille jusqu'au bout",
         "De nouvelles mobilisations avant Noël",
         "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-11",
+      "t": [
+        "Finisce un'era, più tempo per il condono edilizio",
+        "Bilancio Ue e scontro in Parlamento",
+        "i veti frenano le trattative",
+        "Ex Ilva, euro digitale e bilancio comunitario",
+        "Ponte sullo Stretto, le indiscrezioni",
+        "agricoltori in piazza a Bruxelles",
+        "Ville di lusso, indagine fiscale",
+        "Anche i Vigili del fuoco contro la manovra, scatta lo stato di agitazione",
+        "Non chiediamo privilegi, ma equità e pari dignità",
+        "Chi assicura il soccorso pubblico merita risposte concrete",
+        "non può essere una lotteria",
+        "Ingiusta e sbagliata, la vogliamo cambiare",
+        "In quale giorno della settimana cadrà il 12 dicembre?",
+        "rinunciare al weekend lungo",
+        "Hancom launches Agentic OS",
+        "hundreds of logistics agents",
+        "most organizations cannot quickly stop a compromised AI agent",
+        "an identity and emergency-response plan, not just prompt testing",
+        "agent-led ordering",
+        "Agent Identity",
+        "Token Misuse Detector",
+        "Copilot Fusion",
+        "AI Agent Data Standards",
+        "Muse AI Agent Expands to EU",
+        "Proactive Agents",
+        "AI Agent Adoption Outpacing Enterprise Governance",
+        "Organizational Bottlenecks",
+        "Tant que le gouvernement ne répondra pas à nos revendications, la colère va rester",
+        "l'abolition de Parcoursup",
+        "Faible participation mais grande détermination",
+        "save higher education",
+        "Fight for our futures not their wars",
+        "Be vegan, but eat the rich",
+        "in an absolutely dreadful state",
+        "IL DISERTORE: Dal 9 dicembre, pubblicare questo testo è illegale",
+        "oggi è una giornata buia per la libertà d'espressione",
+        "censura e autocensura",
+        "pensare dopo Gaza è vietato dalla legge?",
+        "Possiamo dirlo?",
+        "la pietà è morta",
+        "Thinking Gaza"
       ]
     }
   ]
