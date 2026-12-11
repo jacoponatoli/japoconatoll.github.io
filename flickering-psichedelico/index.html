@@ -227,7 +227,7 @@ function prossimo() {
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
   M.passaggio = S.txDur ? `entra campo per campo (${o})` : 'taglio';
-  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: coloriCartello(M), t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
+  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: [BIANCO, NERO], t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
 }
 
 // ---------- i titoli: partiture secche, come Conrad e Kubelka ----------
@@ -264,7 +264,6 @@ function parola(M) {
   let lista = PAROLE[k];
   if (k === 'scala') { const fs = M.voci.map(v => v.f), giu = fs[0] > fs[fs.length - 1]; lista = lista.filter(w => w !== (giu ? 'LA SALITA' : 'LA DISCESA')); }
   const scelte = lista.filter(w => !usate.includes(w)), w = pick(scelte.length ? scelte : lista); usate.push(w); if (usate.length > 12) usate.shift();
-  if (Math.random() < .12) { const [art, ...resto] = w.includes("'") ? [w.slice(0, w.indexOf("'") + 1), w.slice(w.indexOf("'") + 1)] : w.split(' '); return (art.endsWith("'") ? art : art + ' ') + [...resto.join(' ')].join(':'); }   // alla Sharits
   return w;
 }
 function partitura(M) {
@@ -284,7 +283,27 @@ function partitura(M) {
   if (uniche.length > 1) return [div, uniche.slice(0, 4).join(' · ') + ' HZ'].filter(Boolean);
   return [div, sweep(M.voci[0]) || `${hz(f)} HZ`].filter(Boolean);
 }
-function titolo(M, num) { const r = [migliaia(num) + '.', ...partitura(M).map(x => x + '.')]; if (Math.random() > .08) r.push(parola(M) + '.'); return r; }
+const nomeTinta = h => { h = ((h % 360) + 360) % 360; return h < 15 || h >= 335 ? 'VERMIGLIO' : h < 40 ? 'ARANCIO' : h < 70 ? 'GIALLO' : h < 160 ? 'VERDE' : h < 200 ? 'CIANO' : h < 255 ? 'BLU' : h < 290 ? 'VIOLA' : 'MAGENTA'; };
+function colori(M) {   // quali colori usa il capitolo, detti per nome
+  const h0 = M.h, h1 = M.h + M.hv * M.dur, t = h => nomeTinta(h0) === nomeTinta(h1) ? nomeTinta(h0) : `${nomeTinta(h0)} → ${nomeTinta(h1)}`;
+  const k = M.colori;
+  if (k === 'bianconero') return 'BIANCO / NERO';
+  if (k === 'colore') return M.hs && M.celle.length > 1 ? `${nomeTinta(h0)} E ALTRI / NERO` : `${t(h0)} / NERO`;
+  if (k === 'fondo') return `BIANCO / ${t(h0)}`;
+  if (k === 'complementari') return `${nomeTinta(h0)} / ${nomeTinta(h0 + 180)}`;
+  if (k === 'rossonero') return 'VERMIGLIO / NERO';
+  if (k === 'arcobaleno') return 'ARCOBALENO / NERO';
+  if (k === 'doppio') return `${nomeTinta(h0)} / ${nomeTinta(h0 + 120)} SCURO`;
+  return '';
+}
+function composizione(M) {
+  const C = M.comp; if (!C) return null; const r = [];
+  if (C.fermi) { const tx = C.testo.find(x => x.startsWith('campi fermi')) || ''; const col = (tx.match(/campi fermi (\w+(?: e \w+)?)/) || [])[1] || ''; r.push('FERMI ' + ({ 'nero': 'NERI', 'bianco': 'BIANCHI', 'grigio': 'GRIGI', 'nero e bianco': 'NERI E BIANCHI', 'colore': nomeTinta(M.h + 180) }[col] || '')); }
+  if (C.inverti) r.push('CONTROFASE');
+  if (C.fughe) r.push('FUGHE');
+  return r.length ? r.join(' · ') : null;
+}
+function titolo(M, num) { return [migliaia(num) + '.', ...partitura(M).map(x => x + '.'), colori(M) + '.', composizione(M), parola(M) + '.'].filter(x => x && x !== '.').map(x => x.endsWith('.') ? x : x + '.'); }
 let TITOLI = !Q.has('senzatitoli');
 const lum = c => { const f = x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
 function coloriCartello(M) {   // i colori del capitolo che sta per arrivare; a volte bianco su nero, a volte rovesciati
