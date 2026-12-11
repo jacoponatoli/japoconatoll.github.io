@@ -244,34 +244,70 @@ const NASCITA = Date.UTC(2026, 11, 9, 23, 0, 0), PASSO = 30000;
 const numeroOrologio = () => Math.max(1, Math.floor((Date.now() - NASCITA) / PASSO) + 1);
 const hz = f => { const x = Math.round(f * 100) / 100; return String(x).replace('.', ','); };
 const migliaia = n => String(n);   // senza punto delle migliaia: 2601, non 2.601, che sembrava un decimale
-const PAROLE = {
-  anelli: ['IL POZZO', 'IL BERSAGLIO', "L'OCCHIO", 'LA PUPILLA', 'IL SASSO', 'LO STAGNO', "L'ECO", 'IL TRONCO', 'LA LUNA', 'LA CONCHIGLIA', "L'IRIDE"],
-  settori: ['LA RUOTA', 'IL SOLE', 'LA GIRANDOLA', 'IL FARO', "L'OROLOGIO", 'IL VENTAGLIO', 'LA STELLA', 'IL MULINO', 'LA BUSSOLA', "L'ELICA"],
-  polare: ['LA SPIRALE', 'IL VORTICE', 'LA CHIOCCIOLA', 'IL GORGO', 'LA GALASSIA', 'IL GOMITOLO', 'IL CICLONE', 'IL LABIRINTO'],
-  molte: ['LE FINESTRE', 'LA CITTÀ', 'IL CONDOMINIO', 'LA SCACCHIERA', 'IL QUADERNO', 'IL MURO', 'LE PIASTRELLE', "L'ARCHIVIO", 'LA FOLLA', 'IL CRUCIVERBA'],
-  poche: ['LA PORTA', 'LO SPECCHIO', 'IL DITTICO', 'LA FINESTRA', 'LE DUE STANZE', 'IL LIBRO', 'LA CROCE', 'IL QUADRATO'],
-  righe: ['LE SBARRE', 'LE PERSIANE', 'LE RIGHE', "L'ORIZZONTE", 'IL CODICE', 'LA STRADA', 'I BINARI', 'LA RINGHIERA'],
-  intreccio: ['IL TELAIO', 'LA TRAMA', "L'ORDITO", 'IL TESSUTO', 'LA RETE', 'IL CESTO', 'IL TAPPETO', 'LA STUOIA'],
-  esagoni: ['LA CERA', "L'ALVEARE", 'LE API', 'IL FAVO', 'IL BASALTO', 'IL MIELE', 'LA LIBELLULA'],
-  intero: ['LA PALPEBRA', 'LA SOGLIA', 'IL LAMPO', 'LA FEBBRE', 'LA LAMPADA', 'IL RISVEGLIO', 'LA SERA', 'IL TEMPORALE', 'LA FIAMMA'],
-  ganzfeld: ['LA NEBBIA', 'IL LATTE', 'IL CIELO', 'LA NEVE', 'IL VELO', 'IL SONNO', 'IL SOGNO'],
-  buio: ['LA NOTTE', 'IL BUIO', 'IL NIENTE', 'LA FINE', 'IL SILENZIO'],
-  seme: ['IL SEME', 'IL GERMOGLIO', 'IL FIORE', 'IL NOCCIOLO', 'IL RAGGIO', 'IL POLLINE'],
-  poliritmo: ['IL CUORE', 'IL PASSO', 'IL TRENO', 'LA CORSA', 'IL BATTITO', 'IL GALOPPO'],
-  rumore: ['LA PIOGGIA', 'LA GRANDINE', 'IL FRUSCIO', 'LA SABBIA', 'IL BRUSIO', 'LA NEVE'],
-  franke: ['LA LUCCIOLA', 'LA SCINTILLA', 'IL FIAMMIFERO', 'LA STELLA', 'IL FULMINE'],
-  kubelka: ['LA NOTTE', 'IL GIORNO', 'IL METRO', 'LA PARTITURA', "L'ALFABETO", 'IL SEGNALE'],
-  scala: ['LA SCALA', 'IL PENDIO', 'LA CASCATA', 'LA SALITA', 'LA DISCESA', 'IL POZZO', 'LA TORRE'],
+/* ---------- la parola finale: un piccolo generatore poetico ----------
+   Per ogni geometria un campo di nomi (con il genere: m, f, mp, fp; "!" = locuzione fissa; "^" solo in salita, "v" solo in discesa).
+   Le forme: il nome; il nome e un aggettivo; il nome e un complemento (DI, IN, SU, SOTTO, DOPO, SENZA); due nomi con E; l'aggettivo prima;
+   il nome nudo. Il generatore si ricorda nomi, aggettivi, complementi e forme usati di recente e li evita. */
+const CAMPI = {
+  anelli: 'm:POZZO m:BERSAGLIO m:OCCHIO f:PUPILLA m:SASSO m:STAGNO f:ECO m:TRONCO f:LUNA f:CONCHIGLIA f:IRIDE m:GORGO f:CIPOLLA m:TAMBURO f:FONTANA f:GOCCIA m:CRATERE m:TIMPANO m:ANELLO f:FEDE m:CERCHIO m:LAGO f:ORBITA m:ALONE m:BUCO f:CISTERNA m:SECCHIO m:DISCO m:VINILE f:CAMPANA m:IMBUTO m:OMBELICO f:BOTOLA f:PIETRA_NELLO_STAGNO! m:BICCHIERE f:TAZZA',
+  settori: 'f:RUOTA m:SOLE f:GIRANDOLA m:FARO m:OROLOGIO m:VENTAGLIO f:STELLA m:MULINO f:BUSSOLA f:ELICA m:QUADRANTE f:TORTA m:OMBRELLO f:MARGHERITA m:RAGNO f:RAGNATELA m:VENTILATORE m:TIMONE f:ROSA_DEI_VENTI! m:CARILLON f:MERIDIANA f:ARANCIA m:PAVONE m:GIRASOLE f:CORONA m:PROIETTORE f:LANCETTA m:RAGGIO f:BICICLETTA f:GIOSTRA m:CALEIDOSCOPIO',
+  polare: 'f:SPIRALE m:VORTICE f:CHIOCCIOLA m:GORGO f:GALASSIA m:GOMITOLO m:CICLONE m:LABIRINTO m:TUNNEL m:MULINELLO f:TROMBA_D\'ARIA! m:NAUTILO f:SCALA_A_CHIOCCIOLA! f:CENTRIFUGA f:LAVATRICE m:GIRONE m:CAVATAPPI f:MOLLA m:RICCIOLO f:FELCE f:GIOSTRA m:IPNOTISTA f:TELA_DEL_RAGNO! m:SCARICO m:TORNADO f:CONCHIGLIA m:VINILE',
+  molte: 'fp:FINESTRE f:CITTÀ m:CONDOMINIO f:SCACCHIERA m:QUADERNO m:MURO fp:PIASTRELLE m:ARCHIVIO f:FOLLA m:CRUCIVERBA m:PALAZZO m:CALENDARIO m:MOSAICO f:TASTIERA m:SCHEDARIO mp:FRANCOBOLLI m:FORMICAIO f:GRATA m:RETICOLO m:CASELLARIO m:TABELLONE f:CARTA_MILLIMETRATA! m:PARCHEGGIO fp:CELLE m:COLOMBARIO f:BIBLIOTECA m:REGISTRO m:QUARTIERE fp:CASSETTE_DELLA_POSTA! m:ALBERGO m:CIMITERO fp:MATTONELLE m:ALFABETO',
+  poche: 'f:PORTA m:SPECCHIO m:DITTICO f:FINESTRA fp:DUE_STANZE! m:LIBRO f:CROCE m:QUADRATO m:LETTO m:BALCONE m:CORRIDOIO m:TAVOLO f:BANDIERA m:ARMADIO f:CARTOLINA mp:GEMELLI f:COPPIA m:PAVIMENTO m:SOFFITTO f:VALIGIA m:DADO f:SCATOLA m:QUADRO m:SEMAFORO f:FOTOGRAFIA m:BIGLIETTO f:LETTERA m:CASSETTO f:STANZA m:INTERRUTTORE',
+  righe: 'fp:SBARRE fp:PERSIANE fp:RIGHE m:ORIZZONTE m:CODICE f:STRADA mp:BINARI f:RINGHIERA fp:STRISCE_PEDONALI! f:ZEBRA m:PENTAGRAMMA fp:VENEZIANE m:FILARE mp:CAPELLI fp:COSTOLE m:PETTINE m:CANCELLO m:CODICE_A_BARRE! f:AUTOSTRADA mp:SOLCHI fp:CORDE f:ARPA f:TAPPARELLA m:RADIATORE f:PAGINA m:QUADERNO_A_RIGHE! fp:ONDE m:PONTE m:PIGIAMA_A_RIGHE!',
+  intreccio: 'm:TELAIO f:TRAMA m:ORDITO m:TESSUTO f:RETE m:CESTO m:TAPPETO f:STUOIA f:TRECCIA m:MAGLIONE m:MERLETTO m:CANESTRO f:SEDIA_IMPAGLIATA! m:NODO m:RICAMO f:GARZA f:TELA f:CAMICIA m:FAZZOLETTO f:CORDA f:CUCITURA m:LENZUOLO f:NASSA f:GABBIA m:GRATICCIO m:FILO f:SPOLA m:FUSO m:PIZZO f:TOVAGLIA',
+  esagoni: 'f:CERA m:ALVEARE fp:API m:FAVO m:BASALTO m:MIELE f:LIBELLULA m:CRISTALLO m:FIOCCO_DI_NEVE! f:SCHIUMA fp:BOLLE f:TARTARUGA m:CARAPACE m:QUARZO m:GHIACCIO f:MOSCA f:MATITA m:BULLONE f:GRAFITE f:CELLETTA m:PANNELLO f:ROCCIA m:FORMICAIO f:RETE_DEL_POLLAIO! m:PALLONE',
+  intero: 'f:PALPEBRA f:SOGLIA m:LAMPO f:FEBBRE f:LAMPADA m:RISVEGLIO f:SERA m:TEMPORALE f:FIAMMA m:FLASH f:INSEGNA m:NEON m:MATTINO f:ALBA f:FINESTRA_ACCESA! m:BAGLIORE m:ABBAGLIO m:CORTOCIRCUITO m:RESPIRO m:POLSO f:SIRENA m:SEGNALE f:CANDELA f:VETRINA m:FARO m:SOLE_IN_FACCIA! m:FRIGORIFERO_APERTO! f:LUCE_DEL_BAGNO! m:TELEVISORE',
+  ganzfeld: 'f:NEBBIA m:LATTE m:CIELO f:NEVE m:VELO m:SONNO m:SOGNO f:BRUMA m:VAPORE f:CALIGINE m:DESERTO m:GHIACCIAIO f:NUVOLA m:LENZUOLO f:ACQUA m:MARE f:PIANURA m:FONDALE f:PALPEBRA_CHIUSA! m:CALORE f:CIPRIA m:ZUCCHERO_A_VELO! f:SCHIUMA m:GUANCIALE f:SAUNA m:BAGNO_CALDO! f:ACQUA_ALTA!',
+  buio: 'f:NOTTE m:BUIO m:NIENTE f:FINE m:SILENZIO f:CANTINA f:GROTTA f:MEZZANOTTE m:BLACKOUT m:INCHIOSTRO m:CARBONE m:VELLUTO f:PECE f:TALPA f:ECLISSI m:SIPARIO m:SOTTOSUOLO f:STANZA_CHIUSA! m:LETARGO f:OMBRA m:PETROLIO f:PALPEBRA m:SACCO_A_PELO! m:TUNNEL',
+  seme: 'm:SEME m:GERMOGLIO m:FIORE m:NOCCIOLO m:RAGGIO m:POLLINE m:SOFFIONE m:BOCCIOLO m:TUORLO f:CELLULA m:NUCLEO f:GEMMA m:BULBO f:SPORA m:EMBRIONE m:PISTILLO m:RICCIO f:STELLA_MARINA! m:FUOCO_D\'ARTIFICIO! f:PUPILLA m:CARCIOFO f:MEDUSA f:ANEMONE m:CUORE',
+  poliritmo: 'm:CUORE m:PASSO m:TRENO f:CORSA m:BATTITO m:GALOPPO m:TAMBURO f:MARCIA m:METRONOMO m:TERGICRISTALLO f:ALTALENA m:DONDOLO m:PENDOLO f:RISACCA f:CAMMINATA m:TICCHETTIO f:STAFFETTA mp:ZOCCOLI m:VALZER m:SINGHIOZZO f:FISARMONICA m:CANONE m:RUBINETTO f:FRECCIA_DELL\'AUTO! m:PING-PONG m:ROSARIO',
+  rumore: 'f:PIOGGIA f:GRANDINE m:FRUSCIO f:SABBIA m:BRUSIO f:NEVE f:INTERFERENZA m:SCIAME m:FORMICOLIO f:GHIAIA m:APPLAUSO f:RADIO m:CREPITIO mp:CORIANDOLI f:POLVERE m:STORMO m:MERCATO f:STATICA m:BRULICHIO f:FRANA mp:GRILLI f:FRITTURA m:TELEVISORE_SPENTO! f:PELLE_D\'OCA! m:GRAMMOFONO f:SPIAGGIA',
+  franke: 'f:LUCCIOLA f:SCINTILLA m:FIAMMIFERO f:STELLA m:FULMINE f:STELLA_CADENTE! m:BATTITO_DI_CIGLIA! m:CODICE_MORSE! f:FIACCOLA m:ACCENDINO f:SPIA m:LAMPIONE f:SCHEGGIA m:ISTANTE m:CLIC m:LAMPEGGIANTE m:FLASH m:FARO f:PULCE m:GRILLO m:FUOCO_FATUO!',
+  kubelka: 'f:NOTTE m:GIORNO m:METRO f:PARTITURA m:ALFABETO m:SEGNALE f:PELLICOLA m:FOTOGRAMMA m:CODICE m:TELEGRAFO m:CONTO f:REGOLA m:RITMO f:PROSODIA m:VERSO f:SILLABA m:ENDECASILLABO m:BINARIO m:PUNTO_E_LINEA! f:GRAMMATICA m:ROSARIO m:CALENDARIO f:SCANSIONE m:TELAIO',
+  scala: '^f:SALITA ^f:ALBA ^f:RISALITA ^m:DECOLLO ^f:ARRAMPICATA ^m:ASCENSORE ^m:CAMPANILE ^f:SCALINATA vf:DISCESA vm:TRAMONTO vm:TUFFO vm:CROLLO vm:PARACADUTE vf:CADUTA vf:CASCATA vf:FRANA f:SCALA m:PENDIO m:GRADINO f:TORRE m:POZZO m:TERRAZZAMENTO m:VOLO f:PIRAMIDE',
 };
-const usate = [];
-function parola(M) {
+const AGG = 'CIECO CAPOVOLTO LONTANO VUOTO CHIUSO APERTO ROTTO LENTO MUTO NUDO STANCO DOPPIO ACCESO SPENTO INVISIBILE INTERO BAGNATO SPEZZATO SOSPESO ROVESCIATO SBAGLIATO SEGRETO FREDDO CALDO ANTICO ENORME NOTTURNO INTERMITTENTE BIANCO NERO BRUCIATO GELATO INQUIETO FERMO STORTO ASSENTE DISTRATTO PERFETTO INESISTENTE OBLIQUO SOMMERSO DESERTO PROIBITO RUBATO DIMENTICATO SOGNATO TREMANTE CONTATO NUMERATO ACCECANTE SOTTILE PROFONDO STRAPPATO LUCIDO OPACO INTERROTTO RIPETUTO BREVE VELOCE PRESTATO SCONOSCIUTO ORDINARIO MINIMO IMMENSO FERITO GUARITO SVEGLIO ADDORMENTATO'.split(' ');
+const PRIMA = 'PRIMO ULTIMO PICCOLO FALSO SOLO SECONDO'.split(' ');   /* aggettivi che possono stare prima del nome */
+const parseN = x => { let dir = null; if (x[0] === '^' || x[0] === 'v') { dir = x[0]; x = x.slice(1); } const [g2, w0] = x.split(':'), fisso = w0.endsWith('!'); return { g: g2, w: w0.replace('!', '').replace(/_/g, ' '), fisso, dir }; };
+const COMPL = 'f:SERA m:SONNO f:NOTTE m:MARE m:SALE m:LATTE m:VETRO f:CARTA f:LUCE f:FEBBRE m:MATTINO f:DOMENICA m:CORTILE m:INVERNO f:ESTATE m:FIUME f:NEVE f:PIOGGIA m:TRENO m:VENTO m:FUMO f:CENERE m:GESSO m:RAME m:PIOMBO m:ZUCCHERO m:CIRCO f:FIERA f:LUNA fp:API mp:PESCI fp:ORE m:LUNEDÌ f:PERIFERIA m:AGOSTO mp:SOGNI f:SABBIA m:GHIACCIO fp:LUCCIOLE m:TEMPORALE f:RADIO f:FESTA m:MEZZOGIORNO f:STAZIONE m:CINEMA f:MEMORIA m:RESPIRO mp:NUMERI f:SIESTA m:NAUFRAGIO f:VIGILIA m:CARNEVALE f:MAREA f:QUARESIMA m:DOPOPRANZO'.split(' ');   /* i complementi con DI e con E */
+const LUOGHI = 'SOTTO:f:NEVE SOTTO:f:PIOGGIA SOTTO:f:LUNA SOTTO:m:SOLE SOTTO:f:PALPEBRA SOTTO:m:LETTO SOTTO:f:PELLE SOTTO:m:MARE IN:m:SONNO IN:m:CORTILE IN:m:BUIO IN:m:LATTE IN:m:FUMO IN:f:STANZA IN:f:NEBBIA IN:f:TASCA IN:m:BICCHIERE IN:m:CASSETTO IN:f:BOCCA IN:m:PETTO SU:m:MARE SU:f:SABBIA SU:m:SOFFITTO SU:f:ACQUA SU:f:PELLE SU:m:VETRO SU:m:PAVIMENTO SU:f:PAGINA CONTRO:m:VETRO CONTRO:m:MURO CONTRO:m:SOLE CONTRO:m:VENTO CONTRO:f:LUCE DOPO:f:PIOGGIA DOPO:m:TEMPORALE DOPO:f:FEBBRE DOPO:m:SONNO DOPO:f:FESTA DOPO:f:CENA DOPO:f:SCUOLA DOPO:m:BAGNO DENTRO:f:PALPEBRA DENTRO:m:OCCHIO DENTRO:f:STANZA DENTRO:f:CONCHIGLIA DENTRO:m:SASSO DA:f:FINESTRA DA:m:TRENO DA:m:FONDO'.split(' ').map(x => { const [p, ...r] = x.split(':'); return { p, ...parseN(r.join(':')) }; });
+const SENZA = 'ACQUA LUCE SONNO RESPIRO NOME PESO FONDO FINE OMBRA ORE NUMERI FIATO MEMORIA COLORE CENTRO TEMPO RUMORE BORDI PORTE CIELO DOMENICA RITORNO'.split(' ');
+const VOC = /^[AEIOUÀÈÉÌÒÙH]/;
+function articolo(g2, w) { const v = VOC.test(w), s = /^(S[^AEIOU]|Z|GN|PS|X|Y)/.test(w);
+  return g2 === 'm' ? (v ? "L'" : s ? 'LO ' : 'IL ') : g2 === 'f' ? (v ? "L'" : 'LA ') : g2 === 'mp' ? (v || s ? 'GLI ' : 'I ') : 'LE '; }
+function preposizione(p, g2, w) { const a = articolo(g2, w).trim(), base = { DI: 'DE', IN: 'NE', SU: 'SU', A: 'A', DA: 'DA' }[p];
+  const coda = { IL: 'L', LO: 'LLO', "L'": "LL'", LA: 'LLA', I: 'I', GLI: 'GLI', LE: 'LLE' }[a]; return base + coda + (coda.endsWith("'") ? '' : ' '); }
+function concorda(a, g2) { if (a.endsWith('E')) return g2.endsWith('p') ? a.slice(0, -1) + 'I' : a;
+  const r = a.slice(0, -1); if (g2 === 'm') return a; if (g2 === 'f') return r + 'A';
+  if (g2 === 'mp') return /[CG]O$/.test(a) ? r + 'HI' : /IO$/.test(a) ? r : r + 'I'; return /[CG]O$/.test(a) ? r + 'HE' : r + 'E'; }
+const RECENTI = { n: [], a: [], c: [], f: [] };
+const ricorda = (k, x, max) => { RECENTI[k].push(x); if (RECENTI[k].length > max) RECENTI[k].shift(); };
+const fresco = (k, lista, chiave = x => x) => { const L = lista.filter(x => !RECENTI[k].includes(chiave(x))); return pick(L.length ? L : lista); };
+function campoDi(M) {
   const L = M.lay, n = M.celle.length, T = M.tipo;
-  const k = T === 'buio' ? 'buio' : T === 'ganzfeld' ? 'ganzfeld' : T === 'intreccio' ? 'intreccio' : T === 'seme' ? 'seme' : T === 'poliritmo' ? 'poliritmo' : T === 'rumore' ? 'rumore' : T === 'franke' ? 'franke' : T === 'kubelka' ? 'kubelka' : T === 'esagoni' || L.t === 'esagoni' ? 'esagoni'
-    : T === 'scala' && Math.random() < .4 ? 'scala' : L.t === 'anelli' || L.t === 'quadrati' ? 'anelli' : L.t === 'diagonali' ? 'righe' : L.t === 'mondrian' ? 'molte' : L.t === 'finestra' ? 'poche' : L.t === 'settori' ? 'settori' : L.t === 'polare' ? 'polare' : L.t === 'raggi' ? 'seme' : n === 1 ? 'intero' : (L.c === 1 || L.r === 1) && n > 2 ? 'righe' : n <= 4 ? 'poche' : 'molte';
-  let lista = PAROLE[k];
-  if (k === 'scala') { const fs = M.voci.map(v => v.f), giu = fs[0] > fs[fs.length - 1]; lista = lista.filter(w => w !== (giu ? 'LA SALITA' : 'LA DISCESA')); }
-  const scelte = lista.filter(w => !usate.includes(w)), w = pick(scelte.length ? scelte : lista); usate.push(w); if (usate.length > 12) usate.shift();
-  return w;
+  return T === 'buio' ? 'buio' : T === 'ganzfeld' ? 'ganzfeld' : T === 'intreccio' ? 'intreccio' : T === 'seme' ? 'seme' : T === 'poliritmo' ? 'poliritmo' : T === 'rumore' ? 'rumore' : T === 'franke' ? 'franke' : T === 'kubelka' ? 'kubelka' : T === 'esagoni' || L.t === 'esagoni' ? 'esagoni'
+    : T === 'scala' && Math.random() < .45 ? 'scala' : L.t === 'anelli' || L.t === 'quadrati' ? 'anelli' : L.t === 'diagonali' ? 'righe' : L.t === 'mondrian' ? 'molte' : L.t === 'finestra' ? 'poche' : L.t === 'settori' ? 'settori' : L.t === 'polare' ? 'polare' : L.t === 'raggi' ? 'seme' : n === 1 ? 'intero' : (L.c === 1 || L.r === 1) && n > 2 ? 'righe' : n <= 4 ? 'poche' : 'molte';
+}
+function parola(M) {
+  const k = campoDi(M); let lista = CAMPI[k].split(' ').map(parseN);
+  if (k === 'scala') { const fs = M.voci.map(v => v.f), giu = fs[0] > fs[fs.length - 1]; lista = lista.filter(x => !x.dir || x.dir === (giu ? 'v' : '^')); }
+  const N = fresco('n', lista, x => x.w); ricorda('n', N.w, 60);
+  const nome = () => articolo(N.g, N.w) + N.w;
+  const forme = N.fisso ? ['nome', 'nome', 'nome', 'e', 'nudo'] : ['nome', 'nome', 'nome', 'agg', 'agg', 'di', 'di', 'di', 'luogo', 'senza', 'e', 'prima', 'nudo'];
+  for (let tent = 0; tent < 6; tent++) {
+    const f = fresco('f', forme.filter(x => RECENTI.f.slice(-2).every(y => y !== x) || x === 'nome')); let r;
+    if (f === 'nome') r = nome();
+    else if (f === 'nudo') r = N.w;
+    else if (f === 'agg') { const a = fresco('a', AGG); ricorda('a', a, 30); r = nome() + ' ' + concorda(a, N.g); }
+    else if (f === 'prima') { const a = concorda(pick(PRIMA), N.g); r = articolo(N.g, a) + a + ' ' + N.w; }
+    else if (f === 'luogo') { const C = fresco('c', LUOGHI, x => x.w); if (C.w === N.w) continue; ricorda('c', C.w, 30); r = nome() + ' ' + (['IN', 'SU', 'DA', 'DI'].includes(C.p) ? preposizione(C.p, C.g, C.w) : C.p + ' ' + articolo(C.g, C.w)) + C.w; }
+    else if (f === 'senza') { const w = fresco('c', SENZA); ricorda('c', w, 30); r = nome() + ' SENZA ' + w; }
+    else { const C = fresco('c', COMPL.map(parseN), x => x.w); if (C.w === N.w) continue; ricorda('c', C.w, 30);
+      r = f === 'di' ? nome() + ' ' + preposizione('DI', C.g, C.w) + C.w : nome() + ' E ' + articolo(C.g, C.w) + C.w; }
+    if (r.length <= 30) { ricorda('f', f, 4); return r; }
+  }
+  ricorda('f', 'nome', 4); return nome();
 }
 function partitura(M) {
   const T = M.tipo, L = M.lay, fs = M.voci.map(v => v.f), f = fs[0], n = M.celle.length, uniche = [...new Set(fs.map(hz))];
