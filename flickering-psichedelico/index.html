@@ -215,11 +215,15 @@ function componi(M) {   // variabili compositive sopra ogni movimento
   if (n > 1 && Math.random() < .3) { C.fughe = Math.min(W, H) * pick([.004, .008, .015, .03]); C.fugheCol = pick([NERO, NERO, BIANCO, [128, 128, 128]]); C.testo.push(`fughe ${C.fugheCol === NERO ? 'nere' : C.fugheCol === BIANCO ? 'bianche' : 'grigie'}`); }
   return C;
 }
+const VISTI = [];
 function prossimo() {
   if (!S.coda.length) prepara();
   const [fi, tipo] = S.coda.shift(); S.fase = FASI[fi];
   if (tipo === 'divisione') { S.div = clamp(S.div + (fi >= 8 ? -pick([2, 3]) : pick([1, 1, 2])), 1, GRIGLIE.length - 1); }
-  const M = MOV[tipo](S); M.tipo = tipo; M.celle = costruisci(M.lay); M.t = 0; M.comp = componi(M);
+  /* ripetizione rara: se un capitolo troppo simile (stessa partitura, stessi colori, stessa composizione) è già passato negli ultimi 60, se ne rifà un altro */
+  let M, firma, tentativi = 0;
+  do { M = MOV[tipo](S); M.tipo = tipo; M.celle = costruisci(M.lay); M.t = 0; M.comp = componi(M); firma = [tipo, partitura(M).join(' '), colori(M), composizione(M) || ''].join('|'); } while (tipo !== 'buio' && VISTI.includes(firma) && ++tentativi < 12);
+  VISTI.push(firma); if (VISTI.length > 60) VISTI.shift(); M.firma = firma; M.tentativi = tentativi;
   if (fi === 7) M.voci.forEach(v => { v.f1 = Math.max(.8, v.f * .25); });   // la discesa: tutte le frequenze scendono
   if (fi === 6 && (tipo === 'onda' || tipo === 'intreccio')) M.voci.forEach(v => { v.f = v.f1 = vicina(Math.max(v.f, rnd(15, 24))); }), M.nome += ' · spinta al culmine';   // il culmine: verso i 20 Hz della Dreamachine e del nido d'ape
   if (SICURO) M.voci.forEach(v => { v.f = clamp(v.f / 10, .12, FMAX()); v.f1 = clamp(v.f1 / 10, .12, FMAX()); v.modo = 'seno'; });   // la versione lenta: la luce respira, le frequenze divise per dieci e al massimo 1,2 Hz
