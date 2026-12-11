@@ -411,7 +411,7 @@ function loop(now) {
   requestAnimationFrame(loop); if (!partito || S.pausa) return;
   const dt = Math.min(.1, (now - (ultimo || now)) / 1000); ultimo = now; S.n++; S.t += dt;
   if (!S.m || S.m.t >= S.m.dur) prossimo();
-  if (S.cartello && !S.cartello.pronto) { S.cartello.attesa += dt; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); if (S.cartello.attesa < 2) return; S.cartello.pronto = true; }   /* aspetta il numero, al buio */
+  if (S.cartello && (!S.cartello.pronto || S.cartello.attesa < .5)) { S.cartello.attesa += dt; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); if (S.cartello.attesa < .5 || (!S.cartello.pronto && S.cartello.attesa < 2)) return; S.cartello.pronto = true; }   /* mezzo secondo di nero, sempre uguale, mentre arriva il numero */
   if (S.cartello) { cartello(S.cartello); S.cartello.t += dt; if (S.cartello.t >= S.cartello.dur) S.cartello = null; if (now < infoFino) nota.style.display = 'none'; return; }
   const M = S.m; avanza(M, dt); if (S.prev && S.tx < S.txDur) avanza(S.prev, dt);
   // il passaggio campo per campo
