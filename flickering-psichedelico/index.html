@@ -89,11 +89,21 @@ function costruisci(L) {
   else if (L.t === 'anelli') { const r0 = L.dentro ? m * L.dentro : Rm; for (let i = 0; i < L.n; i++) { const ra = r0 * (i + 1) / L.n, rb = r0 * i / L.n, p = new Path2D(); p.moveTo(cx + ra, cy); p.arc(cx, cy, ra, 0, 6.2832); if (rb > 0) { p.moveTo(cx + rb, cy); p.arc(cx, cy, rb, 0, 6.2832, true); } add(p, .5, .5, { col: 0, row: i, ang: 0, rad: (i + .5) / L.n }); } if (L.dentro) { const p = new Path2D(); p.rect(0, 0, W, H); p.moveTo(cx + r0, cy); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: L.n, ang: 0, rad: 1, intorno: true }); } }
   else if (L.t === 'raggi') { const r0 = m * L.dentro; for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832, a1 = (i + 1) / L.n * 6.2832, p = new Path2D(); p.moveTo(cx, cy); p.arc(cx, cy, r0, a0, a1 + .002); p.closePath(); add(p, .5, .5, { col: i, row: 0, ang: (a0 + a1) / 2, rad: .3 }); } const p = new Path2D(); p.rect(0, 0, W, H); p.moveTo(cx + r0, cy); p.arc(cx, cy, r0, 0, 6.2832, true); add(p, .5, .5, { col: 0, row: 1, ang: 0, rad: 1, intorno: true }); }
   else if (L.t === 'polare') { for (let j = 0; j < L.r; j++) for (let i = 0; i < L.n; i++) { const a0 = i / L.n * 6.2832, a1 = (i + 1) / L.n * 6.2832, ra = Rm * (j + 1) / L.r, rb = Rm * j / L.r, p = new Path2D(); p.arc(cx, cy, ra, a0, a1 + .002); p.arc(cx, cy, rb, a1 + .002, a0, true); p.closePath(); add(p, .5, .5, { col: i, row: j, ang: (a0 + a1) / 2, rad: (j + .5) / L.r }); } }
+  else if (L.t === 'quadrati') { for (let i = L.n - 1; i >= 0; i--) { const ka = (i + 1) / L.n, kb = i / L.n, p = new Path2D(); p.rect(cx - W / 2 * ka, cy - H / 2 * ka, W * ka, H * ka); if (kb > 0) { const x0 = cx - W / 2 * kb, y0 = cy - H / 2 * kb, x1 = cx + W / 2 * kb, y1 = cy + H / 2 * kb; p.moveTo(x0, y0); p.lineTo(x0, y1); p.lineTo(x1, y1); p.lineTo(x1, y0); p.closePath(); } add(p, .5, .5, { col: 0, row: i, ang: 0, rad: (i + .5) / L.n }); } celle.forEach((c, k) => c.k = k); }
+  else if (L.t === 'mondrian') {   // divisioni ineguali, ricorsive, come in Mondrian o in un'impaginazione
+    const r = []; const taglia = (x, y, w, h, d) => { if (d <= 0 || (d < L.prof - 1 && Math.random() < .2) || w < W * .06 || h < H * .06) { r.push([x, y, w, h]); return; } const v = w / W > h / H ? Math.random() < .75 : Math.random() < .25, q = pick([.5, .382, .618, .25, .75, .333, .667]); if (v) { taglia(x, y, w * q, h, d - 1); taglia(x + w * q, y, w * (1 - q), h, d - 1); } else { taglia(x, y, w, h * q, d - 1); taglia(x, y + h * q, w, h * (1 - q), d - 1); } };
+    taglia(0, 0, W, H, L.prof); r.forEach(([x, y, w, h]) => { const p = new Path2D(); p.rect(Math.floor(x), Math.floor(y), Math.ceil(w) + 1, Math.ceil(h) + 1); const fx = (x + w / 2) / W, fy = (y + h / 2) / H; add(p, fx, fy, { col: Math.floor(fx * 8), row: Math.floor(fy * 8), ang: Math.atan2(fy - .5, fx - .5), rad: Math.hypot(fx - .5, fy - .5), area: w * h / (W * H) }); }); }
+  else if (L.t === 'diagonali') { const D = W + H, larg = D / L.n; for (let i = 0; i < L.n; i++) { const a = i * larg - H, b = a + larg, p = new Path2D(); if (L.dir > 0) { p.moveTo(a, 0); p.lineTo(b + 1, 0); p.lineTo(b + 1 + H, H); p.lineTo(a + H, H); } else { p.moveTo(a + H, 0); p.lineTo(b + 1 + H, 0); p.lineTo(b + 1, H); p.lineTo(a, H); } p.closePath(); add(p, (i + .5) / L.n, .5, { col: i, row: 0, ang: 0, rad: Math.abs((i + .5) / L.n - .5) }); } }
+  else if (L.t === 'finestra') {   // lampeggia solo una finestra; intorno resta fermo
+    const p = new Path2D(), q = new Path2D(), fw = W * L.w, fh = H * L.h, x = cx - fw / 2 + (L.dx || 0) * W, y = cy - fh / 2 + (L.dy || 0) * H;
+    if (L.forma === 'cerchio') { const rr = Math.min(fw, fh) / 2; p.arc(x + fw / 2, y + fh / 2, rr, 0, 6.2832); q.rect(0, 0, W, H); q.moveTo(x + fw / 2 + rr, y + fh / 2); q.arc(x + fw / 2, y + fh / 2, rr, 0, 6.2832, true); }
+    else { p.rect(x, y, fw, fh); q.rect(0, 0, W, H); q.moveTo(x, y); q.lineTo(x, y + fh); q.lineTo(x + fw, y + fh); q.lineTo(x + fw, y); q.closePath(); }
+    add(p, .5, .5, { col: 0, row: 0, ang: 0, rad: 0 }); add(q, .5, .5, { col: 0, row: 1, ang: 0, rad: 1, intorno: true, fermo: true }); }
   else if (L.t === 'esagoni') { const r = m / L.n, dx = Math.sqrt(3) * r, dy = 1.5 * r; let j = 0; for (let y = -r; y < H + r; y += dy, j++) { let i = 0; for (let x = -dx + (j & 1) * dx / 2; x < W + dx; x += dx, i++) { const p = new Path2D(); for (let q = 0; q < 6; q++) { const a = Math.PI / 6 + q * Math.PI / 3; q ? p.lineTo(x + Math.cos(a) * r * 1.01, y + Math.sin(a) * r * 1.01) : p.moveTo(x + Math.cos(a) * r * 1.01, y + Math.sin(a) * r * 1.01); } p.closePath(); add(p, x / W, y / H, { col: i, row: j, ang: Math.atan2(y / H - .5, x / W - .5), rad: Math.hypot(x / W - .5, y / H - .5) }); } } }
   return celle;
 }
 const GRIGLIE = [[1, 1], [2, 1], [1, 2], [2, 2], [4, 2], [4, 3], [4, 4], [6, 4], [8, 6], [12, 8], [16, 12]];
-const nomeLay = L => L.t === 'griglia' ? (L.c * L.r === 1 ? 'schermo intero' : `${L.c * L.r} campi (${L.c}×${L.r})`) : L.t === 'settori' ? `${L.n} settori` : L.t === 'anelli' ? `${L.n} anelli` + (L.dentro ? ' al centro e intorno' : '') : L.t === 'raggi' ? `${L.n} raggi al centro e intorno` : L.t === 'polare' ? `${L.n} settori × ${L.r} anelli` : `esagoni`;
+const nomeLay = L => L.t === 'quadrati' ? `${L.n} quadrati concentrici` : L.t === 'mondrian' ? 'campi ineguali' : L.t === 'diagonali' ? `${L.n} diagonali` : L.t === 'finestra' ? `una finestra (${L.forma})` : L.t === 'griglia' ? (L.c * L.r === 1 ? 'schermo intero' : `${L.c * L.r} campi (${L.c}×${L.r})`) : L.t === 'settori' ? `${L.n} settori` : L.t === 'anelli' ? `${L.n} anelli` + (L.dentro ? ' al centro e intorno' : '') : L.t === 'raggi' ? `${L.n} raggi al centro e intorno` : L.t === 'polare' ? `${L.n} settori × ${L.r} anelli` : `esagoni`;
 
 // ---------- le voci: frequenza, durata del lampo, fase, modo ----------
 // modo: 'onda quadra' (lampo netto), 'seno' (luce che respira), '1/f' (rumore frattale, lampi aperiodici)
@@ -113,26 +123,28 @@ function base(nome, lay, voci, mappa, durata, colori) { return { nome, lay, voci
 const MOV = {
   soglia() {   // un campo solo; la frequenza sale piano come nella scansione di Allefeld, o resta sull'alfa
     const sweep = Math.random() < .6, f0 = sweep ? fE(1, 3) : fE(8, 13), f1 = sweep ? fE(8, 13) : f0;
-    return base(sweep ? `scansione da ${f0.toFixed(1)} a ${f1.toFixed(1)} Hz` : `campo intero a ${f0.toFixed(1)} Hz (alfa)`, { t: 'griglia', c: 1, r: 1 }, [voce(f0, { f1, d: pick([.5, .5, .2]) })], () => ({ v: 0, po: 0 }), rnd(35, 70), pick(['bianconero', 'colore', 'fondo', 'rossonero']));
+    const fin = Math.random() < .3 ? { t: 'finestra', forma: pick(['cerchio', 'rettangolo']), w: rnd(.2, .7), h: rnd(.2, .7), dx: rnd(-.15, .15), dy: rnd(-.1, .1) } : null;
+    return base(sweep ? `scansione da ${f0.toFixed(1)} a ${f1.toFixed(1)} Hz` : `campo intero a ${f0.toFixed(1)} Hz (alfa)`, fin || { t: 'griglia', c: 1, r: 1 }, [voce(f0, { f1, d: pick([.5, .5, .2]) })], () => ({ v: 0, po: 0 }), rnd(35, 70), pick(['bianconero', 'colore', 'fondo', 'rossonero']));
   },
   divisione(st) {   // lo schermo si divide: 2, 4, 8, 12, 16…; a volte tutti uguali, a volte sfasati, a volte stonati che battono
     const gi = clamp(st.div == null ? 1 : st.div, 1, GRIGLIE.length - 1), [c, r] = GRIGLIE[gi], tipo = pick(['uguali', 'scacchiera', 'stonati', 'stonati', 'diversi']), f = fE(6, 15);
     const voci = tipo === 'diversi' ? Array.from({ length: Math.min(c * r, 6) }, () => voce(fE(4, 20))) : tipo === 'stonati' ? Array.from({ length: c * r }, (_, i) => voce(f * (1 + (i - (c * r - 1) / 2) * rnd(.006, .02)), { ph: 0 })) : [voce(f)];
+    if (Math.random() < .25) { const lay = { t: 'mondrian', prof: clamp(Math.round(Math.log2(c * r)) + 1, 2, 6) }, vv = Array.from({ length: 64 }, () => voce(f * (tipo === 'stonati' ? 1 + rnd(-.02, .02) : 1), { ph: tipo === 'uguali' ? 0 : rnd(1) })); return base(`divisione in campi ineguali · ${tipo === 'stonati' ? 'battimenti' : tipo === 'uguali' ? 'tutti insieme' : 'sfasati'}`, lay, tipo === 'uguali' ? [vv[0]] : vv, cel => ({ v: tipo === 'uguali' ? 0 : cel.k % 64, po: 0 }), rnd(18, 32)); }
     return base(`divisione in ${c * r} · ${tipo === 'stonati' ? 'battimenti (voci appena stonate)' : tipo === 'scacchiera' ? 'a scacchiera in controfase' : tipo}`, { t: 'griglia', c, r }, voci,
       cel => tipo === 'scacchiera' ? { v: 0, po: (cel.col + cel.row) & 1 ? .5 : 0 } : tipo === 'stonati' ? { v: cel.k, po: 0 } : tipo === 'diversi' ? { v: cel.k % voci.length, po: 0 } : { v: 0, po: 0 }, rnd(18, 32));
   },
   scala() {   // una scala di frequenze attraverso i campi: 1, 5, 10, 25, in salita o in discesa, che a volte scorre
-    const lay = pick([{ t: 'griglia', c: pick([4, 6, 8, 12]), r: 1 }, { t: 'griglia', c: 1, r: pick([4, 6, 8]) }, { t: 'anelli', n: pick([4, 6, 8]) }, { t: 'settori', n: pick([4, 6, 8, 12]) }, { t: 'griglia', c: 4, r: 4 }]);
-    const n = lay.t === 'griglia' ? lay.c * lay.r : lay.n, serie = pick(['1-5-10-25', 'lineare', 'armonica', 'alfa']), lo = SICURO ? .5 : 1, hi = Math.min(FV(), 25);
+    const lay = pick([{ t: 'griglia', c: pick([4, 6, 8, 12]), r: 1 }, { t: 'griglia', c: 1, r: pick([4, 6, 8]) }, { t: 'anelli', n: pick([4, 6, 8]) }, { t: 'settori', n: pick([4, 6, 8, 12]) }, { t: 'griglia', c: 4, r: 4 }, { t: 'quadrati', n: pick([4, 6, 8]) }, { t: 'diagonali', n: pick([6, 8, 12]), dir: pick([-1, 1]) }, { t: 'mondrian', prof: pick([3, 4]) }]);
+    const n = lay.t === 'griglia' ? lay.c * lay.r : lay.t === 'mondrian' ? 12 : lay.n, serie = pick(['1-5-10-25', 'lineare', 'armonica', 'alfa']), lo = SICURO ? .5 : 1, hi = Math.min(FV(), 25);
     const fs = Array.from({ length: n }, (_, i) => { const u = n > 1 ? i / (n - 1) : 0; return serie === '1-5-10-25' ? [1, 5, 10, 25][Math.min(3, Math.floor(u * 4))] : serie === 'armonica' ? Math.min(hi, 2.5 * (i + 1)) : serie === 'alfa' ? 8 + u * 5 : lo + (hi - lo) * u; }).map(f => Math.min(f, FV()));
     if (Math.random() < .5) fs.reverse(); const scorre = Math.random() < .5;
     const M = base(`scala ${serie} su ${nomeLay(lay)}${scorre ? ', che scorre' : ''}`, lay, fs.map(f => voce(f, { ph: 0 })), cel => ({ v: cel.k % fs.length, po: 0 }), rnd(20, 34)); M.scorre = scorre ? rnd(2.5, 6) : 0; return M;
   },
   onda() {   // una voce sola sfasata nello spazio: onde che viaggiano (Shevelev), anelli che si allargano, girandole e spirali (Rule)
     const tipo = pick(['lineare', 'radiale', 'rotante', 'spirale']), f = fE(7, 20), giri = pick([1, 2, 3]);
-    const lay = tipo === 'lineare' ? pick([{ t: 'griglia', c: 16, r: 1 }, { t: 'griglia', c: 1, r: 12 }, { t: 'griglia', c: 12, r: 8 }]) : tipo === 'radiale' ? { t: 'anelli', n: pick([8, 12, 16]) } : tipo === 'rotante' ? { t: 'settori', n: pick([8, 12, 16, 24]) } : { t: 'polare', n: pick([12, 16]), r: pick([6, 8]) };
+    const lay = tipo === 'lineare' ? pick([{ t: 'griglia', c: 16, r: 1 }, { t: 'griglia', c: 1, r: 12 }, { t: 'griglia', c: 12, r: 8 }, { t: 'diagonali', n: pick([12, 16, 24]), dir: pick([-1, 1]) }]) : tipo === 'radiale' ? pick([{ t: 'anelli', n: pick([8, 12, 16]) }, { t: 'quadrati', n: pick([8, 12, 16]) }]) : tipo === 'rotante' ? { t: 'settori', n: pick([8, 12, 16, 24]) } : { t: 'polare', n: pick([12, 16]), r: pick([6, 8]) };
     const dir = pick([-1, 1]);
-    return base(`onda ${tipo} a ${f.toFixed(1)} Hz`, lay, [voce(f, { d: pick([.5, .3]) })], cel => ({ v: 0, po: dir * (tipo === 'lineare' ? (lay.c > 1 ? cel.x : cel.y) * giri : tipo === 'radiale' ? cel.rad * giri : tipo === 'rotante' ? cel.ang / 6.2832 * giri : cel.ang / 6.2832 * giri + cel.rad * 2) }), rnd(20, 35));
+    return base(`onda ${tipo} a ${f.toFixed(1)} Hz`, lay, [voce(f, { d: pick([.5, .3]) })], cel => ({ v: 0, po: dir * (tipo === 'lineare' ? (lay.t === 'diagonali' || lay.c > 1 ? cel.x : cel.y) * giri : tipo === 'radiale' ? cel.rad * giri : tipo === 'rotante' ? cel.ang / 6.2832 * giri : cel.ang / 6.2832 * giri + cel.rad * 2) }), rnd(20, 35));
   },
   intreccio() {   // ordito e trama: ogni colonna e ogni riga ha la sua frequenza; la cella si accende dove non sono d'accordo (o dove lo sono entrambe)
     const [c, r] = pick([[4, 3], [6, 4], [8, 6], [12, 8], [16, 12], [8, 8]]), op = pick(['xor', 'xor', 'and', 'or']), stile = pick(['due', 'scala', 'alfa']);
@@ -183,11 +195,31 @@ function prepara() {   // la sequenza di un ciclo: l'arco, con varianti
   S.coda = q; S.div = 1; S.divDir = 1;
 }
 const FASI = ['soglia', 'divisione', 'scala', 'onde', 'intreccio', 'seme', 'culmine', 'discesa', 'ricomposizione', 'Ganzfeld', 'buio'];
+function componi(M) {   // variabili compositive sopra ogni movimento
+  const C = { fermi: null, fughe: 0, inverti: null, testo: [] }, n = M.celle.length;
+  if (M.tipo === 'buio' || M.tipo === 'ganzfeld') return C;
+  const casuale = M.celle.map(() => Math.random());
+  if (n > 1 && M.lay.t !== 'finestra' && Math.random() < .55) {
+    const forma = pick(['a caso', 'a caso', 'scacchiera', 'metà', 'centro', 'bordo', 'diagonale', 'righe alterne', 'colonne alterne', 'uno solo lampeggia', 'uno solo fermo', 'cornice', 'che cresce e cala']);
+    const col = pick(['nero', 'nero', 'bianco', 'bianco', 'nero e bianco', 'grigio', 'colore']), q = rnd(.2, .7), flip = Math.random() < .5;
+    const solo = (Math.random() * n) | 0, maxc = Math.max(...M.celle.map(c => c.col)), maxr = Math.max(...M.celle.map(c => c.row));
+    const test = (c, t) => forma === 'a caso' ? casuale[c.k] < q : forma === 'scacchiera' ? ((c.col + c.row) & 1) === 1 : forma === 'metà' ? (flip ? c.x < .5 : c.y < .5) : forma === 'centro' ? (flip ? c.rad < .22 : c.rad >= .22) : forma === 'bordo' ? (c.col === 0 || c.row === 0 || c.col === maxc || c.row === maxr) : forma === 'diagonale' ? Math.abs(c.x - (flip ? 1 - c.y : c.y)) < .18
+      : forma === 'righe alterne' ? (c.row & 1) === 1 : forma === 'colonne alterne' ? (c.col & 1) === 1 : forma === 'uno solo lampeggia' ? c.k !== solo : forma === 'uno solo fermo' ? c.k === solo : forma === 'cornice' ? c.rad > .38 : casuale[c.k] < .5 + .45 * Math.sin(t * 6.2832 / M.periodo);
+    M.periodo = rnd(6, 16);
+    const tinta = hsl(M.h + 180, .8, .45), grigio = pick([[60, 60, 60], [128, 128, 128], [200, 200, 200]]);
+    C.fermi = { test, colore: c => col === 'nero' ? NERO : col === 'bianco' ? BIANCO : col === 'grigio' ? grigio : col === 'colore' ? tinta : (casuale[c.k] * 1000 | 0) & 1 ? BIANCO : NERO };
+    if (forma !== 'che cresce e cala' && M.celle.every(c => test(c, 0))) C.fermi = null; else   // almeno un campo deve lampeggiare
+    C.testo.push(`campi fermi ${col} (${forma})`);
+  }
+  if (n > 1 && Math.random() < .25) { const q = rnd(.15, .5); C.inverti = c => casuale[(c.k * 7) % n] < q; C.testo.push('alcuni campi in controfase'); }
+  if (n > 1 && Math.random() < .3) { C.fughe = Math.min(W, H) * pick([.004, .008, .015, .03]); C.fugheCol = pick([NERO, NERO, BIANCO, [128, 128, 128]]); C.testo.push(`fughe ${C.fugheCol === NERO ? 'nere' : C.fugheCol === BIANCO ? 'bianche' : 'grigie'}`); }
+  return C;
+}
 function prossimo() {
   if (!S.coda.length) prepara();
   const [fi, tipo] = S.coda.shift(); S.fase = FASI[fi];
   if (tipo === 'divisione') { S.div = clamp(S.div + (fi >= 8 ? -pick([2, 3]) : pick([1, 1, 2])), 1, GRIGLIE.length - 1); }
-  const M = MOV[tipo](S); M.tipo = tipo; M.celle = costruisci(M.lay); M.t = 0;
+  const M = MOV[tipo](S); M.tipo = tipo; M.celle = costruisci(M.lay); M.t = 0; M.comp = componi(M);
   if (fi === 7) M.voci.forEach(v => { v.f1 = Math.max(.8, v.f * .25); });   // la discesa: tutte le frequenze scendono
   if (fi === 6 && (tipo === 'onda' || tipo === 'intreccio')) M.voci.forEach(v => { v.f = v.f1 = vicina(Math.max(v.f, rnd(15, 24))); }), M.nome += ' · spinta al culmine';   // il culmine: verso i 20 Hz della Dreamachine e del nido d'ape
   if (SICURO) M.voci.forEach(v => { v.f = clamp(v.f / 10, .12, FMAX()); v.f1 = clamp(v.f1 / 10, .12, FMAX()); v.modo = 'seno'; });   // la versione lenta: la luce respira, le frequenze divise per dieci e al massimo 1,2 Hz
@@ -195,7 +227,7 @@ function prossimo() {
   S.prev = S.m; S.m = M; S.tx = 0; S.txDur = S.prev ? pick([0, 1.5, 3, 5]) : 0; const o = pick(['caso', 'centro', 'sinistra', 'alto', 'angolo']);
   S.ordine = M.celle.map(c => o === 'caso' ? Math.random() : o === 'centro' ? c.rad : o === 'sinistra' ? c.x : o === 'alto' ? c.y : (c.ang + Math.PI) / 6.2832);
   M.passaggio = S.txDur ? `entra campo per campo (${o})` : 'taglio';
-  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
+  if (TITOLI) { S.num = Math.max((S.num || 0) + 1, numeroOrologio()); M.titolo = titolo(M, S.num); S.cartello = { righe: M.titolo, colori: coloriCartello(M), t: 0, dur: tipo === 'buio' ? 3.5 : rnd(2.2, 3) }; S.prev = null; if (S.txDur > 3) S.txDur = 3; }
 }
 
 // ---------- i titoli: partiture secche, come Conrad e Kubelka ----------
@@ -204,7 +236,7 @@ function prossimo() {
 const NASCITA = Date.UTC(2026, 11, 9, 23, 0, 0), PASSO = 30000;
 const numeroOrologio = () => Math.max(1, Math.floor((Date.now() - NASCITA) / PASSO) + 1);
 const hz = f => { const x = Math.round(f * 100) / 100; return String(x).replace('.', ','); };
-const migliaia = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const migliaia = n => String(n);   // senza punto delle migliaia: 2601, non 2.601, che sembrava un decimale
 const PAROLE = {
   anelli: ['IL POZZO', 'IL BERSAGLIO', "L'OCCHIO", 'LA PUPILLA', 'IL SASSO', 'LO STAGNO', "L'ECO", 'IL TRONCO', 'LA LUNA', 'LA CONCHIGLIA', "L'IRIDE"],
   settori: ['LA RUOTA', 'IL SOLE', 'LA GIRANDOLA', 'IL FARO', "L'OROLOGIO", 'IL VENTAGLIO', 'LA STELLA', 'IL MULINO', 'LA BUSSOLA', "L'ELICA"],
@@ -228,7 +260,7 @@ const usate = [];
 function parola(M) {
   const L = M.lay, n = M.celle.length, T = M.tipo;
   const k = T === 'buio' ? 'buio' : T === 'ganzfeld' ? 'ganzfeld' : T === 'intreccio' ? 'intreccio' : T === 'seme' ? 'seme' : T === 'poliritmo' ? 'poliritmo' : T === 'rumore' ? 'rumore' : T === 'franke' ? 'franke' : T === 'kubelka' ? 'kubelka' : T === 'esagoni' || L.t === 'esagoni' ? 'esagoni'
-    : T === 'scala' && Math.random() < .4 ? 'scala' : L.t === 'anelli' ? 'anelli' : L.t === 'settori' ? 'settori' : L.t === 'polare' ? 'polare' : L.t === 'raggi' ? 'seme' : n === 1 ? 'intero' : (L.c === 1 || L.r === 1) && n > 2 ? 'righe' : n <= 4 ? 'poche' : 'molte';
+    : T === 'scala' && Math.random() < .4 ? 'scala' : L.t === 'anelli' || L.t === 'quadrati' ? 'anelli' : L.t === 'diagonali' ? 'righe' : L.t === 'mondrian' ? 'molte' : L.t === 'finestra' ? 'poche' : L.t === 'settori' ? 'settori' : L.t === 'polare' ? 'polare' : L.t === 'raggi' ? 'seme' : n === 1 ? 'intero' : (L.c === 1 || L.r === 1) && n > 2 ? 'righe' : n <= 4 ? 'poche' : 'molte';
   let lista = PAROLE[k];
   if (k === 'scala') { const fs = M.voci.map(v => v.f), giu = fs[0] > fs[fs.length - 1]; lista = lista.filter(w => w !== (giu ? 'LA SALITA' : 'LA DISCESA')); }
   const scelte = lista.filter(w => !usate.includes(w)), w = pick(scelte.length ? scelte : lista); usate.push(w); if (usate.length > 12) usate.shift();
@@ -237,7 +269,7 @@ function parola(M) {
 }
 function partitura(M) {
   const T = M.tipo, L = M.lay, fs = M.voci.map(v => v.f), f = fs[0], n = M.celle.length, uniche = [...new Set(fs.map(hz))];
-  const div = L.t === 'griglia' ? (n === 1 ? null : `${L.c} × ${L.r}`) : L.t === 'settori' ? `${L.n} SETTORI` : L.t === 'anelli' ? `${L.n} ANELLI` : L.t === 'raggi' ? `${L.n} RAGGI` : L.t === 'polare' ? `${L.n} × ${L.r}` : `${n} ESAGONI`;
+  const div = L.t === 'quadrati' ? `${L.n} QUADRATI` : L.t === 'diagonali' ? `${L.n} DIAGONALI` : L.t === 'mondrian' ? `${n} CAMPI` : L.t === 'finestra' ? (L.forma === 'cerchio' ? '1 CERCHIO' : '1 FINESTRA') : L.t === 'griglia' ? (n === 1 ? null : `${L.c} × ${L.r}`) : L.t === 'settori' ? `${L.n} SETTORI` : L.t === 'anelli' ? `${L.n} ANELLI` : L.t === 'raggi' ? `${L.n} RAGGI` : L.t === 'polare' ? `${L.n} × ${L.r}` : `${n} ESAGONI`;
   const sweep = v => v.f1 !== v.f && v.f0 == null ? `${hz(v.f)} → ${hz(v.f1)} HZ` : null;
   const rap = (M.nome.match(/(\d+):(\d+)/) || [])[0];
   if (T === 'buio') return ['0 HZ'];
@@ -254,13 +286,25 @@ function partitura(M) {
 }
 function titolo(M, num) { const r = [migliaia(num) + '.', ...partitura(M).map(x => x + '.')]; if (Math.random() > .08) r.push(parola(M) + '.'); return r; }
 let TITOLI = !Q.has('senzatitoli');
-function cartello(righe) {   // bianco su nero, ogni riga riempie la larghezza dello schermo
-  g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
-  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = W * .05, my = H * .06, larg = W - 2 * mx, alt = H - 2 * my, gap = .08;
-  g.font = `900 100px ${F}`; const sz = righe.map(t => 100 * larg / g.measureText(t).width);
-  let tot = sz.reduce((a, b) => a + b * .76, 0) + gap * (righe.length - 1) * Math.min(...sz) * .5;
-  const k = Math.min(1, alt / tot); let y = my + (alt - tot * k) / 2;
-  righe.forEach((t, i) => { const z = sz[i] * k; g.font = `900 ${z}px ${F}`; y += z * .76; g.fillText(t, mx, y); y += gap * Math.min(...sz) * .5 * k; });
+const lum = c => { const f = x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+function coloriCartello(M) {   // i colori del capitolo che sta per arrivare; a volte bianco su nero, a volte rovesciati
+  if (!M || Math.random() < .3) return Math.random() < .8 ? [BIANCO, NERO] : [NERO, BIANCO];
+  const c0 = M.celle[0], c1 = M.celle[(M.celle.length / 2) | 0];
+  let [on, off] = COLORI[M.colori](c0, 0, M); const altro = COLORI[M.colori](c1, 0, M)[0];
+  on = noRosso(on); off = noRosso(off);
+  let coppie = [[on, off], [off, on], [on, NERO], [altro, off]];
+  coppie = coppie.filter(([a, b]) => Math.abs(lum(a) - lum(b)) > .25 || (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05) > 3.5);
+  return coppie.length ? pick(coppie) : [BIANCO, NERO];
+}
+function cartello(c) {   // le righe riempiono tutto lo schermo: in larghezza e in altezza, il carattere si allarga o si stringe
+  const [testo, fondo] = c.colori;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgb(${fondo.map(x => x | 0)})`; g.fillRect(0, 0, W, H); g.fillStyle = `rgb(${testo.map(x => x | 0)})`; g.textBaseline = 'alphabetic';
+  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = W * .035, my = H * .045, larg = W - 2 * mx, alt = H - 2 * my, CAP = .72, inter = .14;
+  g.font = `900 100px ${F}`; const sz = c.righe.map(t => 100 * larg / g.measureText(t).width);
+  const n = c.righe.length, tot = sz.reduce((a, b) => a + b * CAP, 0), k = alt * (1 - inter * (n - 1) / n) / tot, gapPx = n > 1 ? (alt - tot * k) / (n - 1) : 0;
+  let y = my;
+  c.righe.forEach((t, i) => { const z = sz[i] * k; g.font = `900 ${z}px ${F}`; const w = g.measureText(t).width; y += z * CAP;
+    g.setTransform(larg / w, 0, 0, 1, mx, y); g.fillText(t, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); y += gapPx; });
 }
 
 // ---------- il suono: un clic per ogni lampo della voce principale e un bordone basso ----------
@@ -272,22 +316,27 @@ function suona(v) { if (!AC || !SUONO) return; const s = AC.createBufferSource()
 // ---------- il disegno ----------
 let SICURO = Q.has('lento'), partito = false, t0 = 0, infoFino = 0, ultimo = 0;
 function coloreCella(M, c, t, n) {
+  const C = M.comp;
+  if (c.fermo) return noRosso(COLORI[M.colori](c, t, M)[1] === NERO ? (M.fermoCol || (M.fermoCol = pick([NERO, NERO, BIANCO, [128, 128, 128]]))) : COLORI[M.colori](c, t, M)[1]);
+  if (C && C.fermi && C.fermi.test(c, t)) return C.fermi.colore(c);
   const m = M.mappa(c); let x;
   if (m.op) { const sa = stato(M.voci[m.a], 0, n), sb = stato(M.voci[m.b], 0, n); if (SICURO) x = (sa + sb) / 2; else { const a = sa > .5, b = sb > .5; x = (m.op === 'xor' ? a !== b : m.op === 'and' ? a && b : a || b) ? 1 : 0; } }
   else { const vi = M.scorre ? (m.v + Math.floor(t / M.scorre)) % M.voci.length : m.v; x = stato(M.voci[vi], m.po || 0, n); }
+  if (C && C.inverti && C.inverti(c)) x = 1 - x;
   let [on, off] = COLORI[M.colori](c, t, M); on = noRosso(on); off = noRosso(off);
   return x >= 1 ? on : x <= 0 ? off : [off[0] + (on[0] - off[0]) * x, off[1] + (on[1] - off[1]) * x, off[2] + (on[2] - off[2]) * x];
 }
 function disegna(M, t, n, filtro) {
   g.lineWidth = 1.6; g.lineJoin = 'round';
   for (let i = 0; i < M.celle.length; i++) { const c = M.celle[i]; if (filtro && !filtro(i)) continue; const col = coloreCella(M, c, t, n), st = `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`; g.fillStyle = st; g.fill(c.p); if (M.celle.length > 1) { g.strokeStyle = st; g.stroke(c.p); } }
+  if (M.comp && M.comp.fughe && !filtro) { g.lineWidth = M.comp.fughe; g.strokeStyle = `rgb(${M.comp.fugheCol})`; for (const c of M.celle) g.stroke(c.p); g.lineWidth = 1.6; }
 }
 function avanza(M, dt) { const u = clamp(M.t / M.dur, 0, 1); for (const v of M.voci) { if (v.f1 !== v.f && v.f0 == null) v.f0 = v.f; const f = v.f0 != null ? v.f0 + (v.f1 - v.f0) * u : v.f; v.fAttuale = f; v.ph += f / R; if (v.modo !== '1/f') v.f = f; } M.t += dt; }
 function loop(now) {
   requestAnimationFrame(loop); if (!partito || S.pausa) return;
   const dt = Math.min(.1, (now - (ultimo || now)) / 1000); ultimo = now; S.n++; S.t += dt;
   if (!S.m || S.m.t >= S.m.dur) prossimo();
-  if (S.cartello) { cartello(S.cartello.righe); S.cartello.t += dt; if (S.cartello.t >= S.cartello.dur) S.cartello = null; if (now < infoFino) nota.style.display = 'none'; return; }
+  if (S.cartello) { cartello(S.cartello); S.cartello.t += dt; if (S.cartello.t >= S.cartello.dur) S.cartello = null; if (now < infoFino) nota.style.display = 'none'; return; }
   const M = S.m; avanza(M, dt); if (S.prev && S.tx < S.txDur) avanza(S.prev, dt);
   // il passaggio campo per campo
   if (S.tx < S.txDur) { S.tx += dt; if (S.prev) disegna(S.prev, S.prev.t, S.n); else { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); } const soglia = S.tx / S.txDur; disegna(M, M.t, S.n, i => S.ordine[i] <= soglia || soglia >= 1); }
@@ -295,7 +344,7 @@ function loop(now) {
   // il suono batte con la voce principale
   if (SUONO && M.voci[0] && M.voci[0].modo !== '1/f') { const v = M.voci[0], ph = ((v.ph % 1) + 1) % 1, prevPh = ph - v.f / R; if (prevPh < 0) suona(1); }
   if (S.bordone && AC) S.bordone.o.frequency.value = 40 + (M.voci[0] ? (M.voci[0].fAttuale || M.voci[0].f) : 10) * 2;
-  if (now < infoFino) { nota.style.display = 'block'; nota.textContent = `${M.titolo ? M.titolo.join(' ') + '\n' : ''}${S.fase} · ${M.nome}\n${nomeLay(M.lay)} · colori: ${M.colori} · ${M.passaggio}\nfrequenze: ${[...new Set(M.voci.map(v => (v.fAttuale || v.f).toFixed(1)))].slice(0, 12).join(', ')} Hz\nschermo ${R} Hz · flicker massimo ${FMAX().toFixed(1)} Hz${SICURO ? ' · versione lenta' : ''}${SUONO ? ' · suono' : ''}`; }
+  if (now < infoFino) { nota.style.display = 'block'; nota.textContent = `${M.titolo ? M.titolo.join(' ') + '\n' : ''}${S.fase} · ${M.nome}\n${nomeLay(M.lay)} · colori: ${M.colori} · ${M.passaggio}${M.comp && M.comp.testo.length ? '\n' + M.comp.testo.join(' · ') : ''}\nfrequenze: ${[...new Set(M.voci.map(v => (v.fAttuale || v.f).toFixed(1)))].slice(0, 12).join(', ')} Hz\nschermo ${R} Hz · flicker massimo ${FMAX().toFixed(1)} Hz${SICURO ? ' · versione lenta' : ''}${SUONO ? ' · suono' : ''}`; }
   else if (nota.style.display !== 'none') nota.style.display = 'none';
 }
 async function entra(flicker, suono) {
