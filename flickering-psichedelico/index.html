@@ -315,15 +315,16 @@ function coloriCartello(M) {   // i colori del capitolo che sta per arrivare; a 
   coppie = coppie.filter(([a, b]) => Math.abs(lum(a) - lum(b)) > .25 || (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05) > 3.5);
   return coppie.length ? pick(coppie) : [BIANCO, NERO];
 }
-function cartello(c) {   // le righe riempiono tutto lo schermo: in larghezza e in altezza, il carattere si allarga o si stringe
+function cartello(c) {   /* gerarchia: il numero piccolo, la partitura media, la parola finale grandissima; ogni riga si allarga o si stringe fino ai bordi */
   const [testo, fondo] = c.colori;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgb(${fondo.map(x => x | 0)})`; g.fillRect(0, 0, W, H); g.fillStyle = `rgb(${testo.map(x => x | 0)})`; g.textBaseline = 'alphabetic';
-  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = W * .035, my = H * .045, larg = W - 2 * mx, alt = H - 2 * my, CAP = .72, inter = .14;
-  g.font = `900 100px ${F}`; const sz = c.righe.map(t => 100 * larg / g.measureText(t).width);
-  const n = c.righe.length, tot = sz.reduce((a, b) => a + b * CAP, 0), k = alt * (1 - inter * (n - 1) / n) / tot, gapPx = n > 1 ? (alt - tot * k) / (n - 1) : 0;
+  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = W * .035, my = H * .045, larg = W - 2 * mx, alt = H - 2 * my, CAP = .72, n = c.righe.length;
+  const peso = c.righe.map((t, i) => i === 0 ? .55 : i === n - 1 ? 2.6 : .75), gap = .22, unita = alt / (peso.reduce((a, b) => a + b, 0) + gap * (n - 1));
   let y = my;
-  c.righe.forEach((t, i) => { const z = sz[i] * k; g.font = `900 ${z}px ${F}`; const w = g.measureText(t).width; y += z * CAP;
-    g.setTransform(larg / w, 0, 0, 1, mx, y); g.fillText(t, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); y += gapPx; });
+  c.righe.forEach((t, i) => { const h = peso[i] * unita; let z = h / CAP; g.font = `900 ${z}px ${F}`; let w = g.measureText(t).width, sx = larg / w;
+    if (sx < .5) { z *= sx / .5; g.font = `900 ${z}px ${F}`; w = g.measureText(t).width; sx = .5; }
+    const sxx = Math.min(sx, i === 0 ? 1.25 : 1.6);   /* il numero non si deforma troppo: resta a sinistra */
+    y += h; g.setTransform(sxx, 0, 0, 1, mx, y); g.fillText(t, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); y += gap * unita; });
 }
 
 // ---------- il suono: un clic per ogni lampo della voce principale e un bordone basso ----------
