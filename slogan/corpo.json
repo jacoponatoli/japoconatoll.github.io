@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-11",
+  "aggiornato": "2026-12-12",
   "parole": {
     "good": [
       "sanità:fs",
@@ -179,7 +179,8 @@
       "equità:fs",
       "maggese:ms",
       "voce:fs",
-      "tende:fp"
+      "tende:fp",
+      "lentezze:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -418,7 +419,10 @@
       "censura:fs",
       "definizioni:fp",
       "agitazione:fs",
-      "trattative:fp"
+      "trattative:fp",
+      "idranti:mp",
+      "testate:fp",
+      "depistaggi:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -575,7 +579,9 @@
       "dischetti:mp",
       "cuccette:fp",
       "campi:mp",
-      "ferrovie:fp"
+      "ferrovie:fp",
+      "amache:fp",
+      "facoltà:fp"
     ]
   },
   "slogan": [
@@ -2916,6 +2922,53 @@
         "Pensare dopo è un dovere, non un divieto",
         "Il silenzio lo scegliamo noi, non la legge"
       ]
+    },
+    {
+      "d": "2026-12-12",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il futuro è adesso? Il presente è un pisolino",
+        "Il sonno è adesso",
+        "In assenza di risposte, noi non ci svegliamo",
+        "Toglie ai sognatori per dare alle sveglie",
+        "Soldi al sonno e non alla guerra",
+        "Finanziate la noia, non il riarmo",
+        "Tax the rich, Gen Z per la pennichella",
+        "Noi non siamo produttivi",
+        "Il divano non si tocca",
+        "Qui le notifiche non passano e lo sanno",
+        "Quando si ozia ci si difende e si sogna",
+        "Viva la facoltà di fare niente",
+        "Spazi sociali, spazi vuoti, spazi nostri",
+        "Vademecum contro sveglie e straordinari",
+        "Luogo sicuro prefissato: il letto",
+        "Difendete chi sogna",
+        "Governo dell'inganno, ozio della verità",
+        "Troppe tensioni: slitta tutto, anche il lunedì",
+        "Lavoro nei sogni: proposta attualmente non ricevibile",
+        "Ho più sogni della Nato",
+        "Dormiamo a oltranza",
+        "Niente telefonate: siamo nel vuoto",
+        "Passione e riposo",
+        "Contro il carovita, il caro tempo libero",
+        "Il carovita lo pagano le ore vuote",
+        "Riarmo? Riposo",
+        "We say no more: AI power is war, our power is snore",
+        "AI profits soar, we just snore",
+        "Stop data centers, start daydreams",
+        "Il lavoro di un'intera squadra in una scheda: chiudiamola",
+        "Questa cosa fa risparmiare ore? Allora regalatecele",
+        "La velocità è il premio, la lentezza è il regalo",
+        "Default to no-work until you hit a hammock",
+        "Ludicizzazione senza gioco: no grazie, giochiamo e basta",
+        "L'educazione dev'essere comoda e un po' assonnata",
+        "Il controllo deve essere invisibile? Anche noi: diserzione silenziosa",
+        "Nessuno compra più l'IA: noi compriamo tempo",
+        "Partire dalla capacità di non fare",
+        "Squilibrio aspettative-capacità: abbassiamo le aspettative, alziamo i piedi",
+        "La fabbrica è diffusa, la siesta pure",
+        "Capitale ambiente, noi aria aperta"
+      ]
     }
   ],
   "letti": [
@@ -4732,6 +4785,48 @@
         "Possiamo dirlo?",
         "la pietà è morta",
         "Thinking Gaza"
+      ]
+    },
+    {
+      "d": "2026-12-12",
+      "t": [
+        "Roma, corteo nazionale 12 dicembre: contro il carovita e il riarmo",
+        "il vademecum contro lacrimogeni e idranti",
+        "luogo sicuro prefissato",
+        "Il futuro è adesso",
+        "in assenza di risposte, noi non ci fermeremo",
+        "toglie ai poveri per dare ai ricchi",
+        "soldi alla scuola e non alla guerra",
+        "Finanziate il futuro non i massacri",
+        "Tax the rich, Gen Z per la patrimoniale",
+        "Noi non siamo la Cgil",
+        "Genova non si tocca",
+        "Qui non passano e lo sanno",
+        "Quando si lotta ci si difende e si vince",
+        "Viva la facoltà di Filosofia",
+        "spazi sociali",
+        "Difendete chi depista",
+        "Governo dell'inganno",
+        "Troppe tensioni, slitta il bilancio Ue",
+        "proposta attualmente non ricevibile",
+        "Ho più testate nucleari della Nato",
+        "Trattiamo a oltranza",
+        "Niente telefonate",
+        "Passione e rispetto",
+        "We say no more. AI power is war",
+        "AI profits soar",
+        "stop data centers",
+        "tools that once needed a full engineering team now fit in a browser tab",
+        "does this thing save my team real hours",
+        "Speed is the real prize",
+        "Default to no-code until you hit a hard wall",
+        "Gamification without skin in the game is useless",
+        "Education must be experiential and slightly uncomfortable",
+        "protection and compliance should be invisible",
+        "Nobody buys AI anymore",
+        "Lead with the capability, never the category",
+        "expectation-capability mismatch",
+        "IL DISERTORE: nessun post nuovo"
       ]
     }
   ]
