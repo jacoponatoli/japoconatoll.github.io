@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-12",
+  "aggiornato": "2026-12-13",
   "parole": {
     "good": [
       "sanità:fs",
@@ -180,7 +180,11 @@
       "maggese:ms",
       "voce:fs",
       "tende:fp",
-      "lentezze:fp"
+      "lentezze:fp",
+      "esenzioni:fp",
+      "cerchio:ms",
+      "soffitto:ms",
+      "sonno arretrato:ms"
     ],
     "bad": [
       "riarmo:ms",
@@ -422,7 +426,12 @@
       "trattative:fp",
       "idranti:mp",
       "testate:fp",
-      "depistaggi:mp"
+      "depistaggi:mp",
+      "superbollo:ms",
+      "istanze:fp",
+      "token:mp",
+      "shutdown:ms",
+      "provocazioni:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -508,7 +517,9 @@
       "agenti dormienti:mp",
       "ferrovieri:mp",
       "ballerine:fp",
-      "pompieri:mp"
+      "pompieri:mp",
+      "nottambule:fp",
+      "sognatori a tempo pieno:mp"
     ],
     "place": [
       "licei:mp",
@@ -581,7 +592,9 @@
       "campi:mp",
       "ferrovie:fp",
       "amache:fp",
-      "facoltà:fp"
+      "facoltà:fp",
+      "uffici postali:mp",
+      "letti:mp"
     ]
   },
   "slogan": [
@@ -2969,6 +2982,50 @@
         "La fabbrica è diffusa, la siesta pure",
         "Capitale ambiente, noi aria aperta"
       ]
+    },
+    {
+      "d": "2026-12-13",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Le regole cambiano ogni giorno, i sogni no",
+        "Nulla è più permanente di una pausa temporanea",
+        "Il governo ritira la norma, noi ritiriamo le ore",
+        "Domanda di ozio: offline, senza scadenza",
+        "Esenzione del superbollo? Esenzione del lunedì",
+        "Uno sconto fino a 300 sogni",
+        "Grande soddisfazione: abbiamo dormito",
+        "Manca ancora la quadra: restiamo nel cerchio",
+        "Silenzio-assenso sospeso? Silenzio e basta",
+        "Condono per tutti i pisolini abusivi",
+        "Molto fiduciosi: nelle prossime ore non si chiude niente",
+        "Difendiamo il patrimonio storico, artistico e onirico",
+        "Le scadenze restano, noi no",
+        "Saldo il 16 dicembre: saldiamo il sonno arretrato",
+        "Yes to Pause, No to Haste",
+        "Shutdown evitato? Shutdown desiderato",
+        "Finanziati fino a marzo: il riposo fino a sempre",
+        "Für Panzer Milliarden, für uns Mittagsschlaf",
+        "Bezahlen sollen wir? Schlafen wollen wir",
+        "Gemeinsam gegen Rechtsruck und Wecker",
+        "Gen Z regelt, Gen Zzz schläft",
+        "ChatGPTforce? Forza nulla",
+        "Agenti proattivi, disertori passivi",
+        "Search for Agents: noi cerchiamo amici",
+        "Token tagliati del 95%: tagliamo il lavoro del 100%",
+        "Le visite dell'IA convertono meglio: noi non ci convertiamo",
+        "La ricerca diventa agente, noi diventiamo assenti",
+        "Latenza 0,39 secondi: rispondiamo domani",
+        "2.200 token al secondo, uno sbadiglio all'ora",
+        "Doppio sciopero, doppio pisolino",
+        "Il re accetta le dimissioni: accettiamo anche le nostre",
+        "Alta velocità? Alta lentezza",
+        "Provocazione? No, siesta",
+        "Oltre 220mila istanze di riposo",
+        "Il paesaggio comprende anche il soffitto",
+        "Proactive Agents 2.0: proactive nothing",
+        "Il tempo libero non si condona, si prende",
+        "La noia è un bene comune, non un'istanza"
+      ]
     }
   ],
   "letti": [
@@ -4826,6 +4883,44 @@
         "Nobody buys AI anymore",
         "Lead with the capability, never the category",
         "expectation-capability mismatch",
+        "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-13",
+      "t": [
+        "Nulla è più permanente di un programma governativo temporaneo",
+        "Le regole cambiano ogni giorno, le scadenze no",
+        "Il governo ritira la norma",
+        "una provocazione",
+        "domanda solo online entro martedì 15 dicembre",
+        "Imu: saldo il 16 dicembre",
+        "oltre 220mila istanze",
+        "In manovra arriva l'esenzione del superbollo auto",
+        "uno sconto fino a 300 euro",
+        "Grande soddisfazione",
+        "Condono: sospensione del silenzio-assenso",
+        "Sono molto fiducioso, nelle prossime ore si potrà chiudere",
+        "non allentare la difesa del patrimonio storico, artistico e paesaggistico",
+        "Manca ancora la quadra sul condono",
+        "Yes to Change, No to Hate",
+        "Senate passes short-term funding bill to avert shutdown",
+        "King accepts PM's resignation",
+        "East Coast Rail Link begins operations",
+        "Gen Z regelt",
+        "Gemeinsam gegen Rechtsruck und Sozialkürzungen",
+        "Für Panzer und Aufrüstung sind Milliarden da. Bezahlen sollen wir",
+        "Bildung, Lebenshaltungskosten, Wehrpflicht, Klimaschutz",
+        "Studis gegen Krieg",
+        "ChatGPTforce",
+        "proactive Dots agents",
+        "Search for Agents",
+        "cut token costs by 95%",
+        "AI-referred visits converted 72% better",
+        "Search as a Proactive Personal AI Agent",
+        "audio latency 0.39 seconds",
+        "2,200 tokens per second",
+        "un milione e mezzo in piazza nel giorno del doppio sciopero",
         "IL DISERTORE: nessun post nuovo"
       ]
     }
