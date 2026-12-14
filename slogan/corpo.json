@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-13",
+  "aggiornato": "2026-12-14",
   "parole": {
     "good": [
       "sanità:fs",
@@ -184,7 +184,11 @@
       "esenzioni:fp",
       "cerchio:ms",
       "soffitto:ms",
-      "sonno arretrato:ms"
+      "sonno arretrato:ms",
+      "eutopia:fs",
+      "anguria:fs",
+      "vacanze di Natale:fp",
+      "punti cardinali:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -431,7 +435,13 @@
       "istanze:fp",
       "token:mp",
       "shutdown:ms",
-      "provocazioni:fp"
+      "provocazioni:fp",
+      "keynesismo militare:ms",
+      "dati riservati:mp",
+      "farsa:fs",
+      "contatori:mp",
+      "pulsione di morte:fs",
+      "obiettivi:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -519,7 +529,10 @@
       "ballerine:fp",
       "pompieri:mp",
       "nottambule:fp",
-      "sognatori a tempo pieno:mp"
+      "sognatori a tempo pieno:mp",
+      "neoassunti:mp",
+      "cosplayer:mp",
+      "cognitarie:fp"
     ],
     "place": [
       "licei:mp",
@@ -594,7 +607,10 @@
       "amache:fp",
       "facoltà:fp",
       "uffici postali:mp",
-      "letti:mp"
+      "letti:mp",
+      "mercatini:mp",
+      "soprintendenze:fp",
+      "banlieues:fp"
     ]
   },
   "slogan": [
@@ -3026,6 +3042,71 @@
         "Il tempo libero non si condona, si prende",
         "La noia è un bene comune, non un'istanza"
       ]
+    },
+    {
+      "d": "2026-12-14",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il silenzio ha senso, il lavoro no",
+        "Il passato che non passa, il pisolino che non finisce",
+        "Ricomincio da qui: dal cuscino",
+        "Farsa in bilancio, sogni in attivo",
+        "Diritto di scegliere: anche il niente",
+        "Così non lo votiamo: così lo dormiamo",
+        "A rischio dati riservati? Teniamoci riservati i sogni",
+        "I chip sono finiti in Cina, i sogni nel cloud: riprendiamoli",
+        "Le 19.12, la sieste avant Noël",
+        "See you on 19/12: in pigiama",
+        "On remet les compteurs à zéro: zéro heures, zéro mails",
+        "La meilleure manifestation dort jusqu'à midi",
+        "Blocages filtrants aux ronds-points des notifications",
+        "Il primo giorno di vacanza è uno sciopero dolce",
+        "Siamo il futuro, ma dopo pranzo",
+        "Noi la guerra non la paghiamo, il sonno non lo vendiamo",
+        "10, 100, 1000 occupazioni del divano",
+        "Contro la scuola dei padroni, la ricreazione dei timidi",
+        "Benzina più bassa, orari pure",
+        "Anguria sì, sveglia no",
+        "La festa è loro, la siesta è nostra",
+        "You give it objectives: we give it the afternoon off",
+        "Agente unico universale? Noi molteplici e assenti",
+        "Sceglie il modello migliore: noi il modello pisolino",
+        "Over-promising the AI, under-doing the work",
+        "Troppo accesso agli agenti, troppo poco ai cortili",
+        "Alle Soprintendenze 12 mesi effettivi, a noi 12 mesi di ferie",
+        "Taglio Irpef ai giovani? Taglio dell'orario a tutti",
+        "Neoassunti? Neoaddormentati",
+        "Weihnachtsmärkte werden nicht abgesagt, die Arbeit schon",
+        "Berlin zeitweise dicht, wir dauerhaft müde",
+        "Fake news? Fake work",
+        "Lo spazio vuoto non è un abuso edilizio",
+        "Condono per il tempo perso: non era perso",
+        "Obiettivi, non istruzioni: noi né gli uni né le altre",
+        "Il letto è un'agorà orizzontale",
+        "Liberate il pomeriggio dalle call"
+      ]
+    },
+    {
+      "d": "2026-12-14",
+      "tipo": "lessico di una newsletter",
+      "fonte": "IL DISERTORE, newsletter di Franco Berardi (Bifo): EuRevolution",
+      "t": [
+        "EuRevolution? EuRelaxation",
+        "EUtopia: un'utopia che fa bene, come un pisolino",
+        "Disertare il consumo, il lavoro, la nazione, la guerra. E la sveglia",
+        "L'imprevedibile prevale: anche il sonno",
+        "L'inevitabile non avviene, il riposo sì",
+        "Keynesismo militare? Keynesismo del divano",
+        "Umano e non umano: punti cardinali. Il letto: punto fermo",
+        "L'automa al posto di Dio, la siesta al posto dell'automa",
+        "Contro l'esaurimento senile, l'allegria dei timidi",
+        "Studio e rivolta, sonno e rivolta",
+        "Pensare col martello, sognare col cuscino",
+        "Aura battle: cosplayer gioiosi contro il lunedì",
+        "Un fake diventato real, un sogno diventato sciopero",
+        "Contro la pulsione di morte, la pulsione di pennichella",
+        "Cognitari d'Europa, spegnetevi"
+      ]
     }
   ],
   "letti": [
@@ -4922,6 +5003,54 @@
         "2,200 tokens per second",
         "un milione e mezzo in piazza nel giorno del doppio sciopero",
         "IL DISERTORE: nessun post nuovo"
+      ]
+    },
+    {
+      "d": "2026-12-14",
+      "t": [
+        "Il silenzio ha senso",
+        "Il passato che non passa",
+        "Ricomincio da qui",
+        "Farsa in bilancio",
+        "Diritto di scegliere",
+        "Così non lo votiamo",
+        "A rischio dati riservati",
+        "I chip sono finiti in Cina",
+        "On 19.12, darkness before Christmas",
+        "See you on 19/12",
+        "Ce 19 décembre on remet les compteurs à zéro",
+        "C'est la meilleure manifestation, elle gagne toutes les autres",
+        "blocages filtrants aux ronds-points",
+        "le premier jour des vacances de Noël",
+        "Sono il futuro, ma senza un futuro",
+        "Noi la guerra non la paghiamo!",
+        "10, 100, 1.000 occupazioni",
+        "Benzina più bassa, preservativi pure",
+        "Anguria sì",
+        "Atreju festeggia, l'Italia affonda",
+        "You give it objectives, not just instructions",
+        "single, universal agent",
+        "It chooses the best model for the job",
+        "Over-promising the AI",
+        "Giving agents too much access too early",
+        "alle Soprintendenze 12 mesi effettivi",
+        "taglio Irpef del 30% ai giovani neoassunti",
+        "Nein, Weihnachtsmärkte werden nicht massenweise abgesagt",
+        "Demo-Wahnsinn am Wochenende: Berlin zeitweise dicht",
+        "Fake News zu Weihnachtsmärkten",
+        "IL DISERTORE: EuRevolution",
+        "Disertare il consumo, il lavoro, la nazione, la guerra",
+        "l'inevitabile spesso non avviene perché l'imprevedibile prevale",
+        "keynesismo militare",
+        "Umano e non umano sono i nuovi punti cardinali",
+        "l'automa sta prendendo il posto di Dio",
+        "esaurimento psichico senile",
+        "EUtopia",
+        "Studio e rivolta",
+        "Pensare col martello",
+        "aura battle fra studenti e cosplayer gioiosi",
+        "un fake diventato real",
+        "pulsione di morte"
       ]
     }
   ]
