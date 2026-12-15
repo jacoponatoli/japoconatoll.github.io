@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-14",
+  "aggiornato": "2026-12-15",
   "parole": {
     "good": [
       "sanità:fs",
@@ -188,7 +188,10 @@
       "eutopia:fs",
       "anguria:fs",
       "vacanze di Natale:fp",
-      "punti cardinali:mp"
+      "punti cardinali:mp",
+      "dissenso:ms",
+      "ora d'aria:fs",
+      "primavera:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -441,7 +444,11 @@
       "farsa:fs",
       "contatori:mp",
       "pulsione di morte:fs",
-      "obiettivi:mp"
+      "obiettivi:mp",
+      "certificazioni:fp",
+      "standard:mp",
+      "gigantografie:fp",
+      "ribasso:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -532,7 +539,8 @@
       "sognatori a tempo pieno:mp",
       "neoassunti:mp",
       "cosplayer:mp",
-      "cognitarie:fp"
+      "cognitarie:fp",
+      "collettivi:mp"
     ],
     "place": [
       "licei:mp",
@@ -610,7 +618,8 @@
       "letti:mp",
       "mercatini:mp",
       "soprintendenze:fp",
-      "banlieues:fp"
+      "banlieues:fp",
+      "regioni:fp"
     ]
   },
   "slogan": [
@@ -3107,6 +3116,50 @@
         "Contro la pulsione di morte, la pulsione di pennichella",
         "Cognitari d'Europa, spegnetevi"
       ]
+    },
+    {
+      "d": "2026-12-15",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Condono per i sogni, sanità per il sonno",
+        "L'ora delle scelte? Scegliamo l'ora d'aria",
+        "Settimana decisiva: decidiamo di non decidere",
+        "Manovra bilanciata, amaca sbilanciata",
+        "Certificazioni, verifiche e standard: non per il pisolino",
+        "LEP: livelli essenziali di pisolino",
+        "Le piazze si riempiranno, gli uffici si svuoteranno",
+        "Non accetteremo sveglie al buio e al ribasso",
+        "Il lunedì è irricevibile",
+        "È arrivato il momento del dissenso. E del divano",
+        "Appena 35 euro al mese? Allora 35 ore di sonno",
+        "Quota 64? Quota zero ore",
+        "Emendamento unico: abolire la sveglia",
+        "Il condono più grande: perdonarci la noia",
+        "Standard minimo di vuoto garantito",
+        "Scuola, sanità, sonno: le tre S",
+        "Anche chi gestisce le piazze sogna il pomeriggio libero",
+        "Alle zusammen gegen Faschismus und Frühschicht",
+        "Eine Überstunde macht aus Müden keine Wachen",
+        "Arriva in giacca e cravatta: rispondiamo in pigiama",
+        "Noël pour tous et toutes, sieste pour tous et toutes",
+        "Acte X : on dort",
+        "SOS : le coût du sommeil",
+        "Ras-le-bol du réveil",
+        "Vigilants et attentifs à l'évolution de nos rêves",
+        "Impossible to lose: the afternoon nap",
+        "Go offensive? Go to bed",
+        "Fondi fino a marzo, letargo fino a primavera",
+        "Brent a 85 dollari, il sonno non ha prezzo",
+        "Un'IA che agisce nel browser, un sogno che agisce nel letto",
+        "Compute for robots, siesta for humans",
+        "Precise frame control? Noi sogni fuori controllo",
+        "No-code agents, no-work people",
+        "Ci fa risparmiare ore vere? Allora restituitecele",
+        "Il carovita non è inevitabile, il riposo sì",
+        "La vera rovina è la sveglia",
+        "Il silenzio non ha bisogno di emendamenti",
+        "Pausa bilanciata, lavoro sbilanciato: rovesciamo il bilancio"
+      ]
     }
   ],
   "letti": [
@@ -5051,6 +5104,43 @@
         "aura battle fra studenti e cosplayer gioiosi",
         "un fake diventato real",
         "pulsione di morte"
+      ]
+    },
+    {
+      "d": "2026-12-15",
+      "t": [
+        "Condono edilizio, sanità e scuola: oggi gli emendamenti",
+        "Pensioni, condono, sanità e scuola: l'ora delle scelte",
+        "Settimana decisiva per la manovra",
+        "Manovra bilanciata",
+        "certificazioni, verifiche e standard",
+        "scontro Lep",
+        "Le piazze si riempiranno anche di quei lavoratori chiamati a gestirle",
+        "Non accetteremo soluzioni al buio e al ribasso",
+        "irricevibile",
+        "È arrivato il momento del dissenso",
+        "appena 35 euro netti al mese",
+        "Quota 64",
+        "Alle zusammen gegen Faschismus",
+        "Eine demokratische Wahl macht aus Antidemokraten keine Demokraten",
+        "Der kommt mit charismatischen Männern in Anzügen",
+        "Noël pour tous et toutes",
+        "acte X",
+        "SOS : le coût de la vie",
+        "On en a ras-le-bol",
+        "vigilant et attentif à l'évolution des appels sur les réseaux sociaux",
+        "may go offensive and just finish it all up",
+        "impossible to lose",
+        "stopgap funding through 19 March",
+        "Brent near $85.70",
+        "AI that acts inside your browser",
+        "compute for robots",
+        "video generation with precise frame control",
+        "no-code agents",
+        "does this thing save my team real hours, or does it only produce a nice demo?",
+        "il carovita non è una disgrazia inevitabile",
+        "Sono la rovina dell'Italia",
+        "IL DISERTORE: nessun post nuovo (EuRevolution già letto)"
       ]
     }
   ]
