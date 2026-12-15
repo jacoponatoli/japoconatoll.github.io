@@ -12,16 +12,13 @@ OUT = 'out'; os.makedirs(OUT, exist_ok=True)
 MODELS = {'paola': 'voices/it_IT-paola-medium.onnx', 'riccardo': 'voices/it_IT-riccardo-x_low.onnx'}
 # nome mostrato, voce di partenza, semitoni (altezza e timbro), lentezza, peso
 PROFILES = [
-    ('voce di uomo', 'riccardo', (-1, 1), (1.05, 1.3), 1.2),
-    ('voce di uomo, grave', 'riccardo', (-4, -2), (1.15, 1.4), .8),
-    ('voce di donna', 'paola', (-1, 1), (1.05, 1.3), 1.2),
-    ('voce di donna, chiara', 'paola', (1, 3), (1.0, 1.25), .8),
-    ('voce androgina', 'riccardo', (3, 5), (1.05, 1.3), 1.0),
+# dicembre 2026: niente più voci acute (bambini, voci alzate): tutte alla loro altezza o più gravi
+    ('voce di uomo', 'riccardo', (-2, 0), (1.05, 1.3), 1.3),
+    ('voce di uomo, grave', 'riccardo', (-4, -2), (1.15, 1.4), 1.0),
+    ('voce di donna', 'paola', (-2, 0), (1.05, 1.3), 1.3),
+    ('voce di donna, bassa', 'paola', (-4, -2), (1.05, 1.3), 1.0),
     ('voce androgina', 'paola', (-5, -3), (1.05, 1.3), 1.0),
-    ('voce tra i registri', 'paola', (-2, 0), (1.05, 1.3), .9),   # AMBIENET la fa scivolare tra grave e acuto
-    ('voce di bambina', 'paola', (6, 8), (.95, 1.15), 1.6),
-    ('voce di bambino', 'riccardo', (8, 10), (.95, 1.15), 1.4),
-    ('voci di bambini', 'paola', (6, 9), (.95, 1.15), 1.6),          # AMBIENET ne fa un piccolo coro
+    ('voce tra i registri', 'paola', (-3, -1), (1.05, 1.3), .7),   # AMBIENET la fa scivolare, ma solo verso il grave
 ]
 voices = {}
 try:
@@ -62,7 +59,7 @@ def render(poem, path):
     with wave.open('raw.wav', 'wb') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(pcm)
     f = 2 ** (semi / 12)   # altezza e timbro insieme, durata invariata
-    af = f'asetrate={int(sr * f)},aresample=44100,atempo={1 / f:.4f},highpass=f=70,loudnorm=I=-20:TP=-2'
+    af = f'asetrate={int(sr * f)},aresample=44100,atempo={1 / f:.4f},highpass=f=70,lowpass=f=6500,treble=g=-4:f=3000,loudnorm=I=-20:TP=-2'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'raw.wav', '-af', af, '-ac', '1', '-b:a', '48k', path], check=True)
     return prof[0], times, round(t, 1), ('piper' if voices.get(prof[1]) else 'espeak')
 
