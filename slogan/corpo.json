@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-15",
+  "aggiornato": "2026-12-16",
   "parole": {
     "good": [
       "sanità:fs",
@@ -191,7 +191,12 @@
       "punti cardinali:mp",
       "dissenso:ms",
       "ora d'aria:fs",
-      "primavera:fs"
+      "primavera:fs",
+      "tango:ms",
+      "voluttà:fs",
+      "letteratura:fs",
+      "labbra:fp",
+      "giardini:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -448,7 +453,11 @@
       "certificazioni:fp",
       "standard:mp",
       "gigantografie:fp",
-      "ribasso:ms"
+      "ribasso:ms",
+      "escalation:fs",
+      "prenotazioni:fp",
+      "boomerang:ms",
+      "divieti:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -619,7 +628,8 @@
       "mercatini:mp",
       "soprintendenze:fp",
       "banlieues:fp",
-      "regioni:fp"
+      "regioni:fp",
+      "cortei:mp"
     ]
   },
   "slogan": [
@@ -3195,6 +3205,52 @@
         "Ogni verso è un'occupazione",
         "Libera associazione di corpi felici"
       ]
+    },
+    {
+      "d": "2026-12-16",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "Il diritto alla casa è letteratura? Allora occupiamo la poesia",
+        "Il diritto al vuoto non è letteratura: è verso libero",
+        "Risoluzione delle guerre necessaria per la goduria",
+        "Rischio di escalation di tenerezza",
+        "Il boomerang del digitale torna come desiderio",
+        "Muso duro? Labbra morbide",
+        "Dividiamo le Dolomiti in zone di ozio gratuito",
+        "Il silenzio non si prenota online",
+        "Il tango si balla in due, la simpoiesi in tanti",
+        "Dietrofront sul lavoro, avanti tutta col piacere",
+        "Il campo largo si è liquefatto: piantiamo un giardino di amici",
+        "Il campo largo è liquido, l'amicizia è solida",
+        "Stop ai motori termici, via libera ai corpi tiepidi",
+        "L'Eurocamera ammorbidisce il divieto, noi ammorbidiamo il lunedì",
+        "La via italiana all'allegria, settant'anni dopo",
+        "Tagliano sanità e scuola? Tagliamo le ore, non le rose",
+        "Ci lasciano nella precarietà, ci prendiamo il pomeriggio",
+        "Faible productivité mais grande volupté",
+        "On n'a plus de quoi flâner dignement",
+        "On n'attendra pas 2027 pour jouir",
+        "Abolition de Parcoursup, abolition des parcours",
+        "Gen Z regelt? Gen Zärtlichkeit",
+        "Wehrhafte Demokratie? Zärtliche Anarchie",
+        "Prüfung Rettet Übrigens Faulheit!",
+        "Speed is the real prize? Slowness is the real gift",
+        "Big vendors build the plumbing, we free the void",
+        "Pick friends with a zero-step test",
+        "Default to no-work until you hit a poem",
+        "Gamification? No: gioco e basta",
+        "Lead with desire, never the category",
+        "Interruttore d'emergenza: spegni il mercato, accendi la festa",
+        "Answer engines? Noi siamo corpi-domanda",
+        "Open-weight model: il corpo pesa, il corpo gode",
+        "Risposte in 200 millisecondi? Noi rispondiamo con calma",
+        "Né vendor né padroni",
+        "La poesia premia chi non fonda niente",
+        "IA in guerra? Siesta in pace",
+        "Escalation di pisolini, de-escalation di straordinari",
+        "Dolomiti a pagamento, sogni ad accesso libero",
+        "Lo stop alla sveglia non si ammorbidisce"
+      ]
     }
   ],
   "letti": [
@@ -5175,6 +5231,46 @@
         "does this thing save my team real hours, or does it only produce a nice demo?",
         "il carovita non è una disgrazia inevitabile",
         "Sono la rovina dell'Italia",
+        "IL DISERTORE: nessun post nuovo (EuRevolution già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-16",
+      "t": [
+        "Il diritto alla casa è ormai soltanto letteratura",
+        "L'allarme per l'intelligenza artificiale usata in guerra",
+        "Rischio di escalation militare",
+        "Risoluzione delle guerre necessaria per la crescita",
+        "Il boomerang del digitale",
+        "il muso duro",
+        "Dividiamo le Dolomiti in zone a pagamento da prenotare online",
+        "Il Pci e la via italiana settant'anni dopo",
+        "Stop ai motori termici dal 2035, l'Eurocamera ammorbidisce il divieto",
+        "Il tango si balla in due",
+        "Dietrofront",
+        "Il campo largo si è liquefatto",
+        "tagliare sanità, istruzione e diritto alla casa",
+        "lasciandoci nella precarietà",
+        "Bandiere, striscioni, slogan contro il governo",
+        "Faible participation mais grande détermination",
+        "On n'a plus de quoi vivre dignement",
+        "On n'attendra pas 2027 pour gagner sur nos revendications",
+        "l'abolition de Parcoursup",
+        "Tambours, slogans et une ambiance bon enfant",
+        "Gen Z regelt",
+        "Prüfung Rettet Übrigens Freiheit!",
+        "das Prinzip der wehrhaften Demokratie",
+        "Speed is the real prize",
+        "Big vendors are building the plumbing",
+        "Pick tools with a 7-step test",
+        "Default to no-code until you hit a hard wall",
+        "Gamification without skin in the game is useless",
+        "Lead with the capability, never the category",
+        "Agents will reward founders who write well",
+        "kill switch",
+        "answer engines",
+        "open-weight model",
+        "50% lower cost with sub-200ms responses",
         "IL DISERTORE: nessun post nuovo (EuRevolution già letto)"
       ]
     }
