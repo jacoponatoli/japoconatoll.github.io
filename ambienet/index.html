@@ -39,6 +39,9 @@ body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);tr
 #foot{position:fixed;bottom:14px;left:18px;right:18px;z-index:7;font-size:11px}
 /* the bar, after the HFBK Hamburg site: one rounded bar, three (here six) words; each family opens its own page, in its own type and colour */
 #ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px);mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px)}
+#lsq{position:fixed;left:150px;right:8vw;pointer-events:none;font:italic 400 clamp(22px,2.6vw,40px)/1.18 Georgia,'Times New Roman',serif;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s;text-shadow:0 0 6px #000,0 0 14px #000;z-index:1;overflow:hidden;filter:brightness(1.45)}
+#lsq.on{opacity:1;transform:none}#lsq small{display:block;margin-top:.5em;font:400 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+body.words #lsq{display:none}
 #lsl{position:fixed;left:24px;top:0;pointer-events:none;transition:opacity 1.5s}
 #lsl span{position:absolute;left:0;font:9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.5;white-space:nowrap}
 body.deck #ls,body.deck #lsl{opacity:.45}
@@ -4261,7 +4264,14 @@ function lsEvent(k,c,liveSec){if(!LS.on||!LS.y)return;
   if(/^SCENE /.test(k)){LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase()});return}
   if(!LEGEND[c])return;if(LS_PASS.has(c)&&lsEvery('ev_'+c,4))LSO.vlines.push({t:lsNow,col:LEGEND[c][0],a:1,z:c==='change'?'zig':'line'})}
 function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
-function wordEnter(it,id,secs){if(!scoreView())return false;const parts=it.text.split(' · ');let tx=parts[0];for(let i=1;i<parts.length&&(tx+' · '+parts[i]).length<=46;i++)tx+=' · '+parts[i];
+/* the questions are written out, whole, over the stave of the voices, for as long as they are asked */
+let lsQT=null;
+function lsQuestion(it,secs){let el=document.getElementById('lsq');if(!el){el=document.createElement('div');el.id='lsq';el.setAttribute('aria-live','polite');document.body.appendChild(el)}
+  const parts=it.text.split(' · ');parts.shift();let src='';if(parts.length>1&&parts[parts.length-1].length<30)src=parts.pop();const q=parts.join(' · ').replace(/^—\s*/,'');if(!q)return;
+  const i=LS_FAMS.findIndex(f=>f[0]==='voice');el.style.top=(LS.top+i*LS.sh+6)+'px';el.style.maxHeight=(LS.sh*2-12)+'px';el.style.color=it.col;
+  el.innerHTML='<span></span>'+(src?'<small></small>':'');el.firstChild.textContent=q;if(src)el.lastChild.textContent=src;
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(lsQT);lsQT=setTimeout(()=>el.classList.remove('on'),Math.max(6,secs||12)*1000)}
+function wordEnter(it,id,secs){if(!scoreView())return false;if(it.c==='question')lsQuestion(it,secs);const parts=it.text.split(' · ');let tx=parts[0];for(let i=1;i<parts.length&&(tx+' · '+parts[i]).length<=46;i++)tx+=' · '+parts[i];
   const k=it.c in LS.y?it.c:null,y=k?LS.y[k]:(LS.top+LS.bot)/2;LSO.texts.push({t:lsNow,y,k,text:tx.toUpperCase(),col:it.col,life:rr(16,26)});
   if(k)lsAddShape(k,y,.7,true);return true}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
@@ -4345,7 +4355,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
 /* the switch: SCORE or WORDS */
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
   document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
-  if(v==='words'){if(LS.cv){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0}render()}else{stage.textContent=''}}
+  if(v==='words'){const q=document.getElementById('lsq');if(q)q.classList.remove('on');if(LS.cv){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0}render()}else{stage.textContent=''}}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
