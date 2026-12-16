@@ -189,7 +189,7 @@ const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOO
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'||c==='winds'||c==='guitar'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
-  try{lsEvent(k,it.c,liveSec,it.text)}catch(e){}
+  try{lsEvent(k,it.c,liveSec)}catch(e){}
   if(liveSec===0){msgEl.textContent=text;return null}
   if(liveSec>0&&liveSec<5){let w=false;try{w=wordEnter(it,null,liveSec)}catch(e){}if(w)return null;flash={it,until:performance.now()+liveSec*1000};render();setTimeout(render,liveSec*1000+50);return null}
   const id=++liveId;live.set(id,it);let w=false;try{w=wordEnter(it,id,liveSec)}catch(e){}if(!w)render();
@@ -4074,7 +4074,7 @@ const LEGEND={
   invent:['#ffb08f','Inventions','So that what is made here is never something already heard, now and then an instrument is invented that does not exist, and its numbers are drawn anew each time: how it makes its sound (bars of glass, steel, stone, wood, bamboo or slate struck with their own partials, pure or stretched; a string plucked at a different point of a different body; a sine folded on itself as in the west coast synthesizers; a pulse whose width breathes; a wavetable drawn at random, harmonic by harmonic, turning into another; partials that tremble each on its own; a blown pipe; a bowed string with its body; ring modulation; FM bells; subharmonics; grains; a voice of moving vowels; rubbed glass), what it plays (a drone, sparse notes, an arpeggio that mutates, clusters, a walking melody, an ostinato that changes one note at a time, a tremolo, a swarm, call and answer), in which register, in which tuning (the scene, just intonation, the harmonic series, stretched octaves, five or seven equal steps, quarter tones) and in which space. Each era allows only some instruments; the last sixteen inventions are remembered and not made again.'],
   filter:['#f4ed2a','One body','Now and then all the sounds pass through one filter, as if the whole music were a single body: a veil, a thin band, a sweep, a breath, a vowel, a phase, under water (a resonant filter that undulates, after Dozzy and Tozzi), a slow pump, a dark dub echo, vaporwave (slowed, dimmed, on a VHS tape), a bad connection (codec), lo-fi (cassette, vinyl, a 12-bit sampler, a walkman, a four-track). Sometimes two at once. Then the filter lets go, slowly.'],
   era:['#f4c92a','Eras','Every 15 to 40 minutes an era begins: the sounds generated here change character — other carpets, brighter, darker or veiled, wider or narrower — while the archives, the voices and the world go on as before.'],
-  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Two ways to watch it, switched by the button in the bar (or the V key). SCORE: the page writes its own score while it plays — one stave per family, time running from right to left; each sound has its own line, a different one for each as in the printed score (a band, a sine, blocks, beads, steps, dashes, a seismograph…), larger when it is louder; on the lines geometric shapes appear and vanish — discs, rings, tilted squares, triangles, half moons, crosses, chequers, bars — after Kandinsky, Klee and Malevich; names are written when the sounds enter and fade. And the page changes with the music: when one filter takes everything (ONE BODY), one effect takes all the images — a glitch, blocks, a VHS wash, waves, grain, an echo; a change of channel is static, an accord is a mirror, a gong alone darkens everything and opens its rings, melody brings a golden wash, the kick makes the page beat. WORDS: the names of the sounds in front, large, on black. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
+  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Two ways to watch it, switched by the button in the bar (or the V key). SCORE: the page writes its own score while it plays — one stave per family, time running from right to left; each sound has its own line, a different one for each as in the printed score (a band, a sine, blocks, beads, steps, dashes, a seismograph…), larger when it is louder; on the lines geometric shapes appear and vanish — discs, rings, tilted squares, triangles, half moons, crosses, chequers, bars — after Kandinsky, Klee and Malevich; names are written when the sounds enter and fade. WORDS: the names of the sounds in front, large, on black. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
   gen:['#ff2a1a','Generated','Sounds computed here, live, by the code — nothing is recorded: drones and drone carpets, low binaural beats, Eno-style loops, tanpura and raga lines, shakuhachi, koto, shō, gamelan, singing bowls and Tibetan chant, rain, wind, water, the hum of appliances, animals. Now and then a musical cellular automaton, after Peter Beyls (Generative Art 2003): a row of twelve cells whose rule drifts from one climate to another, breeds, and is selected by the order or chaos of the moment; its living row is written on screen. And now and then the processes of minimal music, played here with melodies of its own (see Minimal). And now and then ONE BODY: a common filter slowly takes all the sounds together, music and voices — a veil, a thin far loudspeaker, a wandering resonance, a breath, a vowel, a slow turning, water, a dub echo, vaporwave, a bad connection, or LO-FI: everything as if recorded on cheap, warm, worn machines — a cassette of bedroom beats, an old vinyl with its crackle, a 12-bit sampler of the late eighties, a walkman, a home four-track in mono — and for a few minutes everything is one thing.'],
   mix:['#71d3f4','Remixed from the archive','Recordings taken from the Internet Archive and transformed here: phrases cut and repeated like tape loops (sometimes drifting out of phase), clouds of tiny grains tuned to the scene, and remnants of classical piano — muffled, slowed, wavering like an old tape.'],
   poem:['#b171f4','Poetry','Poems composed from today\u2019s newspaper headlines by POESIA LA NOTIZIA, in forms from the single hendecasyllable to terza rima, always new, read by synthetic voices that are always different: men, women, androgynous voices between registers, girls and boys, sometimes a small choir of children, sometimes slowed. Each verse appears while it is read.'],
@@ -4246,20 +4246,18 @@ function lsLaneOf(c){if(LS.y&&LS.y[c]!=null)return {y:LS.y[c],h:LS.sp[c]};const 
      and the collage of MOSTRAI): a disc with its ring, sometimes with a soft halo, a tilted square, a triangle, a
      half moon, a cross, a chequer, a bar, an arrow. Now and then a shape takes the colour of another family.
    — the names are written small and leave after a while; passages and scenes are vertical lines. */
-const LS_STYLE={gen:'band',themes:'sine',minimal:'beads',gong:'circles',kick:'stripe',techno:'pulse',dub:'double',game:'stairs',illusion:'arcs',invent:'notes',
-  arch:'blocks',mix:'comb',organ:'ladder',winds:'tris',windsclean:'flags',violins:'double',guitar:'wave',jazz:'loops',song:'sine',mantra:'chain',sacred:'bridge',hiphop:'saw',
-  question:'squig',poem:'loops',spoken:'stitch',net:'dots',sensor:'seis',cosmos:'stars',forecast:'rain',animals:'zig',body:'pearls',live:'seis',
-  haunt:'thread',ghost:'eyes',common:'band',millennium:'circles',without:'thread',hardware:'steps',lang:'dash',first:'stairs',servers:'comb',taste:'kites',error:'zig',static:'dots',
-  change:'zig',form:'bridge',era:'thread',melos:'chain',accord:'stripe',emerge:'band',filter:'ladder'};
-const LS_FORMS={made:['disc','halo','ring','square','sun','target','pac','flower'],arch:['tilt','bar','rect','tri','quarter','stripes','bowtie'],voice:['moon','moon','arc','disc','comma','eye','crescent'],
-  world:['tri','tri','dot','arrow','sun','star','bolt'],mem:['cross','hollow','halo','nested','hourglass','dotring'],mach:['chequer','square','bar','grid','ell','nested'],pass:['black','diag','tilt','bolt','stripes']};
+const LS_STYLE={gen:'band',themes:'sine',minimal:'beads',gong:'circles',kick:'stripe',techno:'dash',dub:'double',game:'steps',illusion:'arcs',invent:'notes',
+  arch:'blocks',mix:'blocks',organ:'double',winds:'tris',windsclean:'tris',violins:'double',guitar:'wave',jazz:'squig',song:'sine',mantra:'sine',sacred:'thread',hiphop:'dash',
+  question:'squig',poem:'squig',spoken:'squig',net:'dots',sensor:'seis',cosmos:'dots',forecast:'thread',animals:'zig',body:'zig',live:'seis',
+  haunt:'thread',ghost:'thread',common:'band',millennium:'circles',without:'thread',hardware:'steps',lang:'dash',first:'steps',servers:'dash',taste:'dots',error:'zig',static:'dots',
+  change:'zig',form:'thread',era:'thread',melos:'sine',accord:'stripe',emerge:'band',filter:'thread'};
+const LS_FORMS={made:['disc','halo','ring','square'],arch:['tilt','bar','rect','tri'],voice:['moon','moon','arc','disc'],world:['tri','tri','dot','arrow'],mem:['cross','hollow','halo'],mach:['chequer','square','bar'],pass:['black','diag','tilt']};
 const LS_ACC=['#ff2a1a','#f4c92a','#3fa6e0','#ffffff','#9a6cf0','#7fd65a'];
 const LSO={v:{},shapes:[],texts:[],vlines:[]};let lsNow=0;
 const lsX=t=>LS.W-16-(lsNow-t)*LS_SPEED;
 function lsAddShape(k,y,e,big){const f=LS_FAM_OF[k]||'made',forms=LS_FORMS[f]||['disc'];const col=R()<.28?pick(LS_ACC):(LEGEND[k]?LEGEND[k][0]:'#fff');
-  LSO.shapes.push({t:lsNow,y:y+(R()-.5)*(LS.sp[k]||10),k,m:pick(forms),z:(big?16:7)+e*(big?34:20),col,life:rr(3,9),rot:rr(-.6,.6),halo:R()<.35,spin:R()<.4?rr(-.5,.5):0,br:rr(1,3),bob:rr(.6,1.6),bh:R()<.5?rr(1,4):0});
-  if(R()<.18){/* a little constellation */for(let n=0;n<ri(2,3);n++)LSO.shapes.push({t:lsNow+rr(.2,1.2),y:y+(R()-.5)*(LS.sp[k]||20)*1.4,k,m:pick(['dot','star','ring','tri','disc','dotring']),z:4+e*9,col:pick(LS_ACC),life:rr(2,6),rot:rr(-1,1),spin:rr(-.8,.8),br:2,bob:1,bh:2})}}
-function lsEvent(k,c,liveSec,text){if(!LS.on||!LS.y)return;if(liveSec>0&&c){LS.st=LS.st||{};LS.st[c]={from:lsT,until:lsT+liveSec,text:String(text||'').toLowerCase()}}
+  LSO.shapes.push({t:lsNow,y:y+(R()-.5)*(LS.sp[k]||10),k,m:pick(forms),z:(big?16:7)+e*(big?34:20),col,life:rr(3,9),rot:rr(-.6,.6),halo:R()<.35})}
+function lsEvent(k,c,liveSec){if(!LS.on||!LS.y)return;
   if(/^SCENE /.test(k)){LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase()});return}
   if(!LEGEND[c])return;if(LS_PASS.has(c)&&lsEvery('ev_'+c,4))LSO.vlines.push({t:lsNow,col:LEGEND[c][0],a:1,z:c==='change'?'zig':'line'})}
 function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
@@ -4268,9 +4266,8 @@ function wordEnter(it,id,secs){if(!scoreView())return false;const parts=it.text.
   if(k)lsAddShape(k,y,.7,true);return true}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
 const lsFade=(age,life)=>Math.max(0,Math.min(1,age/.5)*(age>life?1-(age-life)/1.6:1));
-function lsDrawShape(o){const cx=LS.cx,age=lsNow-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);if(x<-60)return false;
-  const u=Math.min(1,age/.45),pop=u<1?1+Math.sin(u*Math.PI)*.35-(1-u)*.6:1,z=o.z*pop*(1+.06*Math.sin(age*(o.br||2)));
-  cx.save();cx.globalAlpha=a;cx.translate(x-z*.6,o.y+Math.sin(age*(o.bob||1))*(o.bh||0));cx.rotate((o.spin||0)*age);cx.fillStyle=cx.strokeStyle=o.col;cx.lineWidth=1.6;cx.beginPath();
+function lsDrawShape(o){const cx=LS.cx,age=lsNow-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t),z=o.z*(.7+.3*Math.min(1,age/.5));if(x<-60)return false;
+  cx.save();cx.globalAlpha=a;cx.translate(x-z*.6,o.y);cx.fillStyle=cx.strokeStyle=o.col;cx.lineWidth=1.6;cx.beginPath();
   switch(o.m){case 'disc':cx.arc(0,0,z*.5,0,7);cx.fill();cx.beginPath();cx.globalAlpha=a*.9;cx.lineWidth=1.2;cx.arc(0,0,z*.72,0,7);cx.stroke();break;
     case 'halo':{const g=cx.createRadialGradient(0,0,0,0,0,z*.9);g.addColorStop(0,o.col);g.addColorStop(.45,o.col);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.arc(0,0,z*.9,0,7);cx.fill();break}
     case 'ring':[.3,.55,.8].forEach(r=>{cx.beginPath();cx.arc(0,0,z*r,0,7);cx.stroke()});break;case 'dot':cx.arc(0,0,z*.22,0,7);cx.fill();break;
@@ -4282,23 +4279,6 @@ function lsDrawShape(o){const cx=LS.cx,age=lsNow-o.t,a=lsFade(age,o.life);if(a<=
     case 'cross':cx.rotate(o.rot*.5);cx.fillRect(-z*.5,-z*.08,z,z*.16);cx.fillRect(-z*.08,-z*.5,z*.16,z);break;
     case 'chequer':{const n=3,c=z*.8/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if((i+j)%2===0)cx.fillRect(-z*.4+i*c,-z*.4+j*c,c,c);cx.strokeRect(-z*.4,-z*.4,z*.8,z*.8);break}
     case 'black':cx.fillStyle='#000';cx.fillRect(-z*.45,-z*.45,z*.9,z*.9);cx.strokeRect(-z*.45,-z*.45,z*.9,z*.9);break;
-    case 'sun':cx.arc(0,0,z*.3,0,7);cx.fill();for(let i=0;i<8;i++){const a2=i*Math.PI/4;cx.beginPath();cx.lineWidth=1.4;cx.moveTo(Math.cos(a2)*z*.42,Math.sin(a2)*z*.42);cx.lineTo(Math.cos(a2)*z*.65,Math.sin(a2)*z*.65);cx.stroke()}break;
-    case 'target':[.6,.4,.2].forEach((r,i)=>{cx.beginPath();cx.fillStyle=i%2?'#000':o.col;cx.arc(0,0,z*r,0,7);cx.fill()});break;
-    case 'pac':cx.moveTo(0,0);cx.arc(0,0,z*.5,.6,Math.PI*2-.6);cx.closePath();cx.fill();break;
-    case 'flower':for(let i=0;i<6;i++){cx.beginPath();cx.arc(Math.cos(i*1.047)*z*.3,Math.sin(i*1.047)*z*.3,z*.18,0,7);cx.stroke()}cx.beginPath();cx.arc(0,0,z*.12,0,7);cx.fill();break;
-    case 'quarter':cx.moveTo(-z*.4,z*.4);cx.arc(-z*.4,z*.4,z*.8,-Math.PI/2,0);cx.closePath();cx.fill();break;
-    case 'stripes':for(let i=0;i<4;i++)cx.fillRect(-z*.4+i*z*.22,-z*.4,z*.11,z*.8);break;
-    case 'bowtie':cx.moveTo(-z*.5,-z*.35);cx.lineTo(z*.5,z*.35);cx.lineTo(z*.5,-z*.35);cx.lineTo(-z*.5,z*.35);cx.closePath();cx.fill();break;
-    case 'comma':cx.arc(0,0,z*.25,0,7);cx.fill();cx.beginPath();cx.lineWidth=2;cx.arc(-z*.1,z*.05,z*.4,0,1.4);cx.stroke();break;
-    case 'eye':cx.moveTo(-z*.6,0);cx.quadraticCurveTo(0,-z*.6,z*.6,0);cx.quadraticCurveTo(0,z*.6,-z*.6,0);cx.stroke();cx.beginPath();cx.arc(0,0,z*.16,0,7);cx.fill();break;
-    case 'crescent':cx.arc(0,0,z*.45,0,7);cx.fill();cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(z*.18,-z*.08,z*.38,0,7);cx.fill();cx.globalCompositeOperation='source-over';break;
-    case 'star':for(let i=0;i<10;i++){const r=i%2?z*.22:z*.55,a2=i*Math.PI/5-Math.PI/2;i?cx.lineTo(Math.cos(a2)*r,Math.sin(a2)*r):cx.moveTo(Math.cos(a2)*r,Math.sin(a2)*r)}cx.closePath();cx.fill();break;
-    case 'bolt':cx.moveTo(-z*.1,-z*.6);cx.lineTo(z*.25,-z*.05);cx.lineTo(0,-z*.05);cx.lineTo(z*.15,z*.6);cx.lineTo(-z*.25,0);cx.lineTo(0,0);cx.closePath();cx.fill();break;
-    case 'nested':[.45,.3,.15].forEach(r=>cx.strokeRect(-z*r,-z*r,z*r*2,z*r*2));break;
-    case 'hourglass':cx.moveTo(-z*.35,-z*.5);cx.lineTo(z*.35,-z*.5);cx.lineTo(-z*.35,z*.5);cx.lineTo(z*.35,z*.5);cx.closePath();cx.fill();break;
-    case 'dotring':for(let i=0;i<10;i++){cx.beginPath();cx.arc(Math.cos(i*.628)*z*.45,Math.sin(i*.628)*z*.45,1.4,0,7);cx.fill()}break;
-    case 'grid':for(let i=0;i<4;i++)for(let j=0;j<4;j++){cx.beginPath();cx.arc(-z*.36+i*z*.24,-z*.36+j*z*.24,1.3,0,7);cx.fill()}break;
-    case 'ell':cx.fillRect(-z*.4,-z*.4,z*.2,z*.8);cx.fillRect(-z*.4,z*.2,z*.7,z*.2);break;
     case 'arrow':cx.rotate(o.rot);cx.fillRect(-z*.5,-1,z*.8,2);cx.beginPath();cx.moveTo(z*.5,0);cx.lineTo(z*.25,-z*.18);cx.lineTo(z*.25,z*.18);cx.closePath();cx.fill();break}
   cx.restore();return true}
 /* one sound, its own line */
@@ -4325,66 +4305,9 @@ function lsDrawVoice(k,V){const cx=LS.cx,P=V.p,col=V.col,H=Math.max(8,V.h),sty=L
       case 'dash':run.forEach((q,i)=>{if(i&&((q.t*1.7+V.f)%1)<.55){cx.globalAlpha=1;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(X[i-1],q.y);cx.lineTo(X[i],q.y);cx.stroke()}});break;
       case 'tris':path(q=>q.y,.8,.7);every(1.3,(q,x)=>{const z=4+q.e*10;cx.globalAlpha=1;cx.beginPath();cx.moveTo(x-z*.6,q.y+z*.4);cx.lineTo(x,q.y-z*.6);cx.lineTo(x+z*.6,q.y+z*.4);cx.closePath();((q.t|0)%2?cx.fill():cx.stroke())});break;
       case 'arcs':every(.9,(q,x)=>{const o=((q.t/.9|0)%5-2)*H*.12;cx.globalAlpha=1;cx.lineWidth=1.4;cx.beginPath();cx.arc(x,q.y-o,3+q.e*6,Math.PI,0);cx.stroke()});break;
-      case 'ladder':path(q=>q.y-2-q.e*H*.14,1.2,1);path(q=>q.y+2+q.e*H*.14,1.2,1);every(.45,(q,x)=>{cx.globalAlpha=1;cx.fillRect(x-.6,q.y-2-q.e*H*.14,1.2,4+q.e*H*.28)});break;
-      case 'comb':path(q=>q.y,1.2,1);every(.3,(q,x)=>{cx.globalAlpha=1;cx.fillRect(x-.7,q.y,1.4,2+q.e*H*.4)});break;
-      case 'loops':every(.55,(q,x)=>{const r=2+q.e*H*.16;cx.globalAlpha=1;cx.lineWidth=1.5;cx.beginPath();cx.ellipse(x,q.y-r*.4,r*.7,r,0,0,7);cx.stroke()});path(q=>q.y+(1+q.e*2),1.2,1);break;
-      case 'chain':every(.6,(q,x,i)=>{const r=2.5+q.e*H*.14;cx.globalAlpha=1;cx.lineWidth=1.5;cx.beginPath();cx.ellipse(x,q.y,r*1.6,r,(i%2?.35:-.35),0,7);cx.stroke()});break;
-      case 'bridge':every(1.1,(q,x)=>{const r=4+q.e*H*.3;cx.globalAlpha=1;cx.lineWidth=1.6;cx.beginPath();cx.arc(x,q.y+r*.5,r,Math.PI,0);cx.stroke()});path(q=>q.y+(4+q.e*H*.3)*.5,1,1);break;
-      case 'saw':path(q=>q.y+(((q.t*1.6)%1)-.5)*q.e*H*.6,1.6,1);break;
-      case 'pulse':path(q=>q.y+(((q.t*1.3)%1)<.5?-1:1)*(1+q.e*H*.22),1.8,1);break;
-      case 'stairs':path(q=>q.y-(Math.floor((q.t*1.5)%5)-2)*q.e*H*.1,1.8,1);break;
-      case 'stitch':every(.45,(q,x)=>{const z=2+q.e*4;cx.globalAlpha=1;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x-z,q.y-z);cx.lineTo(x+z,q.y+z);cx.moveTo(x-z,q.y+z);cx.lineTo(x+z,q.y-z);cx.stroke()});break;
-      case 'stars':run.forEach((q,i)=>{if(q.r>.8){const z=1.5+q.e*4,y=q.y+(q.r-.9)*H*2;cx.globalAlpha=1;cx.fillRect(X[i]-z,y-.6,2*z,1.2);cx.fillRect(X[i]-.6,y-z,1.2,2*z)}});break;
-      case 'rain':every(.25,(q,x)=>{const z=2+q.e*H*.25;cx.globalAlpha=1;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x,q.y-z+(q.r-.5)*4);cx.lineTo(x-z*.5,q.y+z+(q.r-.5)*4);cx.stroke()});break;
-      case 'pearls':every(.5,(q,x,i)=>{const r=1.5+q.e*H*.15*(1+Math.sin(q.t)*.5);cx.globalAlpha=1;cx.lineWidth=1.3;cx.beginPath();cx.arc(x,q.y,r,0,7);(i%2?cx.stroke():cx.fill())});break;
-      case 'eyes':every(1.6,(q,x)=>{const w=5+q.e*9,h=2+q.e*4;cx.globalAlpha=1;cx.lineWidth=1.3;cx.beginPath();cx.moveTo(x-w,q.y);cx.quadraticCurveTo(x,q.y-h*2,x+w,q.y);cx.quadraticCurveTo(x,q.y+h*2,x-w,q.y);cx.stroke();cx.beginPath();cx.arc(x,q.y,h*.7,0,7);cx.fill()});break;
-      case 'flags':path(q=>q.y,1,1);every(.9,(q,x)=>{const z=3+q.e*7;cx.globalAlpha=1;cx.beginPath();cx.moveTo(x,q.y);cx.lineTo(x,q.y-z*1.6);cx.lineTo(x+z,q.y-z*1.2);cx.lineTo(x,q.y-z*.8);cx.fill();cx.fillRect(x-.5,q.y-z*1.6,1,z*1.6)});break;
-      case 'kites':every(1.2,(q,x)=>{const z=3+q.e*7;cx.globalAlpha=1;cx.beginPath();cx.moveTo(x,q.y-z);cx.lineTo(x+z*.6,q.y);cx.lineTo(x,q.y+z*1.3);cx.lineTo(x-z*.6,q.y);cx.closePath();cx.fill()});path(q=>q.y+(3+q.e*7)*1.3,.8,.7);break;
       case 'notes':path(q=>q.y,.8,.6);break;
       case 'stripe':path(q=>q.y,.8,.6);break;
     }}}
-
-/* ============ the score plays too: when the music changes state, the whole page changes with it ============
-   ONE BODY — when all the sounds pass through one filter, all the images pass through one effect, chosen by the
-   filter: slices of the page that slip sideways (a glitch), blocks (a codec on a bad connection, which now and then
-   freezes), a pink and cyan VHS wash that wobbles (vaporwave), waves running through it (under water), grain,
-   scanlines and a shaking hand (lo-fi), a veil, a breath, a pump on the beat, an echo that trails (dub), a double
-   (phase), a light that sweeps. CHANGES — a change of channel is a burst of static. ACCORD — everything mirrored, in
-   tune. A GONG alone — everything goes dark and the rings of the gong open across the page. EMERGENCE — a light on the
-   archives. MELOS — a golden wash. The KICK — the page beats with it. */
-function lsPost(dt){const cv=LS.cv,cx=LS.cx,W=cv.width,H=cv.height,st=LS.st||{},on=c=>st[c]&&lsT<st[c].until,txt=c=>on(c)?st[c].text:'';
-  cx.save();cx.setTransform(1,0,0,1,0,0);
-  const slices=(n,amp,hh)=>{for(let i=0;i<n;i++){const y=(R()*H)|0,h=Math.max(2,(R()*hh*LS.d)|0),off=((R()-.5)*2*amp*LS.d)|0;cx.drawImage(cv,0,y,W,h,off,y,W,h)}};
-  const f=txt('filter');
-  if(f){const age=lsT-st.filter.from,fade=Math.min(1,age/4,(st.filter.until-lsT)/4);
-    if(/codec/.test(f)){LS.off=LS.off||document.createElement('canvas');const o=LS.off,k=R()<.5?10:16;o.width=Math.max(1,W/k|0);o.height=Math.max(1,H/k|0);const ox=o.getContext('2d');ox.drawImage(cv,0,0,o.width,o.height);
-      cx.globalAlpha=.75*fade;cx.imageSmoothingEnabled=false;if(R()<.6)cx.drawImage(o,0,0,W,H);cx.imageSmoothingEnabled=true;cx.globalAlpha=1;slices(ri(1,4),30,22)}
-    if(/vapor/.test(f)){for(let y=0;y<H;y+=6*LS.d)cx.drawImage(cv,0,y,W,6*LS.d,Math.sin(y*.004+lsT*.8)*7*LS.d*fade,y,W,6*LS.d);cx.globalCompositeOperation='source-atop';cx.globalAlpha=.22*fade;cx.fillStyle=Math.sin(lsT*.3)>0?'#ff71ce':'#01cdfe';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-    if(/aquatic/.test(f)){const a=9*LS.d*fade;for(let y=0;y<H;y+=4*LS.d)cx.drawImage(cv,0,y,W,4*LS.d,Math.sin(y*.012+lsT*2.2)*a,y,W,4*LS.d)}
-    if(/lo-fi/.test(f)){cx.globalAlpha=.3*fade;cx.fillStyle='#000';for(let y=0;y<H;y+=3*LS.d)cx.fillRect(0,y,W,LS.d);cx.globalAlpha=.5*fade;cx.fillStyle='#fff';for(let i=0;i<120;i++)cx.fillRect(R()*W,R()*H,LS.d,LS.d);cx.globalAlpha=1;cv.style.transform=`translate(${(R()-.5)*1.4}px,${(R()-.5)*1.4}px)`}
-    if(/veil/.test(f)){cx.globalAlpha=.35*fade;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
-    if(/breath/.test(f))cv.style.opacity=(.55+.45*Math.cos(lsT*.6)).toFixed(3);
-    if(/pump/.test(f))cv.style.opacity=(.6+.4*Math.abs(Math.cos(lsT*Math.PI*2))).toFixed(3);
-    if(/dub/.test(f)){LS.tr=LS.tr||document.createElement('canvas');const t=LS.tr;if(t.width!==W){t.width=W;t.height=H}const tx=t.getContext('2d');cx.globalAlpha=.45*fade;cx.drawImage(t,-14*LS.d,4*LS.d);cx.globalAlpha=1;tx.clearRect(0,0,W,H);tx.drawImage(cv,0,0)}
-    if(/phase/.test(f)){cx.globalAlpha=.35*fade;cx.globalCompositeOperation='lighter';cx.drawImage(cv,Math.sin(lsT*.7)*16*LS.d,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-    if(/sweep/.test(f)){const x=((lsT*.12)%1)*W;cx.globalCompositeOperation='source-atop';cx.globalAlpha=.35*fade;cx.fillStyle='#fff';cx.fillRect(x,0,60*LS.d,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-    if(/vowel|thin/.test(f))slices(2,6,10);
-    if(!/codec|vapor|aquatic|lo-fi|veil|breath|pump|dub|phase|sweep|vowel|thin/.test(f)||R()<.12)slices(ri(2,7),24*fade+4,30)}
-  else{if(cv.style.opacity&&cv.style.opacity!=='0')cv.style.opacity='';if(cv.style.transform)cv.style.transform=''}
-  /* a change of channel: static */
-  if(on('change')&&R()<.7){slices(ri(4,10),60,40);cx.globalAlpha=.5;for(let i=0;i<14;i++){cx.fillStyle=R()<.5?'#fff':'#777';cx.fillRect(0,R()*H,W,R()*3*LS.d)}cx.globalAlpha=1}
-  /* accord: mirrored, in tune */
-  if(typeof ACCORD_ON!=='undefined'&&ACCORD_ON){cx.globalAlpha=.3;cx.translate(0,H);cx.scale(1,-1);cx.drawImage(cv,0,0);cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1}
-  /* a gong alone: darkness, and its rings open across the page */
-  if(typeof GONG_SOLO!=='undefined'&&GONG_SOLO){cx.globalAlpha=.55;cx.fillStyle='#000';cx.fillRect(0,0,W,H);const gy=(LS.y.gong||LS.top+20)*LS.d,gx=(LS.W-30)*LS.d;cx.strokeStyle=LEGEND.gong?LEGEND.gong[0]:'#f0834c';cx.lineWidth=1.5*LS.d;
-    for(let i=0;i<6;i++){const r=((lsT*40+i*90)%540)*LS.d;cx.globalAlpha=Math.max(0,1-r/(540*LS.d));cx.beginPath();cx.arc(gx,gy,r,0,7);cx.stroke()}cx.globalAlpha=1}
-  /* emergence: a light on the archives */
-  if(on('emerge')){const i=LS_FAMS.findIndex(x=>x[0]==='arch');cx.globalAlpha=.4;cx.fillStyle='#000';cx.fillRect(0,0,W,(LS.top+i*LS.sh)*LS.d);cx.fillRect(0,(LS.top+(i+1)*LS.sh)*LS.d,W,H);cx.globalAlpha=1}
-  /* melos: a golden wash */
-  if(typeof MELOS!=='undefined'&&MELOS){cx.globalCompositeOperation='source-atop';cx.globalAlpha=.12;cx.fillStyle='#f4c92a';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-  cx.restore();
-  /* the kick: the page beats */
-  if(typeof KICK_ON!=='undefined'&&KICK_ON&&!f)cv.style.transform=`scale(${(1+(LEVEL.kick||0)*.012).toFixed(4)})`;else if(!f&&cv.style.transform)cv.style.transform=''}
 function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
@@ -4418,7 +4341,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;
     const M=LSO.m||(LSO.m=[]);if(!M.length||lsT-M[M.length-1].t>=1/15)M.push({t:lsT,e});while(M.length&&lsX(M[0].t)<-20)M.shift();
     cx.strokeStyle='#fff';cx.globalAlpha=.9;cx.lineWidth=1.4;cx.beginPath();M.forEach((q,i)=>{const x=lsX(q.t),y=LS.dens-8+Math.sin(q.t*2.2)*q.e*9;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}
-  cx.globalAlpha=1;try{lsPost(dt)}catch(e){}}
+  cx.globalAlpha=1}
 /* the switch: SCORE or WORDS */
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
   document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
