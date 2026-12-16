@@ -38,7 +38,7 @@ body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);tr
 @keyframes in{from{opacity:0}to{opacity:1}}
 #foot{position:fixed;bottom:14px;left:18px;right:18px;z-index:7;font-size:11px}
 /* the bar, after the HFBK Hamburg site: one rounded bar, three (here six) words; each family opens its own page, in its own type and colour */
-#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 92px,rgba(0,0,0,.5) max(150px,18%),#000 42%);mask-image:linear-gradient(90deg,transparent 0,transparent 92px,rgba(0,0,0,.5) max(150px,18%),#000 42%)}
+#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px);mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px)}
 #lsl{position:fixed;left:24px;top:0;pointer-events:none;transition:opacity 1.5s}
 #lsl span{position:absolute;left:0;font:9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.5;white-space:nowrap}
 body.deck #ls,body.deck #lsl{opacity:.45}
@@ -4074,7 +4074,7 @@ const LEGEND={
   invent:['#ffb08f','Inventions','So that what is made here is never something already heard, now and then an instrument is invented that does not exist, and its numbers are drawn anew each time: how it makes its sound (bars of glass, steel, stone, wood, bamboo or slate struck with their own partials, pure or stretched; a string plucked at a different point of a different body; a sine folded on itself as in the west coast synthesizers; a pulse whose width breathes; a wavetable drawn at random, harmonic by harmonic, turning into another; partials that tremble each on its own; a blown pipe; a bowed string with its body; ring modulation; FM bells; subharmonics; grains; a voice of moving vowels; rubbed glass), what it plays (a drone, sparse notes, an arpeggio that mutates, clusters, a walking melody, an ostinato that changes one note at a time, a tremolo, a swarm, call and answer), in which register, in which tuning (the scene, just intonation, the harmonic series, stretched octaves, five or seven equal steps, quarter tones) and in which space. Each era allows only some instruments; the last sixteen inventions are remembered and not made again.'],
   filter:['#f4ed2a','One body','Now and then all the sounds pass through one filter, as if the whole music were a single body: a veil, a thin band, a sweep, a breath, a vowel, a phase, under water (a resonant filter that undulates, after Dozzy and Tozzi), a slow pump, a dark dub echo, vaporwave (slowed, dimmed, on a VHS tape), a bad connection (codec), lo-fi (cassette, vinyl, a 12-bit sampler, a walkman, a four-track). Sometimes two at once. Then the filter lets go, slowly.'],
   era:['#f4c92a','Eras','Every 15 to 40 minutes an era begins: the sounds generated here change character — other carpets, brighter, darker or veiled, wider or narrower — while the archives, the voices and the world go on as before.'],
-  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Two ways to watch it, switched by the button in the bar (or the V key). SCORE: the page writes its own score while it plays — one stave per family, time running from right to left; each sound takes a lane and draws itself there as it sounds, its spectrum, the line of its pitch, the sign of each attack, and its name when it enters. WORDS: the names of the sounds in front, large, on black. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
+  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Two ways to watch it, switched by the button in the bar (or the V key). SCORE: the page writes its own score while it plays — one stave per family, time running from right to left; each sound is a line on its lane that vibrates with it, bends with its pitch and thickens when it is loud, and at every attack a flat shape is set on it — a disc, a square, a triangle, a bar — after Kandinsky and Malevich; its name is written when it enters. WORDS: the names of the sounds in front, large, on black. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
   gen:['#ff2a1a','Generated','Sounds computed here, live, by the code — nothing is recorded: drones and drone carpets, low binaural beats, Eno-style loops, tanpura and raga lines, shakuhachi, koto, shō, gamelan, singing bowls and Tibetan chant, rain, wind, water, the hum of appliances, animals. Now and then a musical cellular automaton, after Peter Beyls (Generative Art 2003): a row of twelve cells whose rule drifts from one climate to another, breeds, and is selected by the order or chaos of the moment; its living row is written on screen. And now and then the processes of minimal music, played here with melodies of its own (see Minimal). And now and then ONE BODY: a common filter slowly takes all the sounds together, music and voices — a veil, a thin far loudspeaker, a wandering resonance, a breath, a vowel, a slow turning, water, a dub echo, vaporwave, a bad connection, or LO-FI: everything as if recorded on cheap, warm, worn machines — a cassette of bedroom beats, an old vinyl with its crackle, a 12-bit sampler of the late eighties, a walkman, a home four-track in mono — and for a few minutes everything is one thing.'],
   mix:['#71d3f4','Remixed from the archive','Recordings taken from the Internet Archive and transformed here: phrases cut and repeated like tape loops (sometimes drifting out of phase), clouds of tiny grains tuned to the scene, and remnants of classical piano — muffled, slowed, wavering like an old tape.'],
   poem:['#b171f4','Poetry','Poems composed from today\u2019s newspaper headlines by POESIA LA NOTIZIA, in forms from the single hendecasyllable to terza rima, always new, read by synthetic voices that are always different: men, women, androgynous voices between registers, girls and boys, sometimes a small choir of children, sometimes slowed. Each verse appears while it is read.'],
@@ -4231,16 +4231,16 @@ function lsEvery(k,s){if(lsT-(LS.ev[k]||-99)<s)return false;LS.ev[k]=lsT;return 
 function lsText(text,x,y,col,font){const cx=LS.cx;cx.save();cx.font=font||'800 11px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='middle';
   cx.globalAlpha=1;cx.lineWidth=3.5;cx.strokeStyle='#000';cx.strokeText(text,x,y);cx.globalAlpha=.95;cx.fillStyle=col;cx.fillText(text,x,y);cx.restore()}
 /* where a sound is now: its lane if it has one, otherwise the middle of its family's stave */
-function lsLaneOf(c){const l=LS.lane[c];if(l&&l.h>3)return l;const f=LS_FAM_OF[c],i=LS_FAMS.findIndex(x=>x[0]===f);return {y:i<0?(LS.top+LS.bot)/2:LS.top+(i+.5)*LS.sh,h:LS.sh*.5}}
+function lsLaneOf(c){if(LS.y&&LS.y[c]!=null)return {y:LS.y[c],h:LS.sp[c]};const f=LS_FAM_OF[c],i=LS_FAMS.findIndex(x=>x[0]===f);return {y:i<0?(LS.top+LS.bot)/2:LS.top+(i+.5)*LS.sh,h:LS.sh*.5}}
 function lsEvent(k,c,liveSec){if(!LS.on||!LS.y)return;const x=LS.W-16,cx=LS.cx;
-  if(/^SCENE /.test(k)){cx.save();cx.globalAlpha=.22;cx.fillStyle='#fff';cx.fillRect(x,LS.top-6,1,LS.bot-LS.top+6);cx.restore();lsText(k.toLowerCase(),x-3,LS.top-10,'#fff','9px ui-monospace,Menlo,Consolas,monospace');return}
+  if(/^SCENE /.test(k)){cx.save();cx.globalAlpha=.5;cx.fillStyle='#fff';cx.fillRect(x,LS.top-6,1,LS.bot-LS.top+6);cx.restore();lsText(k.toLowerCase(),x-3,LS.top-10,'#fff','9px ui-monospace,Menlo,Consolas,monospace');return}
   if(!LEGEND[c])return;const col=LEGEND[c][0];
-  if(LS_PASS.has(c)&&lsEvery('ev_'+c,4)){cx.save();cx.strokeStyle=col;cx.globalAlpha=.55;cx.lineWidth=1.2;cx.beginPath();
+  if(LS_PASS.has(c)&&lsEvery('ev_'+c,4)){cx.save();cx.strokeStyle=col;cx.globalAlpha=1;cx.lineWidth=1.4;cx.beginPath();
     if(c==='change'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top);cx.lineTo(x,LS.bot)}cx.stroke();cx.restore()}}
 /* when a sound enters, its name is written small in its lane, and it scrolls away with it */
 function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
 function wordEnter(it,id,secs){if(!scoreView())return false;const parts=it.text.split(' · ');let tx=parts[0];for(let i=1;i<parts.length&&(tx+' · '+parts[i]).length<=46;i++)tx+=' · '+parts[i];
-  const ln=lsLaneOf(it.c);lsText(tx.toUpperCase(),LS.W-18,Math.max(LS.top+6,ln.y-ln.h/2+7),it.col);return true}
+  const ln=lsLaneOf(it.c);lsText(tx.toUpperCase(),LS.W-18,Math.max(LS.top+6,ln.y-Math.max(7,ln.h*.6)),it.col);return true}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
 /* the sign of an attack, of the kind of the sound */
 function lsGlyph(m,x,y,e,col,k){const cx=LS.cx;cx.fillStyle=cx.strokeStyle=col;cx.globalAlpha=.9;cx.lineWidth=1.1;const z=2+e*4;cx.beginPath();
@@ -4253,6 +4253,23 @@ function lsGlyph(m,x,y,e,col,k){const cx=LS.cx;cx.fillStyle=cx.strokeStyle=col;c
     case 'stair':cx.moveTo(x-6,y+3);cx.lineTo(x-1,y-2);cx.stroke();return;case 'squig':for(let i=0;i<=8;i++)cx.lineTo(x-8+i,y+Math.sin(i*1.6)*2);cx.stroke();return;
     case 'seis':cx.moveTo(x-4,y+z*2);cx.lineTo(x-2,y-z*2);cx.lineTo(x,y+z);cx.stroke();return;case 'bars':cx.globalAlpha=.25;cx.fillRect(x,LS.top,1,LS.bot-LS.top);return;
     default:cx.fillRect(x-1,y-z,1.4,2*z)}}
+/* the shapes: flat, solid, of the kind of the sound */
+const LS_SHAPE={made:['disc','square','disc','ring'],arch:['bar','rect','bar','tri'],voice:['moon','moon','arc'],world:['tri','dot','tri'],mem:['cross','hollow','cross'],mach:['square','grid','dash'],pass:['diag','black']};
+const LS_SHAPE_K={kick:'square',gong:'rings',invent:'note',minimal:'dot',illusion:'tri',winds:'tri',windsclean:'tri',violins:'bar',piano:'rect',animals:'tri',body:'dot',net:'dot',sensor:'tri',accord:'diag'};
+function lsShape(k,x,y,e,col){const cx=LS.cx,f=LS_FAM_OF[k]||'made',m=LS_SHAPE_K[k]||pick(LS_SHAPE[f]||['disc']),z=3+e*10;col=col||(LEGEND[k]?LEGEND[k][0]:'#fff');
+  cx.save();cx.globalAlpha=1;cx.fillStyle=cx.strokeStyle=col;cx.lineWidth=1.4;cx.translate(x-z,y);cx.beginPath();
+  switch(m){case 'disc':cx.arc(0,0,z*.55,0,7);cx.fill();break;case 'dot':cx.arc(0,0,z*.3,0,7);cx.fill();break;case 'ring':cx.arc(0,0,z*.6,0,7);cx.stroke();break;
+    case 'rings':[.35,.7,1.05].forEach(r=>{cx.beginPath();cx.arc(-z*.3,0,z*r,0,7);cx.stroke()});break;
+    case 'square':cx.rotate(R()<.3?.2:0);cx.fillRect(-z*.5,-z*.5,z,z);break;case 'hollow':cx.strokeRect(-z*.5,-z*.5,z,z);break;
+    case 'grid':for(let a=0;a<2;a++)for(let b=0;b<2;b++)cx.fillRect(-z*.5+a*z*.55,-z*.5+b*z*.55,z*.42,z*.42);break;
+    case 'rect':cx.fillRect(-z*.35,-z*.7,z*.7,z*1.4);break;case 'bar':cx.fillRect(-z*1.6,-z*.18,z*1.6,z*.36);break;case 'dash':cx.fillRect(-z,-1,z,2);break;
+    case 'tri':cx.moveTo(-z*.6,z*.45);cx.lineTo(0,-z*.6);cx.lineTo(z*.6,z*.45);cx.closePath();cx.fill();break;
+    case 'moon':cx.arc(0,0,z*.55,Math.PI,0);cx.closePath();cx.fill();break;case 'arc':cx.arc(0,z*.3,z*.6,Math.PI,0);cx.stroke();break;
+    case 'cross':cx.fillRect(-z*.5,-z*.12,z,z*.24);cx.fillRect(-z*.12,-z*.5,z*.24,z);break;
+    case 'diag':cx.rotate(-.5);cx.fillRect(-z*1.2,-z*.15,z*2.4,z*.3);break;case 'black':cx.fillStyle='#000';cx.fillRect(-z*.6,-z*.6,z*1.2,z*1.2);cx.strokeRect(-z*.6,-z*.6,z*1.2,z*1.2);break;
+    case 'note':cx.ellipse(0,0,z*.32,z*.22,-.4,0,7);cx.fill();cx.beginPath();cx.moveTo(z*.3,0);cx.lineTo(z*.3,-z);cx.stroke();break;
+    default:cx.arc(0,0,z*.4,0,7);cx.fill()}
+  cx.restore()}
 function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
@@ -4264,31 +4281,31 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   const dx=sh/LS.d,x=LS.W-16,ease=1-Math.exp(-dt*2.5);
   lsLevels();
   cx.globalAlpha=.09;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(x-dx,Math.round(LS.top+i*LS.sh),dx+.3,.6);
-  for(let fi=0;fi<LS_FAMS.length;fi++){const f=LS_FAMS[fi],top=LS.top+fi*LS.sh+2,H=LS.sh-4;
-    for(const k of f[2])if((LEVEL[k]||0)>.05)LS.seen[k]=lsT;
-    const act=f[2].filter(k=>lsT-(LS.seen[k]??-99)<1.5),n=act.length;
-    for(const k of f[2]){const i=act.indexOf(k),l=LS.lane[k]||(LS.lane[k]={y:top+H/2,h:0});const ty=i<0?l.y:top+(i+.5)*H/n,th=i<0?0:H/n;
-      if(l.h<.5&&i>=0)l.y=ty;l.y+=(ty-l.y)*ease;l.h+=(th-l.h)*ease;
-      if(l.h<1.5){LS.py[k]=null;LS.py['p_'+k]=null;continue}
-      const col=LEGEND[k]?LEGEND[k][0]:FAM_COL[f[0]],e=LEVEL[k]||0,an=LA[LS.src[k]],lt=l.y-l.h/2,lh=l.h;
-      if(!an||e<.02){LS.py['p_'+k]=null;continue}
-      const bands=LS.fx[k]||(LS.fx[k]=new Float32Array(LS.edges.length-1)),prev=LS.prev[k]||(LS.prev[k]=new Float32Array(bands.length).fill(-120));
-      const pk=lsSpec(an,bands);let mx=-200,flux=0;for(let b=0;b<bands.length;b++){mx=Math.max(mx,bands[b]);flux+=Math.max(0,bands[b]-prev[b]);prev[b]=bands[b]}
-      LS.bmax[k]=Math.max(mx,(LS.bmax[k]??mx)-dt*4);const ref=LS.bmax[k],B=bands.length,grp=Math.max(1,Math.ceil(B/(lh/2)));
-      /* the spectrum of the sound, in its lane */
-      cx.fillStyle=col;for(let b=0;b<B;b+=grp){let v=-200;for(let j=b;j<Math.min(B,b+grp);j++)v=Math.max(v,bands[j]);let a=(v-(ref-40))/40;if(a<=.04)continue;a=Math.pow(Math.min(1,a),1.7)*(.3+.7*e);
-        cx.globalAlpha=a*.85;const y0=lt+lh-(b+grp)/B*lh;cx.fillRect(x-dx,y0,dx+.35,lh*grp/B+.25)}
-      /* the line of its strongest pitch */
-      const prom=pk.v-(ref-40);if(pk.f>0&&prom>26&&lh>5){let py=lt+lh-lsFy(pk.f)*lh;const q=LS.py['p_'+k];if(q!=null){if(Math.abs(py-q)>Math.max(4,lh*.16))LS.py['p_'+k]=null;else py=q*.45+py*.55}
-        cx.strokeStyle='#fff';lsLine('p_'+k,x,dx,py,1,.3+.4*e);cx.strokeStyle=col;cx.globalAlpha=.9}else LS.py['p_'+k]=null;
-      /* an attack: the sign of its kind */
-      const fa=LS.n['f'+k]??flux;LS.n['f'+k]=fa*.9+flux*.1;
-      if(flux>fa*2.2+6&&e>.12&&lsEvery('g_'+k,.14))lsGlyph(LS_MARK[k]||'',x,pk.f>0?lt+lh-lsFy(pk.f)*lh:l.y,e,col,k)}}
-  /* all together: the spectrum of the whole and its level */
-  if(typeof masterAn!=='undefined'&&masterAn){const mb=LS.fx._m||(LS.fx._m=new Float32Array(LS.edges.length-1));lsSpec(masterAn,mb);let mx=-200;for(const v of mb)mx=Math.max(mx,v);LS.mmax=Math.max(mx,LS.mmax-dt*3);
-    const top=LS.bot+10,hh=20;cx.fillStyle='#fff';for(let b=0;b<mb.length;b++){let a=(mb[b]-(LS.mmax-42))/42;if(a<=.04)continue;cx.globalAlpha=Math.pow(Math.min(1,a),1.8)*.6;cx.fillRect(x-dx,top+hh-(b+1)/mb.length*hh,dx+.35,hh/mb.length+.25)}
-    masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;
-    cx.strokeStyle='#fff';lsLine('_dens',x,dx,LS.dens-e*14,1,.45)}
+  /* each sound is a line on its lane, as in the printed score: solid, without shading. The line vibrates on itself —
+     wider when the sound is louder, faster when it is brighter — and bends a little with its pitch, so a melody can be
+     read; when the sound is loud and held the line thickens into a bar. At every attack a flat geometric shape is set
+     on the line, of the kind of the sound (after Kandinsky's point and line, Malevich's squares and bars, and the
+     collage of MOSTRAI): a disc, a square, a triangle, a half moon, a cross, a bar, rings; the louder the attack, the
+     bigger the shape, and now and then two shapes overlap. */
+  for(const k of LS_KEYS){const y0=LS.y[k],sp=LS.sp[k],e=LEVEL[k]||0,an=LA[LS.src[k]];
+    if(e<.04||!an){LS.py[k]=null;continue}
+    const col=LEGEND[k]?LEGEND[k][0]:FAM_COL[LS_FAM_OF[k]]||'#fff',bands=LS.fx[k]||(LS.fx[k]=new Float32Array(LS.edges.length-1)),prev=LS.prev[k]||(LS.prev[k]=new Float32Array(bands.length).fill(-120));
+    const pk=lsSpec(an,bands);let flux=0,ws=0,wv=0,mx=-200;for(let b=0;b<bands.length;b++){const v=bands[b];flux+=Math.max(0,v-prev[b]);prev[b]=v;mx=Math.max(mx,v);const p=Math.pow(10,v/20);ws+=p*b;wv+=p}
+    const cen=wv>0?ws/wv/bands.length:.3;
+    /* the pitch bends the line around its own average */
+    let bend=0;if(pk.f>0&&pk.v>mx-20){const lf=Math.log2(pk.f);LS.n['pa'+k]=LS.n['pa'+k]==null?lf:LS.n['pa'+k]*.985+lf*.015;bend=Math.max(-1,Math.min(1,(lf-LS.n['pa'+k])*.9))}
+    LS.n['b'+k]=(LS.n['b'+k]||0)*.8+bend*.2;
+    const ph=(LS.n['ph'+k]=(LS.n['ph'+k]||0)+dt*(1+cen*14)*Math.PI*2),amp=Math.min(sp*.45,7)*e*(.35+.65*Math.min(1,flux/12)),yy=y0-LS.n['b'+k]*Math.min(sp*.4,8)+Math.sin(ph)*amp;
+    cx.strokeStyle=cx.fillStyle=col;
+    lsLine(k,x,dx,yy,1+e*1.6,1);
+    /* loud and held: the line becomes a bar */
+    if(e>.55){const h=1+(e-.55)*Math.min(sp*.9,10);cx.globalAlpha=1;cx.fillRect(x-dx,y0-LS.n['b'+k]*Math.min(sp*.4,8)-h/2,dx+.4,h)}
+    const fa=LS.n['f'+k]??flux;LS.n['f'+k]=fa*.9+flux*.1;
+    if(flux>fa*2.6+7&&e>.16&&lsEvery('g_'+k,.75)){lsShape(k,x,yy,e,col);if(e>.55&&R()<.08)lsShape(pick(LS_KEYS.filter(q=>LS_FAM_OF[q]!==LS_FAM_OF[k])),x-6,yy+(R()-.5)*sp,e*.7,null)}}
+  /* all together: one white line, vibrating with the whole */
+  if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;
+    const mb=LS.fx._m||(LS.fx._m=new Float32Array(LS.edges.length-1));lsSpec(masterAn,mb);let ws=0,wv=0;for(let b=0;b<mb.length;b++){const p=Math.pow(10,mb[b]/20);ws+=p*b;wv+=p}const cen=wv?ws/wv/mb.length:.3;
+    LS.n.me=(LS.n.me??e)*.97+e*.03;const ph=(LS.n.mph=(LS.n.mph||0)+dt*(.4+cen*6)*Math.PI*2),amp=Math.max(0,e-LS.n.me+.08)*40;cx.strokeStyle='#fff';lsLine('_dens',x,dx,LS.dens-8+Math.sin(ph)*Math.min(9,amp),1+e,1)}
   cx.globalAlpha=1}
 /* the switch: SCORE or WORDS */
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
