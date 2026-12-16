@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #stage,#r{font-family:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:800;font-stretch:125%;white-space:nowrap;text-transform:uppercase;-webkit-user-select:none;user-select:none}
 #stage{position:fixed;inset:40px 0 90px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;row-gap:1.2vh;color:#ff2a1a;pointer-events:none}
 #stage div{line-height:.92;flex:none;animation:in 1.2s}
-#stage .wb{display:flex;flex-direction:column;align-items:center;transform-origin:100% 50%;will-change:transform,opacity}#stage .wb,#stage .wb div{animation:none}
+
 #r{position:absolute;left:-99999px;top:0;font-size:100px;visibility:hidden}
 #msg{position:fixed;bottom:58px;left:24px;right:24px;font-size:10px;letter-spacing:.15em;opacity:.45;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #foot .lg{cursor:pointer;padding:6px 0;transition:opacity .3s,filter .3s}
@@ -56,6 +56,9 @@ body.deck #ls,body.deck #lsl{opacity:.45}
 #bar.hot .fw{opacity:.55}#bar.hot .fw.on{opacity:1}
 #bar .fw sup{display:inline-block;min-width:.7em;font:400 10px/1 ui-monospace,Menlo,monospace;margin-left:.2em;vertical-align:.9em;opacity:.75}
 #stage,#msg{transition:opacity .6s}body.deck #stage{opacity:.22}body.deck #msg{opacity:0}
+#bar .vw{flex:none;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;cursor:pointer;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;-webkit-user-select:none;user-select:none}
+#bar .vw i{font-style:normal;padding:8px 10px;color:#fff;opacity:.6;transition:background-color .25s,color .25s,opacity .25s}
+#bar .vw i.on{background:#fff;color:#000;opacity:1}
 #bar .mic{flex:none;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:8px 10px;border:1px solid currentColor;border-radius:999px}
 #foot .pn{position:absolute;left:0;right:0;bottom:68px;border-radius:14px;padding:22px 26px 24px;max-height:52vh;overflow:auto;box-sizing:border-box;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 #foot .pn.on{opacity:1;transform:none;pointer-events:auto;z-index:2}
@@ -119,7 +122,7 @@ html.embed,html.embed body{background:transparent!important}html.embed body>*{di
 <div id="tap">click anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div><div id="wall"></div>
-<div id="foot"><div id="bar"><div class="logo"><span class="lg ab nm" data-k="about">A M B I E N E T</span><small>Jacopo Natoli · <span class="lg ab" data-k="about">about</span> · <a href="score/" target="_blank" rel="noopener">score</a></small></div><nav class="fams"><button class="fw" aria-expanded="false" data-f="made" style="--fc:#ff2a1a">Made here<sup></sup></button><button class="fw" aria-expanded="false" data-f="arch" style="--fc:#3fa6e0">Archives<sup></sup></button><button class="fw" aria-expanded="false" data-f="voice" style="--fc:#9a6cf0">Voices<sup></sup></button><button class="fw" aria-expanded="false" data-f="world" style="--fc:#7fd65a">World<sup></sup></button><button class="fw" aria-expanded="false" data-f="mem" style="--fc:#e6559e">Memory<sup></sup></button><button class="fw" aria-expanded="false" data-f="mach" style="--fc:#6ecfb8">Machines<sup></sup></button><button class="fw" aria-expanded="false" data-f="pass" style="--fc:#f4c92a">Passages<sup></sup></button></nav><span class="lg mic" data-k="live" id="micbtn" style="color:#4cf084">○ live mic</span></div><div class="pn p-made" data-f="made"><div class="ph"><span>Made here</span><em>music the code plays by itself, here and now</em></div><div class="pi"><span class="lg it" data-k="gen" style="--ic:#ff2a1a"><b></b>generated</span><span class="lg it" data-k="minimal" style="--ic:#f47971"><b></b>minimal</span><span class="lg it" data-k="themes" style="--ic:#f05e4c"><b></b>themes</span><span class="lg it" data-k="gong" style="--ic:#f0834c"><b></b>gongs</span><span class="lg it" data-k="kick" style="--ic:#f4a471"><b></b>four on the floor</span><span class="lg it" data-k="techno" style="--ic:#f0954c"><b></b>techno</span><span class="lg it" data-k="dub" style="--ic:#f4b271"><b></b>dub</span><span class="lg it" data-k="game" style="--ic:#f0a74c"><b></b>game</span><span class="lg it" data-k="invent" style="--ic:#ffb08f"><b></b>inventions</span><span class="lg it" data-k="illusion" style="--ic:#f4c171"><b></b>illusion</span></div></div><div class="pn p-arch" data-f="arch"><div class="ph"><span>From the archives</span><em>instruments, songs and records from the Internet Archive and the BBC</em></div><div class="pi"><span class="lg it" data-k="arch" style="--ic:#4cd0f0"><b></b>from the archives</span><span class="lg it" data-k="mix" style="--ic:#71d3f4"><b></b>remixed from the archive</span><span class="lg it" data-k="organ" style="--ic:#4cc0f0"><b></b>organs</span><span class="lg it" data-k="winds" style="--ic:#71c7f4"><b></b>winds</span><span class="lg it" data-k="windsclean" style="--ic:#4cb0f0"><b></b>winds, clean</span><span class="lg it" data-k="violins" style="--ic:#71bbf4"><b></b>violins</span><span class="lg it" data-k="guitar" style="--ic:#4ca1f0"><b></b>guitars</span><span class="lg it" data-k="jazz" style="--ic:#71aff4"><b></b>jazz</span><span class="lg it" data-k="song" style="--ic:#4c91f0"><b></b>song</span><span class="lg it" data-k="mantra" style="--ic:#71a2f4"><b></b>mantra</span><span class="lg it" data-k="sacred" style="--ic:#4c82f0"><b></b>sacred chant</span><span class="lg it" data-k="hiphop" style="--ic:#7196f4"><b></b>hip hop, pop</span></div></div><div class="pn p-voice" data-f="voice"><div class="ph"><span>Voices</span><em>voices, one at a time</em></div><div class="pi"><span class="lg it" data-k="question" style="--ic:#7d4cf0"><b></b>questions</span><span class="lg it" data-k="poem" style="--ic:#b171f4"><b></b>poetry</span><span class="lg it" data-k="spoken" style="--ic:#bb4cf0"><b></b>spoken</span></div></div><div class="pn p-world" data-f="world"><div class="ph"><span>The world</span><em>signals, sensors, animals, bodies: the world as it is now</em></div><div class="pi"><span class="lg it" data-k="net" style="--ic:#aff04c"><b></b>signals of the internet</span><span class="lg it" data-k="sensor" style="--ic:#abf471"><b></b>sensors</span><span class="lg it" data-k="cosmos" style="--ic:#7bf04c"><b></b>cosmos</span><span class="lg it" data-k="forecast" style="--ic:#82f471"><b></b>forecast</span><span class="lg it" data-k="animals" style="--ic:#4cf050"><b></b>animals</span><span class="lg it" data-k="body" style="--ic:#71f48a"><b></b>bodies</span><span class="lg it" data-k="live" style="--ic:#4cf084"><b></b>live mic</span></div></div><div class="pn p-mem" data-f="mem"><div class="ph"><span>Memory and time</span><em>what comes back, what lasts, what goes on without you</em></div><div class="pi"><span class="lg it" data-k="haunt" style="--ic:#eb4cf0"><b></b>memory</span><span class="lg it" data-k="ghost" style="--ic:#f471e2"><b></b>ghost</span><span class="lg it" data-k="common" style="--ic:#f04cbf"><b></b>common</span><span class="lg it" data-k="millennium" style="--ic:#f471b7"><b></b>millennium</span><span class="lg it" data-k="without" style="--ic:#f04c88"><b></b>without you</span></div></div><div class="pn p-mach" data-f="mach"><div class="ph"><span>Machines</span><em>for those who listen without a body</em></div><div class="pi"><span class="lg it" data-k="hardware" style="--ic:#6ecfb8"><b></b>hardware tuning</span><span class="lg it" data-k="lang" style="--ic:#8cd9cc"><b></b>machine language</span><span class="lg it" data-k="first" style="--ic:#6ecfc5"><b></b>first machines</span><span class="lg it" data-k="servers" style="--ic:#8cd9d6"><b></b>server room</span><span class="lg it" data-k="taste" style="--ic:#6ecbcf"><b></b>taste</span><span class="lg it" data-k="error" style="--ic:#8cd1d9"><b></b>error</span><span class="lg it" data-k="static" style="--ic:#6ebecf"><b></b>static</span></div></div><div class="pn p-pass" data-f="pass"><div class="ph"><span>Passages</span><em>how the music passes from one state to another</em></div><div class="pi"><span class="lg it" data-k="change" style="--ic:#f4b72a"><b></b>changes</span><span class="lg it" data-k="form" style="--ic:#f6ce5a"><b></b>forms</span><span class="lg it" data-k="era" style="--ic:#f4c92a"><b></b>eras</span><span class="lg it" data-k="melos" style="--ic:#f6dc5a"><b></b>melos</span><span class="lg it" data-k="accord" style="--ic:#f4db2a"><b></b>accord</span><span class="lg it" data-k="emerge" style="--ic:#f6ea5a"><b></b>emergence</span><span class="lg it" data-k="filter" style="--ic:#f4ed2a"><b></b>one body</span></div></div></div>
+<div id="foot"><div id="bar"><div class="logo"><span class="lg ab nm" data-k="about">A M B I E N E T</span><small>Jacopo Natoli · <span class="lg ab" data-k="about">about</span> · <a href="score/" target="_blank" rel="noopener">score</a></small></div><nav class="fams"><button class="fw" aria-expanded="false" data-f="made" style="--fc:#ff2a1a">Made here<sup></sup></button><button class="fw" aria-expanded="false" data-f="arch" style="--fc:#3fa6e0">Archives<sup></sup></button><button class="fw" aria-expanded="false" data-f="voice" style="--fc:#9a6cf0">Voices<sup></sup></button><button class="fw" aria-expanded="false" data-f="world" style="--fc:#7fd65a">World<sup></sup></button><button class="fw" aria-expanded="false" data-f="mem" style="--fc:#e6559e">Memory<sup></sup></button><button class="fw" aria-expanded="false" data-f="mach" style="--fc:#6ecfb8">Machines<sup></sup></button><button class="fw" aria-expanded="false" data-f="pass" style="--fc:#f4c92a">Passages<sup></sup></button></nav><span class="vw" id="viewbtn" role="button" tabindex="0" title="score or words (V)" aria-label="switch between the score and the words"><i data-v="score">score</i><i data-v="words">words</i></span><span class="lg mic" data-k="live" id="micbtn" style="color:#4cf084">○ live mic</span></div><div class="pn p-made" data-f="made"><div class="ph"><span>Made here</span><em>music the code plays by itself, here and now</em></div><div class="pi"><span class="lg it" data-k="gen" style="--ic:#ff2a1a"><b></b>generated</span><span class="lg it" data-k="minimal" style="--ic:#f47971"><b></b>minimal</span><span class="lg it" data-k="themes" style="--ic:#f05e4c"><b></b>themes</span><span class="lg it" data-k="gong" style="--ic:#f0834c"><b></b>gongs</span><span class="lg it" data-k="kick" style="--ic:#f4a471"><b></b>four on the floor</span><span class="lg it" data-k="techno" style="--ic:#f0954c"><b></b>techno</span><span class="lg it" data-k="dub" style="--ic:#f4b271"><b></b>dub</span><span class="lg it" data-k="game" style="--ic:#f0a74c"><b></b>game</span><span class="lg it" data-k="invent" style="--ic:#ffb08f"><b></b>inventions</span><span class="lg it" data-k="illusion" style="--ic:#f4c171"><b></b>illusion</span></div></div><div class="pn p-arch" data-f="arch"><div class="ph"><span>From the archives</span><em>instruments, songs and records from the Internet Archive and the BBC</em></div><div class="pi"><span class="lg it" data-k="arch" style="--ic:#4cd0f0"><b></b>from the archives</span><span class="lg it" data-k="mix" style="--ic:#71d3f4"><b></b>remixed from the archive</span><span class="lg it" data-k="organ" style="--ic:#4cc0f0"><b></b>organs</span><span class="lg it" data-k="winds" style="--ic:#71c7f4"><b></b>winds</span><span class="lg it" data-k="windsclean" style="--ic:#4cb0f0"><b></b>winds, clean</span><span class="lg it" data-k="violins" style="--ic:#71bbf4"><b></b>violins</span><span class="lg it" data-k="guitar" style="--ic:#4ca1f0"><b></b>guitars</span><span class="lg it" data-k="jazz" style="--ic:#71aff4"><b></b>jazz</span><span class="lg it" data-k="song" style="--ic:#4c91f0"><b></b>song</span><span class="lg it" data-k="mantra" style="--ic:#71a2f4"><b></b>mantra</span><span class="lg it" data-k="sacred" style="--ic:#4c82f0"><b></b>sacred chant</span><span class="lg it" data-k="hiphop" style="--ic:#7196f4"><b></b>hip hop, pop</span></div></div><div class="pn p-voice" data-f="voice"><div class="ph"><span>Voices</span><em>voices, one at a time</em></div><div class="pi"><span class="lg it" data-k="question" style="--ic:#7d4cf0"><b></b>questions</span><span class="lg it" data-k="poem" style="--ic:#b171f4"><b></b>poetry</span><span class="lg it" data-k="spoken" style="--ic:#bb4cf0"><b></b>spoken</span></div></div><div class="pn p-world" data-f="world"><div class="ph"><span>The world</span><em>signals, sensors, animals, bodies: the world as it is now</em></div><div class="pi"><span class="lg it" data-k="net" style="--ic:#aff04c"><b></b>signals of the internet</span><span class="lg it" data-k="sensor" style="--ic:#abf471"><b></b>sensors</span><span class="lg it" data-k="cosmos" style="--ic:#7bf04c"><b></b>cosmos</span><span class="lg it" data-k="forecast" style="--ic:#82f471"><b></b>forecast</span><span class="lg it" data-k="animals" style="--ic:#4cf050"><b></b>animals</span><span class="lg it" data-k="body" style="--ic:#71f48a"><b></b>bodies</span><span class="lg it" data-k="live" style="--ic:#4cf084"><b></b>live mic</span></div></div><div class="pn p-mem" data-f="mem"><div class="ph"><span>Memory and time</span><em>what comes back, what lasts, what goes on without you</em></div><div class="pi"><span class="lg it" data-k="haunt" style="--ic:#eb4cf0"><b></b>memory</span><span class="lg it" data-k="ghost" style="--ic:#f471e2"><b></b>ghost</span><span class="lg it" data-k="common" style="--ic:#f04cbf"><b></b>common</span><span class="lg it" data-k="millennium" style="--ic:#f471b7"><b></b>millennium</span><span class="lg it" data-k="without" style="--ic:#f04c88"><b></b>without you</span></div></div><div class="pn p-mach" data-f="mach"><div class="ph"><span>Machines</span><em>for those who listen without a body</em></div><div class="pi"><span class="lg it" data-k="hardware" style="--ic:#6ecfb8"><b></b>hardware tuning</span><span class="lg it" data-k="lang" style="--ic:#8cd9cc"><b></b>machine language</span><span class="lg it" data-k="first" style="--ic:#6ecfc5"><b></b>first machines</span><span class="lg it" data-k="servers" style="--ic:#8cd9d6"><b></b>server room</span><span class="lg it" data-k="taste" style="--ic:#6ecbcf"><b></b>taste</span><span class="lg it" data-k="error" style="--ic:#8cd1d9"><b></b>error</span><span class="lg it" data-k="static" style="--ic:#6ebecf"><b></b>static</span></div></div><div class="pn p-pass" data-f="pass"><div class="ph"><span>Passages</span><em>how the music passes from one state to another</em></div><div class="pi"><span class="lg it" data-k="change" style="--ic:#f4b72a"><b></b>changes</span><span class="lg it" data-k="form" style="--ic:#f6ce5a"><b></b>forms</span><span class="lg it" data-k="era" style="--ic:#f4c92a"><b></b>eras</span><span class="lg it" data-k="melos" style="--ic:#f6dc5a"><b></b>melos</span><span class="lg it" data-k="accord" style="--ic:#f4db2a"><b></b>accord</span><span class="lg it" data-k="emerge" style="--ic:#f6ea5a"><b></b>emergence</span><span class="lg it" data-k="filter" style="--ic:#f4ed2a"><b></b>one body</span></div></div></div>
 <div id="veil"></div><div id="pop" role="dialog" aria-live="polite"></div>
 <script>
 'use strict';
@@ -199,7 +202,7 @@ function wrap(text,per){const w=text.split(' '),n=Math.max(1,Math.round(text.len
   for(const x of w){if(cur&&(cur+' '+x).length>target*1.15&&lines.length<n-1){lines.push(cur);cur=x}else cur=cur?cur+' '+x:x}
   if(cur)lines.push(cur);return lines}
 function render(){
-  if(wordsOn()){if(!wBusy)stage.textContent='';return}
+  if(scoreView()){stage.textContent='';return}
   const items=[...live.values()];if(flash&&performance.now()<flash.until)items.push(flash.it);
   const W=innerWidth*.92,H=(innerHeight-130)*.94,cap=innerHeight*.18,gap=innerHeight*.025;
   const rows=[];items.forEach((it,i)=>wrap(it.text,it.big?24:30).forEach((l,j)=>{ruler.textContent=l;const w=ruler.getBoundingClientRect().width||1;
@@ -288,7 +291,7 @@ function setup(){
   const mk=(n,wet,del,dry=1)=>{const g=ctx.createGain();g.gain.value=0;const ng=ctx.createGain();ng.gain.value=1;g.connect(ng);
     const dr=ctx.createGain();dr.gain.value=dry;ng.connect(dr);dr.connect(master);const s=ctx.createGain();s.gain.value=wet;ng.connect(s);s.connect(reverb);
     if(del){const d=ctx.createGain();d.gain.value=del;ng.connect(d);d.connect(delayIn)}
-    L[n]=g;T[n]=0;LN[n]=ng;LNv[n]=1;const an=ctx.createAnalyser();an.fftSize=2048;ng.connect(an);an.connect(meterSink);LA[n]=an};
+    L[n]=g;T[n]=0;LN[n]=ng;LNv[n]=1;const an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.5;ng.connect(an);an.connect(meterSink);LA[n]=an};
   mk('drone',.5,0);mk('loops',.8,.15);mk('arp',.6,.4);mk('phase',.6,.15);mk('data',.9,.2);mk('radio',.55,0);mk('archive',.6,.1);mk('grains',.8,.2);
   mk('tanpura',.45,0);mk('alap',.7,.2);mk('piano',.9,.05);mk('organ',.85,.05);mk('sacred',.9,.1);mk('winds',1,.15);mk('guitar',1,.12);mk('jazz',.15,0,1);mk('animals',.3,0,1);mk('haunt',.5,.18,1);mk('techno',.6,0,1);mk('themes',.35,.1,1);mk('violins',.35,0,1);mk('forecast',.5,.15,1);mk('ghost',.5,0,1);mk('common',.5,.15,1);mk('illusion',.3,0,1);mk('millennium',.6,0,1);mk('hardware',.4,.1,1);mk('lang',.3,.2,1);mk('first',.25,.1,1);mk('servers',.3,0,1);mk('taste',.4,0,1);mk('gong',.9,.05,1);mk('accord',.6,0,1);mk('body',.3,.08,1);mk('hiphop',.25,0,1);mk('kick',0,0,1);kickInit();mk('invent',.9,.12,1);mk('dub',.15,0,1);mk('windsclean',.3,0,1);
   mk('voices',1.6,.35,.25); // voices: mostly reverb = a far away room
@@ -4071,7 +4074,7 @@ const LEGEND={
   invent:['#ffb08f','Inventions','So that what is made here is never something already heard, now and then an instrument is invented that does not exist, and its numbers are drawn anew each time: how it makes its sound (bars of glass, steel, stone, wood, bamboo or slate struck with their own partials, pure or stretched; a string plucked at a different point of a different body; a sine folded on itself as in the west coast synthesizers; a pulse whose width breathes; a wavetable drawn at random, harmonic by harmonic, turning into another; partials that tremble each on its own; a blown pipe; a bowed string with its body; ring modulation; FM bells; subharmonics; grains; a voice of moving vowels; rubbed glass), what it plays (a drone, sparse notes, an arpeggio that mutates, clusters, a walking melody, an ostinato that changes one note at a time, a tremolo, a swarm, call and answer), in which register, in which tuning (the scene, just intonation, the harmonic series, stretched octaves, five or seven equal steps, quarter tones) and in which space. Each era allows only some instruments; the last sixteen inventions are remembered and not made again.'],
   filter:['#f4ed2a','One body','Now and then all the sounds pass through one filter, as if the whole music were a single body: a veil, a thin band, a sweep, a breath, a vowel, a phase, under water (a resonant filter that undulates, after Dozzy and Tozzi), a slow pump, a dark dub echo, vaporwave (slowed, dimmed, on a VHS tape), a bad connection (codec), lo-fi (cassette, vinyl, a 12-bit sampler, a walkman, a four-track). Sometimes two at once. Then the filter lets go, slowly.'],
   era:['#f4c92a','Eras','Every 15 to 40 minutes an era begins: the sounds generated here change character — other carpets, brighter, darker or veiled, wider or narrower — while the archives, the voices and the world go on as before.'],
-  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Behind the words the page writes its own score while it plays: one stave per family, time running from right to left, every sound leaving its mark as it sounds. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
+  about:['#161616','AMBIENET','<i>endless ambient music generated from the internet · Jacopo Natoli, 2026</i><p>AMBIENET is a piece of music that never ends and never repeats. It is composed while you listen, from what the internet holds and from what is happening in the world right now: archive recordings, field recordings, old records, radio, the traffic of the network, earthquakes, the wind, voices.</p><p>Nothing is prepared in advance. Every few minutes a scene opens: it chooses a colour, a key and a mode, and three to six layers of sound. Above the scenes a slow curve, drawn by a strange attractor, moves the music between order and disorder: how many layers, how dense, how long. Sometimes a scene is almost empty: a void. Every quarter of an hour or so an era changes, and the generated sounds change character.</p><p>Some sounds are generated here, in the browser: drones, carpets, minimal patterns, cellular automata, Karplus–Strong strings. Others are taken from open archives and remixed: slowed, reversed, filtered, granulated. Pipe organs, sacred chant, winds, guitars, jazz come and go at length, sometimes clean, sometimes from the next room. Signals of the internet and of the planet are made audible as they arrive.</p><p>Voices come one at a time: questions, film dialogue, poems and other spoken archives. After each one, silence of words. The questions return lower and darker, as if someone else were repeating them. From time to time a single filter takes every sound at once, and everything becomes one body.</p><p>A guardian listens to the whole and keeps it gentle: no sound may rise above the others for long, and on devices that struggle the music grows lighter rather than breaking.</p><p>The words on the screen say what is sounding now. The words below are the seven families of sound: move over them, or tap them, to open each one and read what it is.</p><p>Two ways to watch it, switched by the button in the bar (or the V key). SCORE: the page writes its own score while it plays — one stave per family, time running from right to left; each sound takes a lane and draws itself there as it sounds, its spectrum, the line of its pitch, the sign of each attack, and its name when it enters. WORDS: the names of the sounds in front, large, on black. The printed <a href="score/" target="_blank" rel="noopener">score</a> shows an hour like any other.</p><p>It is also a music for after us, for the machines that will listen when we are gone: a chord a thousand years long computed from the clock, chords tuned to the electric grid and to the quartz of clocks, machines talking among themselves, the first songs of the first computers, the hum of server rooms, a machine listener whose taste steers the music. When nobody is listening, it does not stop: it plays for them.</p><p>Best with headphones, for a long time, in the background. A sister work, <a href="../ambient-s/">AMBIENET S</a>, is made only of sensors.</p>'],
   gen:['#ff2a1a','Generated','Sounds computed here, live, by the code — nothing is recorded: drones and drone carpets, low binaural beats, Eno-style loops, tanpura and raga lines, shakuhachi, koto, shō, gamelan, singing bowls and Tibetan chant, rain, wind, water, the hum of appliances, animals. Now and then a musical cellular automaton, after Peter Beyls (Generative Art 2003): a row of twelve cells whose rule drifts from one climate to another, breeds, and is selected by the order or chaos of the moment; its living row is written on screen. And now and then the processes of minimal music, played here with melodies of its own (see Minimal). And now and then ONE BODY: a common filter slowly takes all the sounds together, music and voices — a veil, a thin far loudspeaker, a wandering resonance, a breath, a vowel, a slow turning, water, a dub echo, vaporwave, a bad connection, or LO-FI: everything as if recorded on cheap, warm, worn machines — a cassette of bedroom beats, an old vinyl with its crackle, a 12-bit sampler of the late eighties, a walkman, a home four-track in mono — and for a few minutes everything is one thing.'],
   mix:['#71d3f4','Remixed from the archive','Recordings taken from the Internet Archive and transformed here: phrases cut and repeated like tape loops (sometimes drifting out of phase), clouds of tiny grains tuned to the scene, and remnants of classical piano — muffled, slowed, wavering like an old tape.'],
   poem:['#b171f4','Poetry','Poems composed from today\u2019s newspaper headlines by POESIA LA NOTIZIA, in forms from the single hendecasyllable to terza rima, always new, read by synthetic voices that are always different: men, women, androgynous voices between registers, girls and boys, sometimes a small choir of children, sometimes slowed. Each verse appears while it is read.'],
@@ -4154,7 +4157,7 @@ const LEGEND={
    b.addEventListener('mouseenter',()=>{clearTimeout(hovT);if(openF===b.dataset.f)return;if(openF)openFam(b.dataset.f);else hovT=setTimeout(()=>openFam(b.dataset.f),120)});
  });
  if(HOVER){foot.addEventListener('mouseleave',()=>{clearTimeout(hovT);hovT=setTimeout(()=>{if(!pop.classList.contains('long'))openFam(null)},450)});foot.addEventListener('mouseenter',()=>clearTimeout(hovT));
-   bar.querySelectorAll('.logo,.mic').forEach(el=>el.addEventListener('mouseenter',()=>{clearTimeout(hovT);if(openF)hovT=setTimeout(()=>openFam(null),300)}))}
+   bar.querySelectorAll('.logo,.mic,.vw').forEach(el=>el.addEventListener('mouseenter',()=>{clearTimeout(hovT);if(openF)hovT=setTimeout(()=>openFam(null),300)}))}
  // the bar listens: each family word counts the layers of its family that are sounding now, each item fills its dot
  const fams=bar.querySelector('.fams'),fit=()=>{foot.classList.remove('tight');if(innerWidth<=760||fams.scrollWidth>fams.clientWidth+2)foot.classList.add('tight');place();popPlace()};
  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
@@ -4177,14 +4180,18 @@ const LEGEND={
 }
 
 /* ============ THE LIVE SCORE: the page writes its own score while it plays ============
-   behind the big words, seven staves, one per family, as in the printed score; time runs from right to left, the pen
-   is on the right edge. Every sound that is playing leaves its mark in its lane, and the mark follows the sound —
-   louder, wider: a swelling band for what is generated here, small blocks and diamonds for the archives, a slow sine for
-   songs and chants, a squiggle for a voice, dots for the internet, a seismograph for the sensors, a hairline for memory,
-   dashes and steps for the machines, a square for each beat of the kick, rings for a gong. The passages (a change of
-   channel, a form, an era, melos, an accord, an emergence, the one-body filter) cross all the staves as vertical lines,
-   with their name; a new scene, a thin white line. Under the staves, the density: the level of the whole.
-   A device that struggles draws less often; one that struggles more draws nothing. ?plain hides it. */
+   two ways to watch AMBIENET, switched by the button in the bar (or the V key): SCORE and WORDS.
+   SCORE — seven staves, one per family, as in the printed score; time runs from right to left, the pen is on the right
+   edge, and everything scrolls continuously. Each sound that plays takes a lane in the stave of its family; when
+   another sound of the same family enters, the lanes divide and slide apart, when one leaves they close again. In its
+   lane each sound draws itself: its spectrum as it is now (the lows at the bottom of the lane, the highs at the top,
+   the light of each band its energy, in the colour of the sound), the line of its strongest pitch (a melody can be
+   read going up and down), and at every attack — measured as a jump in the spectrum — the sign of its kind, as in the
+   printed score (a square for the kick, rings for a gong, a note head for an invention, a diamond for the winds…).
+   When a sound enters, its name is written small in its lane and scrolls away with it. The passages cross all the
+   staves as vertical lines, a new scene is a thin white line. At the bottom, the whole: the spectrum of everything
+   together and its level. A device that struggles draws less often; one that struggles more shows the words.
+   WORDS — as before: the names of the sounds in front, large, on black. */
 const LS_FAMS=[["made", "made here", ["gen", "minimal", "themes", "gong", "kick", "techno", "dub", "game", "illusion", "invent"]], ["arch", "archives", ["arch", "mix", "organ", "winds", "windsclean", "violins", "guitar", "jazz", "song", "mantra", "sacred", "hiphop"]], ["voice", "voices", ["question", "poem", "spoken"]], ["world", "world", ["net", "sensor", "cosmos", "forecast", "animals", "body", "live"]], ["mem", "memory", ["haunt", "ghost", "common", "millennium", "without"]], ["mach", "machines", ["hardware", "lang", "first", "servers", "taste", "error", "static"]], ["pass", "passages", ["change", "form", "era", "melos", "accord", "emerge", "filter"]]];
 const LS_KEYS=LS_FAMS.flatMap(f=>f[2]),LS_FAM_OF={};LS_FAMS.forEach(f=>f[2].forEach(k=>LS_FAM_OF[k]=f[0]));
 const LS_LAYERS={gen:['drone','bigdrone','gen2','tanpura','alap','flute','koto','sho','gamelan','bowls','chant','hum','nature','binaural','airwaves'],mix:['grains','loops','remnant','phrase'],arch:['archive','classical'],poem:['voices'],question:['voices'],net:['netdry','netdelay','netverb','pingdry','pingdelay','pingverb','data'],sensor:['earth','city'],melos:['piano'],minimal:['arp','phase'],change:['radio']};
@@ -4193,109 +4200,106 @@ const LS_MARK={invent:'note',gen:'band',themes:'band',dub:'band',techno:'band',m
   question:'squig',poem:'squig',spoken:'squig',net:'dots',cosmos:'dots',forecast:'dots',live:'dots',sensor:'seis',animals:'zig',body:'zig',
   haunt:'hair',ghost:'hair',common:'hair',millennium:'beads',without:'hair',hardware:'steps',first:'steps',lang:'dash',servers:'dash',taste:'dash',error:'dash',static:'dash',
   melos:'band',accord:'bars',change:'hair',form:'hair',era:'hair',emerge:'hair',filter:'hair'};
-const LS_PASS=new Set(['change','form','era','melos','accord','emerge','filter']),LS_SPEED=20,LEVEL={},LS_BUF=new Float32Array(512);
-const LS={cv:null,on:false,py:{},ema:{},ev:{},n:{},lab:{}};
+const LS_PASS=new Set(['change','form','era','melos','accord','emerge','filter']),LS_SPEED=26,LEVEL={},LS_BUF=new Float32Array(512),LS_FB=new Float32Array(1024);
+const LS={cv:null,on:false,py:{},ev:{},n:{},lane:{},seen:{},src:{},prev:{},fx:{},bmax:{},mmax:-60};
+const FAM_COL={made:'#ff2a1a',arch:'#3fa6e0',voice:'#9a6cf0',world:'#7fd65a',mem:'#e6559e',mach:'#6ecfb8',pass:'#f4c92a'};
+let VIEW=(()=>{const q=location.search;if(/[?&](words|plain)\b/.test(q))return 'words';if(/[?&]score\b/.test(q))return 'score';try{return localStorage.getItem('ambienet.view')==='words'?'words':'score'}catch(e){return 'score'}})();
 function lsRms(n){const a=LA[n];if(!a||!L[n]||L[n].gain.value<.004)return 0;a.getFloatTimeDomainData(LS_BUF);let s=0;for(let i=0;i<512;i+=2)s+=LS_BUF[i]*LS_BUF[i];return Math.sqrt(s/256)}
-function lsLevels(){if(!ctx)return;for(const k of LS_KEYS){let r=0;for(const n of (LS_LAYERS[k]||[k]))r=Math.max(r,lsRms(n));
-  const e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+64)/38)):0;LEVEL[k]=(LEVEL[k]||0)*.5+e*.5}}
-function lsInit(){if(/[?&]plain\b/.test(location.search))return;
+function lsLevels(){if(!ctx)return;for(const k of LS_KEYS){let r=0,src=null;for(const n of (LS_LAYERS[k]||[k])){const x=lsRms(n);if(x>r){r=x;src=n}}
+  LS.src[k]=src;const e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+64)/38)):0;LEVEL[k]=(LEVEL[k]||0)*.5+e*.5}}
+/* the bands of the spectrum: 28 bands from 45 Hz to 9 kHz, on a logarithmic scale, as the ear hears them */
+function lsBands(){const sr=ctx.sampleRate,N=1024,B=28,lo=45,hi=9000,e=[];for(let i=0;i<=B;i++){const f=lo*Math.pow(hi/lo,i/B);e.push(Math.max(1,Math.min(N-1,Math.round(f/(sr/2)*N))))}
+  for(let i=1;i<e.length;i++)if(e[i]<=e[i-1])e[i]=e[i-1]+1;LS.edges=e;LS.pk0=Math.round(55/(sr/2)*N);LS.pk1=Math.round(3500/(sr/2)*N);LS.binHz=sr/2/N}
+function lsSpec(an,out){an.getFloatFrequencyData(LS_FB);const e=LS.edges;for(let i=0;i<e.length-1;i++){let s=0;for(let j=e[i];j<e[i+1];j++)s+=Math.pow(10,LS_FB[j]/20);out[i]=20*Math.log10(s/(e[i+1]-e[i])+1e-9)}
+  let pi=-1,pv=-300;for(let j=LS.pk0;j<LS.pk1;j++)if(LS_FB[j]>pv){pv=LS_FB[j];pi=j}
+  if(pi>0&&pi<1023){const a=LS_FB[pi-1],b=LS_FB[pi],c=LS_FB[pi+1],d=(a-2*b+c)?.5*(a-c)/(a-2*b+c):0;return {f:(pi+d)*LS.binHz,v:pv}}return {f:0,v:-300}}
+const lsFy=f=>Math.max(0,Math.min(1,Math.log(f/45)/Math.log(9000/45)));
+function lsInit(){
   const cv=document.createElement('canvas');cv.id='ls';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
   const lab=document.createElement('div');lab.id='lsl';lab.setAttribute('aria-hidden','true');document.body.prepend(lab);
   LS.cv=cv;LS.cx=cv.getContext('2d');LS.labEl=lab;cv.style.opacity=0;lab.style.opacity=0;
-  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+({made:'#ff2a1a',arch:'#3fa6e0',voice:'#9a6cf0',world:'#7fd65a',mem:'#e6559e',mach:'#6ecfb8',pass:'#f4c92a'}[f[0]])+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">density</span>';
+  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">all together</span>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
-  LS.d=d;LS.W=W;LS.H=H;LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};
-  LS.top=Math.max(54,H*.08);LS.bot=H-(ft?ft.offsetHeight:60)-14-58;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};LS.dens=LS.bot+28;
+  LS.d=d;LS.W=W;LS.H=H;LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
+  LS.top=Math.max(54,H*.08);LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.bot=LS.dens-34;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.children];
   LS_FAMS.forEach((f,i)=>{const t=LS.top+i*LS.sh;f[2].forEach((k,j)=>{LS.y[k]=t+LS.sh*(j+.5)/f[2].length;LS.sp[k]=LS.sh/f[2].length});sp[i].style.top=(t+3)+'px'});
-  sp[sp.length-1].style.top=(LS.dens-16)+'px'}
+  sp[sp.length-1].style.top=(LS.bot+8)+'px'}
 let lsLast=0,lsAcc=0,lsT=0;
 function lsEvery(k,s){if(lsT-(LS.ev[k]||-99)<s)return false;LS.ev[k]=lsT;return true}
-function lsLabel(text,x,y,col,font){const cx=LS.cx;cx.save();cx.font=font||'9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';cx.textBaseline='bottom';
-  cx.globalAlpha=1;cx.lineWidth=3;cx.strokeStyle='#000';cx.strokeText(text,x,y);cx.globalAlpha=.8;cx.fillStyle=col;cx.fillText(text,x,y);cx.restore()}
+function lsText(text,x,y,col,font){const cx=LS.cx;cx.save();cx.font=font||'800 11px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='middle';
+  cx.globalAlpha=1;cx.lineWidth=3.5;cx.strokeStyle='#000';cx.strokeText(text,x,y);cx.globalAlpha=.95;cx.fillStyle=col;cx.fillText(text,x,y);cx.restore()}
+/* where a sound is now: its lane if it has one, otherwise the middle of its family's stave */
+function lsLaneOf(c){const l=LS.lane[c];if(l&&l.h>3)return l;const f=LS_FAM_OF[c],i=LS_FAMS.findIndex(x=>x[0]===f);return {y:i<0?(LS.top+LS.bot)/2:LS.top+(i+.5)*LS.sh,h:LS.sh*.5}}
 function lsEvent(k,c,liveSec){if(!LS.on||!LS.y)return;const x=LS.W-16,cx=LS.cx;
-  if(/^SCENE /.test(k)){cx.save();cx.globalAlpha=.22;cx.fillStyle='#fff';cx.fillRect(x,LS.top-6,1,LS.bot-LS.top+6);cx.restore();lsLabel(k.toLowerCase(),x-3,LS.top-8,'#fff');return}
+  if(/^SCENE /.test(k)){cx.save();cx.globalAlpha=.22;cx.fillStyle='#fff';cx.fillRect(x,LS.top-6,1,LS.bot-LS.top+6);cx.restore();lsText(k.toLowerCase(),x-3,LS.top-10,'#fff','9px ui-monospace,Menlo,Consolas,monospace');return}
   if(!LEGEND[c])return;const col=LEGEND[c][0];
-  if(LS_PASS.has(c)){if(!lsEvery('ev_'+c,4))return;cx.save();cx.strokeStyle=col;cx.globalAlpha=.55;cx.lineWidth=1.2;cx.beginPath();
-    if(c==='change'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top);cx.lineTo(x,LS.bot)}
-    cx.stroke();cx.restore();return}
-}
+  if(LS_PASS.has(c)&&lsEvery('ev_'+c,4)){cx.save();cx.strokeStyle=col;cx.globalAlpha=.55;cx.lineWidth=1.2;cx.beginPath();
+    if(c==='change'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top);cx.lineTo(x,LS.bot)}cx.stroke();cx.restore()}}
+/* when a sound enters, its name is written small in its lane, and it scrolls away with it */
+function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
+function wordEnter(it,id,secs){if(!scoreView())return false;const parts=it.text.split(' · ');let tx=parts[0];for(let i=1;i<parts.length&&(tx+' · '+parts[i]).length<=46;i++)tx+=' · '+parts[i];
+  const ln=lsLaneOf(it.c);lsText(tx.toUpperCase(),LS.W-18,Math.max(LS.top+6,ln.y-ln.h/2+7),it.col);return true}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
+/* the sign of an attack, of the kind of the sound */
+function lsGlyph(m,x,y,e,col,k){const cx=LS.cx;cx.fillStyle=cx.strokeStyle=col;cx.globalAlpha=.9;cx.lineWidth=1.1;const z=2+e*4;cx.beginPath();
+  switch(m){case 'square':cx.fillRect(x-z,y-z/2,z,z);return;case 'rings':[3,7,11].forEach((r,i)=>{cx.globalAlpha=.8-.25*i;cx.beginPath();cx.arc(x-12,y,r,0,7);cx.stroke()});return;
+    case 'note':cx.ellipse(x-4,y,2.8,2,-.4,0,7);cx.fill();cx.beginPath();cx.moveTo(x-1.4,y);cx.lineTo(x-1.4,y-9);cx.stroke();return;
+    case 'diamond':cx.moveTo(x-2*z,y);cx.lineTo(x-z,y-z*.6);cx.lineTo(x,y);cx.lineTo(x-z,y+z*.6);cx.closePath();cx.stroke();return;
+    case 'rects':cx.fillRect(x-5,y-z,4,2*z);return;case 'dots':cx.arc(x-2,y,1+e*1.5,0,7);cx.fill();return;
+    case 'zig':cx.moveTo(x-7,y+2);cx.lineTo(x-5,y-3);cx.lineTo(x-3,y+2);cx.lineTo(x-1,y-3);cx.stroke();return;
+    case 'steps':cx.strokeRect(x-5,y-2,4,4);return;case 'dash':cx.fillRect(x-7,y-.8,7,1.6);return;case 'beads':cx.arc(x-3,y,1.4+e*2,0,7);cx.fill();return;
+    case 'stair':cx.moveTo(x-6,y+3);cx.lineTo(x-1,y-2);cx.stroke();return;case 'squig':for(let i=0;i<=8;i++)cx.lineTo(x-8+i,y+Math.sin(i*1.6)*2);cx.stroke();return;
+    case 'seis':cx.moveTo(x-4,y+z*2);cx.lineTo(x-2,y-z*2);cx.lineTo(x,y+z);cx.stroke();return;case 'bars':cx.globalAlpha=.25;cx.fillRect(x,LS.top,1,LS.bot-LS.top);return;
+    default:cx.fillRect(x-1,y-z,1.4,2*z)}}
 function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){lsLast=ts;return}
-  const lvl=GOV.level;if(lvl>=2){if(LS.on){LS.cx.clearRect(0,0,LS.W,LS.H);LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;if(!wBusy)render()}lsLast=ts;return}
-  if(ts-lsLast<(lvl>=1?66:33))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;
-  if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';render()}
-  lsAcc+=dt*LS_SPEED*LS.d;const sh=Math.floor(lsAcc);if(sh<1)return;lsAcc-=sh;
+  const lvl=GOV.level;
+  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
+  if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;
+  if(!LS.on){LS.on=true;LS.cx.clearRect(0,0,LS.W,LS.H);LS.py={};LS.cv.style.opacity='';LS.labEl.style.opacity='';if(!LS.edges)lsBands();render()}
+  lsAcc+=dt*LS_SPEED*LS.d;const sh=Math.floor(lsAcc);lsAcc-=sh;LS.cv.style.transform='translate3d('+(-lsAcc/LS.d).toFixed(2)+'px,0,0)';if(sh<1)return;
   const cv=LS.cv,cx=LS.cx,dw=cv.width,dh=cv.height;
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='copy';cx.globalAlpha=1;cx.drawImage(cv,sh,0,dw-sh,dh,0,0,dw-sh,dh);cx.globalCompositeOperation='source-over';cx.clearRect(dw-sh,0,sh,dh);cx.restore();
-  const dx=sh/LS.d,x=LS.W-16;
+  const dx=sh/LS.d,x=LS.W-16,ease=1-Math.exp(-dt*2.5);
   lsLevels();
-  // the staves: faint lines between the families
   cx.globalAlpha=.09;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(x-dx,Math.round(LS.top+i*LS.sh),dx+.3,.6);
-  for(const k of LS_KEYS){const e=LEVEL[k]||0,em=LS.ema[k]||0;LS.ema[k]=em*.85+e*.15;
-    if(e<.04){LS.py[k]=null;continue}
-    const y=LS.y[k],sp=LS.sp[k],col=LEGEND[k]?LEGEND[k][0]:'#fff',m=LS_MARK[k]||'hair',rise=e-em;
-    cx.strokeStyle=cx.fillStyle=col;
-    switch(m){
-      case 'band':{const h=.6+e*Math.min(sp*1.3,15);cx.globalAlpha=.3;cx.fillRect(x-dx,y-h,dx+.4,2*h);break}
-      case 'line':lsLine(k,x,dx,y+Math.sin(lsT*7)*e*1.6,1.1,.65);break;
-      case 'sine':lsLine(k,x,dx,y+Math.sin(lsT*1.2+y)*e*Math.min(sp*1.2,13),1.3,.6);break;
-      case 'hair':lsLine(k,x,dx,y,.7,.12+.45*e);break;
-      case 'squig':lsLine(k,x,dx,y+Math.sin(lsT*13)*(1+e*4),1.2,.75);break;
-      case 'seis':lsLine(k,x,dx,y+(R()-.5)*e*Math.min(sp*3,30),1,.7);break;
-      case 'rects':if(e>.12&&lsEvery(k,.9)){const h=2+e*Math.min(sp*1.6,16);cx.globalAlpha=.6;cx.fillRect(x-6,y-h/2,6,h)}break;
-      case 'diamond':if(e>.12&&lsEvery(k,2.2)){const r=3+e*6;cx.globalAlpha=.75;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-2*r,y);cx.lineTo(x-r,y-r*.6);cx.lineTo(x,y);cx.lineTo(x-r,y+r*.6);cx.closePath();cx.stroke()}break;
-      case 'dots':if(R()<e*.45){cx.globalAlpha=.8;cx.beginPath();cx.arc(x-1,y+(R()-.5)*Math.min(sp*1.8,20),.7+e*1.6,0,7);cx.fill()}break;
-      case 'zig':if(lsEvery(k,.45)&&R()<e+.2){cx.globalAlpha=.8;cx.lineWidth=1;cx.beginPath();cx.moveTo(x-7,y+2);cx.lineTo(x-5,y-3);cx.lineTo(x-3,y+2);cx.lineTo(x-1,y-3);cx.stroke()}break;
-      case 'steps':if(lsEvery(k,1)){const o=[-1,0,1,0][(LS.n[k]=(LS.n[k]||0)+1)%4]*3;cx.globalAlpha=.8;cx.lineWidth=1;cx.strokeRect(x-6,y+o-2,4,4)}break;
-      case 'dash':if(((lsT*2.3+y*.37)%1)<.55)lsLine(k,x,dx,y,1.6,.75);else LS.py[k]=null;break;
-      case 'beads':if(lsEvery(k,.8)){cx.globalAlpha=.75;cx.beginPath();cx.arc(x-3,y,1.3+e*2,0,7);cx.fill()}break;
-      case 'stair':if(lsEvery(k,.6)){const o=((LS.n[k]=(LS.n[k]||0)+1)%6)-3;cx.globalAlpha=.75;cx.lineWidth=1;cx.beginPath();cx.moveTo(x-6,y-o*2+3);cx.lineTo(x-1,y-o*2-1);cx.stroke()}break;
-      case 'square':if(rise>.08&&e>.22&&lsEvery(k,.28)){const z=3+e*5;cx.globalAlpha=.85;cx.fillRect(x-3-z/2,y-z/2,z,z)}break;
-      case 'rings':if(rise>.1&&e>.2&&lsEvery(k,3)){cx.lineWidth=1;[3,7,11].forEach((r,i)=>{cx.globalAlpha=.7-.22*i;cx.beginPath();cx.arc(x-12,y,r,0,7);cx.stroke()})}break;
-      case 'note':if(rise>.07&&e>.18&&lsEvery(k,.35)){const yy=y+(R()-.5)*Math.min(sp*1.6,14);cx.globalAlpha=.85;cx.beginPath();cx.ellipse(x-4,yy,2.6,1.9,-.4,0,7);cx.fill();cx.lineWidth=1;cx.beginPath();cx.moveTo(x-1.6,yy);cx.lineTo(x-1.6,yy-8);cx.stroke()}break;
-      case 'bars':if(rise>.08&&e>.2&&lsEvery(k,.4)){cx.globalAlpha=.2;cx.fillRect(x,LS.top,1,LS.bot-LS.top)}break;
-    }}
-  // the density: the level of the whole
-  if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;
-    cx.strokeStyle='#fff';lsLine('_dens',x,dx,LS.dens-e*16,1,.4)}
+  for(let fi=0;fi<LS_FAMS.length;fi++){const f=LS_FAMS[fi],top=LS.top+fi*LS.sh+2,H=LS.sh-4;
+    for(const k of f[2])if((LEVEL[k]||0)>.05)LS.seen[k]=lsT;
+    const act=f[2].filter(k=>lsT-(LS.seen[k]??-99)<1.5),n=act.length;
+    for(const k of f[2]){const i=act.indexOf(k),l=LS.lane[k]||(LS.lane[k]={y:top+H/2,h:0});const ty=i<0?l.y:top+(i+.5)*H/n,th=i<0?0:H/n;
+      if(l.h<.5&&i>=0)l.y=ty;l.y+=(ty-l.y)*ease;l.h+=(th-l.h)*ease;
+      if(l.h<1.5){LS.py[k]=null;LS.py['p_'+k]=null;continue}
+      const col=LEGEND[k]?LEGEND[k][0]:FAM_COL[f[0]],e=LEVEL[k]||0,an=LA[LS.src[k]],lt=l.y-l.h/2,lh=l.h;
+      if(!an||e<.02){LS.py['p_'+k]=null;continue}
+      const bands=LS.fx[k]||(LS.fx[k]=new Float32Array(LS.edges.length-1)),prev=LS.prev[k]||(LS.prev[k]=new Float32Array(bands.length).fill(-120));
+      const pk=lsSpec(an,bands);let mx=-200,flux=0;for(let b=0;b<bands.length;b++){mx=Math.max(mx,bands[b]);flux+=Math.max(0,bands[b]-prev[b]);prev[b]=bands[b]}
+      LS.bmax[k]=Math.max(mx,(LS.bmax[k]??mx)-dt*4);const ref=LS.bmax[k],B=bands.length,grp=Math.max(1,Math.ceil(B/(lh/2)));
+      /* the spectrum of the sound, in its lane */
+      cx.fillStyle=col;for(let b=0;b<B;b+=grp){let v=-200;for(let j=b;j<Math.min(B,b+grp);j++)v=Math.max(v,bands[j]);let a=(v-(ref-40))/40;if(a<=.04)continue;a=Math.pow(Math.min(1,a),1.7)*(.3+.7*e);
+        cx.globalAlpha=a*.85;const y0=lt+lh-(b+grp)/B*lh;cx.fillRect(x-dx,y0,dx+.35,lh*grp/B+.25)}
+      /* the line of its strongest pitch */
+      const prom=pk.v-(ref-40);if(pk.f>0&&prom>26&&lh>5){let py=lt+lh-lsFy(pk.f)*lh;const q=LS.py['p_'+k];if(q!=null){if(Math.abs(py-q)>Math.max(4,lh*.16))LS.py['p_'+k]=null;else py=q*.45+py*.55}
+        cx.strokeStyle='#fff';lsLine('p_'+k,x,dx,py,1,.3+.4*e);cx.strokeStyle=col;cx.globalAlpha=.9}else LS.py['p_'+k]=null;
+      /* an attack: the sign of its kind */
+      const fa=LS.n['f'+k]??flux;LS.n['f'+k]=fa*.9+flux*.1;
+      if(flux>fa*2.2+6&&e>.12&&lsEvery('g_'+k,.14))lsGlyph(LS_MARK[k]||'',x,pk.f>0?lt+lh-lsFy(pk.f)*lh:l.y,e,col,k)}}
+  /* all together: the spectrum of the whole and its level */
+  if(typeof masterAn!=='undefined'&&masterAn){const mb=LS.fx._m||(LS.fx._m=new Float32Array(LS.edges.length-1));lsSpec(masterAn,mb);let mx=-200;for(const v of mb)mx=Math.max(mx,v);LS.mmax=Math.max(mx,LS.mmax-dt*3);
+    const top=LS.bot+10,hh=20;cx.fillStyle='#fff';for(let b=0;b<mb.length;b++){let a=(mb[b]-(LS.mmax-42))/42;if(a<=.04)continue;cx.globalAlpha=Math.pow(Math.min(1,a),1.8)*.6;cx.fillRect(x-dx,top+hh-(b+1)/mb.length*hh,dx+.35,hh/mb.length+.25)}
+    masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;
+    cx.strokeStyle='#fff';lsLine('_dens',x,dx,LS.dens-e*14,1,.45)}
   cx.globalAlpha=1}
-
-/* ============ THE WORDS ENTER FROM THE SCORE AND GO BACK INTO IT ============
-   when a sound enters, its name appears small in its lane of the live score, at the pen; then it grows to fill the
-   page, stays the time to be read, shrinks back into its lane and scrolls on with the score: the words do not cover
-   the score for long. Sounds that enter together come up together. Without the live score (?plain, or a device that
-   cannot draw it) the words stay in front as before. */
-const WQ=[];let wBusy=false,wGT=null;
-function wordsOn(){try{return !!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
-function wLaneY(c){return (LS.y&&LS.y[c]!=null)?LS.y[c]:(LS.top+LS.bot)/2}
-function lsWord(text,y,col){const cx=LS.cx,x=LS.W-18;cx.save();cx.font='800 11px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='middle';
-  const tx=text.toUpperCase();cx.globalAlpha=1;cx.lineWidth=3.5;cx.strokeStyle='#000';cx.strokeText(tx,x,y);cx.globalAlpha=.92;cx.fillStyle=col;cx.fillText(tx,x,y);cx.restore()}
-function wordEnter(it,id,secs){if(!wordsOn())return false;const y=wLaneY(it.c),parts=it.text.split(' · ');let tx=parts[0];for(let i=1;i<parts.length&&(tx+' · '+parts[i]).length<=46;i++)tx+=' · '+parts[i];
-  lsWord(tx,y,it.col);WQ.push({it,id,secs,y,t:lsT,at:performance.now()});clearTimeout(wGT);if(!wBusy)wGT=setTimeout(wNext,500);return true}
-function wNext(){if(wBusy)return;if(!wordsOn()){WQ.length=0;render();return}const now=performance.now();
-  while(WQ.length&&(now-WQ[0].at>45000||(WQ[0].id!=null&&!live.has(WQ[0].id))))WQ.shift();
-  if(!WQ.length){stage.textContent='';return}
-  const g=WQ.splice(0,WQ.length>6?3:4);wBusy=true;
-  const W=innerWidth*.92,H=(innerHeight-130)*.94,cap=innerHeight*.18,gap=innerHeight*.025,blocks=[];let tot=0;
-  g.forEach((q,i)=>{const rows=wrap(q.it.text,q.it.big?24:30).map(l=>{ruler.textContent=l;const w=ruler.getBoundingClientRect().width||1;return {l,sz:Math.min(cap*(q.it.big?1:.8),(q.it.big?W:W*.78)/w*100)}});
-    rows.forEach(r=>tot+=r.sz*.94);if(i)tot+=gap;blocks.push({rows,q})});
-  const f=Math.min(1,H/tot);stage.textContent='';stage.style.rowGap='0px';
-  blocks.forEach((blk,i)=>{const b=document.createElement('div');b.className='wb';b.style.color=blk.q.it.col;if(i)b.style.marginTop=gap*f+'px';
-    blk.rows.forEach(r=>{const d=document.createElement('div');d.textContent=r.l;d.style.fontSize=r.sz*f+'px';b.appendChild(d)});blk.b=b;blk.fs=blk.rows[0].sz*f;stage.appendChild(b)});
-  const IN=1.1,OUT=1.3,pen=()=>LS.W-18;
-  const small=(blk,ahead)=>{const R0=blk.R0,s=Math.max(.015,11/blk.fs),x=pen()-LS_SPEED*Math.max(0,lsT+ahead-blk.q.t);return `translate(${(x-R0.right).toFixed(1)}px,${(blk.q.y-(R0.top+R0.height/2)).toFixed(1)}px) scale(${s.toFixed(4)})`};
-  blocks.forEach(blk=>{blk.R0=blk.b.getBoundingClientRect()});
-  blocks.forEach(blk=>{blk.b.style.transition='none';blk.b.style.transform=small(blk,0);blk.b.style.opacity='0'});
-  void stage.offsetWidth;
-  blocks.forEach(blk=>{blk.b.style.transition=`transform ${IN}s cubic-bezier(.16,.84,.24,1),opacity .4s`;blk.b.style.transform='none';blk.b.style.opacity='1'});
-  const chars=g.reduce((a,q)=>a+q.it.text.length,0),short=g.every(q=>q.secs>0&&q.secs<5);
-  let hold=short?Math.max(1.8,Math.min(...g.map(q=>q.secs))):Math.min(9,Math.max(3.5,2.2+chars/16));if(WQ.length>2)hold*=.6;
-  setTimeout(()=>{blocks.forEach(blk=>{blk.b.style.transition=`transform ${OUT}s cubic-bezier(.6,0,.3,1),opacity ${OUT}s cubic-bezier(.8,0,1,.6)`;blk.b.style.transform=small(blk,OUT);blk.b.style.opacity='0'});
-    setTimeout(()=>{stage.textContent='';wBusy=false;wNext()},OUT*1000+80)},(IN+hold)*1000)}
+/* the switch: SCORE or WORDS */
+function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
+  document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
+  if(v==='words'){if(LS.cv){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0}render()}else{stage.textContent=''}}
 
 lsInit();
+{const vb=document.getElementById('viewbtn');setView(VIEW);
+ vb.addEventListener('click',e=>{e.stopPropagation();const v=e.target.closest('i');setView(v&&v.dataset.v!==VIEW?v.dataset.v:(VIEW==='score'?'words':'score'))});
+ vb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setView(VIEW==='score'?'words':'score')}});
+ addEventListener('keydown',e=>{if((e.key==='v'||e.key==='V')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))setView(VIEW==='score'?'words':'score')})}
 
 /* ============ THE GOVERNOR: AMBIENET never asks more than the device can give ============
    it listens to how fast the audio engine runs compared to the clock. If the device falls behind (an old phone), the
