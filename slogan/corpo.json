@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-16",
+  "aggiornato": "2026-12-17",
   "parole": {
     "good": [
       "sanità:fs",
@@ -196,7 +196,12 @@
       "voluttà:fs",
       "letteratura:fs",
       "labbra:fp",
-      "giardini:mp"
+      "giardini:mp",
+      "carezze:fp",
+      "pomeriggi:mp",
+      "passeggiata:fs",
+      "infrastruttura di tenerezza:fs",
+      "caos gentile:ms"
     ],
     "bad": [
       "riarmo:ms",
@@ -457,7 +462,13 @@
       "escalation:fs",
       "prenotazioni:fp",
       "boomerang:ms",
-      "divieti:mp"
+      "divieti:mp",
+      "bancomat:ms",
+      "maggiorazione:fs",
+      "deducibilità:fs",
+      "patrimoniale:fs",
+      "approdo:ms",
+      "idroelettrico:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -549,7 +560,9 @@
       "neoassunti:mp",
       "cosplayer:mp",
       "cognitarie:fp",
-      "collettivi:mp"
+      "collettivi:mp",
+      "cortei selvaggi:mp",
+      "poeti timidi:mp"
     ],
     "place": [
       "licei:mp",
@@ -629,7 +642,8 @@
       "soprintendenze:fp",
       "banlieues:fp",
       "regioni:fp",
-      "cortei:mp"
+      "cortei:mp",
+      "piazzette:fp"
     ]
   },
   "slogan": [
@@ -3251,6 +3265,51 @@
         "Dolomiti a pagamento, sogni ad accesso libero",
         "Lo stop alla sveglia non si ammorbidisce"
       ]
+    },
+    {
+      "d": "2026-12-17",
+      "tipo": "deturnamento delle notizie del giorno",
+      "t": [
+        "La manovra fa schifo, la goduria fa festa",
+        "Corpi trattati come bancomat? Rispondiamo con le carezze",
+        "Presidio democratico del vuoto, dalle 10 alle 17",
+        "La vera patrimoniale: tassare la fretta",
+        "Patrimoniale a rovescio: redistribuire i pomeriggi",
+        "L'unica spesa che aumentiamo è quella per la poesia",
+        "Quota 64? Noi chiediamo quota gioia",
+        "Il piacere va difeso: è un diritto garantito",
+        "La manovra è in ritardo? Anche noi, e ce la godiamo",
+        "Si litiga sull'idroelettrico, noi sull'energia dei baci",
+        "Corsa contro il tempo? Passeggiata col tempo",
+        "Una società diventa più grande regalando, non accumulando",
+        "Deducibilità totale del costo dell'amicizia",
+        "La mobilitazione continua, la lentezza pure",
+        "L'approdo slitta a domenica: noi ci restiamo",
+        "Contraddizioni sociali? Simpoiesi sociale",
+        "Risorse crescenti alla bellezza inutile, a scapito del riarmo",
+        "Manovra nel caos, noi nel caos gentile dell'autogestione",
+        "La noia non si abbandona, si coltiva",
+        "Successore nominato? Noi non nominiamo nessuno: né servi né padroni",
+        "Via libera della Camera al vuoto",
+        "Una poesia vale più di trenta milioni l'anno",
+        "Uscire dal lavoro senza rimetterci il desiderio",
+        "Il potere d'acquisto cala, il potere d'abbraccio sale",
+        "L'errore è il nostro algoritmo preferito",
+        "Sans parcours imposé: la vie aussi",
+        "Le front du désir n'est pas uni, mais il bouge",
+        "Cet appel n'engage que nos corps",
+        "Cortège sauvage de poètes timides",
+        "Les derniers samedis incitent à la paresse",
+        "AI gets cheaper and stronger? Friendship gets slower and deeper",
+        "Let them spend billions on compute, we spend afternoons on nothing",
+        "Gemini 4 gives you a mini-team, the street gives you a crowd",
+        "Do not build where they are walking: dance there",
+        "Compliance invisible, pleasure visible",
+        "Non ci serve ispirazione: ci serve un'infrastruttura di tenerezza",
+        "Presidio a letto, dalle 10 alle 17",
+        "Pisolino strutturale, non sacrificio strutturale",
+        "La sveglia è un emendamento respinto"
+      ]
     }
   ],
   "letti": [
@@ -5272,6 +5331,42 @@
         "open-weight model",
         "50% lower cost with sub-200ms responses",
         "IL DISERTORE: nessun post nuovo (EuRevolution già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-17",
+      "t": [
+        "La manovra fa schifo",
+        "il 17 e il 18 dicembre saremo in presidio davanti al Parlamento",
+        "Quella delle pensioni è una presa in giro",
+        "La vera patrimoniale, ma a rovescio",
+        "L'unica spesa vera che stanno aumentando è quella per le armi",
+        "la sanità va difesa perché deve essere un diritto garantito",
+        "pensionati trattati come bancomat, risponderemo",
+        "presidio democratico in piazza Montecitorio",
+        "destinare risorse crescenti al riarmo, a scapito delle politiche sociali",
+        "La mobilitazione continua",
+        "La manovra è in ritardo, si litiga sull'idroelettrico",
+        "L'approdo in aula slitta da venerdì a domenica",
+        "Manovra, la corsa contro il tempo e le contraddizioni sociali",
+        "Una società non diventa più grande accumulando promesse",
+        "riduzione della maggiorazione della deducibilità del costo del lavoro",
+        "Manovra, Europa e Napoli nel caos",
+        "Campi Flegrei, via libera della Camera",
+        "BCE, nominato il successore",
+        "sans parcours imposé",
+        "Le front syndical n'est toujours pas uni, mais il bouge",
+        "Cet appel n'engage que cette organisation",
+        "cortège sauvage",
+        "Les derniers samedis incitent à la prudence",
+        "AI gets cheaper and stronger for small teams",
+        "Let them spend billions on compute while you spend on API credits",
+        "Gemini 4 gives you a mini-team",
+        "Regulation now applies to you",
+        "Protection and compliance should be invisible",
+        "Women do not need more inspiration; they need infrastructure",
+        "Do not build where they are walking",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, archivio non raggiungibile)"
       ]
     }
   ]
