@@ -1965,6 +1965,312 @@
      ]
     }
    ]
+  },
+  {
+   "id": "taylor-egitto",
+   "titolo": "Il riso sul Nilo",
+   "fonte": "Bayard Taylor, The Lands of the Saracen, 1855, cap. X «The Visions of Hasheesh» (la prima prova, in Egitto)",
+   "url": "https://www.gutenberg.org/ebooks/10924",
+   "anno": 1855,
+   "sostanza": "hashish",
+   "assetto": "umano",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.8,
+     "i": 0.25,
+     "v": 0.4,
+     "s": [
+      "corpo",
+      "nebbia"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.2,
+     "i": 0.35,
+     "v": 0.8,
+     "s": [
+      "risata",
+      "fiume",
+      "acqua"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.8,
+     "i": 0.15,
+     "v": 0.5,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 1.0,
+     "i": 0.1,
+     "v": 0.6,
+     "s": [
+      "vuoto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taylor-damasco",
+   "titolo": "La piramide di tabacco e il teschio sul tetto",
+   "fonte": "Bayard Taylor, The Lands of the Saracen, 1855, cap. X «The Visions of Hasheesh» (la notte nella torre di Damasco)",
+   "url": "https://www.gutenberg.org/ebooks/10924",
+   "anno": 1855,
+   "sostanza": "hashish",
+   "assetto": "oscuro",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.6,
+     "i": 0.55,
+     "v": 0.4,
+     "s": [
+      "corpo",
+      "fuoco"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 0.8,
+     "i": 0.7,
+     "v": 0.8,
+     "s": [
+      "cosmo",
+      "nuvole",
+      "luce",
+      "corpo"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 0.6,
+     "i": 0.75,
+     "v": 0.85,
+     "s": [
+      "luce",
+      "colori"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.2,
+     "i": 0.9,
+     "v": 0.95,
+     "s": [
+      "architettura",
+      "risata",
+      "gioielli",
+      "musica",
+      "estasi"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.8,
+     "i": 0.8,
+     "v": 0.8,
+     "s": [
+      "erba",
+      "fiori",
+      "architettura",
+      "acqua"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 0.7,
+     "i": 0.75,
+     "v": -0.3,
+     "s": [
+      "corpo",
+      "risata",
+      "specchio"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.0,
+     "i": 0.85,
+     "v": -0.5,
+     "s": [
+      "fuoco",
+      "corpo",
+      "folla"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.0,
+     "i": 1.0,
+     "v": -1.0,
+     "s": [
+      "morte",
+      "paura",
+      "volti",
+      "corpo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.4,
+     "i": 0.3,
+     "v": -0.4,
+     "s": [
+      "vuoto",
+      "tempo"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 1.0,
+     "i": 0.35,
+     "v": -0.2,
+     "s": [
+      "corpo",
+      "acqua"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 1.0,
+     "i": 0.2,
+     "v": 0.1,
+     "s": [
+      "specchio",
+      "tempo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dequincey-sogni",
+   "titolo": "Le scale che finiscono nell'abisso",
+   "fonte": "Thomas De Quincey, Confessions of an English Opium-Eater, 1821 («The Pains of Opium», i sogni del 1817-1820)",
+   "url": "https://www.gutenberg.org/ebooks/2040",
+   "anno": 1821,
+   "sostanza": "oppio",
+   "assetto": "architettonico",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.8,
+     "i": 0.4,
+     "v": -0.2,
+     "s": [
+      "folla",
+      "tempo"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.0,
+     "i": 0.6,
+     "v": 0.3,
+     "s": [
+      "arte",
+      "ricordo",
+      "tempo",
+      "vuoto"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 1.2,
+     "i": 0.75,
+     "v": 0.2,
+     "s": [
+      "architettura",
+      "spirale",
+      "gioielli",
+      "vuoto"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.0,
+     "i": 0.5,
+     "v": 0.4,
+     "s": [
+      "acqua",
+      "specchio"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.2,
+     "i": 0.85,
+     "v": -0.8,
+     "s": [
+      "mare",
+      "volti",
+      "folla",
+      "paura"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.4,
+     "i": 0.95,
+     "v": -0.9,
+     "s": [
+      "creature",
+      "serpenti",
+      "architettura",
+      "morte",
+      "tempo"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.5,
+     "i": 0.4,
+     "v": -0.3,
+     "s": [
+      "volti",
+      "luce"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.0,
+     "i": 0.5,
+     "v": 0.4,
+     "s": [
+      "erba",
+      "morte",
+      "ricordo"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.4,
+     "i": 1.0,
+     "v": -0.9,
+     "s": [
+      "musica",
+      "folla",
+      "luce",
+      "morte",
+      "paura"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.6,
+     "i": 0.4,
+     "v": -0.5,
+     "s": [
+      "corpo",
+      "paura"
+     ]
+    }
+   ]
   }
  ]
 }
