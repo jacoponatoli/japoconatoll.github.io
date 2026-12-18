@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-17",
+  "aggiornato": "2026-12-18",
   "parole": {
     "good": [
       "sanità:fs",
@@ -201,7 +201,12 @@
       "pomeriggi:mp",
       "passeggiata:fs",
       "infrastruttura di tenerezza:fs",
-      "caos gentile:ms"
+      "caos gentile:ms",
+      "tatto:ms",
+      "matita:fs",
+      "abbondanza:fs",
+      "flânerie:fs",
+      "fiori selvatici:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -468,7 +473,11 @@
       "deducibilità:fs",
       "patrimoniale:fs",
       "approdo:ms",
-      "idroelettrico:ms"
+      "idroelettrico:ms",
+      "superintelligenza:fs",
+      "deregolamentazione:fs",
+      "burocrazia:fs",
+      "consenso:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -562,7 +571,9 @@
       "cognitarie:fp",
       "collettivi:mp",
       "cortei selvaggi:mp",
-      "poeti timidi:mp"
+      "poeti timidi:mp",
+      "animatori:mp",
+      "giocolieri:mp"
     ],
     "place": [
       "licei:mp",
@@ -643,7 +654,9 @@
       "banlieues:fp",
       "regioni:fp",
       "cortei:mp",
-      "piazzette:fp"
+      "piazzette:fp",
+      "stretti:mp",
+      "golfi:mp"
     ]
   },
   "slogan": [
@@ -3310,6 +3323,52 @@
         "Pisolino strutturale, non sacrificio strutturale",
         "La sveglia è un emendamento respinto"
       ]
+    },
+    {
+      "d": "2026-12-18",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "abbondanza, tatto, vuoto, festa, anarchia, amicizia",
+      "t": [
+        "Dichiarazione finale: abbondanza di tenerezza",
+        "Abbondanza energetica per i corpi, non per i mercati",
+        "Semplificare le regole, complicare i desideri",
+        "Ridurre la burocrazia? Riduciamo il lavoro",
+        "Flussi di poesia sicuri, accessibili, ininterrotti",
+        "Navigazione sicura negli stretti del desiderio",
+        "Né superricchi né superintelligenze: mutuo appoggio",
+        "L'enorme potenziale del vuoto di trasformare le nostre vite",
+        "Nessun regime globale potrà regolare l'ozio",
+        "Mettere fine alle guerre per favorire la festa",
+        "Un successo storico: un pomeriggio perso insieme",
+        "Rispettata di nuovo: la noia",
+        "Leader-led? Leaderless e allegri",
+        "Consenso sì, ma tra corpi, specie e cose",
+        "Condanniamo la militarizzazione del pomeriggio",
+        "Zum ersten Mal: kein Wort zur Arbeit",
+        "Günstig statt klimafreundlich? Zärtlich statt günstig",
+        "Das souveräne Recht auf Leere",
+        "Fatto a mano, non dall'algoritmo: anche il desiderio",
+        "Effort signaling? No: ozio signaling",
+        "Il senso del tatto è una nozione fondamentale di anarchia",
+        "Ho imparato il mestiere dell'ozio con matita e carta",
+        "Non creato dall'AI: creato dagli amici",
+        "Il vero argomento di vendita: non vendersi",
+        "Le juge : interdire le plaisir est disproportionné",
+        "L'élan en ligne faiblit, l'élan des corps grandit",
+        "Un nouveau 17 octobre, mais pour la flânerie",
+        "Une journée sans parcours imposé, une vie sans travail imposé",
+        "Regulation is a moat? Friendship is a bridge",
+        "Acquisition target or roadkill? Neither: wildflower",
+        "10x cut in token costs, 10x more idle afternoons",
+        "Tassi invariati, desideri in aumento",
+        "Si tagliano i tassi? Tagliamo gli orari",
+        "Allerta gialla di allegria su tutta la penisola",
+        "Allerta arancione: rischio di poesia diffusa",
+        "Il carovita è evitabile, l'allegria è inevitabile",
+        "Superintelligenza? Supersiesta",
+        "Flussi ininterrotti? Sonno ininterrotto",
+        "Primo sabato di vacanza: pisolino generale"
+      ]
     }
   ],
   "letti": [
@@ -5367,6 +5426,43 @@
         "Women do not need more inspiration; they need infrastructure",
         "Do not build where they are walking",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, archivio non raggiungibile)"
+      ]
+    },
+    {
+      "d": "2026-12-18",
+      "t": [
+        "Doral Declaration on Economic Growth and Energy Abundance",
+        "simplifying regulations, reducing red tape",
+        "secure, affordable, resilient and uninterrupted energy flows",
+        "safe navigation through international waterways",
+        "We recognise the enormous potential of superintelligence",
+        "rejects any attempt to establish a globalist regime to restrict superintelligence",
+        "ending conflicts to foster growth",
+        "a historic success",
+        "America is once again respected",
+        "leader-led and consensus-based forum",
+        "condemned the weaponisation of food",
+        "erstmals ohne ein Wort zum Klimawandel",
+        "Trump will es günstig statt klimafreundlich",
+        "das souveräne Recht jedes G20-Mitglieds",
+        "Drawing Prada: Animated By Hand",
+        "non creato dall'AI",
+        "Chiamatelo pure 'effort signaling'",
+        "quel senso del tatto esprime una nozione fondamentale di umanità",
+        "Ho imparato il mestiere con matita e carta",
+        "l'approccio 'non fatto dall'AI' è diventato un enorme argomento di vendita",
+        "le juge juge l'interdiction « disproportionnée »",
+        "L'élan en ligne est pourtant moins fort qu'en octobre",
+        "un « nouveau 17 octobre »",
+        "premier samedi des vacances de Noël",
+        "Regulation is a moat for those who move early",
+        "single-feature AI startups are acquisition targets or roadkill",
+        "a 10x cut in inference token costs",
+        "Rassegna stampa 18 dicembre: tassi BCE",
+        "Meteo, allerta gialla il 18 dicembre",
+        "il carovita non è una disgrazia inevitabile",
+        "serva sciocca dei super ricchi",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
       ]
     }
   ]
