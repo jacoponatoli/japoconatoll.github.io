@@ -4559,7 +4559,7 @@ function lsInit(){
   lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">all together</span>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
-  LS.d=d;LS.W=W;LS.H=H;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
+  LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
   LS.top=Math.max(54,H*.08);LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.bot=LS.dens-34;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.children];
   LS_FAMS.forEach((f,i)=>{const t=LS.top+i*LS.sh;f[2].forEach((k,j)=>{LS.y[k]=t+LS.sh*(j+.5)/f[2].length;LS.sp[k]=LS.sh/f[2].length});sp[i].style.top=(t+3)+'px'});
@@ -4595,7 +4595,7 @@ const LSO={v:{},shapes:[],texts:[],vlines:[]};let lsNow=0;
 const lsX=t=>LS.nowX-(lsNow-t)*LS_SPEED;
 /*lsAddShape moved below*/
 function lsEvent(k,c,liveSec,text){if(!LS.on||!LS.y)return;if(liveSec>0&&c){LS.st=LS.st||{};LS.st[c]={from:lsT,until:lsT+liveSec,text:String(text||'').toLowerCase()}}
-  if(/^SCENE /.test(k)){LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase()});if(R()<.8)try{lsLance()}catch(e){}return}
+  if(/^SCENE /.test(k)){LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase()});return}
   if(!LEGEND[c])return;if(LS_PASS.has(c)&&lsEvery('ev_'+c,4))LSO.vlines.push({t:lsNow,col:LEGEND[c][0],a:1,z:c==='change'?'zig':'line'})}
 function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
 /* the questions are written out, whole, over the stave of the voices, for as long as they are asked */
@@ -4612,7 +4612,7 @@ function wordEnter(it,id,secs){if(!scoreView())return false;if(it.c==='question'
   if(!same.some(o=>o.text===TX&&lsT-o.t<5)){
     same.sort((p,q)=>q.t-p.t).slice(2).forEach(o=>{const age=lsT-o.t;if(o.life>age+3){o.hold=Math.min(o.hold||9,age);o.life=age+3}});
     LSO.texts.push({t:lsNow,n:LS.tn=(LS.tn||0)+1,y,k,text:TX,col:it.col,life:rr(16,26),mode:lsExitPick(),ord:pick(['ltr','rtl','rnd']),spd:rr(.7,1.3),script:pick(LS_SCRIPTS)})}
-  if(k)try{lsKand(k,y,it.col)}catch(e){}
+  if(k)try{lsRel(it,k,y)}catch(e){}
   if(k)lsAddShape(k,y,.7,true,it.text);return true}
 /* ============ how the names leave: never twice in the same way ============
    each name chooses its own way out, never one of the last three: it simply shrinks and fades; it opens into syllables
@@ -4655,53 +4655,64 @@ function lsExitDraw(o,x,y,size,p,a,ease){const cx=LS.cx,n=o.ch.length,m=o.mode;
     px+=cw+sp}
   if(m==='backspace'&&keep<=0&&(lsT*2.5|0)%2===0){cx.globalAlpha=a;cx.fillRect(x-tw,y-size*.8,Math.max(2,size*.45),size*.8)}}
 
-/* ============ Kandinsky: lines between the sounds, a lance at every scene, a chequered band when almost everything plays ============
-   when a sound appears, a thin line may join it to another that appeared at the same moment in another lane, or to
-   one that came a little before (so the lines follow the order of what happens): a plain line, a line that runs on
-   past its ends, a line crossed by three short hatches, a double line, a line with a dot and a ring at its ends, an
-   arc, a fan of lines from one sound to all the others that started with it. The lines are drawn from the new sound
-   to the old one, and they scroll away with the score. At every new scene a long lance crosses the page from below,
-   thinning to a point at the NOW line, with a stretch of colour, a disc on it and a few hatches across it, after the
-   black lance of Tension suave. When most families play together, a tilted band of small squares, in their colours
-   and in black, white and patterns of pixels, crosses the lanes, after the chequered band in the same painting. */
-const LSK={ev:[],links:[],lances:[],bands:[]};
-function lsKand(k,y,col){if(!LS.on)return;const now=lsNow;LSK.ev=LSK.ev.filter(e=>now-e.t<30);
-  const others=LSK.ev.filter(e=>e.k!==k&&Math.abs(e.y-y)>12),conc=others.filter(e=>now-e.t<2.5),prev=others.filter(e=>now-e.t>=4);
-  LSK.ev.push({t:now,y,k,col});if(LSK.links.length>16)return;
-  const mk=(e,m)=>LSK.links.push({t1:now,y1:y,t2:e.t,y2:e.y,col:R()<.5?col:e.col,m,e1:rr(10,140),e2:rr(10,140),side:R()<.5?1:-1,at:rr(.25,.75),life:rr(40,90)});
-  if(conc.length>=2&&R()<.35){const f={t1:now,y1:y,m:'fan',col,to:conc.slice(0,5).map(e=>({t:e.t,y:e.y})),e1:rr(40,160),life:rr(40,90)};LSK.links.push(f)}
-  else if(conc.length&&R()<.6)mk(pick(conc),pick(['line','over','hatch','double','dots','arc','over']));
-  if(prev.length&&R()<.35)mk(pick(prev),pick(['line','over','hatch','dots','arc']))}
-function lsLance(second){if(!LS.on||!LS.y)return;const pal=Object.values(FAM_COL),down=R()<.35;
-  if(!second&&R()<.3)setTimeout(()=>lsLance(true),rr(400,1500));
-  LSK.lances.push({t0:lsNow-rr(second?6:12,second?18:30),t1:lsNow,y0:down?LS.top-6:LS.bot+rr(10,40),y1:down?LS.bot+rr(0,30):LS.top-6,w:second?rr(1.5,3):rr(3,8),col:R()<.6?'#fff':pick(pal),seg:[rr(.15,.6),rr(.05,.15)],segc:pick(pal),disc:rr(.3,.85),discc:pick(pal),dr:rr(5,10),hat:rr(.1,.9),born:lsNow})}
-function lsBand(acts){const n=ri(7,14),cols=acts.map(k=>LSO.v[k].col),cells=[];for(let i=0;i<n;i++)cells.push(R()<.45?pick(cols):pick(['#000','#fff','#777','dots','stripes','#000']));
-  LSK.bands.push({t:lsNow,y:LS.top+rr(.3,.7)*(LS.bot-LS.top),ang:rr(-.6,-.2),c:rr(12,20),cells,born:lsNow})}
-function lsKandDraw(){const cx=LS.cx;
-  LSK.links=LSK.links.filter(L=>{const age=lsNow-L.t1,x1=lsX(L.t1);if(age>L.life+2||x1<-200)return false;const fa=Math.min(1,(L.life+2-age)/2)*.8,g=Math.min(1,age/.9);
-    cx.save();cx.strokeStyle=cx.fillStyle=L.col;cx.globalAlpha=fa;cx.lineWidth=1;
-    if(L.m==='fan'){for(const e of L.to){const x2=lsX(e.t),dx=x2-x1,dy=e.y-L.y1,len=Math.hypot(dx,dy)||1,ex=(len+L.e1)*g;cx.beginPath();cx.moveTo(x1,L.y1);cx.lineTo(x1+dx/len*ex,L.y1+dy/len*ex);cx.stroke()}cx.restore();return true}
-    const x2=lsX(L.t2),dx=x2-x1,dy=L.y2-L.y1,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,bx=x1+dx*g,by=L.y1+dy*g;
-    cx.beginPath();
-    if(L.m==='arc'){const mx=(x1+x2)/2,my=(L.y1+L.y2)/2,a0=Math.atan2(L.y1-my,x1-mx);cx.arc(mx,my,len/2,a0,a0+Math.PI*g*L.side,L.side<0);cx.stroke()}
-    else{const sx=L.m==='over'?x1-ux*L.e1*g:x1,sy=L.m==='over'?L.y1-uy*L.e1*g:L.y1,ex=L.m==='over'?bx+ux*L.e2*g:bx,ey=L.m==='over'?by+uy*L.e2*g:by;cx.moveTo(sx,sy);cx.lineTo(ex,ey);cx.stroke();
-      if(L.m==='double'){cx.strokeStyle='#fff';cx.globalAlpha=fa*.6;cx.beginPath();cx.moveTo(x1-uy*3,L.y1+ux*3);cx.lineTo(bx-uy*3,by+ux*3);cx.stroke()}
-      if(L.m==='hatch'&&g>=1){const hx=x1+dx*L.at,hy=L.y1+dy*L.at;for(let i=-1;i<=1;i++){const cxp=hx+ux*i*4,cyp=hy+uy*i*4;cx.beginPath();cx.moveTo(cxp-uy*8+ux*3,cyp+ux*8+uy*3);cx.lineTo(cxp+uy*8-ux*3,cyp-ux*8-uy*3);cx.stroke()}}
-      if(L.m==='dots'){cx.beginPath();cx.arc(x1,L.y1,3,0,7);cx.fill();if(g>=1){cx.beginPath();cx.arc(x2,L.y2,4.5,0,7);cx.stroke()}}}
-    cx.restore();return true});
-  LSK.lances=LSK.lances.filter(L=>{const xb=lsX(L.t0),xt=lsX(L.t1);if(xt<-60)return false;const g=Math.min(1,(lsNow-L.born)/1.4),dx=xt-xb,dy=L.y1-L.y0,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
-    const P=f=>[xb+dx*f,L.y0+dy*f],W=f=>L.w*(1-f)+.5,tx=P(g),cx2=LS.cx;cx2.save();cx2.globalAlpha=.9;
-    const quad=(f0,f1,col)=>{const [ax,ay]=P(f0),[bx2,by2]=P(f1);cx2.fillStyle=col;cx2.beginPath();cx2.moveTo(ax+nx*W(f0)/2,ay+ny*W(f0)/2);cx2.lineTo(bx2+nx*W(f1)/2,by2+ny*W(f1)/2);cx2.lineTo(bx2-nx*W(f1)/2,by2-ny*W(f1)/2);cx2.lineTo(ax-nx*W(f0)/2,ay-ny*W(f0)/2);cx2.closePath();cx2.fill()};
-    quad(0,g,L.col);if(g>L.seg[0])quad(L.seg[0],Math.min(g,L.seg[0]+L.seg[1]),L.segc);
-    if(g>L.disc){const [ax,ay]=P(L.disc);cx2.fillStyle=L.discc;cx2.beginPath();cx2.arc(ax,ay,L.dr,0,7);cx2.fill()}
-    if(g>L.hat){const [ax,ay]=P(L.hat);cx2.strokeStyle=L.col;cx2.lineWidth=1;for(let i=-1;i<=1;i++){const hx=ax+ux*i*5,hy=ay+uy*i*5;cx2.beginPath();cx2.moveTo(hx+nx*14,hy+ny*14);cx2.lineTo(hx-nx*14,hy-ny*14);cx2.stroke()}}
-    cx2.restore();return true});
-  LSK.bands=LSK.bands.filter(B=>{const x=lsX(B.t);if(x<-400)return false;const g=Math.min(1,(lsNow-B.born)/1.2),n=Math.ceil(B.cells.length*g);cx.save();cx.translate(x,B.y);cx.rotate(B.ang);cx.globalAlpha=.85;
-    for(let i=0;i<n;i++){const c=B.cells[i],x0=-B.cells.length*B.c/2+i*B.c,s=B.c-1;
-      if(c==='dots'){cx.fillStyle='#fff';for(let a2=2;a2<s;a2+=4)for(let b=2;b<s;b+=4)cx.fillRect(x0+a2,-s/2+b,1.2,1.2)}
-      else if(c==='stripes'){cx.fillStyle='#fff';for(let b=0;b<s;b+=4)cx.fillRect(x0,-s/2+b,s,1.6)}
-      else{cx.fillStyle=c;cx.fillRect(x0,-s/2,s,s);if(c==='#000'){cx.strokeStyle='#fff';cx.lineWidth=.8;cx.strokeRect(x0+.5,-s/2+.5,s-1,s-1)}}}
-    cx.strokeStyle='#fff';cx.lineWidth=.6;cx.globalAlpha=.5;cx.strokeRect(-B.cells.length*B.c/2,-B.c/2,B.cells.length*B.c,B.c);cx.restore();return true})}
+/* ============ the relations: the lines say what happens between the sounds ============
+   no line is decoration; each says one thing, always in the same way, so it can be read:
+   — ENTERED TOGETHER: two sounds that begin within a second of each other, in different lanes, are joined by a thin
+     white line with a dot at each end.
+   — CAUSE: when a sound changes another, an arrow goes from the first to the second, a little forward in time, with
+     a word: the network ping bends the drone (bends); the kick makes the whole music breathe (breathe); the memory
+     puts the music onto an old tape (on tape).
+   — ONE BODY: when all the sounds pass through one filter, arrows converge from every sound that is playing onto the
+     filter (one body); when they leave it, they open again (out).
+   — ACCORD: when everything plays in one chord and one pulse, a vertical line passes through all the sounds that are
+     playing, with a dot on each (in accord).
+   — THE MINUTES: at every minute a tick at the bottom, its number, and a small census of what is playing in that
+     moment, one square for each sound, in its colour.
+   The marks scroll away with the score, like everything else. */
+const LSK={ev:[],rel:[],census:[],min:-1};
+const lsActive=ex=>Object.keys(LSO.v).filter(k=>k!==ex&&LS_FAM_OF[k]!=='pass'&&(LEVEL[k]||0)>.05&&LSO.v[k]).map(k=>({k,y:LSO.v[k].y,col:LSO.v[k].col}));
+function lsRel(it,k,y){if(!LS.on)return;const now=lsNow,col=it.col,T=it.text;LSK.ev=LSK.ev.filter(e=>now-e.t<3);
+  LSK.ev.filter(e=>e.k!==k&&now-e.t<1.2&&Math.abs(e.y-y)>12).slice(0,3).forEach(e=>LSK.rel.push({m:'together',t1:now,y1:y,t2:e.t,y2:e.y,born:now}));
+  LSK.ev.push({t:now,y,k});
+  const cause=(to,word)=>{if(to.length)LSK.rel.push({m:'cause',t1:now,y1:y,t2:now+.9,to,col,word,born:now})};
+  if(k==='net'&&/drone bends/.test(T)&&LS.y.gen!=null)cause([{y:LSO.v.gen?LSO.v.gen.y:LS.y.gen}],'bends');
+  else if(k==='kick'&&/breathes with it/.test(T))cause(lsActive('kick'),'breathe');
+  else if(k==='haunt'&&/^MEMORY/.test(T))cause(lsActive('haunt'),'on tape');
+  else if(k==='filter'){const a=lsActive('filter');if(a.length){if(/leaving/.test(T))cause(a,'out');else LSK.rel.push({m:'converge',t1:now-.9,t2:now,y2:y,from:a,col,word:'one body',born:now})}}
+  else if(k==='accord'){const a=lsActive();if(a.length>1)LSK.rel.push({m:'chord',t1:now,ys:a.map(q=>q.y),cols:a.map(q=>q.col),col,word:'in accord',born:now})}}
+function lsArrow(cx,x1,y1,x2,y2,g){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,ex=x1+dx*g,ey=y1+dy*g;
+  cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(ex,ey);cx.stroke();if(g>=1){cx.beginPath();cx.moveTo(x2,y2);cx.lineTo(x2-ux*6-uy*3,y2-uy*6+ux*3);cx.lineTo(x2-ux*6+uy*3,y2-uy*6-ux*3);cx.closePath();cx.fill()}}
+function lsRelDraw(){const cx=LS.cx;
+  /* the minutes */
+  if(ctx){const m=Math.floor(ctx.currentTime/60);if(m!==LSK.min){if(LSK.min>=0){const a=LS_KEYS.filter(k=>LSO.v[k]&&LS_FAM_OF[k]!=='pass'&&(LEVEL[k]||0)>.05).map(k=>LSO.v[k].col);LSK.census.push({t:lsNow,m,a})}LSK.min=m}}
+  LSK.census=LSK.census.filter(C=>{const x=lsX(C.t);if(x<-60)return false;cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.fillRect(Math.round(x),LS.bot+2,1,LS.dens-LS.bot-4);
+    cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='top';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(C.m+"'",x+3,LS.bot+3);
+    cx.globalAlpha=.95;C.a.forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(Math.round(x+3+(i%6)*6),Math.round(LS.bot+14+(i/6|0)*6),5,5)});cx.restore();return true});
+  LSK.rel=LSK.rel.filter(L=>{const xr=lsX(Math.max(L.t1,L.t2||L.t1));if(xr<-40)return false;const age=lsNow-L.born,g=Math.min(1,age/.8),fa=age<20?.85:Math.max(.45,.85-(age-20)/40);
+    cx.save();cx.lineWidth=1;cx.globalAlpha=fa;let lx=0,ly=0;
+    if(L.m==='together'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle='#fff';cx.globalAlpha=fa*.55;cx.beginPath();cx.moveTo(x1,L.y1);cx.lineTo(x1+(x2-x1)*g,L.y1+(L.y2-L.y1)*g);cx.stroke();
+      cx.globalAlpha=fa;cx.beginPath();cx.arc(x1,L.y1,2,0,7);cx.fill();if(g>=1){cx.beginPath();cx.arc(x2,L.y2,2,0,7);cx.fill()}}
+    else if(L.m==='cause'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle=L.col;L.to.forEach(q=>lsArrow(cx,x1,L.y1,x2,q.y,g));lx=x2+5;ly=L.to[0].y}
+    else if(L.m==='converge'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle=L.col;L.from.forEach(q=>{cx.strokeStyle=q.col;lsArrow(cx,x1,q.y,x2,L.y2,g)});lx=x2+5;ly=L.y2}
+    else if(L.m==='chord'){const x=lsX(L.t1),y0=Math.min(...L.ys),y1=Math.max(...L.ys);cx.strokeStyle=L.col;cx.beginPath();cx.moveTo(x,y0-6);cx.lineTo(x,y0-6+(y1-y0+12)*g);cx.stroke();
+      L.ys.forEach((y,i)=>{cx.fillStyle=L.cols[i];cx.beginPath();cx.arc(x,y,3,0,7);cx.fill()});lx=x+5;ly=y0-6}
+    if(L.word&&g>=1){cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle=L.col;cx.globalAlpha=fa;cx.fillText(L.word,lx,ly-7)}
+    cx.restore();return true})}
+
+/* ============ persistence: what leaves leaves an afterimage ============
+   when a shape fades or a name dissolves, a coarse copy of it, made of large pixels, stays on a layer of its own,
+   faint, as on a phosphor screen; this layer scrolls with the score and slowly goes out. What happened a minute ago is
+   still there, blurred into pixels, under what is happening now. */
+const LSP={cv:null,cx:null,tmp:null,acc:0,dec:0};
+function lsPhInit(){if(!LS.cv)return;const W=LS.cv.width,H=LS.cv.height;if(!LSP.cv){LSP.cv=document.createElement('canvas');LSP.tmp=document.createElement('canvas')}
+  if(LSP.cv.width!==W||LSP.cv.height!==H){LSP.cv.width=W;LSP.cv.height=H;LSP.cx=LSP.cv.getContext('2d')}}
+function lsStamp(x,y,w,h){try{lsPhInit();const d=LS.d,sx=Math.max(0,Math.round(x*d)),sy=Math.max(0,Math.round(y*d)),sw=Math.min(LS.cv.width-sx,Math.round(w*d)),sh=Math.min(LS.cv.height-sy,Math.round(h*d));if(sw<4||sh<4)return;
+  const k=pick([3,4,6]),t=LSP.tmp;t.width=Math.max(1,sw/k|0);t.height=Math.max(1,sh/k|0);const tx=t.getContext('2d');tx.drawImage(LS.cv,sx,sy,sw,sh,0,0,t.width,t.height);
+  const p=LSP.cx;p.save();p.imageSmoothingEnabled=false;p.globalAlpha=.32;p.drawImage(t,0,0,t.width,t.height,sx,sy,sw,sh);p.restore()}catch(e){}}
+function lsPhFrame(dt){if(!LSP.cx)return;const p=LSP.cx,W=LSP.cv.width,H=LSP.cv.height;LSP.acc+=LS_SPEED*dt*LS.d;const n=Math.floor(LSP.acc);
+  if(n>0){LSP.acc-=n;p.save();p.globalCompositeOperation='copy';p.drawImage(LSP.cv,-n,0);p.restore()}
+  LSP.dec+=dt;if(LSP.dec>1.5){LSP.dec=0;p.save();p.globalCompositeOperation='destination-out';p.fillStyle='rgba(0,0,0,.06)';p.fillRect(0,0,W,H);p.restore()}
+  const cx=LS.cx;cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(LSP.cv,0,0);cx.restore()}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
 const lsFade=(age,life)=>Math.max(0,Math.min(1,age/.5)*(age>life?1-(age-life)/1.6:1));
 /* each kind of sound has its own signs, all geometric: the family gives the ground, the sound its own vocabulary,
@@ -4734,6 +4745,7 @@ function lsAddShape(k,y,e,big,text){const f=LS_FAM_OF[k]||'made',F=LS_KFORMS[k]|
 const lsRand=s=>{let x=s>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}};
 const lsBack=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 function lsDrawShape(o){const cx=LS.cx,age=lsNow-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);if(x<-80)return false;
+  if(!o.st&&age>o.life){o.st=1;lsStamp(x-o.z*1.7,o.y-o.z*1.1,o.z*2.4,o.z*2.2)}
   /* it opens with a small overshoot, breathes slowly, turns a little, floats */
   const z=o.z*lsBack(Math.min(1,age/.6))*(1+.05*Math.sin(age*1.7+o.ph)),rot=o.rot+o.spin*age,rnd=lsRand(o.seed);
   cx.save();cx.globalAlpha=a;cx.translate(x-o.z*.6,o.y+Math.sin(age*.8+o.ph)*2);cx.fillStyle=cx.strokeStyle=o.col;cx.lineWidth=1.6;cx.beginPath();
@@ -4865,7 +4877,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
   if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
   if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';if(!LS.edges)lsBands();render()}
-  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();
+  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}
   cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
   /* the lanes: the sounds playing in a family share its stave */
   const ease=1-Math.exp(-dt*1.5);
@@ -4881,15 +4893,13 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
       const bands=LS.fx[k]||(LS.fx[k]=new Float32Array(LS.edges.length-1)),prev=LS.prev[k]||(LS.prev[k]=new Float32Array(bands.length).fill(-120));lsSpec(an,bands);let flux=0;for(let b=0;b<bands.length;b++){flux+=Math.max(0,bands[b]-prev[b]);prev[b]=bands[b]}
       const fa=LS.n['f'+k]??flux;LS.n['f'+k]=fa*.92+flux*.08;
       if(flux>fa*2.6+8&&e>.18&&lsEvery('g_'+k,LS_STYLE[k]==='stripe'?.25:1.1)){if(LS_STYLE[k]==='stripe')LSO.vlines.push({t:lsT,col:V.col,a:1,z:'tick',y:V.y,h:V.h});else if(LS_STYLE[k]==='notes')LSO.shapes.push({t:lsT,y:V.y+(R()-.5)*V.h*.6,k,m:'note',z:6+e*6,col:V.col,life:rr(5,10),rot:0});else lsAddShape(k,V.y,e,false)}}}
-  /* Kandinsky: a band when most families play together (at most once a minute and a half) */
-  {const acts=Object.keys(LSO.v).filter(k=>(LEVEL[k]||0)>.08),fams=new Set(acts.map(k=>LS_FAM_OF[k]));if(fams.size>=4&&lsEvery('kband',rr(90,200))&&R()<.7)try{lsBand(acts)}catch(e){}}
-  try{lsKandDraw()}catch(e){}
   /* draw: the voices, the vertical lines, the shapes, the names */
   for(const k in LSO.v){const V=LSO.v[k];if(!V.p.length){if(lsT-(LS.seen[k]??-99)>3)delete LSO.v[k];continue}lsDrawVoice(k,V)}
   LSO.vlines=LSO.vlines.filter(o=>{const x=lsX(o.t);if(x<-20)return false;cx.save();cx.strokeStyle=cx.fillStyle=o.col;cx.globalAlpha=o.a;cx.lineWidth=o.z==='tick'?2.2:1.3;cx.beginPath();
     if(o.z==='tick'){cx.moveTo(x,o.y-o.h*.42);cx.lineTo(x,o.y+o.h*.42)}else if(o.z==='zig'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top-6);cx.lineTo(x,LS.bot)}cx.stroke();
     if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(o.text,x+4,LS.top-8)}cx.restore();return true});
   LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
+  try{lsRelDraw()}catch(e){}
   /* the names: they arrive large, stay large long enough to be read, then shrink little by little until they go */
   /* in the same lane the names make room for each other: while they overlap the older ones rise above the newer, then glide back down to their line */
   {const byK={};for(const o of LSO.texts)(byK[o.k]||(byK[o.k]=[])).push(o);
@@ -4903,6 +4913,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
     if(!o.ch){const L=[...o.text],sav=cx.font;cx.font='800 10px Archivo,"Arial Black",Arial,sans-serif';o.ch=L.map((c,i)=>({c,w:cx.measureText(c).width/10,r:R(),syl:lsSylBreak(L,i)}));cx.font=sav}
     if(!o.mode){o.mode='pixel';o.ord='rnd';o.spd=1;o.script=LS_SCRIPTS[0]}
     lsExitDraw(o,x,y,size,shrink,a,ease);
+    if(!o.st&&shrink>.45){o.st=1;const w=o.w||100;LSO.stampQ=(LSO.stampQ||[]);LSO.stampQ.push([x-w-4,y-size*1.2,w+8,size*1.6])}
     cx.restore();return true});
   /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
   {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-14);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
@@ -4919,6 +4930,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;LEVEL.__m=e;
     const M=LSO.m||(LSO.m=[]);if(!M.length||lsT-M[M.length-1].t>=1/15)M.push({t:lsT,e});while(M.length&&lsX(M[0].t)<-20)M.shift();
     cx.strokeStyle='#fff';cx.globalAlpha=.9;cx.lineWidth=1.4;cx.beginPath();M.forEach((q,i)=>{const x=lsX(q.t),y=LS.dens-8+Math.sin(q.t*2.2)*q.e*9;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}
+  if(LSO.stampQ&&LSO.stampQ.length){for(const r of LSO.stampQ)lsStamp(...r);LSO.stampQ.length=0}
   cx.globalAlpha=1;try{lsPost(dt)}catch(e){}}
 /* the switch: SCORE or WORDS */
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
