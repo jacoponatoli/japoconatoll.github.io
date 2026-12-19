@@ -4556,14 +4556,14 @@ function lsInit(){
   const cv=document.createElement('canvas');cv.id='ls';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
   const lab=document.createElement('div');lab.id='lsl';lab.setAttribute('aria-hidden','true');document.body.prepend(lab);
   LS.cv=cv;LS.cx=cv.getContext('2d');LS.labEl=lab;cv.style.opacity=0;lab.style.opacity=0;
-  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">all together</span>';
+  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">notes</span><span style="color:#fff">all together</span>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
-  LS.top=Math.max(54,H*.08);LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.bot=LS.dens-34;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
+  LS.top=Math.max(54,H*.08);LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.atTop=LS.dens-34;LS.g=Math.max(3.5,Math.min(5.5,H/160));LS.stH=Math.round(LS.g*17);LS.stTop=LS.atTop-LS.stH-4;LS.stMid=LS.stTop+LS.stH/2;LS.bot=LS.stTop-8;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.children];
   LS_FAMS.forEach((f,i)=>{const t=LS.top+i*LS.sh;f[2].forEach((k,j)=>{LS.y[k]=t+LS.sh*(j+.5)/f[2].length;LS.sp[k]=LS.sh/f[2].length});sp[i].style.top=(t+3)+'px'});
-  sp[sp.length-1].style.top=(LS.bot+8)+'px'}
+  sp[sp.length-2].style.top=(LS.stTop+2)+'px';sp[sp.length-1].style.top=(LS.atTop+8)+'px'}
 let lsLast=0,lsAcc=0,lsT=0;
 function lsEvery(k,s){if(lsT-(LS.ev[k]||-99)<s)return false;LS.ev[k]=lsT;return true}
 function lsText(text,x,y,col,font){const cx=LS.cx;cx.save();cx.font=font||'800 11px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='middle';
@@ -4685,9 +4685,9 @@ function lsArrow(cx,x1,y1,x2,y2,g){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)
 function lsRelDraw(){const cx=LS.cx;
   /* the minutes */
   if(ctx){const m=Math.floor(ctx.currentTime/60);if(m!==LSK.min){if(LSK.min>=0){const a=LS_KEYS.filter(k=>LSO.v[k]&&LS_FAM_OF[k]!=='pass'&&(LEVEL[k]||0)>.05).map(k=>LSO.v[k].col);LSK.census.push({t:lsNow,m,a})}LSK.min=m}}
-  LSK.census=LSK.census.filter(C=>{const x=lsX(C.t);if(x<-60)return false;cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.fillRect(Math.round(x),LS.bot+2,1,LS.dens-LS.bot-4);
-    cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='top';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(C.m+"'",x+3,LS.bot+3);
-    cx.globalAlpha=.95;C.a.forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(Math.round(x+3+(i%6)*6),Math.round(LS.bot+14+(i/6|0)*6),5,5)});cx.restore();return true});
+  LSK.census=LSK.census.filter(C=>{const x=lsX(C.t);if(x<-60)return false;cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.fillRect(Math.round(x),LS.atTop+2,1,LS.dens-LS.atTop-4);
+    cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='top';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(C.m+"'",x+3,LS.atTop+3);
+    cx.globalAlpha=.95;C.a.forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(Math.round(x+3+(i%6)*6),Math.round(LS.atTop+14+(i/6|0)*6),5,5)});cx.restore();return true});
   LSK.rel=LSK.rel.filter(L=>{const xr=lsX(Math.max(L.t1,L.t2||L.t1));if(xr<-40)return false;const age=lsNow-L.born,g=Math.min(1,age/.8),fa=age<20?.85:Math.max(.45,.85-(age-20)/40);
     cx.save();cx.lineWidth=1;cx.globalAlpha=fa;let lx=0,ly=0;
     if(L.m==='together'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle='#fff';cx.globalAlpha=fa*.55;cx.beginPath();cx.moveTo(x1,L.y1);cx.lineTo(x1+(x2-x1)*g,L.y1+(L.y2-L.y1)*g);cx.stroke();
@@ -4899,6 +4899,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
     if(o.z==='tick'){cx.moveTo(x,o.y-o.h*.42);cx.lineTo(x,o.y+o.h*.42)}else if(o.z==='zig'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top-6);cx.lineTo(x,LS.bot)}cx.stroke();
     if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(o.text,x+4,LS.top-8)}cx.restore();return true});
   LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
+  try{lsStaffDraw()}catch(e){}
   try{lsRelDraw()}catch(e){}
   /* the names: they arrive large, stay large long enough to be read, then shrink little by little until they go */
   /* in the same lane the names make room for each other: while they overlap the older ones rise above the newer, then glide back down to their line */
@@ -4936,6 +4937,54 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
   document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
   if(v==='words'){const q=document.getElementById('lsq');if(q)q.classList.remove('on');if(LS.cv){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0}render()}else{stage.textContent=''}}
+
+/* ============ the notes, written ============
+   the notes that the music makes here are known before they sound: which pitch, when, for how long. So they are
+   written, as they play, on a grand staff that scrolls under the lanes: treble and bass clef, ledger lines, sharps,
+   and a small arrow when the note lies between two semitones (the Indian and the Eastern scales, the detuned
+   machines). It is proportional notation, as in much music of the twentieth century: the note stands at the exact
+   moment it sounds and a line lasts as long as it does; nothing is quantised to a beat it does not have.
+   Written notes have a full head, in the colour of their sound (white when the sound has no lane of its own). Only
+   notes really played are written: the partials of a piano or a bell are one note, not seven; a sound whose fader is
+   closed is not written. The drones and the recordings from the archives are not written here: they are heard, not
+   known. */
+const WNOTES=[];let NOTE_SUPP=0,NQ=[],NQon=false,NOTE_LAYER=null;
+const NOTE_LKEY={};for(const k in LS_LAYERS)for(const n of LS_LAYERS[k])NOTE_LKEY[n]=k;
+function noteKeyOf(dest){if(!dest||typeof L==='undefined')return null;if(!NOTE_LAYER||NOTE_LAYER.size<Object.keys(L).length){NOTE_LAYER=new Map();for(const n in L)NOTE_LAYER.set(L[n],n)}
+  const n=NOTE_LAYER.get(dest);if(!n)return {n:null,k:null};return {n,k:NOTE_LKEY[n]||(LS_KEYS.includes(n)?n:null)}}
+function noteAdd(f,t,dur,gain,dest){if(!(f>=26&&f<=4300)||!(dur>.04))return;try{if(!scoreView())return}catch(e){return}
+  const q=noteKeyOf(dest)||{n:null,k:null};if(q.n&&typeof T!=='undefined'&&T[q.n]!=null&&T[q.n]<.01)return;
+  const m=69+12*Math.log2(f/440);WNOTES.push({t:lsNow+(t-ctx.currentTime),d:Math.min(12,dur),m,g:gain,col:q.k&&LEGEND[q.k]?LEGEND[q.k][0]:'#fff'});if(WNOTES.length>700)WNOTES.splice(0,WNOTES.length-700)}
+/* the tone calls of one moment are gathered: a frequency that is a whole multiple of a lower one in the same moment and on the same sound is its partial, not a note */
+function noteTap(f,t,dur,o){if(NOTE_SUPP>0||!o||!(o.gain>.0015))return;NQ.push({f,t,dur,g:o.gain,dest:o.dest});if(!NQon){NQon=true;queueMicrotask(noteFlush)}}
+function noteFlush(){NQon=false;const Q=NQ;NQ=[];const G=new Map();for(const q of Q){const key=Math.round(q.t*200);let A=G.get(q.dest);if(!A)G.set(q.dest,A=new Map());let B=A.get(key);if(!B)A.set(key,B=[]);B.push(q)}
+  for(const A of G.values())for(const B of A.values()){B.sort((a,b)=>a.f-b.f);const K=[];for(const q of B){const fund=K.find(k=>{const r=q.f/k.f,n=Math.round(r);return n>=2&&Math.abs(r-n)<.035*n});if(fund){fund.dur=Math.max(fund.dur,q.dur);continue}K.push(q)}
+    for(const q of K)noteAdd(q.f,q.t,q.dur,q.g,q.dest)}}
+{const t0=tone;window.tone=function(f,t,dur,o){noteTap(f,t,dur,o);return t0.apply(this,arguments)}}
+/* the instruments that make one note out of many sounds write that one note themselves */
+[['piano',3],['kotoPluck',2.5],['tanpuraPluck',3],['bowl',0],['hwPad',0],['mbeep',0],['sqNote',0],['sungNote',0],['oboeTone',0],['gSus',0],['gPluck',0],['gFeed',0],['sus',0],['breathTone',0],['holdTone',0],['crushTone',0]].forEach(([nm,d0])=>{
+  const fn=window[nm];if(typeof fn!=='function')return;
+  window[nm]=function(f,t){let dur=d0||(typeof arguments[2]==='number'?arguments[2]:2.5);const dest=[...arguments].find(a=>a&&typeof AudioNode!=='undefined'&&a instanceof AudioNode);
+    if(NOTE_SUPP===0&&typeof f==='number'&&typeof t==='number')noteAdd(f,t,Math.max(.15,dur),.05,dest);NOTE_SUPP++;try{return fn.apply(this,arguments)}finally{NOTE_SUPP--}}});
+const NOTE_NAMES=[[0,0],[0,1],[1,0],[1,1],[2,0],[3,0],[3,1],[4,0],[4,1],[5,0],[5,1],[6,0]];
+function lsStaffDraw(){const cx=LS.cx,g=LS.g,y0=LS.stMid,x0=112,W=LS.W;if(!g)return;const ys=s=>s>=28?y0-g*.9-(s-28)*g/2:y0+g*.9-(s-28)*g/2;   /* a little air between the two staves */
+  cx.save();cx.beginPath();cx.rect(x0-2,LS.stTop-4,W-x0+2,LS.stH+8);cx.clip();
+  cx.strokeStyle='#fff';cx.globalAlpha=.32;cx.lineWidth=1;cx.beginPath();for(const s of [18,20,22,24,26,30,32,34,36,38]){const y=Math.round(ys(s))+.5;cx.moveTo(x0,y);cx.lineTo(W,y)}cx.stroke();
+  cx.globalAlpha=.55;cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='alphabetic';cx.font=(g*8.2).toFixed(0)+'px "Noto Music","Bravura","Apple Symbols","Segoe UI Symbol",serif';cx.fillText('\u{1D11E}',x0+2,ys(30)+g*1.5);
+  cx.font=(g*4.4).toFixed(0)+'px "Noto Music","Bravura","Apple Symbols","Segoe UI Symbol",serif';cx.fillText('\u{1D122}',x0+3,ys(24)+g*1.3);
+  /* the notes */
+  let i0=0;while(i0<WNOTES.length&&lsX(WNOTES[i0].t+WNOTES[i0].d)<x0-10)i0++;if(i0)WNOTES.splice(0,i0);
+  for(const N of WNOTES){const x=lsX(N.t);if(x>W+10)continue;let mi=Math.round(N.m);const cents=(N.m-mi)*100;let oct=0;
+    const nn=NOTE_NAMES[((mi%12)+12)%12];let s=Math.floor(mi/12-1)*7+nn[0];while(s>46){s-=7;oct++}while(s<10){s+=7;oct--}
+    const y=ys(s),rx=g*.68,ry=g*.5,a=.6+.4*Math.min(1,(N.g||.03)/.03),xe=lsX(N.t+N.d);
+    cx.globalAlpha=a*.55;cx.strokeStyle=N.col;cx.lineWidth=1.2;if(xe>x+rx+1){cx.beginPath();cx.moveTo(x+rx,y);cx.lineTo(Math.min(xe,W),y);cx.stroke()}
+    cx.globalAlpha=a*.6;cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();const led=t=>{const yy=Math.round(ys(t))+.5;cx.moveTo(x-rx*1.7,yy);cx.lineTo(x+rx*1.7,yy)};
+    if(s>=40)for(let t=40;t<=s;t+=2)led(t);if(s<=16)for(let t=16;t>=s;t-=2)led(t);if(s===28||s===29&&false)led(28);cx.stroke();
+    cx.globalAlpha=a;cx.fillStyle=N.col;cx.beginPath();cx.ellipse(x,y,rx,ry,-.35,0,7);cx.fill();
+    cx.font=(g*2.1).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';cx.textBaseline='middle';
+    if(nn[1])cx.fillText('\u266F',x-rx-1,y);if(Math.abs(cents)>25)cx.fillText(cents>0?'\u2191':'\u2193',x-rx-(nn[1]?g*1.6:1),y-g*1.1);
+    if(oct){cx.font=(g*1.7).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText(oct>0?'8va':'8vb',x,oct>0?y-g*2:y+g*2)}}
+  cx.restore()}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
