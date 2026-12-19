@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-18",
+  "aggiornato": "2026-12-19",
   "parole": {
     "good": [
       "sanità:fs",
@@ -206,7 +206,10 @@
       "matita:fs",
       "abbondanza:fs",
       "flânerie:fs",
-      "fiori selvatici:mp"
+      "fiori selvatici:mp",
+      "dono:ms",
+      "deriva:fs",
+      "pause:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -477,7 +480,10 @@
       "superintelligenza:fs",
       "deregolamentazione:fs",
       "burocrazia:fs",
-      "consenso:ms"
+      "consenso:ms",
+      "gendarmi:mp",
+      "passamontagna:mp",
+      "prefetture:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -573,7 +579,8 @@
       "cortei selvaggi:mp",
       "poeti timidi:mp",
       "animatori:mp",
-      "giocolieri:mp"
+      "giocolieri:mp",
+      "complici:mp"
     ],
     "place": [
       "licei:mp",
@@ -656,7 +663,8 @@
       "cortei:mp",
       "piazzette:fp",
       "stretti:mp",
-      "golfi:mp"
+      "golfi:mp",
+      "viali:mp"
     ]
   },
   "slogan": [
@@ -3369,6 +3377,50 @@
         "Flussi ininterrotti? Sonno ininterrotto",
         "Primo sabato di vacanza: pisolino generale"
       ]
+    },
+    {
+      "d": "2026-12-19",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "dono, deriva, complicità, vuoto, simpoiesi, bellezza inutile",
+      "t": [
+        "Non accetteremo di lavorare di più per vivere di meno",
+        "Pagare di meno per ricevere di più: si chiama dono",
+        "Irricevibile la proposta di vita pluriennale a tempo pieno",
+        "Tagliare la poesia renderebbe l'Europa più fragile",
+        "Il vuoto si farà",
+        "L'euro digitale si farà, la goduria analogica pure",
+        "Vi dovete vergognare? Noi ci dobbiamo divertire",
+        "Nessun percorso previsto: deriva dei desideri",
+        "Presidio statico, desiderio nomade",
+        "Settantamila agenti, nessun verso",
+        "Multa di 135 euro? Paghiamo in poesie",
+        "Il carovita non è inevitabile, la tenerezza nemmeno",
+        "Caro-vita? No: cara vita",
+        "Gen Z regelt? Gen Zuneigung!",
+        "Sparkurs? Spaßkurs!",
+        "Kaputte Schulen? Freie Pausen!",
+        "Tutto ruhig und friedlich: anche la nostra diserzione",
+        "Clic in calo del 14%, carezze in aumento",
+        "Costo dei token giù dell'84%, valore del silenzio alle stelle",
+        "Il 99% ha avuto un incidente con un agente: noi abbiamo complici",
+        "Nessun agente: solo complici",
+        "Assistente unificato? Moltitudine disunita e felice",
+        "Gli impegni volontari non bastano: ozio obbligatorio",
+        "Nessuna minaccia immediata: solo bellezza inutile",
+        "Il vertice slitta, la festa no",
+        "Grande condivisione: del pomeriggio",
+        "Centocinque emendamenti inammissibili, una poesia ammissibile",
+        "È meglio prendere più tempo: e non restituirlo",
+        "Le riserve d'oro allo Stato, i pomeriggi vuoti a noi",
+        "Rinvio per questioni tecniche: oggi non si produce",
+        "Fragili, divisi, esposti: finalmente corpi",
+        "Né sciarpe né passamontagna: facce timide e allegre",
+        "Fare-con, non far di conto",
+        "Mutuo appoggio a passo d'uomo, non d'algoritmo",
+        "Bilancio pluriennale della tenerezza: approvato senza fiducia",
+        "Le riserve di sonno appartengono a chi dorme",
+        "Stopp die Eile! Faulheit stoppt nichts, sie fließt"
+      ]
     }
   ],
   "letti": [
@@ -5462,6 +5514,41 @@
         "Meteo, allerta gialla il 18 dicembre",
         "il carovita non è una disgrazia inevitabile",
         "serva sciocca dei super ricchi",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
+      ]
+    },
+    {
+      "d": "2026-12-19",
+      "t": [
+        "Non accetteremo di pagare di più per ricevere di meno",
+        "irricevibile la proposta di bilancio pluriennale",
+        "tagliare l'agricoltura e la coesione renderebbe l'Europa più fragile, più divisa, più esposta",
+        "Vi dovete vergognare",
+        "L'euro digitale si farà",
+        "Bilancio, slitta il vertice Ue",
+        "in un clima di grande condivisione",
+        "105 emendamenti dichiarati inammissibili",
+        "appartengono allo Stato",
+        "un rinvio per questioni tecniche",
+        "È meglio prendere più tempo ma approvare una legge convincente",
+        "will not be able to follow its planned route",
+        "stationary rally",
+        "with no set route",
+        "70,000 police officers and gendarmes",
+        "fixed fine of €135",
+        "high cost of living",
+        "Gen Z regelt",
+        "gegen steigende Lebenshaltungskosten, kaputte Schulen und einen Sparkurs",
+        "Es sei alles völlig ruhig und friedlich abgelaufen",
+        "Schlauchschals und Sturmhauben verboten",
+        "Faschismus stoppen!",
+        "traditional search clicks fell 14%",
+        "AI Agent Usage Surges as Average Token Costs Fall 84%",
+        "99% experienced an agent-related failure or near miss",
+        "Canva Unifies Its AI Design Tools With New Assistant",
+        "voluntary commitments are insufficient to maintain public trust",
+        "do not pose an immediate threat to the public",
+        "il carovita non è una disgrazia inevitabile",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
       ]
     }
