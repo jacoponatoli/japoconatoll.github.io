@@ -4919,11 +4919,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
   {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-14);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-20);cx.lineTo(nx+5,LS.top-20);cx.lineTo(nx+.5,LS.top-14);cx.closePath();cx.fill();
-    {const yT=LS.top-17;cx.textBaseline='middle';cx.textAlign='left';cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.95;cx.fillText('NOW',nx+8,yT);
-      cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.4;cx.fillText('after',nx+8+cx.measureText('NOW ').width,yT);
-      const step=62,off=(lsT*LS_SPEED)%step,n=Math.ceil((nx-120)/step)+1;cx.textAlign='right';
-      for(let i=0;i<n;i++){const xx=nx-10-off-i*step+step;if(xx>nx-8||xx<130)continue;const k=Math.floor(lsT*LS_SPEED/step)-i,big=((k%3)+3)%3===0;
-        cx.font=(big?'700 ':'')+'9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=Math.max(0,.55-(nx-xx)/(nx-130)*.5);cx.fillText(big?'BEFORE':'before',xx,yT)}}
+    try{bnaDraw(nx)}catch(e){}
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
       cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill()}
     cx.restore()}
@@ -5013,6 +5009,47 @@ function lsHear(){if(!ctx||!LS.on)return;const ks=hearKeys(),now=lsNow;
       else S.cur={t0:now,last:now,mf:m,n:1,note:null}}
     else if(S.cur&&now-S.cur.last>.25)S.cur=null}
   for(const k in HEAR.st){const S=HEAR.st[k];if(S.cur&&now-S.cur.last>.4)S.cur=null}}
+
+/* ============ before · now · after, a generative poem ============
+   above the lanes the time of the score is written in words, never the same. To the left the words of what has
+   already gone come out of the NOW line and flow away with the score: before, earlier, ago, once, already, gone,
+   in many languages, and the sayings of the past (water under the bridge, c'era una volta, il était une fois, es
+   war einmal, back in the day, ai miei tempi...). They come in runs: a word repeated, alternating capitals and small
+   letters as in Totino's prima ora dopo; a run of one language; a saying alone; a mixture. To the right, after: the
+   words of what has not yet come flash on and off, each flash another word, another language. On the line, NOW
+   changes too, slowly, and often comes back to NOW. */
+const BNA_B={en:['before','earlier','ago','once','already','gone','past','previously','formerly','yesterday','behind','bygone','erstwhile','long ago','back then','used to','was','had been','no more','no longer','ere','hitherto','of old','over'],
+  it:['prima','già','fa','ieri','una volta','tempo fa','allora','un tempo','fu','era','è stato','non più','passato','andato','trascorso','addietro','dianzi'],
+  fr:['avant','autrefois','déjà','hier','jadis','naguère','passé','il y a','fut'],es:['antes','ya','ayer','hace','antaño','pasado','fue','era'],de:['vorher','schon','gestern','einst','früher','damals','vorbei','war'],
+  pt:['antes','já','ontem','outrora','foi'],la:['ante','olim','iam','heri','quondam','fuit','erat'],pl:['przedtem','już','wczoraj','dawno'],nl:['vroeger','al','gisteren','eens'],sv:['tidigare','redan','igår','förr'],
+  tr:['önce','dün','eskiden'],fi:['ennen','jo','eilen'],ru:['раньше','уже','вчера','давно','было'],el:['πριν','ήδη','χθες','κάποτε'],ja:['以前','昨日','すでに','昔'],zh:['以前','昨天','已经','过去'],
+  ko:['전에','이미','어제','옛날'],ar:['قبل','أمس','كان'],he:['לפני','אתמול','היה'],hi:['पहले','कल','बीता'],sw:['kabla','jana','zamani'],id:['dulu','sebelum','kemarin']};
+const BNA_SAY=['water under the bridge',"c'era una volta",'once upon a time','il était une fois','érase una vez','es war einmal','back in the day','in illo tempore','time was','a long time ago','ai miei tempi','acqua passata','gone with the wind','déjà vu','passato remoto','past perfect','used to be','tempus fugit','fu','what was','già stato','the day before','the night before','avant-hier','l\u2019altro ieri','yesteryear','once and no more','come era','as it was'];
+const BNA_A=['after','later','then','next','soon','tomorrow','not yet','to come','yet','hereafter','someday','dopo','poi','domani','più tardi','presto','non ancora','a venire','après','demain','bientôt','plus tard','pas encore','después','luego','mañana','pronto','todavía no','nachher','später','morgen','bald','noch nicht','depois','amanhã','ainda não','потом','завтра','скоро','ещё нет','μετά','αύριο','後で','明日','まだ','以后','明天','还没','나중에','내일','아직','بعد','غدا','אחרי','מחר','बाद में','kesho','besok','potem','jutro','post','cras','mox','one day','chissà','que será','who knows','à suivre','to be continued','forse','maybe','si vedrà'];
+const BNA_N=['now','ora','adesso','ahora','maintenant','jetzt','nu','agora','teraz','şimdi','сейчас','τώρα','今','现在','지금','الآن','עכשיו','अब','sasa','here','this','ecco','voilà','già','yet','still','hic','nunc','is','è','ya','já'];
+const BNA={items:[],pend:null,run:[],now:'NOW',nowT:0,aft:'',aOn:false,aT:0};
+function bnaRun(){const r=R(),L=Object.keys(BNA_B),fr=()=>BNA_B[pick(L)];
+  if(r<.3){const w=pick(pick([BNA_B.en,BNA_B.it,BNA_B.en,fr()])),n=ri(2,5);return Array.from({length:n},(_,i)=>i%2?w:w.toUpperCase())}   /* one word repeated, as in Totino */
+  if(r<.6){const A=fr();return Array.from({length:ri(2,4)},()=>pick(A))}                                                                  /* a run of one language */
+  if(r<.78)return [pick(BNA_SAY)];                                                                                                          /* a saying */
+  return Array.from({length:ri(2,4)},()=>pick(fr()))}                                                                                       /* a mixture */
+function bnaNext(cx){if(!BNA.run.length)BNA.run=bnaRun();const text=BNA.run.shift(),bold=text===text.toUpperCase()&&/[A-Z]/.test(text)||R()<.12;
+  cx.font=(bold?'700 ':'')+'9px ui-monospace,Menlo,Consolas,monospace';return {text,bold,w:cx.measureText(text).width}}
+function bnaDraw(nx){const cx=LS.cx,yT=LS.top-17,F='9px ui-monospace,Menlo,Consolas,monospace',room=LS.W-nx-10;cx.save();cx.textBaseline='middle';cx.textAlign='left';
+  /* NOW: changes slowly, often comes back */
+  if(lsT>BNA.nowT){const back=BNA.now!=='NOW'&&R()<.55;let w='NOW';if(!back){cx.font='700 '+F;const ok=BNA_N.filter(x=>cx.measureText(x.toUpperCase()).width<=room*.62);w=(pick(ok.length?ok:['now'])).toUpperCase()}
+    BNA.now=w;BNA.nowT=lsT+(w==='NOW'?rr(6,14):rr(3,7))}
+  cx.font='700 '+F;cx.globalAlpha=.95;cx.fillStyle='#fff';cx.fillText(BNA.now,nx+8,yT);const nw=cx.measureText(BNA.now+' ').width;
+  /* after: flashes, another word at every flash */
+  if(lsT>BNA.aT){BNA.aOn=!BNA.aOn;if(BNA.aOn){BNA.aft=pick(BNA_A);BNA.aT=lsT+rr(.25,1.1)}else BNA.aT=lsT+(R()<.25?rr(.06,.15):rr(.2,.9))}
+  if(BNA.aOn){cx.font=F;cx.globalAlpha=.5;cx.fillText(BNA.aft,nx+8+nw,yT)}
+  /* before: the words come out of the line and flow away to the left */
+  cx.beginPath();cx.rect(126,yT-8,nx-8-126,16);cx.clip();
+  const last=BNA.items[BNA.items.length-1];if(!BNA.pend)BNA.pend=bnaNext(cx);
+  if(!last||lsX(last.t)-10+last.w+(BNA.gap||14)<=nx-10){BNA.items.push({t:lsNow,...BNA.pend});BNA.pend=null;BNA.gap=R()<.15?rr(24,40):rr(8,16)}
+  BNA.items=BNA.items.filter(o=>lsX(o.t)-10+o.w>126);
+  for(const o of BNA.items){const xl=lsX(o.t)-10;cx.font=(o.bold?'700 ':'')+F;cx.globalAlpha=Math.max(.05,.6-(nx-xl)/(nx-130)*.55);cx.fillText(o.text,xl,yT)}
+  cx.restore()}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
