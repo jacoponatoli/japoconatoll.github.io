@@ -4628,6 +4628,8 @@ const LS_KFORMS={gen:['disc','halo','ring'],minimal:['dot','beadrow','square'],t
   error:['slice','split','xbox','gapring','misreg','pix'],static:['noisebox','pix'],
   change:['black','diag'],form:['diag','tilt'],era:['black','tilt'],melos:['halo','arcpair'],accord:['columns','parallels'],emerge:['diag','halo'],filter:['tilt','diag']};
 const NET_SITE={'wikipedia.org':'square','usgs.gov':'tri','radio-browser.info':'ring'};
+const lsV=c=>/[AEIOUYÀÈÉÌÒÙ]/.test(c),lsL=c=>/[A-ZÀ-Ý]/.test(c);
+function lsSylBreak(L,i){const a=L[i-1],b=L[i],c=L[i+1];if(!a||!b||!lsL(a)||!lsL(b))return false;if(lsV(a)&&!lsV(b)&&c&&lsV(c))return true;if(!lsV(a)&&!lsV(b)&&L[i-2]&&lsV(L[i-2])&&c&&lsV(c)&&a!==b)return true;return false}
 const lsHash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 LS.kform={};
 /* the sign of a thing: from its name, always the same for the same thing */
@@ -4709,7 +4711,10 @@ function lsDrawVoice(k,V){const cx=LS.cx,P=V.p,col=V.col,H=Math.max(8,V.h),sty=L
       case 'wave':path(q=>q.y+Math.sin(q.t*V.f*6.283+Math.sin(q.t*.7)*2)*q.e*H*.32,2.4,1);break;
       case 'double':path(q=>q.y-2-q.e*H*.18,1.6,1);path(q=>q.y+2+q.e*H*.18,1.6,1);break;
       case 'thread':path(q=>q.y,1,1);every(3,(q,x)=>{cx.globalAlpha=1;cx.fillRect(x-4,q.y-.7,8,1.4);cx.fillRect(x-.7,q.y-4,1.4,8)});break;
-      case 'squig':path(q=>q.y+Math.sin(q.t*8)*(1.5+q.e*H*.22),1.6,1);break;
+      case 'squig':{/* the voices write: a continuous line of loops leaning forward, after Twombly's blackboards, drawn as a clean line of light; quiet, a wave; louder, larger loops */
+        const w=6.5+V.f*4;cx.globalAlpha=1;cx.lineWidth=1.4;cx.lineJoin='round';cx.beginPath();let first=true;
+        for(let i=1;i<run.length;i++){const p0=run[i-1],p1=run[i];for(let s=0;s<5;s++){const u=s/5,t=p0.t+(p1.t-p0.t)*u,e=p0.e+(p1.e-p0.e)*u,yy=p0.y+(p1.y-p0.y)*u,r=1.5+e*H*.28,ph=t*w,
+          dy=-Math.cos(ph)*r,px=lsX(t)-Math.sin(ph)*r*.55-dy*.55,py=yy+dy;first?cx.moveTo(px,py):cx.lineTo(px,py);first=false}}cx.stroke();break}
       case 'seis':path(q=>q.y+q.r*q.e*H*.5,1.1,1);break;
       case 'zig':path(q=>q.y+((q.t*2.5|0)%2?1:-1)*q.e*H*.35,1.6,1);break;
       case 'blocks':every(.85,(q,x)=>{const h=3+q.e*H*.8;cx.globalAlpha=1;cx.fillRect(x,q.y-h/2,.85*LS_SPEED*.7,h)});break;
@@ -4800,12 +4805,24 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
       if(prev&&ox>left-8){off-=(prev.sz||22)*1.1;left=Math.min(left,ox-(o.w||0))}else{off=0;left=ox-(o.w||0)}o.dyT=off;prev=o}}}
   LSO.texts=LSO.texts.filter(o=>{const age=lsT-o.t,x=lsX(o.t),hold=o.hold||(o.hold=Math.min(9,3.5+o.text.length*.12));if(x<-700)return false;
     const shrink=Math.max(0,Math.min(1,(age-hold)/Math.max(4,o.life-hold))),ease=shrink*shrink*(3-2*shrink),size=22-ease*14,a=Math.min(1,age/.4)*(1-Math.max(0,(shrink-.82)/.18));if(a<=0.01&&age>hold)return false;
-    cx.save();cx.font='800 '+size.toFixed(1)+'px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='bottom';
-    o.sz=size;o.dy=(o.dy||0)+((o.dyT||0)-(o.dy||0))*Math.min(1,dt*5);const y=o.y+o.dy-4-size*.25;cx.globalAlpha=a;cx.lineWidth=Math.max(3,size*.3);cx.lineJoin='round';cx.strokeStyle='#000';if(!o.wt||lsT-o.wt>.25){o.w=cx.measureText(o.text).width;o.wt=lsT}cx.strokeText(o.text,x,y);cx.fillStyle=o.col;cx.fillText(o.text,x,y);cx.restore();return true});
+    cx.save();cx.font='800 '+size.toFixed(1)+'px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textBaseline='bottom';
+    o.sz=size;o.dy=(o.dy||0)+((o.dyT||0)-(o.dy||0))*Math.min(1,dt*5);const y=o.y+o.dy-4-size*.25;cx.globalAlpha=a;cx.lineWidth=Math.max(3,size*.3);cx.lineJoin='round';cx.strokeStyle='#000';cx.fillStyle=o.col;
+    if(shrink<=0){cx.textAlign='right';if(!o.wt||lsT-o.wt>.25){o.w=cx.measureText(o.text).width;o.wt=lsT}cx.strokeText(o.text,x,y);cx.fillText(o.text,x,y);cx.restore();return true}
+    if(!o.ch){const L=[...o.text],sav=cx.font;cx.font='800 10px Archivo,"Arial Black",Arial,sans-serif';o.ch=L.map((c,i)=>({c,w:cx.measureText(c).width/10,r:R(),syl:lsSylBreak(L,i)}));cx.font=sav}
+    const sp=ease*size*.32,gap=ease*size*.7;let tw=0;for(const q of o.ch)tw+=q.w*size+sp+(q.syl?gap:0);o.w=tw;
+    cx.textAlign='left';let px=x-tw;const drop=(shrink-.2)*1.25;
+    for(const q of o.ch){if(q.syl)px+=gap;const cw=q.w*size;
+      if(q.c!==' '){if(q.r>drop){cx.strokeText(q.c,px,y);cx.fillText(q.c,px,y)}else if(q.r>drop-.35){const b=Math.max(2,size*.42);cx.globalAlpha=a*(1-(drop-q.r)/.35);cx.fillRect(Math.round(px+cw/2-b/2),Math.round(y-size*.42-b/2),b,b);cx.globalAlpha=a}}
+      px+=cw+sp}
+    cx.restore();return true});
   /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
   {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-14);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-20);cx.lineTo(nx+5,LS.top-20);cx.lineTo(nx+.5,LS.top-14);cx.closePath();cx.fill();
-    cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='middle';cx.globalAlpha=.6;cx.fillText('NOW',nx+8,LS.top-17);
+    {const yT=LS.top-17;cx.textBaseline='middle';cx.textAlign='left';cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.95;cx.fillText('NOW',nx+8,yT);
+      cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.4;cx.fillText('after',nx+8+cx.measureText('NOW ').width,yT);
+      const step=62,off=(lsT*LS_SPEED)%step,n=Math.ceil((nx-120)/step)+1;cx.textAlign='right';
+      for(let i=0;i<n;i++){const xx=nx-10-off-i*step+step;if(xx>nx-8||xx<130)continue;const k=Math.floor(lsT*LS_SPEED/step)-i,big=((k%3)+3)%3===0;
+        cx.font=(big?'700 ':'')+'9px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=Math.max(0,.55-(nx-xx)/(nx-130)*.5);cx.fillText(big?'BEFORE':'before',xx,yT)}}
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
       cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill()}
     cx.restore()}
