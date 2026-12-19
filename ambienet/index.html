@@ -4556,7 +4556,7 @@ function lsInit(){
   const cv=document.createElement('canvas');cv.id='ls';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
   const lab=document.createElement('div');lab.id='lsl';lab.setAttribute('aria-hidden','true');document.body.prepend(lab);
   LS.cv=cv;LS.cx=cv.getContext('2d');LS.labEl=lab;cv.style.opacity=0;lab.style.opacity=0;
-  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff">notes</span><span style="color:#fff">all together</span>';
+  lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff;line-height:1.6">notes<br><span style="position:static;opacity:.8;letter-spacing:.05em;text-transform:none">● written<br>○ heard</span></span><span style="color:#fff">all together</span>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
@@ -4877,7 +4877,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
   if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
   if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';if(!LS.edges)lsBands();render()}
-  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}
+  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}
   cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
   /* the lanes: the sounds playing in a family share its stave */
   const ease=1-Math.exp(-dt*1.5);
@@ -4954,7 +4954,7 @@ function noteKeyOf(dest){if(!dest||typeof L==='undefined')return null;if(!NOTE_L
   const n=NOTE_LAYER.get(dest);if(!n)return {n:null,k:null};return {n,k:NOTE_LKEY[n]||(LS_KEYS.includes(n)?n:null)}}
 function noteAdd(f,t,dur,gain,dest){if(!(f>=26&&f<=4300)||!(dur>.04))return;try{if(!scoreView())return}catch(e){return}
   const q=noteKeyOf(dest)||{n:null,k:null};if(q.n&&typeof T!=='undefined'&&T[q.n]!=null&&T[q.n]<.01)return;
-  const m=69+12*Math.log2(f/440);WNOTES.push({t:lsNow+(t-ctx.currentTime),d:Math.min(12,dur),m,g:gain,col:q.k&&LEGEND[q.k]?LEGEND[q.k][0]:'#fff'});if(WNOTES.length>700)WNOTES.splice(0,WNOTES.length-700)}
+  const m=69+12*Math.log2(f/440);WNOTES.push({t:lsNow+(t-ctx.currentTime),d:Math.min(12,dur),m,g:gain,k:q.k,col:q.k&&LEGEND[q.k]?LEGEND[q.k][0]:'#fff'});if(WNOTES.length>700)WNOTES.splice(0,WNOTES.length-700)}
 /* the tone calls of one moment are gathered: a frequency that is a whole multiple of a lower one in the same moment and on the same sound is its partial, not a note */
 function noteTap(f,t,dur,o){if(NOTE_SUPP>0||!o||!(o.gain>.0015))return;NQ.push({f,t,dur,g:o.gain,dest:o.dest});if(!NQon){NQon=true;queueMicrotask(noteFlush)}}
 function noteFlush(){NQon=false;const Q=NQ;NQ=[];const G=new Map();for(const q of Q){const key=Math.round(q.t*200);let A=G.get(q.dest);if(!A)G.set(q.dest,A=new Map());let B=A.get(key);if(!B)A.set(key,B=[]);B.push(q)}
@@ -4977,14 +4977,42 @@ function lsStaffDraw(){const cx=LS.cx,g=LS.g,y0=LS.stMid,x0=112,W=LS.W;if(!g)ret
   for(const N of WNOTES){const x=lsX(N.t);if(x>W+10)continue;let mi=Math.round(N.m);const cents=(N.m-mi)*100;let oct=0;
     const nn=NOTE_NAMES[((mi%12)+12)%12];let s=Math.floor(mi/12-1)*7+nn[0];while(s>46){s-=7;oct++}while(s<10){s+=7;oct--}
     const y=ys(s),rx=g*.68,ry=g*.5,a=.6+.4*Math.min(1,(N.g||.03)/.03),xe=lsX(N.t+N.d);
-    cx.globalAlpha=a*.55;cx.strokeStyle=N.col;cx.lineWidth=1.2;if(xe>x+rx+1){cx.beginPath();cx.moveTo(x+rx,y);cx.lineTo(Math.min(xe,W),y);cx.stroke()}
+    cx.globalAlpha=a*.55;cx.strokeStyle=N.col;cx.lineWidth=1.2;if(N.heard)cx.setLineDash([3,3]);if(xe>x+rx+1){cx.beginPath();cx.moveTo(x+rx,y);cx.lineTo(Math.min(xe,W),y);cx.stroke()}cx.setLineDash([]);
     cx.globalAlpha=a*.6;cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();const led=t=>{const yy=Math.round(ys(t))+.5;cx.moveTo(x-rx*1.7,yy);cx.lineTo(x+rx*1.7,yy)};
     if(s>=40)for(let t=40;t<=s;t+=2)led(t);if(s<=16)for(let t=16;t>=s;t-=2)led(t);if(s===28||s===29&&false)led(28);cx.stroke();
-    cx.globalAlpha=a;cx.fillStyle=N.col;cx.beginPath();cx.ellipse(x,y,rx,ry,-.35,0,7);cx.fill();
+    cx.globalAlpha=a;cx.fillStyle=N.col;cx.beginPath();cx.ellipse(x,y,rx,ry,-.35,0,7);if(N.heard){cx.strokeStyle=N.col;cx.lineWidth=1.3;cx.stroke()}else cx.fill();
     cx.font=(g*2.1).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';cx.textBaseline='middle';
     if(nn[1])cx.fillText('\u266F',x-rx-1,y);if(Math.abs(cents)>25)cx.fillText(cents>0?'\u2191':'\u2193',x-rx-(nn[1]?g*1.6:1),y-g*1.1);
     if(oct){cx.font=(g*1.7).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText(oct>0?'8va':'8vb',x,oct>0?y-g*2:y+g*2)}}
   cx.restore()}
+
+/* ============ the notes, heard ============
+   the sounds that are not made note by note here (the recordings from the archives, the voices, the animals, the
+   microphone, the drones) are listened to, and their notes are written as an attempt: a hollow head. The page
+   listens to each of these sounds a few times a second, looks for one clear pitch (the normalised autocorrelation
+   of McLeod and Wolf), and when the same pitch holds for a moment it writes it, and lets it last as long as it holds.
+   It hears one note at a time: in a chord or an orchestra it hears the one that stands out, sometimes an octave off;
+   in a voice that speaks it writes the melody of the speech, as Janáček did; in a bird, its song. It can be wrong,
+   and the hollow head says so. */
+const HEAR_SKIP=new Set(['pass']),HEAR={st:{},i:0,buf:new Float32Array(2048)};
+function hearKeys(){return LS_KEYS.filter(k=>{const f=LS_FAM_OF[k];if(HEAR_SKIP.has(f))return false;if(f==='made'&&k!=='gen')return false;if(f==='mach'&&k!=='hardware')return false;return LSO.v[k]&&(LEVEL[k]||0)>.12})}
+function hearPitch(an){const b=HEAR.buf;an.getFloatTimeDomainData(b);const N=512,x=new Float32Array(N);let e=0;for(let i=0;i<N;i++){const j=i*4;x[i]=(b[j]+b[j+1]+b[j+2]+b[j+3])/4;e+=x[i]*x[i]}
+  if(e<1e-5)return null;const sr=ctx.sampleRate/4,tmin=Math.max(2,Math.floor(sr/1400)),tmax=Math.min(N-2,Math.floor(sr/55)),n=new Float32Array(tmax+2);
+  for(let t=tmin;t<=tmax+1;t++){let r=0,m=0;for(let i=0;i<N-t;i++){r+=x[i]*x[i+t];m+=x[i]*x[i]+x[i+t]*x[i+t]}n[t]=m>0?2*r/m:0}
+  /* the first peak after the first zero crossing that comes close to the highest */
+  let t=tmin;while(t<=tmax&&n[t]>0)t++;let best=-1,bv=0;const peaks=[];for(;t<=tmax;t++){if(n[t]>0&&n[t]>n[t-1]&&n[t]>=n[t+1]){peaks.push(t);if(n[t]>bv){bv=n[t];best=t}}}
+  if(best<0||bv<.82)return null;const pt=peaks.find(p=>n[p]>=.92*bv)||best,a=n[pt-1],c=n[pt],d=n[pt+1],den=a-2*c+d,sh=den?.5*(a-d)/den:0;return {f:sr/(pt+sh),c:n[pt]}}
+function lsHear(){if(!ctx||!LS.on)return;const ks=hearKeys(),now=lsNow;
+  /* a few listenings per frame, in turn */
+  for(let q=0;q<Math.min(3,ks.length);q++){const k=ks[(HEAR.i++)%ks.length],an=LA[LS.src[k]];if(!an)continue;
+    if(WNOTES.some(N=>N.k===k&&!N.heard&&now-N.t<4))continue;   /* already written exactly */
+    const p=hearPitch(an),S=HEAR.st[k]||(HEAR.st[k]={});
+    if(p&&p.f>=55&&p.f<=1400){const m=69+12*Math.log2(p.f/440);
+      if(S.cur&&Math.abs(m-S.cur.mf)<.6){S.cur.last=now;S.cur.n++;S.cur.mf=S.cur.mf*.8+m*.2;if(S.cur.note){S.cur.note.d=now-S.cur.note.t;S.cur.note.m=S.cur.mf}
+        else if(now-S.cur.t0>.14&&S.cur.n>=2){S.cur.note={t:S.cur.t0,d:now-S.cur.t0,m:S.cur.mf,g:.03,col:LSO.v[k]?LSO.v[k].col:'#fff',heard:true,k,c:p.c};WNOTES.push(S.cur.note);if(WNOTES.length>700)WNOTES.splice(0,WNOTES.length-700)}}
+      else S.cur={t0:now,last:now,mf:m,n:1,note:null}}
+    else if(S.cur&&now-S.cur.last>.25)S.cur=null}
+  for(const k in HEAR.st){const S=HEAR.st[k];if(S.cur&&now-S.cur.last>.4)S.cur=null}}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
