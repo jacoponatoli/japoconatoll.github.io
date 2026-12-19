@@ -4613,6 +4613,7 @@ function wordEnter(it,id,secs){if(!scoreView())return false;if(it.c==='question'
     same.sort((p,q)=>q.t-p.t).slice(2).forEach(o=>{const age=lsT-o.t;if(o.life>age+3){o.hold=Math.min(o.hold||9,age);o.life=age+3}});
     LSO.texts.push({t:lsNow,n:LS.tn=(LS.tn||0)+1,y,k,text:TX,col:it.col,life:rr(16,26),mode:lsExitPick(),ord:pick(['ltr','rtl','rnd']),spd:rr(.7,1.3),script:pick(LS_SCRIPTS)})}
   if(k)try{lsRel(it,k,y)}catch(e){}
+  if(k)try{lsFxEvent(k,it.text,secs)}catch(e){}
   if(k)lsAddShape(k,y,.7,true,it.text);return true}
 /* ============ how the names leave: never twice in the same way ============
    each name chooses its own way out, never one of the last three: it simply shrinks and fades; it opens into syllables
@@ -4800,36 +4801,41 @@ function lsDrawShape(o){const cx=LS.cx,age=lsNow-o.t,a=lsFade(age,o.life);if(a<=
   cx.restore();return true}
 
 /* one sound, its own line */
-function lsDrawVoice(k,V){const cx=LS.cx,P=V.p,col=V.col,H=Math.max(8,V.h),sty=LS_STYLE[k]||'thread';let i0=0;while(i0<P.length&&lsX(P[i0].t)<-40)i0++;if(i0>0)P.splice(0,i0);if(!P.length)return;
-  cx.strokeStyle=cx.fillStyle=col;cx.globalAlpha=1;
+function lsDrawVoice(k,V){const cx=LS.cx,P=V.p,col=V.col,fx=V.fx||{},H=Math.max(8,V.h)*(fx.far?.6:1),sty=LS_STYLE[k]||'thread',rt=V.rate||1,PA0=V.pa??1;let PA=PA0;let i0=0;while(i0<P.length&&lsX(P[i0].t)<-40)i0++;if(i0>0)P.splice(0,i0);if(!P.length)return;
+  cx.strokeStyle=cx.fillStyle=col;cx.globalAlpha=(1)*PA;
   const runs=[];let r=[];for(let i=0;i<P.length;i++){if(i&&P[i].t-P[i-1].t>.35){runs.push(r);r=[]}r.push(P[i])}runs.push(r);
-  for(const run of runs){if(run.length<2)continue;const X=run.map(q=>lsX(q.t));
-    const path=(fy,w,a)=>{cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();run.forEach((q,i)=>i?cx.lineTo(X[i],fy(q)):cx.moveTo(X[i],fy(q)));cx.stroke()};
+  const ech=fx.del>=.15?[[.75*2*LS_SPEED,.14],[.75*LS_SPEED,.32]]:[];
+  for(const run of runs){if(run.length<2)continue;
+    /* reverb: a soft light around the line, as wide as the room */
+    if(fx.rev>.2){cx.globalAlpha=(.05+.1*fx.rev)*PA0;cx.beginPath();run.forEach((q,i)=>{const x=lsX(q.t),h=2+q.e*H*(.2+.35*fx.rev);i?cx.lineTo(x,q.y-h):cx.moveTo(x,q.y-h)});for(let i=run.length-1;i>=0;i--){const q=run[i];cx.lineTo(lsX(q.t),q.y+2+q.e*H*(.2+.35*fx.rev))}cx.closePath();cx.fill()}
+    for(const [ox,am] of [...ech,[0,1]]){PA=PA0*am;cx.save();cx.translate(ox,0);
+    const X=run.map(q=>lsX(q.t));
+    const path=(fy,w,a)=>{cx.globalAlpha=(a)*PA;cx.lineWidth=w;cx.beginPath();run.forEach((q,i)=>i?cx.lineTo(X[i],fy(q)):cx.moveTo(X[i],fy(q)));cx.stroke()};
     const every=(sec,fn)=>{let last=-99;run.forEach((q,i)=>{if(q.t-last>=sec){last=q.t;fn(q,X[i],i)}})};
     switch(sty){
-      case 'band':cx.globalAlpha=.9;cx.beginPath();run.forEach((q,i)=>{const h=1+q.e*H*.2;i?cx.lineTo(X[i],q.y-h):cx.moveTo(X[i],q.y-h)});for(let i=run.length-1;i>=0;i--)cx.lineTo(X[i],run[i].y+1+run[i].e*H*.2);cx.closePath();cx.fill();break;
-      case 'sine':path(q=>q.y+Math.sin(q.t*V.f*6.283)*q.e*H*.34,2,1);break;
-      case 'wave':path(q=>q.y+Math.sin(q.t*V.f*6.283+Math.sin(q.t*.7)*2)*q.e*H*.32,2.4,1);break;
+      case 'band':cx.globalAlpha=(.9)*PA;cx.beginPath();run.forEach((q,i)=>{const h=1+q.e*H*.2;i?cx.lineTo(X[i],q.y-h):cx.moveTo(X[i],q.y-h)});for(let i=run.length-1;i>=0;i--)cx.lineTo(X[i],run[i].y+1+run[i].e*H*.2);cx.closePath();cx.fill();break;
+      case 'sine':path(q=>q.y+Math.sin(q.t*rt*V.f*6.283)*q.e*H*.34,2,1);break;
+      case 'wave':path(q=>q.y+Math.sin(q.t*rt*V.f*6.283+Math.sin(q.t*rt*.7)*2)*q.e*H*.32,2.4,1);break;
       case 'double':path(q=>q.y-2-q.e*H*.18,1.6,1);path(q=>q.y+2+q.e*H*.18,1.6,1);break;
-      case 'thread':path(q=>q.y,1,1);every(3,(q,x)=>{cx.globalAlpha=1;cx.fillRect(x-4,q.y-.7,8,1.4);cx.fillRect(x-.7,q.y-4,1.4,8)});break;
+      case 'thread':path(q=>q.y,1,1);every(3/rt,(q,x)=>{cx.globalAlpha=(1)*PA;cx.fillRect(x-4,q.y-.7,8,1.4);cx.fillRect(x-.7,q.y-4,1.4,8)});break;
       case 'squig':{/* the voices write: a continuous line of loops leaning forward, after Twombly's blackboards, drawn as a clean line of light; quiet, a wave; louder, larger loops */
-        const w=6.5+V.f*4;cx.globalAlpha=1;cx.lineWidth=1.4;cx.lineJoin='round';cx.beginPath();let first=true;
-        for(let i=1;i<run.length;i++){const p0=run[i-1],p1=run[i];for(let s=0;s<5;s++){const u=s/5,t=p0.t+(p1.t-p0.t)*u,e=p0.e+(p1.e-p0.e)*u,yy=p0.y+(p1.y-p0.y)*u,r=1.5+e*H*.28,ph=t*w,
+        const w=6.5+V.f*4;cx.globalAlpha=(1)*PA;cx.lineWidth=1.4;cx.lineJoin='round';cx.beginPath();let first=true;
+        for(let i=1;i<run.length;i++){const p0=run[i-1],p1=run[i];for(let s=0;s<5;s++){const u=s/5,t=p0.t+(p1.t-p0.t)*u,e=p0.e+(p1.e-p0.e)*u,yy=p0.y+(p1.y-p0.y)*u,r=1.5+e*H*.28,ph=t*w*rt,
           dy=-Math.cos(ph)*r,px=lsX(t)-Math.sin(ph)*r*.55-dy*.55,py=yy+dy;first?cx.moveTo(px,py):cx.lineTo(px,py);first=false}}cx.stroke();break}
       case 'seis':path(q=>q.y+q.r*q.e*H*.5,1.1,1);break;
-      case 'zig':path(q=>q.y+((q.t*2.5|0)%2?1:-1)*q.e*H*.35,1.6,1);break;
-      case 'blocks':every(.85,(q,x)=>{const h=3+q.e*H*.8;cx.globalAlpha=1;cx.fillRect(x,q.y-h/2,.85*LS_SPEED*.7,h)});break;
-      case 'dots':run.forEach((q,i)=>{if(q.r>.55){cx.globalAlpha=1;cx.beginPath();cx.arc(X[i],q.y+(q.r-.75)*H*.9,1.2+q.e*3,0,7);cx.fill()}});break;
-      case 'beads':path(q=>q.y,.8,.8);every(.75,(q,x)=>{cx.globalAlpha=1;cx.beginPath();cx.arc(x,q.y,1.8+q.e*4.5,0,7);cx.fill()});break;
-      case 'circles':every(2.2,(q,x)=>{cx.globalAlpha=1;cx.lineWidth=1.4;cx.beginPath();cx.arc(x,q.y,3+q.e*H*.4,0,7);cx.stroke()});break;
-      case 'steps':every(1,(q,x,i)=>{const o=[-1,0,1,0][(q.t|0)%4]*H*.18,z=4+q.e*8;cx.globalAlpha=1;cx.lineWidth=1.4;cx.strokeRect(x-z/2,q.y+o-z/2,z,z)});break;
-      case 'dash':run.forEach((q,i)=>{if(i&&((q.t*1.7+V.f)%1)<.55){cx.globalAlpha=1;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(X[i-1],q.y);cx.lineTo(X[i],q.y);cx.stroke()}});break;
-      case 'tris':path(q=>q.y,.8,.7);every(1.3,(q,x)=>{const z=4+q.e*10;cx.globalAlpha=1;cx.beginPath();cx.moveTo(x-z*.6,q.y+z*.4);cx.lineTo(x,q.y-z*.6);cx.lineTo(x+z*.6,q.y+z*.4);cx.closePath();((q.t|0)%2?cx.fill():cx.stroke())});break;
-      case 'arcs':every(.9,(q,x)=>{const o=((q.t/.9|0)%5-2)*H*.12;cx.globalAlpha=1;cx.lineWidth=1.4;cx.beginPath();cx.arc(x,q.y-o,3+q.e*6,Math.PI,0);cx.stroke()});break;
-      case 'film':{path(q=>q.y-3-q.e*H*.16,1.2,1);path(q=>q.y+3+q.e*H*.16,1.2,1);every(.42,(q,x)=>{const h=4+q.e*H*.3;cx.globalAlpha=1;cx.lineWidth=1;cx.strokeRect(x,q.y-h/2,6,h)});break}
+      case 'zig':path(q=>q.y+((q.t*rt*2.5|0)%2?1:-1)*q.e*H*.35,1.6,1);break;
+      case 'blocks':every(.85/rt,(q,x)=>{const h=3+q.e*H*.8;cx.globalAlpha=(1)*PA;cx.fillRect(x,q.y-h/2,.85/rt*LS_SPEED*.7,h)});break;
+      case 'dots':run.forEach((q,i)=>{if(q.r>.55){cx.globalAlpha=(1)*PA;cx.beginPath();cx.arc(X[i],q.y+(q.r-.75)*H*.9,1.2+q.e*3,0,7);cx.fill()}});break;
+      case 'beads':path(q=>q.y,.8,.8);every(.75/rt,(q,x)=>{cx.globalAlpha=(1)*PA;cx.beginPath();cx.arc(x,q.y,1.8+q.e*4.5,0,7);cx.fill()});break;
+      case 'circles':every(2.2/rt,(q,x)=>{cx.globalAlpha=(1)*PA;cx.lineWidth=1.4;cx.beginPath();cx.arc(x,q.y,3+q.e*H*.4,0,7);cx.stroke()});break;
+      case 'steps':every(1/rt,(q,x,i)=>{const o=[-1,0,1,0][(q.t*rt|0)%4]*H*.18,z=4+q.e*8;cx.globalAlpha=(1)*PA;cx.lineWidth=1.4;cx.strokeRect(x-z/2,q.y+o-z/2,z,z)});break;
+      case 'dash':run.forEach((q,i)=>{if(i&&((q.t*rt*1.7+V.f)%1)<.55){cx.globalAlpha=(1)*PA;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(X[i-1],q.y);cx.lineTo(X[i],q.y);cx.stroke()}});break;
+      case 'tris':path(q=>q.y,.8,.7);every(1.3/rt,(q,x)=>{const z=4+q.e*10;cx.globalAlpha=(1)*PA;cx.beginPath();cx.moveTo(x-z*.6,q.y+z*.4);cx.lineTo(x,q.y-z*.6);cx.lineTo(x+z*.6,q.y+z*.4);cx.closePath();((q.t*rt|0)%2?cx.fill():cx.stroke())});break;
+      case 'arcs':every(.9/rt,(q,x)=>{const o=((q.t*rt/.9|0)%5-2)*H*.12;cx.globalAlpha=(1)*PA;cx.lineWidth=1.4;cx.beginPath();cx.arc(x,q.y-o,3+q.e*6,Math.PI,0);cx.stroke()});break;
+      case 'film':{path(q=>q.y-3-q.e*H*.16,1.2,1);path(q=>q.y+3+q.e*H*.16,1.2,1);every(.42/rt,(q,x)=>{const h=4+q.e*H*.3;cx.globalAlpha=(1)*PA;cx.lineWidth=1;cx.strokeRect(x,q.y-h/2,6,h)});break}
       case 'notes':path(q=>q.y,.8,.6);break;
       case 'stripe':path(q=>q.y,.8,.6);break;
-    }}}
+    }cx.restore()}}PA=PA0}
 
 /* ============ the score plays too: when the music changes state, the whole page changes with it ============
    ONE BODY — when all the sounds pass through one filter, all the images pass through one effect, chosen by the
@@ -4877,7 +4883,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
   if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
   if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';if(!LS.edges)lsBands();render()}
-  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}
+  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}try{lsFxFrame(dt)}catch(e){}
   cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
   /* the lanes: the sounds playing in a family share its stave */
   const ease=1-Math.exp(-dt*1.5);
@@ -4900,6 +4906,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
     if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(o.text,x+4,LS.top-8)}cx.restore();return true});
   LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
   try{lsStaffDraw()}catch(e){}
+  try{lsFxMarks()}catch(e){}
   try{lsRelDraw()}catch(e){}
   /* the names: they arrive large, stay large long enough to be read, then shrink little by little until they go */
   /* in the same lane the names make room for each other: while they overlap the older ones rise above the newer, then glide back down to their line */
@@ -4921,7 +4928,8 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-20);cx.lineTo(nx+5,LS.top-20);cx.lineTo(nx+.5,LS.top-14);cx.closePath();cx.fill();
     try{bnaDraw(nx)}catch(e){}
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
-      cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill()}
+      cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill();
+      if(LS.lead===k){const r=7+e*3;cx.strokeStyle='#fff';cx.lineWidth=1;cx.globalAlpha=.9;cx.strokeRect(nx+.5-r,V.y-r,r*2,r*2);cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='bottom';cx.fillStyle='#fff';cx.fillText((LEGEND[k]?LEGEND[k][1]:k).toUpperCase(),nx+r+3,V.y-r+2)}}
     cx.restore()}
   /* all together: one white line */
   if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;LEVEL.__m=e;
@@ -5050,6 +5058,44 @@ function bnaDraw(nx){const cx=LS.cx,yT=LS.top-17,F='9px ui-monospace,Menlo,Conso
   BNA.items=BNA.items.filter(o=>lsX(o.t)-10+o.w>126);
   for(const o of BNA.items){const xl=lsX(o.t)-10;cx.font=(o.bold?'700 ':'')+F;cx.globalAlpha=Math.max(.05,.6-(nx-xl)/(nx-130)*.55);cx.fillText(o.text,xl,yT)}
   cx.restore()}
+
+/* ============ which sound stands out, and what inhabits each sound ============
+   PRESENCE — the sound that stands out most is drawn at full light; the others, the further they are below it, the
+   fainter (never under four tenths, so everything stays readable); when they are all alike, all are alike. The sound
+   that clearly leads is also marked on the NOW line: its notch framed, and its name.
+   EFFECTS — what inhabits a sound is written under its line, small, in the old Italian of scores, at the moment it
+   begins and again every half minute while it lasts: riv. (reverb), eco (echo), lento −30% (slowed), con sord.
+   (muffled, behind a wall), lontano (far), nastro (on tape), 8va (a ghost an octave away), al rovescio (reversed),
+   sfocato (blurred). And the line itself shows it: reverb is a soft light around the line, as wide as the room;
+   the echo repeats the line, fainter, at the distance of the delay (three quarters of a second); a slowed sound is
+   drawn dilated, its patterns stretched by as much as it is slowed; a far sound is smaller. */
+const FX_LAYER={};try{const src=[...document.scripts].map(s=>s.textContent).join('\n'),re=/mk\('([a-z0-9]+)',([\d.]+),([\d.]+)(?:,([\d.]+))?\)/g;let m;while((m=re.exec(src)))FX_LAYER[m[1]]={wet:+m[2],del:+m[3],dry:m[4]==null?1:+m[4]}}catch(e){}
+const LS_EVFX={};
+function fxParse(text){const t=String(text||'').toLowerCase(),f={tags:[],rate:1};let m;
+  if((m=t.match(/slowed to (\d+)\s*%/)))f.rate=+m[1]/100;else if((m=t.match(/slowed (\d+)\s*%/)))f.rate=1-m[1]/100;else if(/\bslowed\b/.test(t))f.rate=.8;
+  if(f.rate<.99)f.tags.push('lento −'+Math.round((1-f.rate)*100)+'%');
+  if(/muffled|behind a wall|from another room|under ?water|filtered/.test(t))f.tags.push('con sord.');
+  if(/\bfar\b|distant|far away|from far/.test(t)){f.tags.push('lontano');f.far=true}
+  if(/reflected|reverb|cathedral|\bhall\b|\bcave\b|large room/.test(t)){f.tags.push('riv.');f.rev=1}
+  if(/\bdelay\b|\becho/.test(t)){f.tags.push('eco');f.del=1}
+  if(/\btape\b|\bwow\b|cassette/.test(t))f.tags.push('nastro');
+  if(/ghost an octave/.test(t))f.tags.push('8va');
+  if(/revers|backwards/.test(t))f.tags.push('al rovescio');
+  if(/blurred/.test(t))f.tags.push('sfocato');
+  return f}
+function lsFxEvent(k,text,secs){const f=fxParse(text);LS_EVFX[k]={...f,until:lsNow+Math.max(20,secs||0)}}
+/* the state of each voice, every frame */
+function lsFxFrame(dt){const act=Object.keys(LSO.v).filter(k=>LS_FAM_OF[k]!=='pass'&&(LEVEL[k]||0)>.05);let mx=0,sec=0,lead=null;
+  for(const k of act){const e=LEVEL[k];if(e>mx){sec=mx;mx=e;lead=k}else if(e>sec)sec=e}
+  for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0,tg=act.length>1?1-Math.min(1,Math.max(0,(mx-e)/.3))*.6:1;V.pa=(V.pa??1)+(tg-(V.pa??1))*Math.min(1,dt*2);
+    const L0=FX_LAYER[LS.src[k]]||{wet:0,del:0,dry:1},ev=LS_EVFX[k]&&LS_EVFX[k].until>lsNow?LS_EVFX[k]:null,rev=Math.min(1,L0.wet/(L0.wet+L0.dry+.4));
+    V.fx={rev:Math.max(rev,ev&&ev.rev?.8:0),del:Math.max(L0.del,ev&&ev.del?.4:0),far:!!(ev&&ev.far),rate:ev?ev.rate:1};V.rate=V.fx.rate;
+    /* the words under the line */
+    const tags=[];if(V.fx.rev>=.55)tags.push('riv.');if(V.fx.del>=.15)tags.push('eco');if(ev)for(const t of ev.tags)if(!tags.includes(t))tags.push(t);
+    const sig=tags.join(' · ');if(sig&&(sig!==V.fxs||lsNow-(V.fxt||-99)>30)&&e>.05){V.fxs=sig;V.fxt=lsNow;LSO.fxm=LSO.fxm||[];LSO.fxm.push({t:lsNow,k,text:sig,col:V.col})}}
+  LS.lead=lead&&mx-sec>.08&&act.length>1?lead:null}
+function lsFxMarks(){const cx=LS.cx;if(!LSO.fxm)return;cx.save();cx.font='italic 8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='top';
+  LSO.fxm=LSO.fxm.filter(o=>{const x=lsX(o.t);if(x<-200)return false;const V=LSO.v[o.k],y=V?V.y+Math.min(V.h*.42,16):null;if(y==null)return x>-200;cx.globalAlpha=.75*(V.pa??1);cx.fillStyle=o.col;cx.fillText(o.text,x+2,y);return true});cx.restore()}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
