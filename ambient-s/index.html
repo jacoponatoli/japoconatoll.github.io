@@ -23,6 +23,8 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #pop{position:fixed;left:24px;bottom:64px;max-width:min(430px,86vw);padding:12px 15px 13px;background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-left:3px solid #fff;font-size:11px;line-height:1.55;letter-spacing:.03em;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:5}
 #pop.on{opacity:1;transform:none}
 #pop b{display:block;font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:10px;margin-bottom:6px}
+#sc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}body.score #sc{opacity:1}body.score #stage{opacity:0}#stage{transition:opacity 1.2s}
+#vw{position:fixed;right:24px;bottom:14px;font-size:10px;letter-spacing:.2em;opacity:.55;cursor:pointer;z-index:5;padding:6px 0}#vw:hover{opacity:1}#vw b{font-weight:700}
 @keyframes in{from{opacity:0}to{opacity:1}}
 </style>
 </head>
@@ -64,12 +66,12 @@ const iso=d=>d.toISOString().slice(0,19);
 
 /* ============ the screen: what is sounding now, as large as possible, one line per sensor ============ */
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
-const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
+const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN|DAWN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
   ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'||c==='mach'};return{c:'sys',col:'#fff',big:false}};
 const live=new Map();let liveId=0,flash=null;
-function log(k,t,liveSec){
-  const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
+function log(k,t,liveSec,geo){
+  const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};try{scoreEvent(k,text,liveSec,geo)}catch(e){}
   if(liveSec===0){msgEl.textContent=text;return null}
   if(liveSec>0&&liveSec<5){flash={it,until:performance.now()+liveSec*1000};render();setTimeout(render,liveSec*1000+50);return null}
   const id=++liveId;live.set(id,it);render();if(liveSec>0)setTimeout(()=>unlive(id),liveSec*1000);return id}
@@ -103,9 +105,10 @@ function setup(){
   const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=2.5;comp.attack.value=.03;comp.release.value=.6;
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.15;
   const trim=ctx.createGain();trim.gain.value=.7;
-  master.connect(ear);ear.connect(sh);sh.connect(top);top.connect(comp);comp.connect(trim);trim.connect(lim);lim.connect(ctx.destination);
+  const atmLp=filt('lowpass',18000,.5),bodyDry=ctx.createGain(),bodyIn=ctx.createGain(),bodyWet=ctx.createGain();bodyWet.gain.value=0;master.connect(bodyDry);master.connect(bodyIn);bodyDry.connect(atmLp);bodyWet.connect(atmLp);atmLp.connect(ear);ear.connect(sh);sh.connect(top);top.connect(comp);comp.connect(trim);trim.connect(lim);lim.connect(ctx.destination);
   reverb=ctx.createConvolver();reverb.buffer=impulse(9,2.4);
   const rvHp=filt('highpass',110),rvLp=filt('lowpass',4000,.5),rv=ctx.createGain();rv.gain.value=.45;reverb.connect(rvHp);rvHp.connect(rvLp);rvLp.connect(rv);rv.connect(master);
+  ATM={lp:atmLp,rv,dry:bodyDry,inn:bodyIn,wet:bodyWet};atmUpdate(true);setInterval(()=>atmUpdate(),20000);
   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}
   const mk=(n,wet,dry=1)=>{const g=ctx.createGain();g.gain.value=0;const d=ctx.createGain();d.gain.value=dry;g.connect(d);d.connect(master);const s=ctx.createGain();s.gain.value=wet;g.connect(s);s.connect(reverb);L[n]=g;T[n]=0};
   mk('chord',.5);mk('wind',.35);mk('rain',.3);mk('waves',.3);mk('tide',.6);mk('river',.35);mk('hydro',.25);mk('seismo',.5);
@@ -151,16 +154,16 @@ async function loadAsia(){
   try{if(!AMT)AMT=await fetchJSON('https://www.jma.go.jp/bosai/amedas/const/amedastable.json',30000);
     const lt=(await fetchText('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt')).trim(),k=lt.slice(0,19).replace(/[-T:]/g,'');
     const m=await fetchJSON(`https://www.jma.go.jp/bosai/amedas/data/map/${k}.json`,30000);
-    DATA.jp=Object.entries(m).filter(([id,v])=>AMT[id]&&v.wind&&v.wind[0]!=null).map(([id,v])=>({name:AMT[id].enName+', Japan',lon:AMT[id].lon[0]+AMT[id].lon[1]/60,
+    DATA.jp=Object.entries(m).filter(([id,v])=>AMT[id]&&v.wind&&v.wind[0]!=null).map(([id,v])=>({name:AMT[id].enName+', Japan',lat:AMT[id].lat[0]+AMT[id].lat[1]/60,lon:AMT[id].lon[0]+AMT[id].lon[1]/60,
       wind_speed_10m:v.wind[0]*3.6,wind_gusts_10m:v.wind[0]*3.6*1.4,wind_direction_10m:(v.windDirection&&v.windDirection[0]?v.windDirection[0]*22.5:0),precipitation:v.precipitation1h?v.precipitation1h[0]||0:0,temp:v.temp?v.temp[0]:null}))}catch(e){}
   const ar=[];
-  try{const j=await fetchJSON('https://api.data.gov.sg/v1/environment/rainfall');const st=Object.fromEntries(j.metadata.stations.map(x=>[x.id,x]));for(const r of j.items[0].readings)if(r.value>0)ar.push({name:st[r.station_id].name+', Singapore',lon:103.8,precipitation:r.value*12})}catch(e){}
-  try{const j=await fetchJSON('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en');for(const r of j.rainfall.data)if(r.max>0)ar.push({name:r.place+', Hong Kong',lon:114.2,precipitation:r.max})}catch(e){}
+  try{const j=await fetchJSON('https://api.data.gov.sg/v1/environment/rainfall');const st=Object.fromEntries(j.metadata.stations.map(x=>[x.id,x]));for(const r of j.items[0].readings)if(r.value>0)ar.push({name:st[r.station_id].name+', Singapore',lat:1.35,lon:103.8,precipitation:r.value*12})}catch(e){}
+  try{const j=await fetchJSON('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en');for(const r of j.rainfall.data)if(r.max>0)ar.push({name:r.place+', Hong Kong',lat:22.3,lon:114.2,precipitation:r.max})}catch(e){}
   DATA.asiaRain=ar}
 async function loadSea(){
   try{const u='https://marine-api.open-meteo.com/v1/marine?latitude='+COASTS.map(p=>p[1]).join(',')+'&longitude='+COASTS.map(p=>p[2]).join(',')+'&current=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period';
     const j=await fetchJSON(u);const arr=Array.isArray(j)?j:[j];
-    DATA.sea=arr.map((x,i)=>({name:COASTS[i][0],lon:COASTS[i][2],...x.current})).filter(x=>x.wave_height!=null&&x.wave_period!=null)}catch(e){}}
+    DATA.sea=arr.map((x,i)=>({name:COASTS[i][0],lat:COASTS[i][1],lon:COASTS[i][2],...x.current})).filter(x=>x.wave_height!=null&&x.wave_period!=null)}catch(e){}}
 async function loadSpace(){
   try{const k=await fetchJSON('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json');const l=k[k.length-1];DATA.kp=+(l.estimated_kp??l.kp_index)}catch(e){}
   try{const x=await fetchJSON('https://services.swpc.noaa.gov/json/goes/primary/xrays-6-hour.json');const l=x.filter(d=>d.energy==='0.1-0.8nm');DATA.xray=l.slice(-60).map(d=>d.flux)}catch(e){}
@@ -187,6 +190,88 @@ function tuneToPlanet(){
   const t=DATA.tMean,c=DATA.cloud;S.root=33+(((Math.round(t)%12)+12)%12);if(S.root<36)S.root+=12;
   S.mode=c<25?pick(['lydian','major pentatonic']):c<45?pick(['ionian','mixolydian']):c<65?pick(['dorian','minor pentatonic']):c<85?'aeolian':pick(['aeolian','phrygian']);S.scale=MODES[S.mode]}
 
+/* where the instruments are (approximately): the seismometers, the tide gauges, the magnetic observatories */
+const COORDS={'Mbarara, Uganda':[-.6,30.7],'Sutherland, South Africa':[-32.4,20.8],'Ankavandra, Madagascar':[-19,47.2],'Tamanrasset, Algeria':[22.8,5.5],'Ascension Island':[-7.9,-14.4],'Arta, Djibouti':[11.5,42.8],
+  'Nilore, Pakistan':[33.7,73.3],'Chiang Mai, Thailand':[18.8,99],'Kappang, Sulawesi':[-5,119.8],'Erimo, Hokkaido':[42,143.2],'Inuyama, Japan':[35.4,137],'Sharjah, Emirates':[25.3,55.5],'Ar Rayn, Arabia':[23.5,45.5],
+  'Otavalo, Ecuador':[.2,-78.5],'Las Campanas, Chile':[-29,-70.7],'Tepich, Yucatán':[20.2,-88.3],'São Paulo, Brazil':[-23.5,-46.6],'Port Moresby, Papua New Guinea':[-9.4,147.2],'Borgarnes, Iceland':[64.7,-21.3],
+  'Albuquerque, New Mexico':[34.9,-106.5],'College, Alaska':[64.9,-147.8],'Kongsberg, Norway':[59.6,9.6],'Matsushiro, Japan':[36.5,138.2],'Taipei, Taiwan':[25,121.5],'San Pablo, Spain':[39.5,-4.3],'South Karori, New Zealand':[-41.3,174.7],
+  'Charters Towers, Australia':[-20.1,146.3],'Tsumeb, Namibia':[-19.2,17.6],'Lusaka, Zambia':[-15.3,28.2],'Kangerlussuaq, Greenland':[67,-50.6],'Palmer Station, Antarctica':[-64.8,-64.1],'the South Pole':[-90,0],
+  'Riachuelo, Brazil':[-5.8,-35.9],'Garni, Armenia':[40.1,44.7],'Kevo, Finland':[69.8,27],'Yakutsk, Siberia':[62,129.7],'the Black Forest, Germany':[48.3,8.3],'Kodiak Island, Alaska':[57.8,-152.6],'Saint-Sauveur-en-Rue, France':[45.3,4.5],
+  'Chennai, India':[13.1,80.3],'Cochin, India':[10,76.3],'Marmagao, Goa':[15.4,73.8],'Minicoy, Lakshadweep':[8.3,73],'Colombo, Sri Lanka':[6.9,79.8],'Lamu, Kenya':[-2.3,40.9],'Port Louis, Mauritius':[-20.2,57.5],
+  'Pointe Larue, Seychelles':[-4.7,55.5],'Alexandria, Egypt':[31.2,29.9],'Hakodate, Japan':[41.8,140.7],'Abashiri, Japan':[44,144.3],'Chichijima, Japan':[27.1,142.2],'Shenzhen, China':[22.5,114.1],'Qinglan, Hainan':[19.6,110.8],
+  'Ambon, Indonesia':[-3.7,128.2],'Currimao, Philippines':[17.9,120.5],'Salalah, Oman':[17,54.1],'Antofagasta, Chile':[-23.6,-70.4],'Baltra, Galápagos':[-.4,-90.3],'Cartagena, Colombia':[10.4,-75.5],'Acapulco, Mexico':[16.8,-99.9],
+  'Puerto Madryn, Argentina':[-42.8,-65],'San Francisco':[37.8,-122.5],'New York, the Battery':[40.7,-74],'Honolulu':[21.3,-157.9],'Seattle':[47.6,-122.3],'Boston':[42.4,-71.1],'Anchorage':[61.2,-149.9],'Key West':[24.6,-81.8],
+  'Grand Isle, Louisiana':[29.3,-90],'San Diego':[32.7,-117.2],'Galveston':[29.3,-94.8],'Kakioka, Japan':[36.2,140.2],'Kanoya, Japan':[31.4,130.9],'Memambetsu, Japan':[43.9,144.2],'Alibag, India':[18.6,72.9],
+  'Hyderabad, India':[17.4,78.6],'Beijing, China':[40,116.2],'Lanzhou, China':[36.1,103.8],'Guangzhou, China':[23.1,113.3],'Manzhouli, China':[49.6,117.4],'Phu Thuy, Vietnam':[21,106],'Addis Ababa, Ethiopia':[9,38.8],
+  'Mbour, Senegal':[14.4,-17],'Hermanus, South Africa':[-34.4,19.2],'Hartebeesthoek, South Africa':[-25.9,27.7],'Tsumeb, Namibia ':[-19.2,17.6],'Keetmanshoop, Namibia':[-26.5,18.1],'Huancayo, Peru':[-12,-75.3],
+  'Vassouras, Brazil':[-22.4,-43.7],'Tatuoca, Amazon':[-1.2,-48.5],'Pilar, Argentina':[-31.7,-63.9],'Kourou, Guiana':[5.2,-52.7],'Apia, Samoa':[-13.8,-171.8],'Pamatai, Tahiti':[-17.6,-149.6],'Kakadu, Australia':[-12.7,132.5],
+  'Boulder':[40,-105.2],'Barrow, Alaska':[71.3,-156.6],'Stennis, Mississippi':[30.4,-89.6],'Deadhorse, Alaska':[70.2,-148.4],'Fredericksburg':[38.2,-77.4],'Fresno':[37.1,-119.7],'Guam':[13.6,144.9],'Newport, Washington':[48.3,-117.1],
+  'Shumagin Islands':[55.3,-160.5],'Sitka':[57.1,-135.3],'San Juan, Puerto Rico':[18.1,-66.2],'Tucson':[32.2,-110.8]};
+const ll=name=>COORDS[name]||null;
+/* ============ THE DAY OF THE EARTH: two clocks ============
+   THE CLOCK OF THE ONE WHO LISTENS — the local hour of the listener gives the character of the music through the
+   twenty-four hours, and which rings of the disc are more likely at each hour: deep night the cosmos; the stillest
+   hours earth and the deep sea; dawn the air (the wind, the open microphones, the rain); the morning the cities;
+   midday the machines; the afternoon the sky; sunset the sea; the evening the sky again, toward the cosmos. They are
+   weights, not rules: the planet's mood still mixes them, and sometimes the whole planet plays.
+   THE CLOCK OF THE EARTH — the real rotation decides WHERE we listen. For every place the position of the Sun is
+   computed now (from its latitude, its longitude and the hour), and each scene chooses a LIGHT: your light (the
+   places where the Sun stands as it stands for you), the dawn that goes around the world (where the Sun is rising
+   now), the sunset, noon (under the Sun), midnight (at the antipodes of the Sun), the antipodes (the opposite of your
+   hour). The sensors are chosen among the places that are in that light, and each one sounds in its own light: at
+   night closed and far, at dawn opening, at sunset closing, at noon wide open. The whole music follows the listener's
+   light: darker, slower, emptier at night, more open by day. */
+const RAD=Math.PI/180;
+function sunNow(date=new Date()){const d=(date.getTime()-Date.UTC(2000,0,1,12))/864e5,g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d,Lm=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*RAD,e=(23.439-.00000036*d)*RAD;
+  const dec=Math.asin(Math.sin(e)*Math.sin(Lm)),ra=Math.atan2(Math.cos(e)*Math.sin(Lm),Math.cos(Lm))/RAD,eqt=(((q-ra)%360+540)%360-180)/15,utc=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+  return {dec:dec/RAD,lon:((-15*(utc-12+eqt))%360+540)%360-180}}
+let SUN=sunNow();setInterval(()=>{SUN=sunNow()},30000);
+/* the Sun seen from a place: its height above the horizon, the hour angle (negative in the morning), the solar time */
+function sunAt(lat,lon){const H=((lon-SUN.lon)%360+540)%360-180,el=Math.asin(Math.sin(lat*RAD)*Math.sin(SUN.dec*RAD)+Math.cos(lat*RAD)*Math.cos(SUN.dec*RAD)*Math.cos(H*RAD))/RAD,
+  st=((12+H/15)%24+24)%24,phase=el<-12?'night':el<4?(H<0?'dawn':'dusk'):Math.abs(H)<35&&el>35?'noon':'day';return {el,H,st,phase}}
+const hhmm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor((h%1)*60)).padStart(2,'0');
+const PHASE_EN={night:'night',dawn:'dawn',dusk:'sunset',noon:'noon',day:'day'};
+const placeTag=(lat,lon)=>{if(lat==null||lon==null)return'';const s=sunAt(lat,lon);return ` · ${hhmm(s.st)} sun time, ${PHASE_EN[s.phase]}`};
+/* where the listener is: no permission is asked; the time zone is enough to place you on the disc */
+const YOU=(()=>{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const lon=-new Date().getTimezoneOffset()/4,T={'Asia/Singapore':1.3,'Asia/Jakarta':-6,'Asia/Kolkata':20,'Asia/Calcutta':20,'Africa/Lagos':6.5,'Africa/Nairobi':-1.3,'America/Bogota':4.7,'America/Mexico_City':19.4,'Asia/Bangkok':13.7,'Asia/Manila':14.6,'America/Caracas':10.5,'Asia/Dubai':25,'Asia/Hong_Kong':22.3,'Asia/Tokyo':35.7,'Europe/Rome':41.9};
+  const lat=T[tz]??(/Australia|Auckland|Santiago|Argentina|Sao_Paulo|Montevideo|Lima|La_Paz|Johannesburg|Maputo|Harare|Lusaka|Windhoek|Mauritius|Reunion|Antarctica/.test(tz)?-30:42);
+  return {lat,lon:/Europe\/Rome/.test(tz)?12.5:lon,tz}})();
+const youSun=()=>sunAt(YOU.lat,YOU.lon),youHour=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
+/* the hours of the elements: weights of the spheres through the listener's day, between anchors */
+const HOUR_W=[[0,{cosmos:1.6,sky:.8,earth:.5,sea:.5,air:.3,city:.12,machines:.3,all:.3}],[3,{earth:1.4,sea:1.2,cosmos:.8,sky:.4,air:.3,city:.1,machines:.2,all:.3}],
+  [6,{air:1.6,sea:.6,city:.4,sky:.4,earth:.4,cosmos:.2,machines:.2,all:.3}],[9,{city:1.5,air:.8,machines:.6,sky:.4,sea:.4,earth:.3,cosmos:.1,all:.4}],
+  [13,{machines:1.5,city:1,air:.5,sky:.5,sea:.4,earth:.3,cosmos:.1,all:.5}],[17,{sky:1.5,air:.7,machines:.6,sea:.5,city:.5,earth:.3,cosmos:.3,all:.4}],
+  [20,{sea:1.5,earth:.8,sky:.7,air:.5,city:.4,cosmos:.5,machines:.3,all:.4}],[22,{cosmos:1.2,sky:1,sea:.6,earth:.5,air:.3,city:.3,machines:.3,all:.3}],[24,null]];
+function hourWeights(h=youHour()){const A=HOUR_W.map(([x,w])=>[x,w||HOUR_W[0][1]]);let i=0;while(i<A.length-2&&A[i+1][0]<=h)i++;const [h0,w0]=A[i],[h1,w1]=A[i+1],u=(h-h0)/(h1-h0),o={};
+  for(const k of new Set([...Object.keys(w0),...Object.keys(w1)]))o[k]=(w0[k]||0)*(1-u)+(w1[k]||0)*u;return o}
+const HOUR_NAME=h=>h<3?'deep night':h<5?'the stillest hours':h<8?'dawn':h<12?'morning':h<16?'midday':h<19?'afternoon':h<21?'sunset':'evening';
+/* the lights: how much a place is in the light chosen by the scene (0..1) */
+const LIGHTS={
+  you:{label:'your light',w:.34,f:(s,y)=>clamp(1-Math.abs(s.el-y.el)/40,0,1)*(Math.sign(s.H)===Math.sign(y.H)||Math.abs(s.el)>60?1:.55)},
+  dawn:{label:'the dawn going around the world',w:.2,f:s=>s.H<0?clamp(1-Math.abs(s.el-1)/14,0,1):clamp(1-Math.abs(s.el)/10,0,1)*.15},
+  dusk:{label:'the sunset',w:.15,f:s=>s.H>0?clamp(1-Math.abs(s.el-1)/14,0,1):clamp(1-Math.abs(s.el)/10,0,1)*.15},
+  noon:{label:'noon, under the Sun',w:.1,f:s=>clamp(s.el/80,0,1)},
+  midnight:{label:'midnight, at the antipodes of the Sun',w:.1,f:s=>clamp(-s.el/80,0,1)},
+  anti:{label:'the antipodes of your hour',w:.11,f:(s,y)=>clamp(1-Math.abs(s.el+y.el)/40,0,1)*(Math.sign(s.H)!==Math.sign(y.H)?1:.55)}};
+S.light='you';
+const lightOf=(lat,lon)=>{if(lat==null||lon==null)return .3;const L0=LIGHTS[S.light]||LIGHTS.you;return L0.f(sunAt(lat,lon),youSun())};
+/* choose n among things with a place, by the light (and by an extra weight of their own) */
+function pickLight(arr,n,ll,extra){const pool=arr.map(x=>{const p=ll(x);return {x,w:(Math.pow(lightOf(p&&p[0],p&&p[1]),2)+.04)*(extra?extra(x):1)}}),out=[];
+  for(let k=0;k<n&&pool.length;k++){let s=0;for(const p of pool)s+=p.w;let r=R()*s,i=0;for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}out.push(pool[i].x);pool.splice(i,1)}return out}
+/* each sound in the light of its own place: closed and far at night; opening at dawn, closing at sunset, over its own duration */
+function lightNode(lat,lon,dest,dur=60){if(lat==null||lon==null)return dest;const s=sunAt(lat,lon),lp=filt('lowpass',1000,.5),g=ctx.createGain(),t=ctx.currentTime;
+  const cut=el=>el<-12?900:el<-4?1400:el<2?2600:el<10?5200:el<30?9000:14000;let c0=cut(s.el),c1=c0;
+  if(s.phase==='dawn')c1=cut(s.el+dur/240);if(s.phase==='dusk')c1=cut(s.el-dur/240);   /* a quarter of a degree of Sun every minute, made audible over the sound */
+  if(s.phase==='dawn'){c0=Math.max(700,c0*.6);c1=Math.max(c1,c0*3)}if(s.phase==='dusk'){c1=Math.max(600,Math.min(c1,c0)*.4)}
+  lp.frequency.setValueAtTime(c0,t);lp.frequency.exponentialRampToValueAtTime(c1,t+Math.max(5,dur));g.gain.value=s.el<-12?.8:1;lp.connect(g);g.connect(dest);return lp}
+/* the listener's light on the whole music: the master filter, the room, the density */
+let ATM=null;
+function atmUpdate(first){if(!ATM)return;const y=youSun(),el=y.el,cut=el<-18?3200:el<-6?3200+(el+18)/12*1800:el<0?5000+(el+6)/6*2500:el<15?7500+el/15*6500:el<30?14000+(el-15)/15*4000:18000,t=ctx.currentTime;
+  ATM.lp.frequency.setTargetAtTime(cut,t,first?.1:40);ATM.rv.gain.setTargetAtTime(el<-6?.58:el<6?.5:.42,t,first?.1:60);S.youPhase=y.phase;S.youEl=el}
+const NIGHT=()=>(S.youEl??0)<-6;
+const NF=(night,day)=>NIGHT()?night:day;
+
 /* ============ SPHERES: each scene listens to one part of the planet ============ */
 const SPHERES={
   air:{label:'air',w:{wind:1,rain:.8,chord:.8,mic:.4,iss:.25,citizen:.25}},
@@ -204,20 +289,71 @@ async function sceneLoop(){
   while(true){
     await Promise.all([loadWeather(),loadSea(),loadSpace()]);
     S.scene++;const now=ctx.currentTime;
-    if(S.scene>2&&R()<AX(.22,.12,.06)){ /* a void: almost nothing, only the earthquakes go on */
+    if(S.scene>2&&R()<AX(.22,.12,.06)*NF(1.6,.8)){ /* a void: almost nothing, only the earthquakes go on */
       LAYERS.forEach(k=>{T[k]=0;L[k].gain.setTargetAtTime(0,now,6)});
-      const d=rr(40,100)*AX(1.3,1,.7);nowEl.textContent=`scene ${S.scene} · void · ${axis()}`;const id=log('VOID',`the sensors are listened to in silence · ${Math.round(d)} s`,d);await sleep(d*1000);continue}
+      const d=rr(40,100)*AX(1.3,1,.7)*NF(1.3,1);nowEl.textContent=`scene ${S.scene} · void · ${HOUR_NAME(youHour())} · ${axis()}`;const id=log('VOID',`the sensors are listened to in silence · ${Math.round(d)} s`,d);await sleep(d*1000);continue}
     tuneToPlanet();
-    let sp;do{sp=wpick({air:1,sea:1.1,earth:.9,sky:.8,cosmos:.9,city:.8,machines:.9,all:.6})}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
+    const HW=hourWeights();let sp;do{sp=wpick(HW)}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
+    /* the light of the scene: where on the globe we listen */
+    {const W={};for(const k in LIGHTS)W[k]=LIGHTS[k].w*(k===S.light?.3:1);S.light=wpick(W)}
+    const lit=PLACES.map(p=>[p[0],lightOf(p[1],p[2])]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(p=>p[0]);
     const W=SPHERES[sp].w,on={};for(const k of LAYERS)on[k]=R()<(W[k]||0);
     const MAX=AX(3,4,6);let act=LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
     if(!LAYERS.some(k=>on[k]))on[Object.keys(W)[0]]=true;
     for(const k of LAYERS){T[k]=on[k]?BASE[k]:0;L[k].gain.setTargetAtTime(T[k],now,on[k]?8:6)}
-    nowEl.textContent=`scene ${S.scene} · ${SPHERES[sp].label} · ${NOTES[S.root%12]} ${S.mode} · ${axis()}`;
+    nowEl.textContent=`scene ${S.scene} · ${HOUR_NAME(youHour())} · ${SPHERES[sp].label} · ${LIGHTS[S.light].label} · ${NOTES[S.root%12]} ${S.mode} · ${axis()}`;
+    log('LIGHT',`${LIGHTS[S.light].label} · ${lit.join(', ')} · for you it is ${HOUR_NAME(youHour())}, the Sun ${youSun().el>0?fmt(youSun().el)+'° above':fmt(-youSun().el)+'° below'} the horizon`,12);
     log('MOOD',`${axis()} · Kp ${DATA.kp!=null?fmt(DATA.kp,1):'—'} · ${DATA.quakesHour} earthquakes in the last hour · wind ${fmt(DATA.windMean)} km/h on average · ${NOTES[S.root%12]} ${S.mode} from ${fmt(DATA.tMean,1)} °C and ${fmt(DATA.cloud)}% clouds`,9);
-    await sleep(rr(240,520)*AX(1.3,1,.75)*1000);
+    await sleep(rr(240,520)*AX(1.3,1,.75)*NF(1.3,1)*1000);
   }
 }
+
+/* ============ PASSAGES: as in AMBIENET, but each one decided by the planet ============
+   ONE BODY — for a while all the sensors pass through one filter, and the filter is chosen by the state of the
+   planet: under water when the scene listens to the sea, a veil at night, a slow breathing at the real period of a
+   wave somewhere (order), a phaser that turns with the magnetic storm (disorder), a dark dub echo when the earth is
+   heard. THE LIGHT PASSES — a dawn or a sunset crosses the whole music: the master filter opens or closes as the
+   light does, in a minute. THE DAWN GOES AROUND THE WORLD — the places where the Sun is rising, one after the other, in
+   the order the Sun reached them: for each one its wind as it blows now, and a bell in the planet's key. EMERGENCE —
+   one sensor stays alone and everything else withdraws, then comes back. And the voids, as before. */
+const PASS_LAST=[];
+async function oneBody(){const t=ctx.currentTime,dur=rr(35,70)*NF(1.3,1),kp=DATA.kp??2,ax=axis();let kind;
+  if(S.sphere==='sea')kind='under water';else if(NIGHT()&&R()<.5)kind='veil';else if(ax==='disorder'||kp>=4)kind='phaser';else if(S.sphere==='earth'&&R()<.6)kind='dub';else kind=ax==='order'?'breath':pick(['under water','veil','breath','phaser','dub']);
+  const nodes=[],inn=ATM.inn,out=ATM.wet;let txt='';
+  if(kind==='under water'){const lp=filt('lowpass',520,3),l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.08;lg.gain.value=260;l.connect(lg);lg.connect(lp.frequency);l.start();l.stop(t+dur+12);inn.connect(lp);lp.connect(out);nodes.push(lp,lg);txt='everything under water'}
+  else if(kind==='veil'){const hp=filt('highpass',300,.5),lp=filt('lowpass',2200,.5);inn.connect(hp);hp.connect(lp);lp.connect(out);nodes.push(hp,lp);txt='a veil over everything'}
+  else if(kind==='breath'){const P=DATA.sea.length?pick(DATA.sea):null,per=P?clamp(P.swell_wave_period||P.wave_period,5,20):10,g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();g.gain.value=.65;l.frequency.value=1/per;lg.gain.value=.35;l.connect(lg);lg.connect(g.gain);l.start();l.stop(t+dur+12);inn.connect(g);g.connect(out);nodes.push(g,lg);
+    txt=`everything breathes every ${fmt(per,1)} s, the period of the sea at ${P?P.name:'sea'}`}
+  else if(kind==='phaser'){let n=inn;const st=[];for(let i=0;i<4;i++){const a=filt('allpass',400+i*500,.7);n.connect(a);n=a;st.push(a)}const mix=ctx.createGain();mix.gain.value=.55;n.connect(mix);inn.connect(mix);mix.connect(out);
+    const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.05+kp*.03;lg.gain.value=300+kp*60;l.connect(lg);st.forEach(a=>lg.connect(a.frequency));l.start();l.stop(t+dur+12);nodes.push(...st,mix,lg);txt=`a phaser turning with the magnetic storm, Kp ${fmt(kp,1)}`}
+  else{const dl=ctx.createDelay(2),fb=ctx.createGain(),lp=filt('lowpass',900,-3.5),dry=ctx.createGain();dl.delayTime.value=.5;fb.gain.value=.45;dry.gain.value=.7;inn.connect(dry);dry.connect(out);inn.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(out);nodes.push(dl,fb,lp,dry);txt='everything into a dark dub echo'}
+  ATM.dry.gain.setTargetAtTime(0,t,3);ATM.wet.gain.setTargetAtTime(1,t,3);log('ONE BODY',`${txt} · ${Math.round(dur)} s`,dur);S.pass={k:'body',kind,t0:Date.now(),dur};
+  await sleep(dur*1000);const t2=ctx.currentTime;ATM.dry.gain.setTargetAtTime(1,t2,3);ATM.wet.gain.setTargetAtTime(0,t2,3);await sleep(14000);S.pass=null;nodes.forEach(n=>{try{n.disconnect()}catch(e){}});try{ATM.inn.disconnect()}catch(e){}}
+async function lightPasses(){const y=youSun(),dusk=y.H>0,t=ctx.currentTime,cur=ATM.lp.frequency.value,lo=1400,hi=16000;
+  log('THE LIGHT PASSES',dusk?'a sunset crosses the music: everything closes, then comes back':'a dawn crosses the music: everything opens from the dark',60);S.pass={k:'light',dusk,t0:Date.now(),dur:60};
+  ATM.lp.frequency.cancelScheduledValues(t);ATM.lp.frequency.setValueAtTime(cur,t);
+  if(dusk){ATM.lp.frequency.exponentialRampToValueAtTime(lo,t+30);ATM.lp.frequency.setValueAtTime(lo,t+38);ATM.lp.frequency.exponentialRampToValueAtTime(Math.max(lo,cur),t+60)}
+  else{ATM.lp.frequency.exponentialRampToValueAtTime(lo,t+6);ATM.lp.frequency.exponentialRampToValueAtTime(hi,t+40);ATM.lp.frequency.exponentialRampToValueAtTime(Math.max(lo,cur),t+60)}
+  await sleep(62000);S.pass=null;atmUpdate()}
+async function dawnAround(){const rising=DATA.wx.map(p=>({p,s:sunAt(p.lat,p.lon)})).filter(o=>o.s.H<0&&o.s.el>-10&&o.s.el<14).sort((a,b)=>b.s.el-a.s.el);
+  if(rising.length<3)return false;const seq=rising.slice(0,ri(5,9));   /* in the order the Sun reached them: the highest Sun first */
+  log('THE DAWN GOES AROUND THE WORLD',seq.map(o=>o.p.name).join(' → '),seq.length*9+6);S.pass={k:'dawn',t0:Date.now(),dur:seq.length*9,places:seq.map(o=>[o.p.lat,o.p.lon])};
+  const g=ctx.createGain();g.gain.value=1.2;g.connect(L.wind);const keep=T.wind;L.wind.gain.setTargetAtTime(Math.max(T.wind,.6),ctx.currentTime,3);
+  for(const [i,o] of seq.entries()){const p=o.p,t=ctx.currentTime+.1,d=rr(9,13),sp=p.wind_speed_10m||5,pan=clamp(.8-i/(seq.length-1||1)*1.6,-.8,.8);
+    const src=noiseSrc(t,d),bp=filt('bandpass',160+sp*9,2.5),eg=ctx.createGain();env(eg,t,d,.25+Math.min(.5,sp/40),2.5,4);const pn=panNode(pan);src.connect(bp);bp.connect(eg);eg.connect(pn);pn.connect(lightNode(p.lat,p.lon,g,d));
+    bell(mtof(deg([0,2,4,7,9][i%5],S.root+12)),t+1.2,6,.05,g,pan);
+    log('DAWN',`${p.name} · the Sun rises now · ${fmt(sp)} km/h of wind${placeTag(p.lat,p.lon)}`,d,{lat:p.lat,lon:p.lon,k:'wind'});await sleep(9000)}
+  await sleep(6000);L.wind.gain.setTargetAtTime(keep,ctx.currentTime,6);S.pass=null;setTimeout(()=>{try{g.disconnect()}catch(e){}},20000);return true}
+async function emergence(){const act=LAYERS.filter(k=>T[k]>.01&&k!=='chord');if(act.length<2)return false;const pref=NIGHT()?act.filter(k=>['dsn','far','orbits','hydro','mic','seismo'].includes(k)):act,k=pick(pref.length?pref:act),dur=rr(40,90),t=ctx.currentTime;
+  log('EMERGENCE',`${k==='dsn'?'the deep space antennas':k==='hydro'?'the hydrophone':k==='mic'?'an open microphone':k==='seismo'?'the ground':k} alone · everything else withdraws for ${Math.round(dur)} s`,dur);S.pass={k:'emerge',layer:k,t0:Date.now(),dur};
+  for(const x of LAYERS)if(x!==k)L[x].gain.setTargetAtTime(0,t,5);L[k].gain.setTargetAtTime(Math.min(1,T[k]*1.25),t,5);
+  await sleep(dur*1000);const t2=ctx.currentTime;for(const x of LAYERS)L[x].gain.setTargetAtTime(T[x],t2,8);S.pass=null;return true}
+/* the passages come between and inside the scenes, never the same twice in a row */
+async function passageLoop(){await sleep(rr(150,260)*1000);
+  while(true){const kp=DATA.kp??2,W={body:1,light:.5,dawn:.55,emerge:.7};for(const p of PASS_LAST)W[p]*=.15;if(!DATA.wx.length)W.dawn=0;
+    const k=wpick(W);let ok=true;try{if(k==='body')await oneBody();else if(k==='light')await lightPasses();else if(k==='dawn')ok=await dawnAround();else ok=await emergence()}catch(e){ok=false}
+    if(ok){PASS_LAST.unshift(k);PASS_LAST.length=Math.min(2,PASS_LAST.length)}
+    await sleep(rr(180,420)*AX(1.3,1,.75)*NF(1.2,1)*1000)}}
 
 /* ============ THE PLANET'S CHORD (generated, but tuned by the sensors) ============
    a slow chord in the key decided by temperatures and clouds; the magnetic agitation (Kp) widens the beating
@@ -227,7 +363,7 @@ async function chordDeck(){
   while(true){
     if(T.chord<.01){await sleep(5000);continue}
     const dur=rr(70,170),t=ctx.currentTime+.1,r=S.root-12,kp=DATA.kp??2,beat=2+kp*3;
-    const shape=pick([[0,4,7,9,14],[0,7,9,11,16],[0,2,4,7,11],[0,4,9,14],[0,7,14,16,18]]);
+    const shape=NIGHT()?pick([[0,7,14],[0,4,9,14],[0,7,9,14]]):pick([[0,4,7,9,14],[0,7,9,11,16],[0,2,4,7,11],[0,4,9,14],[0,7,14,16,18]]);
     const lp=filt('lowpass',rr(350,700)*(1+Math.min(1,DATA.windMean/40)),rr(.5,1.4));const g=ctx.createGain();env(g,t,dur,1.2,dur*.3,dur*.35);lp.connect(g);g.connect(L.chord);
     const br=ctx.createOscillator(),bg=ctx.createGain();br.frequency.value=.02+DATA.windMean/2000;bg.gain.value=200+DATA.windMean*8;br.connect(bg);bg.connect(lp.frequency);br.start(t);br.stop(t+dur);
     shape.forEach((d,i)=>{const f=mtof(deg(d,r));for(const s of[-1,1]){const o=ctx.createOscillator();o.type=i?'sawtooth':'triangle';o.frequency.value=f;o.detune.value=s*rr(2,beat);
@@ -243,18 +379,18 @@ async function windDeck(){
   await sleep(3000);
   while(true){
     if(T.wind<.01||!DATA.wx.length){await sleep(5000);continue}
-    const jp=DATA.jp.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,40),cand=DATA.wx.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,14).concat(shuffle(jp).slice(0,5)),n=ri(2,AX(3,4,5));const chosen=shuffle(cand).slice(0,n);
+    const jp=DATA.jp.slice().sort((a,b)=>b.wind_speed_10m-a.wind_speed_10m).slice(0,40),n=ri(2,AX(3,4,5));const chosen=pickLight(DATA.wx.concat(shuffle(jp).slice(0,8)),n,p=>[p.lat,p.lon],p=>.3+Math.min(1.2,(p.wind_speed_10m||0)/25));
     const dur=rr(60,140),t=ctx.currentTime+.1,ids=[];
     for(const p of chosen){
       const sp=p.wind_speed_10m,gu=Math.max(sp,p.wind_gusts_10m||sp),pan=clamp(p.lon/150,-1,1)*.85;
       const src=noiseSrc(t,dur),bp=filt('bandpass',160+sp*9,rr(1.5,4)),lp=filt('lowpass',1800),g=ctx.createGain();env(g,t,dur,1,rr(10,20),rr(15,25));
       const lvl=ctx.createGain();lvl.gain.value=(.05+Math.min(.5,Math.pow(sp/50,1.2)*.5))*1.5;
-      src.connect(bp);bp.connect(lp);lp.connect(lvl);lvl.connect(g);const pn=panNode(pan);g.connect(pn);pn.connect(L.wind);
+      src.connect(bp);bp.connect(lp);lp.connect(lvl);lvl.connect(g);const pn=panNode(pan);g.connect(pn);pn.connect(lightNode(p.lat,p.lon,L.wind,dur));
       /* the gusts: the band and the level move between the wind and its gusts, as measured */
       let tt=t;while(tt<t+dur){const x=rr(0,1),nt=tt+rr(1.5,5);bp.frequency.linearRampToValueAtTime(160+(sp+(gu-sp)*x)*9,nt);lvl.gain.linearRampToValueAtTime((.05+Math.min(.55,Math.pow((sp+(gu-sp)*x)/50,1.2)*.5))*1.5,nt);tt=nt}
       /* the aeolian harp: above 18 km/h the wind makes the partials of the root sing */
       if(sp>18){const k=clamp(Math.round(sp/9),2,9);for(const h of[k,k+1]){const f=mtof(S.root-12)*h;tone(f,t+rr(3,15),dur*rr(.4,.7),{gain:.025/Math.sqrt(h/2),attack:rr(6,12),cutoff:2400,dest:pn,detune:rr(-6,6)})}}
-      ids.push(log('WIND',`${p.name} · ${fmt(sp)} km/h from ${compass(p.wind_direction_10m)} · gusts ${fmt(gu)}${sp>18?' · the harp sings':''}`,dur));
+      ids.push(log('WIND',`${p.name} · ${fmt(sp)} km/h from ${compass(p.wind_direction_10m)} · gusts ${fmt(gu)}${sp>18?' · the harp sings':''}${placeTag(p.lat,p.lon)}`,dur,{lat:p.lat,lon:p.lon,v:Math.min(1,sp/40)}));
     }
     await sleep(rr(dur*.6,dur+20)*1000);
   }
@@ -265,11 +401,11 @@ async function rainDeck(){
     if(T.rain<.01){await sleep(5000);continue}
     const where=DATA.rainAt.concat(DATA.asiaRain,DATA.jp.filter(x=>x.precipitation>0)).sort((a,b)=>b.precipitation-a.precipitation);
     if(!where.length){log('RAIN',`it is not raining in any of the ${DATA.wx.length||50} places`,6);await sleep(60000);continue}
-    const p=pick(where.slice(0,4)),mm=p.precipitation,dur=rr(50,110),t=ctx.currentTime+.1,dens=clamp(4+mm*14,4,60),pan=clamp(p.lon/150,-1,1)*.7;
-    const g=ctx.createGain();env(g,t,dur,2.8,8,12);const pn=panNode(pan);g.connect(pn);pn.connect(L.rain);
+    const p=pickLight(where.slice(0,12),1,x=>[x.lat,x.lon],x=>.3+Math.min(2,x.precipitation))[0],mm=p.precipitation,dur=rr(50,110),t=ctx.currentTime+.1,dens=clamp(4+mm*14,4,60),pan=clamp(p.lon/150,-1,1)*.7;
+    const g=ctx.createGain();env(g,t,dur,2.8,8,12);const pn=panNode(pan);g.connect(pn);pn.connect(lightNode(p.lat,p.lon,L.rain,dur));
     const hs=noiseSrc(t,dur),hp=filt('highpass',900),lp=filt('lowpass',4200),hg=ctx.createGain();hg.gain.value=Math.min(.12,.015+mm*.02);hs.connect(hp);hp.connect(lp);lp.connect(hg);hg.connect(g);
     const nDrops=Math.floor(dens*dur);for(let i=0;i<nDrops;i++){const tt=t+R()*dur;const f=rr(500,1700);tone(f,tt,rr(.04,.12),{gain:rr(.008,.03),attack:.002,cutoff:2600,dest:g,pan:rr(-.6,.6)})}
-    log('RAIN',`${p.name} · ${fmt(mm,1)} mm in the last hour · every drop a grain`,dur);
+    log('RAIN',`${p.name} · ${fmt(mm,1)} mm in the last hour · every drop a grain${placeTag(p.lat,p.lon)}`,dur,{lat:p.lat,lon:p.lon,v:Math.min(1,mm/6)});
     await sleep(rr(dur*.6,dur+30)*1000);
   }
 }
@@ -279,16 +415,16 @@ async function wavesDeck(){
   await sleep(4000);
   while(true){
     if(T.waves<.01||!DATA.sea.length){await sleep(5000);continue}
-    const chosen=shuffle(DATA.sea.slice()).slice(0,ri(1,AX(2,2,3))),dur=rr(70,150),t=ctx.currentTime+.1;
+    const chosen=pickLight(DATA.sea,ri(1,AX(2,2,3)),c=>[c.lat,c.lon]),dur=rr(70,150),t=ctx.currentTime+.1;
     for(const c of chosen){
       const P=clamp(c.swell_wave_period||c.wave_period,4,22),H=c.wave_height,pan=clamp(c.lon/150,-1,1)*.8;
       const src=noiseSrc(t,dur),lp=filt('lowpass',400,.6),g=ctx.createGain(),pn=panNode(pan);g.gain.value=0;src.connect(lp);lp.connect(g);g.connect(pn);pn.connect(L.waves);
-      const amp=.12+Math.min(.5,H/5*.5),out=ctx.createGain();env(out,t,dur,2.8,12,15);pn.disconnect();pn.connect(out);out.connect(L.waves);
+      const amp=.12+Math.min(.5,H/5*.5),out=ctx.createGain();env(out,t,dur,2.8,12,15);pn.disconnect();pn.connect(out);out.connect(lightNode(c.lat,c.lon,L.waves,dur));
       /* each wave with the real period of the sea there: it rises, breaks and withdraws */
       let tt=t+rr(0,P);while(tt<t+dur-1){const p=P*rr(.85,1.15),pk=amp*rr(.7,1.1);g.gain.setValueAtTime(.02,tt);g.gain.linearRampToValueAtTime(pk,tt+p*.55);g.gain.linearRampToValueAtTime(.02,tt+p*.98);
         lp.frequency.setValueAtTime(250,tt);lp.frequency.linearRampToValueAtTime(600+H*350,tt+p*.55);lp.frequency.linearRampToValueAtTime(250,tt+p*.98);
         if(H>2.2)tone(rr(38,55),tt+p*.55,1.8,{gain:.05*Math.min(2,H/3),attack:.05,dest:out});tt+=p}
-      log('WAVES',`${c.name} · ${fmt(H,1)} m every ${fmt(P,1)} s`,dur);
+      log('WAVES',`${c.name} · ${fmt(H,1)} m every ${fmt(P,1)} s${placeTag(c.lat,c.lon)}`,dur,{lat:c.lat,lon:c.lon,v:Math.min(1,H/5)});
     }
     await sleep(rr(dur*.6,dur+20)*1000);
   }
@@ -301,20 +437,20 @@ async function tideDeck(){
   await sleep(8000);
   while(true){
     if(T.tide<.01){await sleep(5000);continue}
-    let v=null,name='',span='three days';
-    if(R()<.75){const [code,nm]=pick(IOC_TIDES);name=nm;span='two days';const fm=d=>d.toISOString().slice(0,16).replace('T','%20');
+    let v=null,name='',span='three days',where=null;
+    if(R()<.75){const [code,nm]=pickLight(IOC_TIDES,1,x=>ll(x[1]))[0];name=nm;where=ll(nm);span='two days';const fm=d=>d.toISOString().slice(0,16).replace('T','%20');
       try{const j=await fetchJSON(`https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=${code}&timestart=${fm(new Date(Date.now()-48*3600e3))}&timestop=${fm(new Date())}&format=json`,30000);
         const cnt={};for(const d of j)cnt[d.sensor]=(cnt[d.sensor]||0)+1;const sn=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];v=j.filter(d=>d.sensor===sn).map(d=>+d.slevel).filter(x=>isFinite(x)&&Math.abs(x)<50)}catch(e){}}
-    else{const [id,nm]=pick(TIDES);name=nm;
+    else{const [id,nm]=pickLight(TIDES,1,x=>ll(x[1]))[0];name=nm;where=ll(nm);
     try{const j=await fetchJSON(`https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=recent&station=${id}&product=water_level&datum=MLLW&units=metric&time_zone=gmt&format=json&application=ambient_s`);v=(j.data||[]).map(d=>parseFloat(d.v)).filter(x=>!isNaN(x))}catch(e){}}
     if(!v||v.length<20){await sleep(20000);continue}
     /* three days of the sea level, sung in a few minutes: two voices a fifth apart rise and fall with the tide */
     const lo=Math.min(...v),hi=Math.max(...v),dur=rr(90,180),t=ctx.currentTime+.1,n=Math.min(v.length,400),step=v.length/n,curve=new Float32Array(n),f0=mtof(S.root);
     for(let i=0;i<n;i++){const x=(v[Math.floor(i*step)]-lo)/Math.max(.01,hi-lo);curve[i]=f0*Math.pow(2,(x*5-2.5)/12)}
-    const g=ctx.createGain();env(g,t,dur,2.5,15,20);g.connect(L.tide);
+    const g=ctx.createGain();env(g,t,dur,2.5,15,20);g.connect(where?lightNode(where[0],where[1],L.tide,dur):L.tide);
     for(const [mul,gn,pan] of [[1,.08,-.4],[1.5,.05,.4],[.5,.06,0]]){const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueCurveAtTime(curve.map(x=>x*mul),t,dur);const og=ctx.createGain();og.gain.value=gn;const lp=filt('lowpass',900),p=panNode(pan);o.connect(lp);lp.connect(og);og.connect(p);p.connect(g);o.start(t);o.stop(t+dur+.1)}
     const rising=v[v.length-1]>v[v.length-6];
-    log('TIDE',`${name} · ${span} of the sea level in ${Math.round(dur/60)} minutes · ${fmt(v[v.length-1],2)} m and ${rising?'rising':'falling'}`,dur);
+    log('TIDE',`${name} · ${span} of the sea level in ${Math.round(dur/60)} minutes · ${fmt(v[v.length-1],2)} m and ${rising?'rising':'falling'}${where?placeTag(where[0],where[1]):''}`,dur,where?{lat:where[0],lon:where[1],v:.6}:null);
     await sleep(rr(dur*.7,dur+40)*1000);
   }
 }
@@ -370,7 +506,7 @@ async function hydroDeck(){
     const src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;const hp=filt('highpass',slow?25:35),lp=filt('lowpass',slow?3500:6500,.5),g=ctx.createGain();env(g,t,dur,norm,6,8);
     const hc=ctx.createDynamicsCompressor();hc.threshold.value=-30;hc.ratio.value=4;hc.knee.value=10;hc.attack.value=.005;hc.release.value=.25;
     src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(hc);hc.connect(L.hydro);src.start(t);src.stop(t+dur+.1);
-    log('HYDROPHONE',`${h.name} · under the sea, live · ${Math.round(buf.duration)} s from a few minutes ago${slow?' · slowed':''}`,dur);
+    log('HYDROPHONE',`${h.name} · under the sea, live · ${Math.round(buf.duration)} s from a few minutes ago${slow?' · slowed':''}${/Lehmkuhl/.test(h.name)?'':placeTag(48.5,-123)}`,dur,/Lehmkuhl/.test(h.name)?null:{lat:48.5,lon:-123,v:.6});
     await sleep((dur-rr(4,8))*1000);
   }
 }
@@ -412,7 +548,7 @@ async function seismoDeck(){
   await sleep(4000);
   while(true){
     if(T.seismo<.01){await sleep(5000);continue}
-    const [net,sta,place]=pick(STATIONS),hours=pick([1,1,2]),end=new Date(Date.now()-12*60e3),start=new Date(end-hours*3600e3);
+    const [net,sta,place]=pickLight(STATIONS,1,x=>ll(x[2]))[0],where=ll(place),hours=pick([1,1,2]),end=new Date(Date.now()-12*60e3),start=new Date(end-hours*3600e3);
     let d=null;try{d=steimDecode(await fetchBuf(`https://service.earthscope.org/fdsnws/dataselect/1/query?net=${net}&sta=${sta}&cha=BHZ&starttime=${iso(start)}&endtime=${iso(end)}`,40000))}catch(e){d=null}
     if(!d||d.samples.length<d.rate*600){await sleep(15000);continue}
     const x=d.samples,n=x.length;let m=0;for(let i=0;i<n;i++)m+=x[i];m/=n;
@@ -420,20 +556,20 @@ async function seismoDeck(){
     const y=new Float32Array(n),W=Math.round(d.rate*20);let acc=0;for(let i=0;i<n;i++){acc+=x[i]-m;if(i>=W)acc-=x[i-W]-m;y[i]=(x[i]-m)-acc/Math.min(i+1,W)}
     const abs=Array.from(y.filter((_,i)=>i%5===0),Math.abs).sort((a,b)=>a-b),pk=abs[Math.floor(abs.length*.998)]||1;for(let i=0;i<n;i++)y[i]=clamp(y[i]/pk*.7,-1,1);
     const speed=pick([150,200,300,400]),sr=clamp(d.rate*speed,3000,16000),buf=ctx.createBuffer(1,n,sr);buf.copyToChannel(y,0);
-    const t=ctx.currentTime+.1,dur=buf.duration,g=ctx.createGain();env(g,t,dur,.1,Math.min(4,dur*.15),Math.min(5,dur*.2));g.connect(L.seismo);
+    const t=ctx.currentTime+.1,dur=buf.duration,g=ctx.createGain();env(g,t,dur,.1,Math.min(4,dur*.15),Math.min(5,dur*.2));g.connect(where?lightNode(where[0],where[1],L.seismo,dur*2):L.seismo);
     for(const [r,gn,cut] of [[1,1,1800],[.5,.55,500]]){const s=ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=r;const hp=filt('highpass',22),lp=filt('lowpass',cut,.6),sg=ctx.createGain();sg.gain.value=gn;
       s.connect(hp);hp.connect(lp);lp.connect(sg);sg.connect(g);s.start(t);s.stop(t+dur/r+.1)}
-    log('SEISMOGRAM',`${net}.${sta} · ${place} · the last ${hours>1?hours+' hours':'hour'} of the ground, ${Math.round(sr/d.rate)} times faster`,dur*2);
+    log('SEISMOGRAM',`${net}.${sta} · ${place} · the last ${hours>1?hours+' hours':'hour'} of the ground, ${Math.round(sr/d.rate)} times faster${where?placeTag(where[0],where[1]):''}`,dur*2,where?{lat:where[0],lon:where[1],v:.6}:null);
     await sleep((dur*2+rr(5,25))*1000);
   }
 }
 const seenQ=new Set();let firstQ=true;
-function playQuake(m,place,depth,src){
+function playQuake(m,place,depth,src,lat,lon){
   const t=ctx.currentTime+.2,a=clamp(.15+(m-2)*.12,.08,.7)*2,len=clamp(4+m*2.2,5,22);
   noiseQuake(t,len*.25,a*.6,rr(500,900));                    // P: quicker, higher
   noiseQuake(t+len*.22,len*.45,a,rr(160,300));               // S: heavier, lower
   const f=rr(28,42);tone(f,t+len*.4,len*.8,{gain:a*.5,attack:len*.15,dest:L.quake});tone(f*1.01,t+len*.45,len*.7,{gain:a*.35,attack:len*.2,dest:L.quake}); // surface waves
-  log('EARTHQUAKE',`M ${m.toFixed(1)} · ${place||'somewhere'} · ${Math.round(depth)} km deep · ${src}`,Math.max(8,len))}
+  log('EARTHQUAKE',`M ${m.toFixed(1)} · ${place||'somewhere'} · ${Math.round(depth)} km deep · ${src}`,Math.max(8,len),lat!=null?{lat,lon,v:clamp((m-2)/6,0,1)}:null)}
 function noiseQuake(t,dur,a,f){const s=noiseSrc(t,dur),bp=filt('bandpass',f,1.2),lp=filt('lowpass',f*2),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+dur*.12);g.gain.setTargetAtTime(0,t+dur*.2,dur/4);
   const tr=ctx.createOscillator(),tg=ctx.createGain();tr.frequency.value=rr(6,14);tg.gain.value=a*.4;tr.connect(tg);tg.connect(g.gain);tr.start(t);tr.stop(t+dur+.2);s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(L.quake)}
 const qkey=(lat,lon,time)=>`${Math.round(lat)}|${Math.round(lon)}|${Math.round(time/60000)}`;
@@ -444,9 +580,9 @@ async function jpQuakePoll(){
   while(true){
     try{const j=await fetchJSON('https://api.p2pquake.net/v2/history?codes=551&limit=10');const fresh=[];
       for(const q of j){const e=q.earthquake,h=e&&e.hypocenter;if(!h||h.magnitude==null||h.magnitude<0)continue;const tm=Date.parse(e.time.replace(/\//g,'-').replace(' ','T')+'+09:00');
-        const k=qkey(h.latitude,h.longitude,tm);if(seenQ.has(k))continue;seenQ.add(k);fresh.push({m:+h.magnitude,place:(h.name||'')+', Japan',depth:+h.depth||0,sh:SHINDO[e.maxScale]||''})}
+        const k=qkey(h.latitude,h.longitude,tm);if(seenQ.has(k))continue;seenQ.add(k);fresh.push({m:+h.magnitude,place:(h.name||'')+', Japan',depth:+h.depth||0,sh:SHINDO[e.maxScale]||'',lat:h.latitude,lon:h.longitude})}
       const play=firstJP?fresh.slice(0,1):fresh.slice(0,3);firstJP=false;
-      for(const q of play){playQuake(q.m,q.place+(q.sh?` · felt shindo ${q.sh}`:''),q.depth,'JMA, Japan');await sleep(rr(5000,10000))}}catch(e){}
+      for(const q of play){playQuake(q.m,q.place+(q.sh?` · felt shindo ${q.sh}`:''),q.depth,'JMA, Japan',q.lat,q.lon);await sleep(rr(5000,10000))}}catch(e){}
     await sleep(90000)}}
 async function quakePoll(){
   while(true){
@@ -454,7 +590,7 @@ async function quakePoll(){
       const fresh=j.features.filter(f=>!seenQ.has(qkey(f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.time)));
       fresh.forEach(f=>seenQ.add(qkey(f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.time)));
       const play=firstQ?fresh.sort((a,b)=>b.properties.mag-a.properties.mag).slice(0,1):fresh.slice(0,4);firstQ=false;
-      for(const f of play){if(f.properties.mag==null)continue;playQuake(f.properties.mag,f.properties.place,f.geometry.coordinates[2],'USGS');await sleep(rr(4000,9000))}}catch(e){}
+      for(const f of play){if(f.properties.mag==null)continue;playQuake(f.properties.mag,f.properties.place,f.geometry.coordinates[2],'USGS',f.geometry.coordinates[1],f.geometry.coordinates[0]);await sleep(rr(4000,9000))}}catch(e){}
     await sleep(60000);
   }
 }
@@ -494,10 +630,10 @@ async function magDeck(){
   while(true){
     if(T.mag<.01){await sleep(5000);continue}
     let v=null,name='';
-    if(R()<.75){const [code,nm]=pick(IMAG);name=nm;const id=`${code}/best-avail/PT1M/hdzf`;
+    if(R()<.75){const [code,nm]=pickLight(IMAG,1,x=>ll(x[1]))[0];name=nm;const id=`${code}/best-avail/PT1M/hdzf`;
       try{const inf=await fetchJSON(`https://imag-data.bgs.ac.uk/GIN_V1/hapi/info?id=${encodeURIComponent(id)}`);const stop=inf.stopDate,start=new Date(Date.parse(stop)-24*3600e3).toISOString().slice(0,19)+'Z';
         const j=await fetchJSON(`https://imag-data.bgs.ac.uk/GIN_V1/hapi/data?id=${encodeURIComponent(id)}&time.min=${start}&time.max=${stop}&parameters=Field_Vector&format=json`,45000);v=j.data.map(r=>r[1][0]).filter(x=>x!=null&&isFinite(x)&&x<90000&&x>-90000)}catch(e){}}
-    else{const [id,nm]=pick(OBS);name=nm;
+    else{const [id,nm]=pickLight(OBS,1,x=>ll(x[1]))[0];name=nm;
     try{const st=new Date(Date.now()-24*3600e3);const j=await fetchJSON(`https://geomag.usgs.gov/ws/data/?id=${id}&elements=H&sampling_period=60.0&format=json&starttime=${iso(st)}Z&endtime=${iso(new Date())}Z`,45000);v=j.values[0].values.filter(x=>x!=null)}catch(e){}}
     if(!v||v.length<100){await sleep(15000);continue}
     /* a day of the Earth's magnetic field in a few minutes: it bends a deep drone and opens its filter */
@@ -505,7 +641,7 @@ async function magDeck(){
     for(let i=0;i<n;i++){const x=(v[Math.floor(i*st)]-lo)/Math.max(1,hi-lo);c[i]=mtof(S.root-24)*Math.pow(2,(x*3-1.5)/12);fc[i]=180+x*900}
     const g=ctx.createGain();env(g,t,dur,1.6,18,22);g.connect(L.mag);const lp=filt('lowpass',300,2.5);lp.frequency.setValueCurveAtTime(fc,t,dur);lp.connect(g);
     for(const [mul,type,gn] of [[1,'sawtooth',.09],[2,'sawtooth',.05],[3,'triangle',.04],[1.003,'sawtooth',.07]]){const o=ctx.createOscillator();o.type=type;o.frequency.setValueCurveAtTime(c.map(x=>x*mul),t,dur);const og=ctx.createGain();og.gain.value=gn;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)}
-    log('MAGNETIC FIELD',`${name} · a day of the Earth's field in ${Math.round(dur/60)} minutes · it moved ${fmt(hi-lo)} nT`,dur);
+    log('MAGNETIC FIELD',`${name} · a day of the Earth's field in ${Math.round(dur/60)} minutes · it moved ${fmt(hi-lo)} nT${ll(name)?placeTag(...ll(name)):''}`,dur,ll(name)?{lat:ll(name)[0],lon:ll(name)[1],v:.5}:null);
     await sleep(rr(dur*.7,dur+30)*1000);
   }
 }
@@ -520,7 +656,7 @@ async function issDeck(){
     while(ctx.currentTime<end-5){
       try{const s=await fetchJSON('https://api.wheretheiss.at/v1/satellites/25544');const now=ctx.currentTime;
         /* its latitude is the pitch, its longitude the place in the stereo field, the day or the night its brightness */
-        const fr=mtof(S.root+19+s.latitude/52*7);o.frequency.setTargetAtTime(fr,now,3);o2.frequency.setTargetAtTime(fr/1.5,now,3);p.pan&&p.pan.setTargetAtTime(clamp(s.longitude/180,-1,1),now,3);lp.frequency.setTargetAtTime(s.visibility==='daylight'?2200:700,now,4);
+        DATA.iss={lat:s.latitude,lon:s.longitude,day:s.visibility==='daylight'};const fr=mtof(S.root+19+s.latitude/52*7);o.frequency.setTargetAtTime(fr,now,3);o2.frequency.setTargetAtTime(fr/1.5,now,3);p.pan&&p.pan.setTargetAtTime(clamp(s.longitude/180,-1,1),now,3);lp.frequency.setTargetAtTime(s.visibility==='daylight'?2200:700,now,4);
         const txt=`${fmt(Math.abs(s.latitude),1)}°${s.latitude>=0?'N':'S'} ${fmt(Math.abs(s.longitude),1)}°${s.longitude>=0?'E':'W'} · ${fmt(s.altitude)} km up · ${fmt(s.velocity)} km/h · ${s.visibility==='daylight'?'in sunlight':'in the Earth’s shadow'}`;
         if(id==null)id=log('SPACE STATION',txt,-1);else relive(id,'SPACE STATION',txt)}catch(e){}
       await sleep(10000)}
@@ -574,7 +710,7 @@ async function dsnDeck(){
       /* the round trip of light: a call goes out, its answer comes back one second for every hour of light */
       if(l.rtlt>0){const back=l.rtlt/3600;for(let k=0;k<3;k++){const t0=t+rr(8,dur*.6);bell(f*2,t0,2.5,.02,lp,pan);if(t0+back<t+dur-2)bell(f*2,t0+Math.max(.08,back),3.5,.012,reverb,-pan)}}});
     const l=use[0];
-    log('DEEP SPACE',`${l.station} · ${l.dish} ${l.active?'is listening to':'points at'} ${l.sc} · ${kmWords(l.range)} away · light takes ${lightWords(l.rtlt/2)} to arrive${l.active&&l.power>-400?' · '+fmt(l.power)+' dBm':''}${use.length>1?' · and '+use.slice(1).map(x=>x.sc).join(', '):''}`,dur);
+    log('DEEP SPACE',`${l.station} · ${l.dish} ${l.active?'is listening to':'points at'} ${l.sc} · ${kmWords(l.range)} away · light takes ${lightWords(l.rtlt/2)} to arrive${l.active&&l.power>-400?' · '+fmt(l.power)+' dBm':''}${use.length>1?' · and '+use.slice(1).map(x=>x.sc).join(', '):''}`,dur,{lat:{Goldstone:35.4,Madrid:40.4,Canberra:-35.4}[l.station]??0,lon:{Goldstone:-116.9,Madrid:-4.2,Canberra:149}[l.station]??0,v:.7});
     await sleep(rr(dur*.6,dur+20)*1000);
   }
 }
@@ -687,8 +823,8 @@ async function citizenDeck(){
   await sleep(5000);
   while(true){
     if(T.citizen<.01){await sleep(5000);continue}
-    let name='',d=null;const src=R();
-    if(src<.4){const [rg,[w,so,e,n]]=pick(OSM_REGIONS);name=rg;   /* openSenseMap: boxes of schools and citizens */
+    let name='',d=null,cll=null;const src=R();
+    if(src<.4){const [rg,[w,so,e,n]]=pickLight(OSM_REGIONS,1,x=>[(x[1][1]+x[1][3])/2,(x[1][0]+x[1][2])/2])[0];name=rg;cll=[(so+n)/2,(w+e)/2];   /* openSenseMap: boxes of schools and citizens */
       try{const b=await fetchJSON(`https://api.opensensemap.org/boxes?bbox=${w},${so},${e},${n}&date=${new Date(Date.now()-3600e3).toISOString().slice(0,19)}Z&full=true`,30000);
         const fresh=Date.now()-3*3600e3;d=[];
         for(const x of b){const c=x.currentLocation&&x.currentLocation.coordinates;if(!c||c[0]<w||c[0]>e||c[1]<so||c[1]>n)continue;const vals=[];
@@ -698,19 +834,19 @@ async function citizenDeck(){
         if(d.length)name=`${rg} (openSenseMap)`}catch(e){d=null}}
     else if(src<.48){try{const j=await fetchJSON('https://api.waqi.info/feed/shanghai/?token=demo');const q=j.data.iaqi||{},vals=[];   /* Shanghai: the monitor of the US consulate and the city's stations */
         if(q.t)vals.push({value_type:'temperature',value:q.t.v});if(q.h)vals.push({value_type:'humidity',value:q.h.v});if(q.pm25)vals.push({value_type:'P2',value:q.pm25.v});if(q.pm10)vals.push({value_type:'P1',value:q.pm10.v});
-        d=vals.length?[{location:{id:'sh'},sensordatavalues:vals.concat(vals,vals)}]:null;name='Shanghai'}catch(e){}}
-    else{const [nm,lat,lon]=pick(CITIES);name=nm;try{d=await fetchJSON(`https://data.sensor.community/airrohr/v1/filter/area=${lat},${lon},${Math.abs(lat)<38||lon>40||lon<-30?40:12}`)}catch(e){}}
+        d=vals.length?[{location:{id:'sh'},sensordatavalues:vals.concat(vals,vals)}]:null;name='Shanghai';cll=[31.2,121.5]}catch(e){}}
+    else{const [nm,lat,lon]=pickLight(CITIES,1,x=>[x[1],x[2]])[0];name=nm;cll=[lat,lon];try{d=await fetchJSON(`https://data.sensor.community/airrohr/v1/filter/area=${lat},${lon},${Math.abs(lat)<38||lon>40||lon<-30?40:12}`)}catch(e){}}
     if(!d||!d.length){await sleep(15000);continue}
     const vals=[];for(const r of d)for(const v of r.sensordatavalues||[]){const x=parseFloat(v.value);if(!isNaN(x))vals.push({k:v.value_type,x})}
     const by=k=>vals.filter(v=>v.k===k).map(v=>v.x),T2=by('temperature').filter(x=>x>-40&&x<55),PM=by('P2').filter(x=>x>=0&&x<500),HU=by('humidity');
     const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,ta=avg(T2),pm=avg(PM),hu=avg(HU),stations=new Set(d.map(r=>r.location&&r.location.id)).size;
     /* one reading after another, like a slow melody: the temperatures in the middle register, the fine dust higher and
        brighter, the humidity low; each note is a balcony */
-    const seq=shuffle(vals.filter(v=>/^(temperature|P2|P1|humidity)$/.test(v.k))).slice(0,ri(14,30)),step=rr(1.6,3.2)*AX(1.3,1,.75),t0=ctx.currentTime+.2,dur=seq.length*step+6;
+    const seq=shuffle(vals.filter(v=>/^(temperature|P2|P1|humidity)$/.test(v.k))).slice(0,ri(14,30)),step=rr(1.6,3.2)*AX(1.3,1,.75)*NF(1.3,1),t0=ctx.currentTime+.2,dur=seq.length*step+6,cdest=cll?lightNode(cll[0],cll[1],L.citizen,dur):L.citizen;
     seq.forEach((v,i)=>{const tt=t0+i*step*rr(.8,1.2);let d0,gain=.05;
       if(v.k==='temperature')d0=7+Math.round(clamp((v.x+5)/40,0,1)*7);else if(v.k==='humidity'){d0=Math.round(clamp(v.x/100,0,1)*5);gain=.06}else d0=12+Math.round(clamp(v.x/50,0,1)*6);
-      bell(mtof(deg(d0,S.root)),tt,rr(2.5,5),gain*1.8,L.citizen,rr(-.8,.8))});
-    log('CITIZEN SENSORS',`${name} · ${name==='Shanghai'?'the air monitors of the city':stations+' stations on balconies, roofs and schools'}${ta!=null?' · '+fmt(ta,1)+' °C':''}${hu!=null?' · '+fmt(hu)+'% humidity':''}${pm!=null?' · fine dust '+fmt(pm,1)+' µg/m³':''}`,dur);
+      bell(mtof(deg(d0,S.root)),tt,rr(2.5,5),gain*1.8,cdest,rr(-.8,.8))});
+    log('CITIZEN SENSORS',`${name} · ${name==='Shanghai'?'the air monitors of the city':stations+' stations on balconies, roofs and schools'}${ta!=null?' · '+fmt(ta,1)+' °C':''}${hu!=null?' · '+fmt(hu)+'% humidity':''}${pm!=null?' · fine dust '+fmt(pm,1)+' µg/m³':''}`,dur,cll?{lat:cll[0],lon:cll[1],v:.6}:null);
     await sleep((dur+rr(5,30))*1000);
   }
 }
@@ -742,14 +878,14 @@ async function micDeck(){
     if(T.mic<.01){await sleep(5000);continue}
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     if(!mics.length){await sleep(60000);mics=null;continue}
-    const far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=far.length&&R()<.5?pick(far):pick(mics),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
+    const mll=x=>x.lat!=null&&(x.lng??x.lon)!=null?[+x.lat,+(x.lng??x.lon)]:null,far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=R()<.6?pickLight(mics,1,mll)[0]:far.length&&R()<.5?pick(far):pick(mics),mw=mll(m),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
     if(!ok){try{a.pause();a.removeAttribute('src');a.load()}catch(e){}await sleep(4000);continue}
     const src=ctx.createMediaElementSource(a),hp=filt('highpass',45),lp=filt('lowpass',7000,.5),g=ctx.createGain(),dur=rr(90,200),t=ctx.currentTime;env(g,t,dur,1.4,10,14);
     const mc=ctx.createDynamicsCompressor();mc.threshold.value=-28;mc.ratio.value=3;mc.knee.value=10;
-    src.connect(hp);hp.connect(lp);lp.connect(mc);mc.connect(g);g.connect(L.mic);
+    src.connect(hp);hp.connect(lp);lp.connect(mc);mc.connect(g);g.connect(mw?lightNode(mw[0],mw[1],L.mic,dur):L.mic);
     const where=[m.city,m.country].filter(Boolean).join(', ');
-    log('OPEN MICROPHONE',`${m.name}${where&&!m.name.toLowerCase().includes((m.city||'').toLowerCase())?' · '+where:''} · live`,dur);
+    log('OPEN MICROPHONE',`${m.name}${where&&!m.name.toLowerCase().includes((m.city||'').toLowerCase())?' · '+where:''} · live${mw?placeTag(mw[0],mw[1]):''}`,dur,mw?{lat:mw[0],lon:mw[1],v:.7}:null);
     await sleep((dur+.5)*1000);try{a.pause();src.disconnect();a.removeAttribute('src');a.load()}catch(e){}
     await sleep(rr(5,30)*1000);
   }
@@ -775,7 +911,7 @@ async function gridDeck(){
       const ref=ctx.createOscillator();ref.frequency.value=50*h;const rg=ctx.createGain();rg.gain.value=gn*.6;ref.connect(rg);rg.connect(lp);ref.start(t);ref.stop(t+dur+.1)}
     const buzz=noiseSrc(t,dur),bp=filt('bandpass',100,12),bg=ctx.createGain();bg.gain.value=.08;buzz.connect(bp);bp.connect(bg);bg.connect(lp);
     const now=v[v.length-1];
-    log('MAINS HUM',`the grid of Great Britain · ${fmt(now,3)} Hz now · two hours of its frequency, from ${fmt(Math.min(...v),3)} to ${fmt(Math.max(...v),3)}`,dur);
+    log('MAINS HUM',`the grid of Great Britain · ${fmt(now,3)} Hz now · two hours of its frequency, from ${fmt(Math.min(...v),3)} to ${fmt(Math.max(...v),3)}`,dur,{lat:52.5,lon:-1.5,v:.6});
     await sleep(rr(dur*.6,dur+30)*1000);
   }
 }
@@ -803,7 +939,7 @@ async function powerDeck(){
     const parts=Object.entries(mix).sort((a,b)=>b[1]-a[1]);
     for(const [k,pc] of parts){const [d,type]=FUEL[k]||[6,'sine'],f=mtof(deg(d,S.root-12)),a=Math.sqrt(pc/100)*.12;
       for(const s of[-1,1]){const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=s*rr(2,7);const og=ctx.createGain();og.gain.value=a*(f>400?Math.sqrt(400/f):1);const p=panNode(s*rr(.1,.7));o.connect(og);og.connect(p);p.connect(lp);o.start(t);o.stop(t+dur+.1)}}
-    log('POWER',`${where} · ${parts.slice(0,5).map(([k,v])=>`${FUEL_EN[k]||k} ${fmt(v)}%`).join(' · ')}`,dur);
+    log('POWER',`${where} · ${parts.slice(0,5).map(([k,v])=>`${FUEL_EN[k]||k} ${fmt(v)}%`).join(' · ')}`,dur,{lat:{Brazil:-15,'Great Britain':52.5,France:46.5}[where]??0,lon:{Brazil:-48,'Great Britain':-1.5,France:2.5}[where]??0,v:.6});
     await sleep(rr(dur*.6,dur+30)*1000);
   }
 }
@@ -868,20 +1004,20 @@ async function transitDeck(){
         const now=Date.parse(dd.curr_time.replace(' ','T')+'+08:00'),f=mtof(deg(ri(5,11),S.root+12));
         for(const dir of ['UP','DOWN'])for(const tr of dd[dir]||[]){const at=(Date.parse(tr.time.replace(' ','T')+'+08:00')-now)/1000;if(at<0||at>1800)continue;const tt=t+at/1800*dur*.9;bell(f*(dir==='UP'?1:1.5),tt,rr(3,6),.05,g,dir==='UP'?-.5:.5);n++}}catch(e){}}
       if(!n){await sleep(20000);continue}
-      log('UNDERGROUND',`Hong Kong MTR · ${n} trains due at ${names.join(', ')} in the next half hour, sounded in ${Math.round(dur)} s`,dur)}
+      log('UNDERGROUND',`Hong Kong MTR · ${n} trains due at ${names.join(', ')} in the next half hour, sounded in ${Math.round(dur)} s`,dur,{lat:22.3,lon:114.2,v:.6})}
     else if(tr<.55){ /* Singapore: the GPS of every free taxi of the city, now — a grain for each, placed west to east */
       let j=null;try{j=await fetchJSON('https://api.data.gov.sg/v1/transport/taxi-availability',30000)}catch(e){}
       const pts=j&&j.features&&j.features[0]?j.features[0].geometry.coordinates:null;if(!pts||!pts.length){await sleep(20000);continue}
       const g=ctx.createGain();env(g,t,dur,1,10,14);g.connect(L.transit);const take=shuffle(pts.slice()).slice(0,Math.min(500,pts.length));
       take.forEach(([lo,la])=>{const tt=t+R()*dur;tone(300+(la-1.2)*2500,tt,.05,{gain:.012,attack:.002,cutoff:1600,dest:g,pan:clamp((lo-103.82)/.2,-1,1)})});
-      log('TRAFFIC',`Singapore · ${fmt(pts.length)} free taxis on the streets now, each one a grain where it is`,dur)}
+      log('TRAFFIC',`Singapore · ${fmt(pts.length)} free taxis on the streets now, each one a grain where it is`,dur,{lat:1.35,lon:103.8,v:.6})}
     else if(tr<.8){let lines=null;try{lines=await fetchJSON('https://api.tfl.gov.uk/Line/Mode/tube/Status')}catch(e){}
       if(!lines||!lines.length){await sleep(20000);continue}
       const g=ctx.createGain();env(g,t,dur,1,10,15);g.connect(L.transit);const bad=[];
       lines.forEach((l,i)=>{const st=l.lineStatuses&&l.lineStatuses[0],sev=st?st.statusSeverity:10,desc=st?st.statusSeverityDescription:'';if(sev<10)bad.push(`${l.name} ${desc.toLowerCase()}`);
         const f=mtof(deg(i,S.root)),iv=sev>=10?7:sev>=9?1:sev>=6?6:-12,tt=t+i*dur/lines.length*.8;
         tone(f,tt,dur/lines.length*2.2,{gain:.05,attack:.4,dest:g,pan:rr(-.8,.8),type:'triangle',cutoff:1600});tone(f*Math.pow(2,iv/12),tt+.1,dur/lines.length*2,{gain:.035,attack:.6,dest:g,pan:rr(-.8,.8),cutoff:1600})});
-      log('UNDERGROUND',`London, ${lines.length} lines · ${bad.length?bad.join(' · '):'good service on every line'}`,dur)}
+      log('UNDERGROUND',`London, ${lines.length} lines · ${bad.length?bad.join(' · '):'good service on every line'}`,dur,{lat:51.5,lon:-.13,v:.6})}
     else{let r=null;try{r=(await fetchJSON("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-permanents/records?limit=40&order_by=t_1h%20desc&where=q%20is%20not%20null")).results}catch(e){}
       if(!r||!r.length){await sleep(20000);continue}
       const g=ctx.createGain();env(g,t,dur,1,12,15);g.connect(L.transit);
@@ -889,10 +1025,94 @@ async function transitDeck(){
         const am=ctx.createOscillator(),ag=ctx.createGain();am.frequency.value=rr(.05,.3)+k/40;ag.gain.value=lvl*.6;am.connect(ag);ag.connect(gg.gain);am.start(t);am.stop(t+dur+.1);
         const p=panNode((i/5)*1.6-.8);src.connect(bp);bp.connect(gg);gg.connect(p);p.connect(g)});
       const top=r.slice().sort((a,b)=>(+b.q||0)-(+a.q||0))[0];
-      log('TRAFFIC',`Paris · the road counters${r[0].t_1h?', '+r[0].t_1h.slice(0,10)+' '+r[0].t_1h.slice(11,16)+' UTC':''} · ${String(top.libelle||'').replace(/_/g,' ')} ${fmt(+top.q)} vehicles an hour`,dur)}
+      log('TRAFFIC',`Paris · the road counters${r[0].t_1h?', '+r[0].t_1h.slice(0,10)+' '+r[0].t_1h.slice(11,16)+' UTC':''} · ${String(top.libelle||'').replace(/_/g,' ')} ${fmt(+top.q)} vehicles an hour`,dur,{lat:48.86,lon:2.35,v:.6})}
     await sleep(rr(dur*.6,dur+30)*1000);
   }
 }
+
+/* ============ THE LIVE SCORE: the disc that turns with the Earth ============
+   the same disc as the printed score, alive. Noon is at the top, midnight at the bottom: the places turn with the
+   Earth, from the morning on the left to the evening on the right, one turn every twenty-four hours, and the night
+   half is dark. From the centre outward: the planet's chord (its key and mode), then the rings of earth, sea, air,
+   sky, cities, machines and the cosmos. Every sound lights up on its ring at the longitude of its instrument, with a
+   sign of its own (a quake a wave of circles as large as its magnitude, the wind strokes along the ring, the rain
+   dots, the waves arcs, the sky rays, the cities and microphones squares and rings, the machines ticks, the cosmos
+   small orbits); what has no place (the solar wind, the satellites' orbits, the internet) lights its whole ring.
+   The light chosen by the scene glows on the rim where it falls; you are marked on the rim at your hour. The
+   passages are seen on the whole disc. SCORE and WORDS switch with the button or the V key. */
+const SC={on:false,cv:null,cx:null,ev:[],W:0,H:0,d:1,act:{}};
+const RING_OF={earth:0,sea:1,air:2,sky:3,city:4,mic:4,mach:5,cosmos:6};
+const RING_NAME=['EARTH','SEA','AIR','SKY','CITIES','MACHINES','COSMOS'],RING_COL=['#e0a458','#3fb6ff','#d6ecff','#ff8a3d','#22d65a','#ff5cf0','#a99bff'];
+function scoreEvent(k,text,liveSec,geo){const c=catOf(k).c,now=performance.now()/1000;if(c==='sys'){SC.sys={k,text,t0:now,dur:Math.max(6,liveSec||6)};return}
+  if(!(c in RING_OF)&&c!=='chord')return;if(k==='SPACE STATION')return;const dur=liveSec>0?liveSec:liveSec<0?20:6;SC.ev.push({k,c,text,t0:now,dur,lat:geo?geo.lat:null,lon:geo?geo.lon:null,v:geo&&geo.v!=null?geo.v:.6,seed:R()*1e6});if(SC.ev.length>160)SC.ev.splice(0,SC.ev.length-160)}
+function scInit(){const cv=document.createElement('canvas');cv.id='sc';document.body.appendChild(cv);SC.cv=cv;SC.cx=cv.getContext('2d');const rs=()=>{const d=Math.min(2,devicePixelRatio||1);SC.d=d;SC.W=innerWidth;SC.H=innerHeight;cv.width=SC.W*d;cv.height=SC.H*d};rs();addEventListener('resize',rs)}
+const angOf=lon=>-Math.PI/2+((((lon-SUN.lon)%360)+540)%360-180)*RAD;
+function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.cx,W=SC.W,H=SC.H,now=performance.now()/1000;cx.setTransform(SC.d,0,0,SC.d,0,0);cx.clearRect(0,0,W,H);
+  const top=56,bot=104,R0=Math.max(110,Math.min(W*.4,(H-top-bot)/2-46)),X=W/2,Y=top+(H-top-bot)/2,rr0=i=>R0*(.24+i*.115),pas=S.pass,emergeC=pas&&pas.k==='emerge'?catOf(({dsn:'DEEP SPACE',far:'DEEP SPACE',orbits:'ORBITS',satradio:'SATELLITE RADIO',hydro:'HYDROPHONE',mic:'OPEN MICROPHONE',seismo:'SEISMOGRAM',wind:'WIND',rain:'RAIN',waves:'WAVES',tide:'TIDE',river:'RIVER',sun:'SUN',mag:'MAGNETIC FIELD',iss:'SPACE STATION',citizen:'CITIZEN SENSORS',noise:'NOISE METER',grid:'MAINS HUM',power:'POWER',net:'INTERNET',coin:'BITCOIN',transit:'TRAFFIC'})[pas.layer]||'').c:null;
+  const breath=pas&&pas.k==='body'&&pas.kind==='breath'?1+.025*Math.sin(now*2*Math.PI/8):1;
+  cx.save();cx.translate(X,Y);cx.scale(breath,breath);
+  /* day and night: the half in light, the twilight, the night */
+  const a0=angOf(SUN.lon);cx.save();const g=cx.createRadialGradient(0,0,R0*.1,0,0,R0*1.02);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,.02)');
+  cx.fillStyle=g;cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R0*1.02,a0-Math.PI/2,a0+Math.PI/2);cx.closePath();cx.fill();
+  for(const s of[-1,1]){const tw=cx.createLinearGradient(0,0,0,0);cx.fillStyle='rgba(255,180,120,.05)';cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R0*1.02,a0+s*Math.PI/2,a0+s*(Math.PI/2+.31),s<0);cx.closePath();cx.fill()}cx.restore();
+  cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.globalAlpha=.45;
+  cx.fillText('NOON · THE SUN',Math.cos(a0)*(R0+30),Math.sin(a0)*(R0+30));cx.fillText('MIDNIGHT',-Math.cos(a0)*(R0+30),-Math.sin(a0)*(R0+30));
+  cx.fillText('MORNING',Math.cos(a0-Math.PI/2)*(R0+34),Math.sin(a0-Math.PI/2)*(R0+34));cx.fillText('EVENING',Math.cos(a0+Math.PI/2)*(R0+34),Math.sin(a0+Math.PI/2)*(R0+34));
+  /* the rings */
+  for(let i=0;i<7;i++){const r=rr0(i),on=SC.ev.some(e=>RING_OF[e.c]===i&&now-e.t0<e.dur),dim=emergeC!=null&&RING_OF[emergeC]!==i;cx.globalAlpha=(on?.32:.13)*(dim?.3:1);cx.strokeStyle=RING_COL[i];cx.lineWidth=1;cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke();
+    cx.globalAlpha=(on?.85:.4)*(dim?.3:1);cx.fillStyle=RING_COL[i];cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';const la=-Math.PI*.82;cx.fillText(RING_NAME[i],Math.cos(la)*r-3,Math.sin(la)*r-3)}
+  /* the longitudes on the rim, and the places as small ticks */
+  cx.globalAlpha=.35;cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.font='8px ui-monospace,Menlo,Consolas,monospace';
+  for(let lon=-180;lon<180;lon+=45){const a=angOf(lon);cx.beginPath();cx.moveTo(Math.cos(a)*R0*.98,Math.sin(a)*R0*.98);cx.lineTo(Math.cos(a)*R0*1.04,Math.sin(a)*R0*1.04);cx.stroke();cx.fillText(lon===0?'0°':Math.abs(lon)+'°'+(lon>0?'E':'W'),Math.cos(a)*(R0*1.04+12),Math.sin(a)*(R0*1.04+12))}
+  /* the light of the scene, on the rim */
+  for(const p of PLACES){const L1=lightOf(p[1],p[2]),a=angOf(p[2]);cx.globalAlpha=.12+L1*.75;cx.fillStyle=L1>.5?'#fff3c4':'#fff';cx.beginPath();cx.arc(Math.cos(a)*R0*1.0,Math.sin(a)*R0*1.0,1+L1*3,0,7);cx.fill()}
+  {let best=null,bv=0;for(const p of PLACES){const L1=lightOf(p[1],p[2]);if(L1>bv){bv=L1;best=p}}if(best){const a=angOf(best[2]);cx.globalAlpha=.75;cx.fillStyle='#fff3c4';cx.textAlign='center';cx.fillText((LIGHTS[S.light]||LIGHTS.you).label.toUpperCase(),Math.cos(a)*(R0*1.13+18),Math.sin(a)*(R0*1.13+18))}}
+  /* you */
+  {const a=angOf(YOU.lon),x=Math.cos(a)*R0*1.07,y=Math.sin(a)*R0*1.07;cx.save();cx.translate(x,y);cx.rotate(a+Math.PI/2);cx.globalAlpha=.95;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(0,-1);cx.lineTo(-5,-10);cx.lineTo(5,-10);cx.closePath();cx.fill();cx.restore();
+    cx.globalAlpha=.85;cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.fillText('YOU · '+hhmm(youHour()),Math.cos(a)*(R0*1.07+24),Math.sin(a)*(R0*1.07+24))}
+  /* the centre: the planet's chord */
+  {const on=SC.ev.filter(e=>e.c==='chord'&&now-e.t0<e.dur).length,r=R0*.17*(on?.85+.15*Math.sin(now*.6):.45);cx.globalAlpha=on?.75:.25;cx.fillStyle='#ff2a1a';cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();
+    cx.globalAlpha=.9;cx.fillStyle='#fff';cx.font='700 10px ui-monospace,Menlo,Consolas,monospace';cx.fillText(NOTES[S.root%12]+' '+S.mode.toUpperCase(),0,-4);cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.6;cx.fillText(axis().toUpperCase(),0,9)}
+  /* the sounds */
+  SC.ev=SC.ev.filter(e=>now-e.t0<e.dur+6);
+  for(const e of SC.ev){if(e.c==='chord')continue;const i=RING_OF[e.c],r=rr0(i),age=now-e.t0,life=e.dur,fa=Math.min(1,age/2)*Math.min(1,(life+6-age)/6),dim=emergeC!=null&&RING_OF[emergeC]!==i?.25:1,col=catOf(e.k).col;
+    cx.globalAlpha=fa*dim;cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=1.3;
+    if(e.lon==null){/* everywhere: the whole ring lights, breathing */cx.globalAlpha=fa*dim*(.35+.25*Math.sin(age*1.3+e.seed));cx.lineWidth=2+e.v*3;cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke();continue}
+    const a=angOf(e.lon),px=Math.cos(a)*r,py=Math.sin(a)*r,tx=-Math.sin(a),ty=Math.cos(a),z=4+e.v*12;
+    switch(e.k){
+      case 'EARTHQUAKE':for(let k=0;k<3;k++){const q=((age*.5+k/3)%1);cx.globalAlpha=fa*dim*(1-q);cx.beginPath();cx.arc(px,py,z*.5+q*z*2.2,0,7);cx.stroke()}break;
+      case 'SEISMOGRAM':cx.beginPath();for(let s=-14;s<=14;s++){const u=s/14,w=Math.sin(s*1.7+age*9)*z*.35*(1-Math.abs(u));const qx=px+tx*s*2.2+Math.cos(a)*w,qy=py+ty*s*2.2+Math.sin(a)*w;s===-14?cx.moveTo(qx,qy):cx.lineTo(qx,qy)}cx.stroke();break;
+      case 'WAVES':case 'TIDE':case 'RIVER':case 'HYDROPHONE':for(let k=-1;k<=1;k++){cx.beginPath();cx.arc(px+tx*k*z*.9,py+ty*k*z*.9,z*.45,a+Math.PI*.0,a+Math.PI*1.0);cx.stroke()}break;
+      case 'WIND':case 'DAWN':for(let k=0;k<4;k++){const o=((age*.6+k/4)%1)*2-1,L1=z*.9;cx.beginPath();cx.moveTo(px+tx*(o*z*2)+Math.cos(a)*(k-1.5)*3,py+ty*(o*z*2)+Math.sin(a)*(k-1.5)*3);cx.lineTo(px+tx*(o*z*2+L1)+Math.cos(a)*(k-1.5)*3,py+ty*(o*z*2+L1)+Math.sin(a)*(k-1.5)*3);cx.stroke()}break;
+      case 'RAIN':{const rs=lsRand2(e.seed+Math.floor(age*6));for(let k=0;k<10;k++){cx.beginPath();cx.arc(px+(rs()-.5)*z*2.4,py+(rs()-.5)*z*2.4,1.3,0,7);cx.fill()}break}
+      case 'MAGNETIC FIELD':case 'SUN':case 'SOLAR WIND':for(let k=-2;k<=2;k++){const b=a+k*.05;cx.beginPath();cx.moveTo(Math.cos(b)*(r-z*.3),Math.sin(b)*(r-z*.3));cx.lineTo(Math.cos(b)*(r+z*(1+.3*Math.sin(age*2+k))),Math.sin(b)*(r+z*(1+.3*Math.sin(age*2+k))));cx.stroke()}break;
+      case 'OPEN MICROPHONE':cx.beginPath();cx.arc(px,py,z*.35,0,7);cx.fill();cx.beginPath();cx.arc(px,py,z*(.7+.15*Math.sin(age*3)),0,7);cx.stroke();break;
+      case 'DEEP SPACE':cx.beginPath();cx.arc(px,py,3,0,7);cx.fill();cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(px,py);cx.lineTo(Math.cos(a)*(R0*1.22),Math.sin(a)*(R0*1.22));cx.stroke();cx.setLineDash([]);
+        {const pr=((age*.4)%1);cx.beginPath();cx.arc(px+(Math.cos(a)*R0*1.22-px)*pr,py+(Math.sin(a)*R0*1.22-py)*pr,2,0,7);cx.fill()}break;
+      default:if(e.c==='mach'){for(let k=-1;k<=1;k++){const s=z*.35;cx.fillRect(px+tx*k*z*.8-s/2,py+ty*k*z*.8-s/2,s,s)}}else if(e.c==='cosmos'){cx.beginPath();cx.arc(px,py,z*.6,0,7);cx.stroke();const o=age*1.5;cx.beginPath();cx.arc(px+Math.cos(o)*z*.6,py+Math.sin(o)*z*.6,2,0,7);cx.fill()}
+        else{cx.save();cx.translate(px,py);cx.rotate(a);cx.strokeRect(-z*.4,-z*.4,z*.8,z*.8);cx.restore()}}
+    /* its name, for a few seconds, then small */
+    const nm=e.text.split(' · ').slice(1,2).join('');if(nm&&age<life){const big=age<5,o2=R0*.06+(i>=4?6:0);cx.globalAlpha=fa*dim*(big?.95:.5);cx.fillStyle=col;cx.font=(big?'700 10px':'8px')+' ui-monospace,Menlo,Consolas,monospace';
+      const ox=px+Math.cos(a)*o2*1.2,oy=py+Math.sin(a)*o2*1.2;cx.textAlign=Math.cos(a)<-.2?'right':Math.cos(a)>.2?'left':'center';cx.fillText(nm.length>34?nm.slice(0,33)+'…':nm,ox+(Math.cos(a)>.2?6:Math.cos(a)<-.2?-6:0),oy)}}
+  /* the space station, where it is */
+  if(DATA.iss&&T.iss>.01){const a=angOf(DATA.iss.lon),r=rr0(3)+DATA.iss.lat/60*R0*.04;cx.globalAlpha=.95;cx.fillStyle=DATA.iss.day?'#ff8a3d':'#a65a28';cx.beginPath();cx.arc(Math.cos(a)*r,Math.sin(a)*r,3.5,0,7);cx.fill();cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.fillText('ISS',Math.cos(a)*r+6,Math.sin(a)*r)}
+  /* the passages on the whole disc */
+  if(pas){const pa=Math.min(1,(Date.now()-pas.t0)/3000);cx.globalAlpha=1;
+    if(pas.k==='body'){if(pas.kind==='under water'){cx.globalAlpha=.16*pa;cx.fillStyle='#1a5cff';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}
+      else if(pas.kind==='veil'){cx.globalAlpha=.12*pa;cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}
+      else if(pas.kind==='phaser'){cx.globalAlpha=.5*pa;cx.strokeStyle='#ff8a3d';cx.setLineDash([6,10]);cx.lineDashOffset=-now*20;cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R0*1.08,0,7);cx.stroke();cx.setLineDash([])}
+      else if(pas.kind==='dub'){for(let k=1;k<=3;k++){cx.globalAlpha=.25*pa/k;cx.strokeStyle='#e0a458';cx.beginPath();cx.arc(0,0,R0*(1+k*.04)+((now*8)%8),0,7);cx.stroke()}}}
+    else if(pas.k==='light'){const f=(Date.now()-pas.t0)/60000,b=a0+(pas.dusk?1:-1)*(Math.PI/2)+(pas.dusk?-1:1)*f*Math.PI;cx.globalAlpha=.6;cx.strokeStyle='#fff3c4';cx.lineWidth=2;cx.beginPath();cx.moveTo(-Math.cos(b)*R0,-Math.sin(b)*R0);cx.lineTo(Math.cos(b)*R0,Math.sin(b)*R0);cx.stroke()}
+    else if(pas.k==='dawn'&&pas.places){cx.strokeStyle='#fff3c4';cx.globalAlpha=.7;cx.lineWidth=1.2;cx.beginPath();pas.places.forEach(([la,lo],i)=>{const a=angOf(lo),x=Math.cos(a)*rr0(2),y=Math.sin(a)*rr0(2);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();
+      const n=pas.places.length,k=Math.min(n-1,Math.floor((Date.now()-pas.t0)/9000));const a=angOf(pas.places[k][1]);cx.globalAlpha=1;cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(Math.cos(a)*rr0(2),Math.sin(a)*rr0(2),5,0,7);cx.fill()}}
+  cx.restore();
+  /* what the planet is doing, in the centre at the bottom: the last mood, light or passage */
+  if(SC.sys&&now-SC.sys.t0<SC.sys.dur+4){cx.globalAlpha=Math.min(1,(SC.sys.dur+4-(now-SC.sys.t0))/4)*.85;cx.fillStyle='#fff';cx.font='700 11px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';const t=SC.sys.text;cx.fillText(t.length>140?t.slice(0,139)+'…':t,W/2,H-bot+4)}
+  cx.globalAlpha=1;requestAnimationFrame(scFrame)}
+const lsRand2=s=>{let x=(s>>>0)||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}};
+function setView(v){SC.on=v==='score';try{localStorage.setItem('ambs_view',v)}catch(e){}document.body.classList.toggle('score',SC.on);const b=document.getElementById('vw');if(b)b.innerHTML=SC.on?'<b>SCORE</b> · words':'score · <b>WORDS</b>'}
+{scInit();const b=document.createElement('div');b.id='vw';document.body.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();setView(SC.on?'words':'score')});
+  addEventListener('keydown',e=>{if(e.key==='v'||e.key==='V')setView(SC.on?'words':'score')});let v='score';try{v=localStorage.getItem('ambs_view')||'score'}catch(e){}setView(v);requestAnimationFrame(scFrame)}
 
 /* ============ legend ============ */
 
@@ -941,7 +1161,7 @@ async function start(){
   if(ctx.state!=='running')tapEl.classList.add('on');
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
-  quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();
+  quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();passageLoop();
   chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
