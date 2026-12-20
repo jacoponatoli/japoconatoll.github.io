@@ -1688,6 +1688,8 @@ nowEl.textContent='AMBIENET S · listening to the sensors of the planet';
 /* starts at once, no click: the sensors are read and the music is composed from the first second. If the browser
    keeps the sound locked until the first touch (phones, Safari, Chrome without permission), a small note asks for
    one touch anywhere; installed as an object (kiosk), it sounds by itself. */
+/* a sensor that answers in an unexpected way does not silence its layer: the deck starts again half a minute later */
+const keep=async f=>{while(true){try{await f()}catch(e){}await sleep(30000)}};
 async function start(){
   if(running)return;running=true;setup();
   const unlock=()=>{phoneUnlock(ctx);if(ctx.state==='running'){tapEl.classList.remove('on');UNLOCK_EVENTS.forEach(e=>removeEventListener(e,unlock,true))}};
@@ -1698,7 +1700,7 @@ async function start(){
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();passageLoop();
-  skyLoop();volcanoDeck();fireDeck();buoyDeck();saltDeck();dustDeck();birdsDeck();beltsDeck();radiationDeck();moveDeck();meteorDeck();chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
+  skyLoop();[volcanoDeck,fireDeck,buoyDeck,saltDeck,dustDeck,birdsDeck,beltsDeck,radiationDeck,moveDeck,meteorDeck].forEach(keep);chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 start();
