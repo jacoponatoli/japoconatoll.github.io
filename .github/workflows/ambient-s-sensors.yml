@@ -1,0 +1,40 @@
+name: AMBIENT S sensori
+# Legge ogni venti minuti i sensori del mondo che un browser non può leggere da solo (boe NOAA, Safecast, OpenSky,
+# ghiaccio NSIDC, Argo, meteore GMN, CO2 di Mauna Loa, Smart Citizen, centri tsunami, rete elettrica danese,
+# monitor di neutroni, onde gravitazionali, lanci) e scrive sensors.json e cosmo.json nel ramo "cosmo-data",
+# da cui AMBIENT S li ascolta.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/ambient-s-sensors.py", ".github/workflows/ambient-s-sensors.yml"]
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ambient-s-sensors
+  cancel-in-progress: false
+jobs:
+  sensori:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Leggi i sensori
+        run: |
+          mkdir -p out
+          git fetch -q --depth 1 origin cosmo-data && git --work-tree=out checkout -q FETCH_HEAD -- . || true
+          git reset -q
+          python3 tools/ambient-s-sensors.py out
+      - name: Salva nel ramo cosmo-data
+        run: |
+          cd out
+          git init -q -b cosmo-data
+          git config user.name "ambient-s-bot"
+          git config user.email "ambient-s-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "AMBIENT S: sensori"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" cosmo-data
