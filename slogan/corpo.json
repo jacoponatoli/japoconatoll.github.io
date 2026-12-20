@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-19",
+  "aggiornato": "2026-12-20",
   "parole": {
     "good": [
       "sanità:fs",
@@ -209,7 +209,12 @@
       "fiori selvatici:mp",
       "dono:ms",
       "deriva:fs",
-      "pause:fp"
+      "pause:fp",
+      "doni:mp",
+      "amicizie:fp",
+      "brindisi:mp",
+      "serenate:fp",
+      "tregue:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -483,7 +488,10 @@
       "consenso:ms",
       "gendarmi:mp",
       "passamontagna:mp",
-      "prefetture:fp"
+      "prefetture:fp",
+      "parametri:mp",
+      "mance:fp",
+      "maratone:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -580,7 +588,9 @@
       "poeti timidi:mp",
       "animatori:mp",
       "giocolieri:mp",
-      "complici:mp"
+      "complici:mp",
+      "coristi:mp",
+      "cori:mp"
     ],
     "place": [
       "licei:mp",
@@ -664,7 +674,8 @@
       "piazzette:fp",
       "stretti:mp",
       "golfi:mp",
-      "viali:mp"
+      "viali:mp",
+      "balere:fp"
     ]
   },
   "slogan": [
@@ -3421,6 +3432,55 @@
         "Le riserve di sonno appartengono a chi dorme",
         "Stopp die Eile! Faulheit stoppt nichts, sie fließt"
       ]
+    },
+    {
+      "d": "2026-12-20",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "misura, dono, ronda, frequenze, parametri, mutuo appoggio",
+      "t": [
+        "Manovra: tutte le misure. Desiderio: senza misura",
+        "Via libera in commissione, via libera al pomeriggio",
+        "Condono generale per tutti i pomeriggi persi",
+        "Quota 64 per la pensione, quota cento per la poesia",
+        "Quota 64 sperimentale, ozio permanente",
+        "Bonus da cento euro? Vogliamo il tempo, non le mance",
+        "Sconcertante: un giorno intero senza produrre",
+        "Exit tax? Exit dal lavoro, esentasse",
+        "Maratona notturna per la manovra, maratona di abbracci per noi",
+        "Testo in Aula domenica? Domenica il testo è una poesia",
+        "Voto finale martedì, pisolino definitivo lunedì",
+        "Diciassette ore di scontro, diciassette ore di sonno",
+        "Le Noël du peuple : rien à vendre, tout à donner",
+        "Nous voulons vivre, et non plus scroller",
+        "Vivere, non sopravvivere: e nemmeno ottimizzare",
+        "Redistribuzione delle ricchezze e dei pomeriggi, adesso!",
+        "Tassare gli ultra-ricchi, festeggiare gli ultra-timidi",
+        "Rifiutiamo i tagli alla poesia",
+        "Fin du monde, fin du mois, fin du travail : même combat",
+        "Partout, prenons le vide !",
+        "Faisons de chaque samedi un nouveau rien",
+        "Ils font une nasse, nous faisons une ronde",
+        "Interdits de défiler ? On danse sur place",
+        "Pas de fréquence pour la haine, toutes les fréquences pour la joie",
+        "Débrancher les écrans, rebrancher les corps",
+        "La jeunesse est dans la rue, et le désir aussi",
+        "On combat les algorithmes par les amitiés",
+        "O bajan los precios o nos suben los besos",
+        "Ni un minuto más para el trabajo",
+        "Manos fuera del vacío",
+        "Ci stanno togliendo il presente: lo regaliamo agli amici",
+        "Il 41% della ricchezza a pochi, il 100% della goduria a tutti",
+        "L'anno in cui milioni dissero: oggi no",
+        "Mille miliardi di parametri, nessuna carezza",
+        "0,39 secondi alla prima risposta: noi ci mettiamo una vita",
+        "Duemila voci sintetiche, un solo coro di amici veri",
+        "Pesi aperti? Cuori aperti, uffici chiusi",
+        "In ritardo sulla frontiera, in anticipo sulla festa",
+        "Non testato, come ogni desiderio vero",
+        "Né servi né parametri",
+        "Simpoiesi: nessun modello si addestra da solo",
+        "Il mutuo appoggio non si scarica, si pratica"
+      ]
     }
   ],
   "letti": [
@@ -5549,6 +5609,47 @@
         "voluntary commitments are insufficient to maintain public trust",
         "do not pose an immediate threat to the public",
         "il carovita non è una disgrazia inevitabile",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
+      ]
+    },
+    {
+      "d": "2026-12-20",
+      "t": [
+        "MANOVRA, TUTTE LE MISURE",
+        "Via libera in Commissione alla Camera. Oggi il testo in Aula",
+        "nessun condono per i nuovi abusi",
+        "«Sconcertante» protesta l'opposizione",
+        "in via sperimentale per un anno, Quota 64",
+        "Bonus da 100 euro l'anno per i nuovi nati",
+        "cambia la soglia per la exit tax",
+        "ok dalla commissione dopo la maratona notturna",
+        "17 ore di scontro",
+        "voto finale martedì",
+        "Le Noël du Peuple !",
+        "Faisons du samedi 19 décembre un nouveau 17 octobre. Partout, prenons la rue !",
+        "Nous exigeons la redistribution des richesses, maintenant !",
+        "une prime de 250 milliards, en taxant les ultra-riches",
+        "Nous refusons les 58 milliards de coupes budgétaires",
+        "Pour Noël, nous voulons vivre, et non plus survivre",
+        "Fin du monde, fin du mois : mêmes responsables, même combat",
+        "73 000 manifestants dans toute la France",
+        "c'est une nasse",
+        "interdits de défiler",
+        "Pas de fréquence pour la haine",
+        "CNews, t'es foutu, la jeunesse est dans la rue!",
+        "débrancher",
+        "En démocratie, on combat les idées par les idées",
+        "2026, el año que cientos de millones dijeron basta",
+        "O bajan los precios de los productos básicos o nos suben los salarios",
+        "Ni un peso menos para la educación",
+        "Manos fuera de los medios",
+        "nos están quitando el presente e intentan robarnos el futuro",
+        "el 1 % más rico acaparó el 41 % de toda la nueva riqueza",
+        "activates 24B of its 422B parameters per token",
+        "0.39s to first audio, 2,000+ voices",
+        "first open-weights model: 1.1T parameters",
+        "open models trail the frontier by 2 to 5 months",
+        "Most are untested",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
       ]
     }
