@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #stage div{line-height:.92;flex:none;animation:in 1.2s}
 #r{position:absolute;left:-99999px;top:0;font-size:100px;visibility:hidden}
 #msg{position:fixed;bottom:58px;left:24px;right:24px;font-size:10px;letter-spacing:.15em;opacity:.45;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#foot{position:fixed;bottom:14px;line-height:1.8;left:24px;right:24px;font-size:10px;letter-spacing:.2em;opacity:.35;text-transform:uppercase}
+#foot{position:fixed;bottom:14px;line-height:1.8;left:24px;right:130px;font-size:10px;letter-spacing:.16em;opacity:.35;text-transform:uppercase}
 #foot .lg{cursor:help;padding:6px 0;transition:opacity .3s}
 #foot:hover{opacity:.7}
 #pop{position:fixed;left:24px;bottom:64px;max-width:min(430px,86vw);padding:12px 15px 13px;background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-left:3px solid #fff;font-size:11px;line-height:1.55;letter-spacing:.03em;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:5}
@@ -26,13 +26,14 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #sc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}body.score #sc{opacity:1}body.score #stage{opacity:0}#stage{transition:opacity 1.2s}
 #vw{position:fixed;right:24px;bottom:14px;font-size:10px;letter-spacing:.2em;opacity:.55;cursor:pointer;z-index:5;padding:6px 0}#vw:hover{opacity:1}#vw b{font-weight:700}
 @keyframes in{from{opacity:0}to{opacity:1}}
+@media (max-width:700px){#foot{right:24px;letter-spacing:.2em}}
 </style>
 </head>
 <body>
 <div id="tap">touch anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div>
-<div id="foot">AMBIENET S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
+<div id="foot">AMBIENET S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="stars" style="color:#f3e7b0">the sky and its times</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
 <div id="pop" role="tooltip"></div>
 <script>
 'use strict';
@@ -67,7 +68,7 @@ const iso=d=>d.toISOString().slice(0,19);
 /* ============ the screen: what is sounding now, as large as possible, one line per sensor ============ */
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
 const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN|DAWN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
-  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
+  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['stars','#f3e7b0',/^(MOON|THE YEAR|SIGNS|RISING|ENCOUNTER|STAR|THE GREAT YEAR|THE STILL SUN|THE BALANCE)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'||c==='mach'};return{c:'sys',col:'#fff',big:false}};
 const live=new Map();let liveId=0,flash=null;
 function log(k,t,liveSec,geo){
@@ -267,10 +268,140 @@ function lightNode(lat,lon,dest,dur=60){if(lat==null||lon==null)return dest;cons
   lp.frequency.setValueAtTime(c0,t);lp.frequency.exponentialRampToValueAtTime(c1,t+Math.max(5,dur));g.gain.value=s.el<-12?.8:1;lp.connect(g);g.connect(dest);return lp}
 /* the listener's light on the whole music: the master filter, the room, the density */
 let ATM=null;
-function atmUpdate(first){if(!ATM)return;const y=youSun(),el=y.el,cut=el<-18?3200:el<-6?3200+(el+18)/12*1800:el<0?5000+(el+6)/6*2500:el<15?7500+el/15*6500:el<30?14000+(el-15)/15*4000:18000,t=ctx.currentTime;
-  ATM.lp.frequency.setTargetAtTime(cut,t,first?.1:40);ATM.rv.gain.setTargetAtTime(el<-6?.58:el<6?.5:.42,t,first?.1:60);S.youPhase=y.phase;S.youEl=el}
+function atmUpdate(first){if(!ATM)return;const y=youSun(),el=y.el,t=ctx.currentTime;let cut=el<-18?3200:el<-6?3200+(el+18)/12*1800:el<0?5000+(el+6)/6*2500:el<15?7500+el/15*6500:el<30?14000+(el-15)/15*4000:18000;
+  /* the Moon on the night: when it is up, its light opens the night as much as it is lit; the new Moon makes the night darker. Winter lowers the ceiling of the day. */
+  const M=SKY.B.Moon,dark=el<-6;if(dark){if(M.alt>0)cut+=M.illum*2200;if(M.illum<.12)cut*=.85}cut=Math.min(cut,18000-Math.max(0,-SKY.s)*3000);
+  ATM.lp.frequency.setTargetAtTime(cut,t,first?.1:40);ATM.rv.gain.setTargetAtTime((dark?.58:el<6?.5:.42)+(dark?(1-M.illum)*.06:0),t,first?.1:60);S.youPhase=y.phase;S.youEl=el}
 const NIGHT=()=>(S.youEl??0)<-6;
 const NF=(night,day)=>NIGHT()?night:day;
+
+/* ============ THE CLOCK OF THE SKY: the Moon, the year, the signs, the planets, the stars, the Great Year ============
+   A third clock, wider than the day. Everything is computed here, from the real positions of the bodies (no data to
+   fetch: the sky is known in advance). THE MOON — its phase (new, crescent, quarter, gibbous, full and back) decides how
+   dark the nights are, how dense the music grows, how much the sea weighs (spring tides at new and full Moon), how
+   often the voids come; its rising and setting for the listener are marked. THE YEAR — the Sun along the ecliptic:
+   the season of the listener's hemisphere (winter slower, closer to the earth, the deep sea and the cosmos; summer
+   more open, air and sky), and the feasts of the year — solstices, equinoxes and the four days between them — which
+   bring their own passages. THE SIGNS — the astrological reading: the sign of the Sun (a month), the sign of the Moon
+   (two days and a half), the sign rising on the listener's horizon (two hours). Each sign has an element (fire, earth,
+   air, water) and a mode (cardinal, fixed, mutable): the element favours its spheres of the planet, the mode the form
+   of time (cardinal: beginnings, shorter scenes; fixed: long scenes; mutable: more passages). THE PLANETS — Mercury,
+   Venus, Mars, Jupiter, Saturn, where they are now: their aspects (conjunction, sextile, square, trine, opposition) are
+   heard in the planet's chord as intervals, after Kepler's harmony of the world (the opposition an octave, the trine a
+   fifth, the square a fourth, the sextile a minor third, the conjunction a unison); Mercury retrograde sends the
+   messages back as echoes. THE STARS — the bright star crossing the listener's meridian at night gives the highest
+   voice of the chord, as high as the star is blue, as loud as it is bright. THE GREAT YEAR — the slow slipping of the
+   spring point through the constellations (one degree every seventy-two years): the Moon's voice in the chord is out
+   of tune by as many cents as the degrees the zodiac of the signs has slipped from the zodiac of the stars. */
+const nrm=x=>((x%360)+360)%360,sgn180=x=>((x%360)+540)%360-180;
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SIGN_EL=i=>['fire','earth','air','water'][i%4],SIGN_MOD=i=>['cardinal','fixed','mutable'][i%3];
+const EL_COL={fire:'#ff8a3d',earth:'#e0a458',air:'#d6ecff',water:'#3fb6ff'};
+const EL_SPH={fire:['sky','cosmos'],earth:['earth','machines'],air:['air','city'],water:['sea']};
+const signOf=l=>{const i=Math.floor(nrm(l)/30);return {i,name:SIGNS[i],el:SIGN_EL(i),mod:SIGN_MOD(i),deg:nrm(l)%30}};
+const dms=x=>{const d=Math.floor(x),m=Math.floor((x-d)*60);return d+'°'+String(m).padStart(2,'0')+'′'};
+/* the constellations behind the Sun along the ecliptic (IAU borders, J2000, then precessed): thirteen, Ophiuchus included */
+const CONST=[[29.1,'Aries'],[53.5,'Taurus'],[90.4,'Gemini'],[118.3,'Cancer'],[138.2,'Leo'],[174.2,'Virgo'],[218,'Libra'],[241.2,'Scorpius'],[248,'Ophiuchus'],[266.3,'Sagittarius'],[299.7,'Capricornus'],[327.9,'Aquarius'],[351.6,'Pisces']];
+/* Keplerian elements of the planets (JPL, 1800–2050): a, e, I, L, long. perihelion, long. node, and their rates per century */
+const KEP={Mercury:[[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593],[3.7e-7,1.906e-5,-.00594749,149472.67411175,.16047689,-.12534081]],
+  Venus:[[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255],[3.9e-6,-4.107e-5,-.0007889,58517.81538729,.00268329,-.27769418]],
+  Earth:[[1.00000261,.01671123,-1.531e-5,100.46457166,102.93768193,0],[5.62e-6,-4.392e-5,-.01294668,35999.37244981,.32327364,0]],
+  Mars:[[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891],[1.847e-5,7.882e-5,-.00813131,19140.30268499,.44441088,-.29257343]],
+  Jupiter:[[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909],[-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106]],
+  Saturn:[[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448],[-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794]]};
+function helio(name,T){const [e0,r]=KEP[name],[a,e,I,L,w,O]=e0.map((x,i)=>x+r[i]*T),M=nrm(L-w)*RAD,om=(w-O)*RAD,o=O*RAD,i=I*RAD;
+  let E=M+e*Math.sin(M);for(let k=0;k<8;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const x1=a*(Math.cos(E)-e),y1=a*Math.sqrt(1-e*e)*Math.sin(E);
+  return [(Math.cos(om)*Math.cos(o)-Math.sin(om)*Math.sin(o)*Math.cos(i))*x1+(-Math.sin(om)*Math.cos(o)-Math.cos(om)*Math.sin(o)*Math.cos(i))*y1,
+    (Math.cos(om)*Math.sin(o)+Math.sin(om)*Math.cos(o)*Math.cos(i))*x1+(-Math.sin(om)*Math.sin(o)+Math.cos(om)*Math.cos(o)*Math.cos(i))*y1,
+    Math.sin(om)*Math.sin(i)*x1+Math.cos(om)*Math.sin(i)*y1]}
+const planetLon=(name,T)=>{const p=helio(name,T),E=helio('Earth',T);return nrm(Math.atan2(p[1]-E[1],p[0]-E[0])/RAD+1.3969*T)};   /* geocentric, ecliptic of date */
+function moonPos(T){const s=x=>Math.sin(x*RAD);
+  return {lon:nrm(218.32+481267.881*T+6.29*s(135+477198.87*T)-1.27*s(259.3-413335.36*T)+.66*s(235.7+890534.22*T)+.21*s(269.9+954397.74*T)-.19*s(357.5+35999.05*T)-.11*s(186.5+966404.03*T)),
+    lat:5.13*s(93.3+483202.02*T)+.28*s(228.2+960400.89*T)-.28*s(318.3+6003.15*T)-.17*s(217.6-407332.21*T)}}
+function sunLon(d){const g=(357.529+.98560028*d)*RAD,q=280.459+.98564736*d;return nrm(q+1.915*Math.sin(g)+.02*Math.sin(2*g))}
+/* from the ecliptic to the sky of the Earth: right ascension, declination; the longitude of the Earth under the body */
+function eq(l,b,eps){l*=RAD;b*=RAD;const ra=Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l))/RAD,de=Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l))/RAD;return {ra:nrm(ra),de}}
+const gmst=d=>nrm(280.46061837+360.98564736629*d);
+const subLon=(ra,d)=>sgn180(ra-gmst(d));
+const altAt=(ra,de,lat,lon,d)=>{const H=(gmst(d)+lon-ra)*RAD;return Math.asin(Math.sin(lat*RAD)*Math.sin(de*RAD)+Math.cos(lat*RAD)*Math.cos(de*RAD)*Math.cos(H))/RAD};
+/* the bright stars (right ascension in hours, declination, magnitude, colour B–V) */
+const STARS=[['Sirius',6.752,-16.72,-1.46,0],['Canopus',6.399,-52.7,-.74,.15],['Arcturus',14.261,19.18,-.05,1.23],['Alpha Centauri',14.66,-60.83,-.27,.71],['Vega',18.616,38.78,.03,0],
+  ['Capella',5.278,46,.08,.8],['Rigel',5.242,-8.2,.13,-.03],['Procyon',7.655,5.22,.34,.42],['Achernar',1.629,-57.24,.46,-.16],['Betelgeuse',5.919,7.41,.5,1.85],['Hadar',14.064,-60.37,.61,-.23],
+  ['Altair',19.846,8.87,.77,.22],['Acrux',12.443,-63.1,.76,-.24],['Aldebaran',4.599,16.51,.86,1.54],['Antares',16.49,-26.43,.96,1.83],['Spica',13.42,-11.16,.97,-.23],['Pollux',7.755,28.03,1.14,1],
+  ['Fomalhaut',22.961,-29.62,1.16,.09],['Deneb',20.69,45.28,1.25,.09],['Regulus',10.14,11.97,1.35,-.11],['the Pleiades',3.791,24.1,1.6,-.09]];
+const ASPECTS=[['conjunction',0,6,1,'a unison','☌'],['sextile',60,3,6/5,'a minor third','⚹'],['square',90,5,4/3,'a fourth','□'],['trine',120,5,3/2,'a fifth','△'],['opposition',180,6,2,'an octave','☍']];
+const PHASES=[[12,'new'],[78,'waxing crescent'],[102,'first quarter'],[168,'waxing gibbous'],[192,'full'],[258,'waning gibbous'],[282,'last quarter'],[348,'waning crescent'],[361,'new']];
+/* the feasts of the year: the solstices, the equinoxes and the four days halfway between them */
+const FEASTS=[[0,'the spring equinox','the autumn equinox','equinox'],[45,'Beltane, halfway to summer','Samhain, halfway to winter','threshold'],[90,'the summer solstice','the winter solstice','solstice'],
+  [135,'Lughnasadh, halfway to autumn','Imbolc, halfway to spring','threshold'],[180,'the autumn equinox','the spring equinox','equinox'],[225,'Samhain, halfway to winter','Beltane, halfway to summer','threshold'],
+  [270,'the winter solstice','the summer solstice','solstice'],[315,'Imbolc, halfway to spring','Lughnasadh, halfway to autumn','threshold']];
+function skyNow(date=new Date()){
+  const d=(date.getTime()-Date.UTC(2000,0,1,12))/864e5,T=d/36525,eps=(23.439-3.6e-7*d)*RAD,north=YOU.lat>=0;
+  const B={};const put=(k,lon,lat=0,extra={})=>{const q=eq(lon,lat,eps);B[k]={k,lon,lat,ra:q.ra,de:q.de,sub:subLon(q.ra,d),alt:altAt(q.ra,q.de,YOU.lat,YOU.lon,d),sign:signOf(lon),...extra}};
+  const sl=sunLon(d);put('Sun',sl);
+  const m=moonPos(T),el=nrm(m.lon-sl),illum=(1-Math.cos(el*RAD))/2;put('Moon',m.lon,m.lat,{elong:el,illum,waxing:el<180,phase:PHASES.find(p=>el<p[0])[1],age:el/360*29.530589});
+  for(const p of ['Mercury','Venus','Mars','Jupiter','Saturn']){const l0=planetLon(p,T),l1=planetLon(p,T+1/36525);put(p,l0,0,{retro:sgn180(l1-l0)<0,elong:Math.abs(sgn180(l0-sl))})}
+  /* the aspects between the bodies, the most exact first */
+  const K=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn'],asp=[];
+  for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const sep=Math.abs(sgn180(B[K[i]].lon-B[K[j]].lon));
+    for(const [name,ang,orb,ratio,interval,glyph] of ASPECTS){const off=Math.abs(sep-ang);if(off<=orb&&!(name==='conjunction'&&K[i]==='Sun'&&(K[j]==='Mercury'||K[j]==='Venus')&&off<1))asp.push({a:K[i],b:K[j],name,ratio,interval,glyph,off,exact:1-off/orb})}}
+  asp.sort((x,y)=>y.exact-x.exact);
+  /* the sign rising on the listener's horizon: the point of the ecliptic that crosses the eastern horizon now */
+  let asc=null;{let prev=null;for(let l=0;l<=360;l+=1){const q=eq(l,0,eps),a=altAt(q.ra,q.de,YOU.lat,YOU.lon,d),H=sgn180(gmst(d)+YOU.lon-q.ra);
+    if(prev&&prev.a<0&&a>=0&&H<0){asc=l-1+(-prev.a)/(a-prev.a);break}if(prev&&prev.a>=0&&a<0&&H<0){asc=l-1+prev.a/(prev.a-a);break}prev={a}}
+    if(asc==null)asc=nrm(sl+90)}
+  const ascQ=eq(asc,0,eps);
+  /* the year: the season of the listener's hemisphere, how deep in it, the next feast */
+  const s=SUN.dec*(north?1:-1)/23.44;   /* +1 the heart of summer, −1 the heart of winter */
+  const qs=Math.floor(sl/90),season=(north?['spring','summer','autumn','winter']:['autumn','winter','spring','summer'])[qs];
+  let feast=null,next=null;for(const f of FEASTS){const off=sgn180(sl-f[0]),name=north?f[1]:f[2];if(Math.abs(off)<1.2)feast={name,kind:f[3],winter:/winter solstice/.test(name),off};
+    const ahead=nrm(f[0]-sl);if(ahead>0.01&&(!next||ahead<next.ahead))next={name,kind:f[3],ahead,days:ahead/.9856}}
+  /* the constellation really behind the Sun */
+  const lp=nrm(sl-1.3969*T);let cons='Pisces';for(const [b,n] of CONST)if(lp>=b)cons=n;
+  /* the star at the listener's meridian (only at night, only high enough) */
+  let star=null;for(const [n,rh,de,mag,bv] of STARS){const ra=rh*15,a=altAt(ra,de,YOU.lat,YOU.lon,d),H=Math.abs(sgn180(gmst(d)+YOU.lon-ra));if(a>25&&H<22&&(!star||mag-H/12<star.mag-star.H/12))star={name:n,mag,bv,alt:a,H,ra,de,sub:subLon(ra,d)}}
+  /* the Great Year: how far the signs have slipped from the stars (Lahiri), where the spring point is among the constellations */
+  const ayan=23.853+50.29*(d/365.25)/3600,vp=nrm(-ayan);
+  return {d,T,B,asp,asc:{lon:asc,sign:signOf(asc),sub:subLon(ascQ.ra,d)},season,s,feast,next,cons,star,ayan,vp:{sign:signOf(vp),toAquarius:(vp-330)*3600/50.29},north,at:Date.now()}}
+let SKY=skyNow(),SKYPREV=null;setInterval(()=>{SKY=skyNow()},60000);
+const spring=()=>Math.abs(Math.cos(SKY.B.Moon.elong*RAD));   /* 1 at new and full Moon (spring tides), 0 at the quarters (neap tides) */
+const modF=(c,f,m)=>({cardinal:c,fixed:f,mutable:m})[SKY.B.Sun.sign.mod];
+const liveSub=sub=>sgn180(sub-360.98564736629*(Date.now()-SKY.at)/864e5);   /* the sky keeps turning between two computations */
+const starNow=()=>NIGHT()&&SKY.star?SKY.star:null;
+/* the weights the sky gives to the spheres: the element of the Sun's sign, of the Moon's sign, of the sign rising; the season; the tides */
+function skyWeights(){const o={};for(const k in SPHERES)o[k]=1;
+  for(const [e,f] of [[SKY.B.Sun.sign.el,1.25],[SKY.B.Moon.sign.el,1.35],[SKY.asc.sign.el,1.2]])for(const k of EL_SPH[e])o[k]*=f;
+  const w=Math.max(0,-SKY.s),u=Math.max(0,SKY.s);for(const k of ['cosmos','earth','sea'])o[k]*=1+.25*w;for(const k of ['air','city'])o[k]*=1-.15*w;
+  for(const k of ['air','sky','city'])o[k]*=1+.25*u;o.cosmos*=1-.2*u;o.sea*=.9+.4*spring();return o}
+/* the voices the sky adds to the planet's chord: the two most exact aspects, the Moon, the star at the meridian */
+function skyVoices(){const v=[];
+  for(const a of SKY.asp.slice(0,2))v.push({ratio:4*a.ratio,cents:a.name==='conjunction'?5:0,gain:.016+.014*a.exact,pan:rr(-.6,.6),what:`${a.a} ${a.glyph} ${a.b}, ${a.interval}`});
+  const M=SKY.B.Moon;if(M.illum>.06)v.push({ratio:4,cents:SKY.ayan,gain:.026*M.illum,pan:0,what:`the Moon ${Math.round(M.illum*100)}% lit`});
+  const st=starNow();if(st){const r=st.bv<0?10:st.bv<.3?8:st.bv<.8?6:st.bv<1.2?5:4.8;v.push({ratio:r,cents:0,gain:.009+.016*clamp((1.6-st.mag)/3,0,1),pan:rr(-.3,.3),what:st.name})}
+  return v}
+const daysWords=x=>x<1?'less than a day':x<1.6?'a day':x<14?Math.round(x)+' days':Math.round(x/7)+' weeks';
+const moonWords=()=>{const M=SKY.B.Moon;return `${M.phase} · ${Math.round(M.illum*100)}% lit · in ${M.sign.name} (${M.sign.el})`};
+const tideWords=()=>spring()>.7?'spring tides: the sea weighs more':spring()<.3?'neap tides: the sea withdraws':'the tides in between';
+function logSky(){const M=SKY.B.Moon,Su=SKY.B.Sun,k=pick(['moon','year','rising','aspect','star','great']);
+  if(k==='moon')log('MOON',`${moonWords()} · ${tideWords()}`,12);
+  else if(k==='year')log('THE YEAR',`${SKY.season} for you · the Sun at ${dms(Su.sign.deg)} ${Su.sign.name}, before the stars of ${SKY.cons} · ${SKY.feast?SKY.feast.name+', now':SKY.next.name+' in '+daysWords(SKY.next.days)}`,12);
+  else if(k==='rising')log('RISING',`${SKY.asc.sign.name} rises on your horizon · ${SKY.asc.sign.el}: ${EL_SPH[SKY.asc.sign.el].join(' and ')} favoured`,10);
+  else if(k==='aspect'&&SKY.asp.length){const a=SKY.asp[0];log('ENCOUNTER',`${a.a} ${a.glyph} ${a.b} · ${a.name}, ${a.interval} in the planet's chord`,10)}
+  else if(k==='star'&&starNow())log('STAR',`${starNow().name} crosses your meridian · the highest voice of the chord`,10);
+  else log('THE GREAT YEAR',`the spring point at ${dms(SKY.vp.sign.deg)} of Pisces among the stars · it slips one degree every 72 years · Aquarius in about ${fmt(Math.round(SKY.vp.toAquarius/10)*10)} years`,12)}
+/* every minute the sky is read again: what changed is told — the Moon rising or setting for you, a new sign rising, the Moon or the Sun entering a sign, two bodies meeting in an aspect, a planet turning retrograde, a feast */
+async function skyLoop(){await sleep(25000);let last=Date.now();
+  while(true){SKY=skyNow();const P=SKYPREV,M=SKY.B.Moon;
+    if(P){if((P.B.Moon.alt>0)!==(M.alt>0))log('MOON',`the Moon ${M.alt>0?'rises':'sets'} for you · ${M.phase}, ${Math.round(M.illum*100)}% lit${M.alt>0&&NIGHT()&&M.illum>.3?' · its light opens the night a little':''}`,14);
+      else if(P.asc.sign.i!==SKY.asc.sign.i)log('RISING',`${SKY.asc.sign.name} rises on your horizon · ${SKY.asc.sign.el}: ${EL_SPH[SKY.asc.sign.el].join(' and ')} favoured`,12);
+      if(P.B.Moon.sign.i!==M.sign.i)log('SIGNS',`the Moon enters ${M.sign.name} · ${M.sign.el}, ${M.sign.mod}`,12);
+      if(P.B.Sun.sign.i!==SKY.B.Sun.sign.i)log('SIGNS',`the Sun enters ${SKY.B.Sun.sign.name} · ${SKY.B.Sun.sign.el}, ${SKY.B.Sun.sign.mod}`,14);
+      const key=a=>a.a+a.name+a.b,old=new Set(P.asp.map(key));for(const a of SKY.asp.slice(0,4))if(!old.has(key(a))){log('ENCOUNTER',`${a.a} and ${a.b} meet in ${a.name} · ${a.interval} in the planet's chord`,12);break}
+      for(const k of ['Mercury','Venus','Mars','Jupiter','Saturn'])if(P.B[k].retro!==SKY.B[k].retro)log('SIGNS',`${k} turns ${SKY.B[k].retro?'retrograde':'direct'}${k==='Mercury'&&SKY.B[k].retro?' · the messages come back as echoes':''}`,12);
+      if(SKY.feast&&!P.feast)log('THE YEAR',SKY.feast.name,14)}
+    SKYPREV=SKY;if(Date.now()-last>rr(8,15)*60e3){last=Date.now();logSky()}
+    await sleep(60000)}}
 
 /* ============ SPHERES: each scene listens to one part of the planet ============ */
 const SPHERES={
@@ -289,22 +420,23 @@ async function sceneLoop(){
   while(true){
     await Promise.all([loadWeather(),loadSea(),loadSpace()]);
     S.scene++;const now=ctx.currentTime;
-    if(S.scene>2&&R()<AX(.22,.12,.06)*NF(1.6,.8)){ /* a void: almost nothing, only the earthquakes go on */
+    const M=SKY.B.Moon,moonVoid=NIGHT()?(M.illum<.15?1.5:M.illum>.85?.75:1):1;   /* the new Moon brings more voids into the night, the full Moon fewer */
+    if(S.scene>2&&R()<AX(.22,.12,.06)*NF(1.6,.8)*moonVoid){ /* a void: almost nothing, only the earthquakes go on */
       LAYERS.forEach(k=>{T[k]=0;L[k].gain.setTargetAtTime(0,now,6)});
       const d=rr(40,100)*AX(1.3,1,.7)*NF(1.3,1);nowEl.textContent=`scene ${S.scene} · void · ${HOUR_NAME(youHour())} · ${axis()}`;const id=log('VOID',`the sensors are listened to in silence · ${Math.round(d)} s`,d);await sleep(d*1000);continue}
     tuneToPlanet();
-    const HW=hourWeights();let sp;do{sp=wpick(HW)}while(sp===lastSphere);lastSphere=sp;S.sphere=sp;
+    const HW=hourWeights(),SW=skyWeights();for(const k in HW)HW[k]*=SW[k]??1;let sp;do{sp=wpick(HW)}while(sp===lastSphere);   /* the hour, then the sky: signs, season, tides */lastSphere=sp;S.sphere=sp;
     /* the light of the scene: where on the globe we listen */
     {const W={};for(const k in LIGHTS)W[k]=LIGHTS[k].w*(k===S.light?.3:1);S.light=wpick(W)}
     const lit=PLACES.map(p=>[p[0],lightOf(p[1],p[2])]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(p=>p[0]);
     const W=SPHERES[sp].w,on={};for(const k of LAYERS)on[k]=R()<(W[k]||0);
-    const MAX=AX(3,4,6);let act=LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
+    const MAX=Math.max(2,Math.round(AX(3,4,6)*(.85+.3*M.illum)));let act=   /* the music grows with the Moon */LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
     if(!LAYERS.some(k=>on[k]))on[Object.keys(W)[0]]=true;
-    for(const k of LAYERS){T[k]=on[k]?BASE[k]:0;L[k].gain.setTargetAtTime(T[k],now,on[k]?8:6)}
-    nowEl.textContent=`scene ${S.scene} · ${HOUR_NAME(youHour())} · ${SPHERES[sp].label} · ${LIGHTS[S.light].label} · ${NOTES[S.root%12]} ${S.mode} · ${axis()}`;
+    const sea=.85+.3*spring();for(const k of LAYERS){T[k]=on[k]?Math.min(1,BASE[k]*(k==='tide'||k==='waves'||k==='hydro'?sea:1)):0;L[k].gain.setTargetAtTime(T[k],now,on[k]?8:6)}
+    nowEl.textContent=`scene ${S.scene} · ${HOUR_NAME(youHour())} · ${SPHERES[sp].label} · ${LIGHTS[S.light].label} · ${NOTES[S.root%12]} ${S.mode} · ${axis()} · ${M.phase} moon in ${M.sign.name}`;
     log('LIGHT',`${LIGHTS[S.light].label} · ${lit.join(', ')} · for you it is ${HOUR_NAME(youHour())}, the Sun ${youSun().el>0?fmt(youSun().el)+'° above':fmt(-youSun().el)+'° below'} the horizon`,12);
     log('MOOD',`${axis()} · Kp ${DATA.kp!=null?fmt(DATA.kp,1):'—'} · ${DATA.quakesHour} earthquakes in the last hour · wind ${fmt(DATA.windMean)} km/h on average · ${NOTES[S.root%12]} ${S.mode} from ${fmt(DATA.tMean,1)} °C and ${fmt(DATA.cloud)}% clouds`,9);
-    await sleep(rr(240,520)*AX(1.3,1,.75)*NF(1.3,1)*1000);
+    await sleep(rr(240,520)*AX(1.3,1,.75)*NF(1.3,1)*modF(.85,1.2,1)*(1+.15*Math.max(0,-SKY.s))*1000);   /* cardinal signs shorter scenes, fixed signs longer; winter slower */
   }
 }
 
@@ -319,6 +451,7 @@ async function sceneLoop(){
 const PASS_LAST=[];
 async function oneBody(){const t=ctx.currentTime,dur=rr(35,70)*NF(1.3,1),kp=DATA.kp??2,ax=axis();let kind;
   if(S.sphere==='sea')kind='under water';else if(NIGHT()&&R()<.5)kind='veil';else if(ax==='disorder'||kp>=4)kind='phaser';else if(S.sphere==='earth'&&R()<.6)kind='dub';else kind=ax==='order'?'breath':pick(['under water','veil','breath','phaser','dub']);
+  const mer=SKY.B.Mercury.retro&&R()<.3;if(mer)kind='dub';   /* Mercury retrograde: the messages come back */
   const nodes=[],inn=ATM.inn,out=ATM.wet;let txt='';
   if(kind==='under water'){const lp=filt('lowpass',520,3),l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.08;lg.gain.value=260;l.connect(lg);lg.connect(lp.frequency);l.start();l.stop(t+dur+12);inn.connect(lp);lp.connect(out);nodes.push(lp,lg);txt='everything under water'}
   else if(kind==='veil'){const hp=filt('highpass',300,.5),lp=filt('lowpass',2200,.5);inn.connect(hp);hp.connect(lp);lp.connect(out);nodes.push(hp,lp);txt='a veil over everything'}
@@ -326,7 +459,7 @@ async function oneBody(){const t=ctx.currentTime,dur=rr(35,70)*NF(1.3,1),kp=DATA
     txt=`everything breathes every ${fmt(per,1)} s, the period of the sea at ${P?P.name:'sea'}`}
   else if(kind==='phaser'){let n=inn;const st=[];for(let i=0;i<4;i++){const a=filt('allpass',400+i*500,.7);n.connect(a);n=a;st.push(a)}const mix=ctx.createGain();mix.gain.value=.55;n.connect(mix);inn.connect(mix);mix.connect(out);
     const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.05+kp*.03;lg.gain.value=300+kp*60;l.connect(lg);st.forEach(a=>lg.connect(a.frequency));l.start();l.stop(t+dur+12);nodes.push(...st,mix,lg);txt=`a phaser turning with the magnetic storm, Kp ${fmt(kp,1)}`}
-  else{const dl=ctx.createDelay(2),fb=ctx.createGain(),lp=filt('lowpass',900,-3.5),dry=ctx.createGain();dl.delayTime.value=.5;fb.gain.value=.45;dry.gain.value=.7;inn.connect(dry);dry.connect(out);inn.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(out);nodes.push(dl,fb,lp,dry);txt='everything into a dark dub echo'}
+  else{const dl=ctx.createDelay(2),fb=ctx.createGain(),lp=filt('lowpass',900,-3.5),dry=ctx.createGain();dl.delayTime.value=.5;fb.gain.value=.45;dry.gain.value=.7;inn.connect(dry);dry.connect(out);inn.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(out);nodes.push(dl,fb,lp,dry);txt=mer?'Mercury is retrograde: everything comes back as a dark echo':'everything into a dark dub echo'}
   ATM.dry.gain.setTargetAtTime(0,t,3);ATM.wet.gain.setTargetAtTime(1,t,3);log('ONE BODY',`${txt} · ${Math.round(dur)} s`,dur);S.pass={k:'body',kind,t0:Date.now(),dur};
   await sleep(dur*1000);const t2=ctx.currentTime;ATM.dry.gain.setTargetAtTime(1,t2,3);ATM.wet.gain.setTargetAtTime(0,t2,3);await sleep(14000);S.pass=null;nodes.forEach(n=>{try{n.disconnect()}catch(e){}});try{ATM.inn.disconnect()}catch(e){}}
 async function lightPasses(){const y=youSun(),dusk=y.H>0,t=ctx.currentTime,cur=ATM.lp.frequency.value,lo=1400,hi=16000;
@@ -337,7 +470,7 @@ async function lightPasses(){const y=youSun(),dusk=y.H>0,t=ctx.currentTime,cur=A
   await sleep(62000);S.pass=null;atmUpdate()}
 async function dawnAround(){const rising=DATA.wx.map(p=>({p,s:sunAt(p.lat,p.lon)})).filter(o=>o.s.H<0&&o.s.el>-10&&o.s.el<14).sort((a,b)=>b.s.el-a.s.el);
   if(rising.length<3)return false;const seq=rising.slice(0,ri(5,9));   /* in the order the Sun reached them: the highest Sun first */
-  log('THE DAWN GOES AROUND THE WORLD',seq.map(o=>o.p.name).join(' → '),seq.length*9+6);S.pass={k:'dawn',t0:Date.now(),dur:seq.length*9,places:seq.map(o=>[o.p.lat,o.p.lon])};
+  const V=SKY.B.Venus,morning=V.elong>15&&sgn180(V.lon-SKY.B.Sun.lon)<0;log('THE DAWN GOES AROUND THE WORLD',seq.map(o=>o.p.name).join(' → ')+(morning?' · Venus, the morning star, goes before them':''),seq.length*9+6);S.pass={k:'dawn',t0:Date.now(),dur:seq.length*9,places:seq.map(o=>[o.p.lat,o.p.lon])};
   const g=ctx.createGain();g.gain.value=1.2;g.connect(L.wind);const keep=T.wind;L.wind.gain.setTargetAtTime(Math.max(T.wind,.6),ctx.currentTime,3);
   for(const [i,o] of seq.entries()){const p=o.p,t=ctx.currentTime+.1,d=rr(9,13),sp=p.wind_speed_10m||5,pan=clamp(.8-i/(seq.length-1||1)*1.6,-.8,.8);
     const src=noiseSrc(t,d),bp=filt('bandpass',160+sp*9,2.5),eg=ctx.createGain();env(eg,t,d,.25+Math.min(.5,sp/40),2.5,4);const pn=panNode(pan);src.connect(bp);bp.connect(eg);eg.connect(pn);pn.connect(lightNode(p.lat,p.lon,g,d));
@@ -348,12 +481,28 @@ async function emergence(){const act=LAYERS.filter(k=>T[k]>.01&&k!=='chord');if(
   log('EMERGENCE',`${k==='dsn'?'the deep space antennas':k==='hydro'?'the hydrophone':k==='mic'?'an open microphone':k==='seismo'?'the ground':k} alone · everything else withdraws for ${Math.round(dur)} s`,dur);S.pass={k:'emerge',layer:k,t0:Date.now(),dur};
   for(const x of LAYERS)if(x!==k)L[x].gain.setTargetAtTime(0,t,5);L[k].gain.setTargetAtTime(Math.min(1,T[k]*1.25),t,5);
   await sleep(dur*1000);const t2=ctx.currentTime;for(const x of LAYERS)L[x].gain.setTargetAtTime(T[x],t2,8);S.pass=null;return true}
-/* the passages come between and inside the scenes, never the same twice in a row */
+/* THE STILL SUN — on the days of the solstices (sol stitium, the Sun that stands still). The winter solstice: the
+   longest night of the year — everything withdraws to the ground, the deep sea and the far antennas, the music closes
+   almost to the dark, then the light comes back, slowly. The summer solstice: the shortest night — everything opens
+   as wide as it can, and stays open. THE BALANCE — on the days of the equinoxes, day and night of the same length:
+   a day and a night compressed into twenty-four seconds, four times. */
+async function stillSun(){const f=SKY.feast,winter=f&&f.winter,dur=winter?170:120,t=ctx.currentTime,cur=ATM.lp.frequency.value;
+  log('THE STILL SUN',winter?`${f.name}: the longest night of the year · everything withdraws to the ground, the deep sea and the far antennas, then the light comes back`:`${f?f.name:'the solstice'}: the shortest night of the year · everything opens as wide as it can`,dur);S.pass={k:'still',winter,t0:Date.now(),dur};
+  ATM.lp.frequency.cancelScheduledValues(t);ATM.lp.frequency.setValueAtTime(cur,t);
+  if(winter){const deep=['seismo','hydro','dsn','far','orbits','tide'];for(const x of LAYERS)if(!deep.includes(x))L[x].gain.setTargetAtTime(0,t,10);for(const x of deep)if(T[x]<.01){L[x].gain.setTargetAtTime(BASE[x]*.7,t,12)}
+    ATM.lp.frequency.exponentialRampToValueAtTime(800,t+50);ATM.lp.frequency.setValueAtTime(800,t+95);ATM.lp.frequency.exponentialRampToValueAtTime(Math.max(1200,cur),t+dur-5)}
+  else{ATM.lp.frequency.exponentialRampToValueAtTime(18000,t+30);ATM.lp.frequency.setValueAtTime(18000,t+dur-25);ATM.lp.frequency.exponentialRampToValueAtTime(Math.max(1200,cur),t+dur-5)}
+  await sleep(dur*1000);const t2=ctx.currentTime;for(const x of LAYERS)L[x].gain.setTargetAtTime(T[x],t2,10);S.pass=null;atmUpdate();return true}
+async function balance(){const dur=100,t=ctx.currentTime,cur=ATM.lp.frequency.value;
+  log('THE BALANCE',`${SKY.feast?SKY.feast.name:'the equinox'}: day and night of the same length · a day and a night in twenty-four seconds, four times`,dur);S.pass={k:'balance',t0:Date.now(),dur};
+  const p=ATM.lp.frequency;p.cancelScheduledValues(t);p.setValueAtTime(cur,t);for(let i=0;i<4;i++){const t0=t+4+i*24;p.exponentialRampToValueAtTime(1500,t0+12);p.exponentialRampToValueAtTime(15000,t0+24)}p.exponentialRampToValueAtTime(Math.max(1200,cur),t+dur);
+  await sleep(dur*1000+1500);S.pass=null;atmUpdate();return true}
+/* the passages come between and inside the scenes, never the same twice in a row; the feasts bring their own; mutable signs bring more passages, fixed signs fewer */
 async function passageLoop(){await sleep(rr(150,260)*1000);
-  while(true){const kp=DATA.kp??2,W={body:1,light:.5,dawn:.55,emerge:.7};for(const p of PASS_LAST)W[p]*=.15;if(!DATA.wx.length)W.dawn=0;
-    const k=wpick(W);let ok=true;try{if(k==='body')await oneBody();else if(k==='light')await lightPasses();else if(k==='dawn')ok=await dawnAround();else ok=await emergence()}catch(e){ok=false}
+  while(true){const kp=DATA.kp??2,fk=SKY.feast&&SKY.feast.kind,W={body:1,light:fk==='threshold'?.9:.5,dawn:.55,emerge:.7,still:fk==='solstice'?1.4:0,balance:fk==='equinox'?1.2:0};for(const p of PASS_LAST)W[p]*=.15;if(!DATA.wx.length)W.dawn=0;
+    const k=wpick(W);let ok=true;try{if(k==='body')await oneBody();else if(k==='light')await lightPasses();else if(k==='dawn')ok=await dawnAround();else if(k==='still')ok=await stillSun();else if(k==='balance')ok=await balance();else ok=await emergence()}catch(e){ok=false}
     if(ok){PASS_LAST.unshift(k);PASS_LAST.length=Math.min(2,PASS_LAST.length)}
-    await sleep(rr(180,420)*AX(1.3,1,.75)*NF(1.2,1)*1000)}}
+    await sleep(rr(180,420)*AX(1.3,1,.75)*NF(1.2,1)*modF(1,1.15,.8)*1000)}}
 
 /* ============ THE PLANET'S CHORD (generated, but tuned by the sensors) ============
    a slow chord in the key decided by temperatures and clouds; the magnetic agitation (Kp) widens the beating
@@ -369,7 +518,9 @@ async function chordDeck(){
     shape.forEach((d,i)=>{const f=mtof(deg(d,r));for(const s of[-1,1]){const o=ctx.createOscillator();o.type=i?'sawtooth':'triangle';o.frequency.value=f;o.detune.value=s*rr(2,beat);
       const og=ctx.createGain();og.gain.value=.07/(1+i*.5)*(f>400?Math.sqrt(400/f):1);const p=panNode(s*rr(.2,.8));o.connect(og);og.connect(p);p.connect(lp);o.start(t);o.stop(t+dur+.1)}});
     tone(mtof(r-12),t,dur,{gain:.09,attack:dur*.3,dest:g});
-    log("THE PLANET'S CHORD",`${NOTES[S.root%12]} ${S.mode} · beating from Kp ${fmt(kp,1)} · breathing with ${fmt(DATA.windMean)} km/h of wind`,dur);
+    /* the voices of the sky, above the filter: the aspects as intervals (after Kepler), the Moon out of tune by the Great Year, the star at the meridian */
+    const sv=skyVoices(),f0=mtof(r);for(const v of sv){const o=ctx.createOscillator(),og=ctx.createGain(),pl=filt('lowpass',2400,.5),p=panNode(v.pan);o.type='sine';o.frequency.value=f0*v.ratio;o.detune.value=v.cents;og.gain.value=v.gain;o.connect(og);og.connect(pl);pl.connect(p);p.connect(g);o.start(t);o.stop(t+dur+.1)}
+    log("THE PLANET'S CHORD",`${NOTES[S.root%12]} ${S.mode} · beating from Kp ${fmt(kp,1)} · breathing with ${fmt(DATA.windMean)} km/h of wind${sv.length?' · the sky: '+sv.map(v=>v.what).join(', '):''}`,dur);
     await sleep(rr(dur*.55,dur)*1000);
   }
 }
@@ -1043,12 +1194,25 @@ async function transitDeck(){
 const SC={on:false,cv:null,cx:null,ev:[],W:0,H:0,d:1,act:{}};
 const RING_OF={earth:0,sea:1,air:2,sky:3,city:4,mic:4,mach:5,cosmos:6};
 const RING_NAME=['EARTH','SEA','AIR','SKY','CITIES','MACHINES','COSMOS'],RING_COL=['#e0a458','#3fb6ff','#d6ecff','#ff8a3d','#22d65a','#ff5cf0','#a99bff'];
-function scoreEvent(k,text,liveSec,geo){const c=catOf(k).c,now=performance.now()/1000;if(c==='sys'){SC.sys={k,text,t0:now,dur:Math.max(6,liveSec||6)};return}
+function scoreEvent(k,text,liveSec,geo){const c=catOf(k).c,now=performance.now()/1000;if(c==='sys'||c==='stars'){SC.sys={k,text,t0:now,dur:Math.max(6,liveSec||6)};return}
   if(!(c in RING_OF)&&c!=='chord')return;if(k==='SPACE STATION')return;const dur=liveSec>0?liveSec:liveSec<0?20:6;SC.ev.push({k,c,text,t0:now,dur,lat:geo?geo.lat:null,lon:geo?geo.lon:null,v:geo&&geo.v!=null?geo.v:.6,seed:R()*1e6});if(SC.ev.length>160)SC.ev.splice(0,SC.ev.length-160)}
+/* what each sensor is, and how it is heard: shown next to its place on the disc and in the list of what is sounding */
+const INSTR={WIND:['anemometer','a band of air'],DAWN:['anemometer at sunrise','wind and a bell'],RAIN:['rain gauge','drops'],WAVES:['sea state','a wave'],TIDE:['tide gauge','the sea level, sung'],RIVER:['river gauge','grains of water'],
+  HYDROPHONE:['hydrophone','the sea under water, live'],SEISMOGRAM:['seismometer','the ground made audible',2],EARTHQUAKE:['earthquake','a seismogram',2],'MAGNETIC FIELD':['magnetometer','a deep drone that bends'],
+  'SOLAR WIND':['solar wind probe','a band of air, a crackle',-1],SUN:['GOES satellites','bells and clicks',-1],'SPACE STATION':['the space station','a tone',-1],'DEEP SPACE':['deep space antenna','a tone for each probe'],
+  ORBITS:['satellites','a note at every turn',-1],'SATELLITE RADIO':['amateur ground station','a satellite’s radio'],'THE SUN ON THE RADIO':['radio telescope','partials of a chord'],AURORA:['aurora model','glassy voices',-1],
+  ASTEROID:['asteroid survey','slow glides',-1],'COSMIC RAYS':['neutron monitor','a click for each particle'],'GRAVITATIONAL WAVE':['LIGO, Virgo, KAGRA','a chirp'],LAUNCH:['launch countdown','a rumble'],
+  'CITIZEN SENSORS':['balcony sensors','a bell for each reading'],'NOISE METER':['street sound meter','a pulse for each measure'],'OPEN MICROPHONE':['open microphone','live, as it is'],
+  'MAINS HUM':['grid frequency','the hum of 50 Hz'],POWER:['power stations','a chord of sources'],INTERNET:['RIPE Atlas probes','a blip for each answer',-1],ROUTING:['route collector','a grain for each update',-1],
+  BITCOIN:['bitcoin network','noise, and a gong',-1],UNDERGROUND:['trains','a chime for each train'],TRAFFIC:['taxis, road counters','grains'],"THE PLANET'S CHORD":['the planet’s chord','tuned by the sensors and the sky',-1]};
+function descOf(e){const f=e.text.split(' · '),I=INSTR[e.k]||[e.k.toLowerCase(),''],ix=I[2]??1,place=ix<0?'':(f[ix]||''),rest=f.filter((x,j)=>j>0&&j!==ix&&!/sun time/.test(x));return {instr:I[0],sound:I[1],place,detail:rest.slice(0,2).join(' · ')}}
+const cutS=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function wrapS(cx,t,w,n){const out=[];let cur='';for(const x of t.split(' ')){const c=cur?cur+' '+x:x;if(cx.measureText(c).width>w&&cur){out.push(cur);cur=x}else cur=c}if(cur)out.push(cur);if(out.length>n){out.length=n;out[n-1]=fitS(cx,out[n-1]+' …',w)}return out}
+function fitS(cx,t,w){if(cx.measureText(t).width<=w)return t;let lo=0,hi=t.length;while(lo<hi-1){const m=(lo+hi)>>1;if(cx.measureText(t.slice(0,m)+'…').width<=w)lo=m;else hi=m}return t.slice(0,lo)+'…'}
 function scInit(){const cv=document.createElement('canvas');cv.id='sc';document.body.appendChild(cv);SC.cv=cv;SC.cx=cv.getContext('2d');const rs=()=>{const d=Math.min(2,devicePixelRatio||1);SC.d=d;SC.W=innerWidth;SC.H=innerHeight;cv.width=SC.W*d;cv.height=SC.H*d};rs();addEventListener('resize',rs)}
 const angOf=lon=>-Math.PI/2+((((lon-SUN.lon)%360)+540)%360-180)*RAD;
 function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.cx,W=SC.W,H=SC.H,now=performance.now()/1000;cx.setTransform(SC.d,0,0,SC.d,0,0);cx.clearRect(0,0,W,H);
-  const top=56,bot=104,R0=Math.max(110,Math.min(W*.4,(H-top-bot)/2-46)),X=W/2,Y=top+(H-top-bot)/2,rr0=i=>R0*(.24+i*.115),pas=S.pass,emergeC=pas&&pas.k==='emerge'?catOf(({dsn:'DEEP SPACE',far:'DEEP SPACE',orbits:'ORBITS',satradio:'SATELLITE RADIO',hydro:'HYDROPHONE',mic:'OPEN MICROPHONE',seismo:'SEISMOGRAM',wind:'WIND',rain:'RAIN',waves:'WAVES',tide:'TIDE',river:'RIVER',sun:'SUN',mag:'MAGNETIC FIELD',iss:'SPACE STATION',citizen:'CITIZEN SENSORS',noise:'NOISE METER',grid:'MAINS HUM',power:'POWER',net:'INTERNET',coin:'BITCOIN',transit:'TRAFFIC'})[pas.layer]||'').c:null;
+  const top=56,bot=104,PAN=W>=1000,R0=Math.max(96,Math.min((H-top-bot)/2-56,PAN?W/2-300-56:W/2-50)/1.13),Rz=R0*1.13+36,X=W/2,Y=top+(H-top-bot)/2,rr0=i=>R0*(.24+i*.115),pas=S.pass,emergeC=pas&&pas.k==='emerge'?catOf(({dsn:'DEEP SPACE',far:'DEEP SPACE',orbits:'ORBITS',satradio:'SATELLITE RADIO',hydro:'HYDROPHONE',mic:'OPEN MICROPHONE',seismo:'SEISMOGRAM',wind:'WIND',rain:'RAIN',waves:'WAVES',tide:'TIDE',river:'RIVER',sun:'SUN',mag:'MAGNETIC FIELD',iss:'SPACE STATION',citizen:'CITIZEN SENSORS',noise:'NOISE METER',grid:'MAINS HUM',power:'POWER',net:'INTERNET',coin:'BITCOIN',transit:'TRAFFIC'})[pas.layer]||'').c:null;
   const breath=pas&&pas.k==='body'&&pas.kind==='breath'?1+.025*Math.sin(now*2*Math.PI/8):1;
   cx.save();cx.translate(X,Y);cx.scale(breath,breath);
   /* day and night: the half in light, the twilight, the night */
@@ -1070,6 +1234,31 @@ function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.
   /* you */
   {const a=angOf(YOU.lon),x=Math.cos(a)*R0*1.07,y=Math.sin(a)*R0*1.07;cx.save();cx.translate(x,y);cx.rotate(a+Math.PI/2);cx.globalAlpha=.95;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(0,-1);cx.lineTo(-5,-10);cx.lineTo(5,-10);cx.closePath();cx.fill();cx.restore();
     cx.globalAlpha=.85;cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.fillText('YOU · '+hhmm(youHour()),Math.cos(a)*(R0*1.07+24),Math.sin(a)*(R0*1.07+24))}
+  /* THE SKY over the Earth: the zodiac band, each sign above the longitude where it crosses the meridian now; the Sun,
+     the Moon (with its phase) and the planets on it; the sign rising for you; the aspects as the lines of Kepler's
+     figures, brighter the two that sound in the chord; the star at your meridian at night */
+  {const eps=(23.439-3.6e-7*SKY.d)*RAD,dd=SKY.d+(Date.now()-SKY.at)/864e5,angE=l=>{const q=eq(l,0,eps);return angOf(subLon(q.ra,dd))},SYM='"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols",ui-monospace,serif';
+    cx.globalAlpha=.2;cx.strokeStyle='#f3e7b0';cx.lineWidth=1;for(const r of[Rz-7,Rz+7]){cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke()}
+    const hot=new Set([SKY.B.Sun.sign.i,SKY.B.Moon.sign.i,SKY.asc.sign.i]);
+    for(let i=0;i<12;i++){const a=angE(i*30);cx.globalAlpha=.25;cx.beginPath();cx.moveTo(Math.cos(a)*(Rz-7),Math.sin(a)*(Rz-7));cx.lineTo(Math.cos(a)*(Rz+7),Math.sin(a)*(Rz+7));cx.stroke();
+      const b=angE(i*30+15);cx.save();cx.translate(Math.cos(b)*Rz,Math.sin(b)*Rz);let ro=b+Math.PI/2;if(Math.sin(b)>0)ro+=Math.PI;cx.rotate(ro);cx.globalAlpha=hot.has(i)?.95:.5;cx.fillStyle=EL_COL[SIGN_EL(i)];cx.font=(hot.has(i)?'700 ':'')+'7px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText(SIGNS[i].toUpperCase(),0,.5);cx.restore()}
+    const pos=k=>{const a=angOf(liveSub(SKY.B[k].sub));return a};
+    /* the aspects */
+    SKY.asp.slice(0,5).forEach((q,j)=>{const a1=pos(q.a),a2=pos(q.b),r=Rz-9,x1=Math.cos(a1)*r,y1=Math.sin(a1)*r,x2=Math.cos(a2)*r,y2=Math.sin(a2)*r,on=j<2;
+      cx.globalAlpha=on?.34:.1;cx.strokeStyle='#f3e7b0';cx.lineWidth=on?1.2:1;if(!on)cx.setLineDash([3,5]);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();cx.setLineDash([]);
+      if(on&&q.name!=='conjunction'){const mx=(x1+x2)/2,my=(y1+y2)/2,m=Math.hypot(mx,my)||1,ox=mx+(mx/m)*(m<20?0:0),oy=my;cx.globalAlpha=.7;cx.fillStyle='#f3e7b0';cx.font='7px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText((q.glyph+' '+q.interval.replace(/^an? /,'')).toUpperCase(),ox,oy-4)}});
+    /* the bodies */
+    const GL={Sun:'☉',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄'};
+    for(const k of ['Saturn','Jupiter','Mars','Venus','Mercury','Sun','Moon']){const b=SKY.B[k],a=pos(k),x=Math.cos(a)*(Rz+19),y=Math.sin(a)*(Rz+19);cx.globalAlpha=.9;cx.fillStyle='#f3e7b0';cx.beginPath();cx.arc(Math.cos(a)*Rz,Math.sin(a)*Rz,1.6,0,7);cx.fill();
+      if(k==='Moon'){const r=5.5,e=b.elong>180?360-b.elong:b.elong,rx=r*Math.cos(e*RAD),sa=angOf(liveSub(SKY.B.Sun.sub)),ta=Math.atan2(Math.sin(sa)*(Rz+19)-y,Math.cos(sa)*(Rz+19)-x);
+        cx.save();cx.translate(x,y);cx.rotate(ta);cx.globalAlpha=.35;cx.fillStyle='#f3e7b0';cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.globalAlpha=1;cx.beginPath();cx.moveTo(0,-r);cx.arc(0,0,r,-Math.PI/2,Math.PI/2);
+        if(rx>=0)cx.ellipse(0,0,Math.max(.01,rx),r,0,Math.PI/2,-Math.PI/2,true);else cx.ellipse(0,0,-rx,r,0,Math.PI/2,Math.PI*1.5,false);cx.fill();cx.restore()}
+      else{cx.font=(k==='Sun'?'15px ':'12px ')+SYM;cx.textAlign='center';cx.fillText(GL[k]+'\uFE0E'+(b.retro?'ʀ':''),x,y+1)}}
+    /* the sign rising for you */
+    {const a=angOf(liveSub(SKY.asc.sub)),x=Math.cos(a)*(Rz+19),y=Math.sin(a)*(Rz+19);cx.globalAlpha=.85;cx.fillStyle=EL_COL[SKY.asc.sign.el];cx.font='700 7px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText('ASC',x,y+2);
+      cx.beginPath();cx.moveTo(Math.cos(a)*(Rz+8),Math.sin(a)*(Rz+8));cx.lineTo(Math.cos(a)*(Rz+12),Math.sin(a)*(Rz+12));cx.strokeStyle=cx.fillStyle;cx.stroke()}
+    /* the star at your meridian */
+    {const st=starNow();if(st){const a=angOf(liveSub(st.sub)),x=Math.cos(a)*(Rz+34),y=Math.sin(a)*(Rz+34);cx.globalAlpha=.9;cx.fillStyle='#fff';cx.font='11px '+SYM;cx.textAlign='center';cx.fillText('✦',x,y);cx.font='7px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.6;cx.fillText(st.name.toUpperCase(),x,y+10)}}}
   /* the centre: the planet's chord */
   {const on=SC.ev.filter(e=>e.c==='chord'&&now-e.t0<e.dur).length,r=R0*.17*(on?.85+.15*Math.sin(now*.6):.45);cx.globalAlpha=on?.75:.25;cx.fillStyle='#ff2a1a';cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();
     cx.globalAlpha=.9;cx.fillStyle='#fff';cx.font='700 10px ui-monospace,Menlo,Consolas,monospace';cx.fillText(NOTES[S.root%12]+' '+S.mode.toUpperCase(),0,-4);cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.globalAlpha=.6;cx.fillText(axis().toUpperCase(),0,9)}
@@ -1091,9 +1280,10 @@ function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.
         {const pr=((age*.4)%1);cx.beginPath();cx.arc(px+(Math.cos(a)*R0*1.22-px)*pr,py+(Math.sin(a)*R0*1.22-py)*pr,2,0,7);cx.fill()}break;
       default:if(e.c==='mach'){for(let k=-1;k<=1;k++){const s=z*.35;cx.fillRect(px+tx*k*z*.8-s/2,py+ty*k*z*.8-s/2,s,s)}}else if(e.c==='cosmos'){cx.beginPath();cx.arc(px,py,z*.6,0,7);cx.stroke();const o=age*1.5;cx.beginPath();cx.arc(px+Math.cos(o)*z*.6,py+Math.sin(o)*z*.6,2,0,7);cx.fill()}
         else{cx.save();cx.translate(px,py);cx.rotate(a);cx.strokeRect(-z*.4,-z*.4,z*.8,z*.8);cx.restore()}}
-    /* its name, for a few seconds, then small */
-    const nm=e.text.split(' · ').slice(1,2).join('');if(nm&&age<life){const big=age<5,o2=R0*.06+(i>=4?6:0);cx.globalAlpha=fa*dim*(big?.95:.5);cx.fillStyle=col;cx.font=(big?'700 10px':'8px')+' ui-monospace,Menlo,Consolas,monospace';
-      const ox=px+Math.cos(a)*o2*1.2,oy=py+Math.sin(a)*o2*1.2;cx.textAlign=Math.cos(a)<-.2?'right':Math.cos(a)>.2?'left':'center';cx.fillText(nm.length>34?nm.slice(0,33)+'…':nm,ox+(Math.cos(a)>.2?6:Math.cos(a)<-.2?-6:0),oy)}}
+    /* its place, and under it what sounds there: the instrument and how it is heard (large for a few seconds, then small) */
+    const D=descOf(e);if(D.place&&age<life){const big=age<6,o2=R0*.06+(i>=4?6:0),ca=Math.cos(a),ox=px+ca*o2*1.2+(ca>.2?6:ca<-.2?-6:0),oy=py+Math.sin(a)*o2*1.2;cx.textAlign=ca<-.2?'right':ca>.2?'left':'center';
+      cx.globalAlpha=fa*dim*(big?.95:.5);cx.fillStyle=col;cx.font=(big?'700 10px':'8px')+' ui-monospace,Menlo,Consolas,monospace';cx.fillText(cutS(D.place,34),ox,oy);
+      if(big||!PAN){cx.globalAlpha=fa*dim*(big?.7:.38);cx.font=(big?'8px':'7px')+' ui-monospace,Menlo,Consolas,monospace';cx.fillText(cutS((D.instr+' · '+D.sound).toUpperCase(),46),ox,oy+(big?11:9))}}}
   /* the space station, where it is */
   if(DATA.iss&&T.iss>.01){const a=angOf(DATA.iss.lon),r=rr0(3)+DATA.iss.lat/60*R0*.04;cx.globalAlpha=.95;cx.fillStyle=DATA.iss.day?'#ff8a3d':'#a65a28';cx.beginPath();cx.arc(Math.cos(a)*r,Math.sin(a)*r,3.5,0,7);cx.fill();cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.fillText('ISS',Math.cos(a)*r+6,Math.sin(a)*r)}
   /* the passages on the whole disc */
@@ -1105,7 +1295,36 @@ function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.
     else if(pas.k==='light'){const f=(Date.now()-pas.t0)/60000,b=a0+(pas.dusk?1:-1)*(Math.PI/2)+(pas.dusk?-1:1)*f*Math.PI;cx.globalAlpha=.6;cx.strokeStyle='#fff3c4';cx.lineWidth=2;cx.beginPath();cx.moveTo(-Math.cos(b)*R0,-Math.sin(b)*R0);cx.lineTo(Math.cos(b)*R0,Math.sin(b)*R0);cx.stroke()}
     else if(pas.k==='dawn'&&pas.places){cx.strokeStyle='#fff3c4';cx.globalAlpha=.7;cx.lineWidth=1.2;cx.beginPath();pas.places.forEach(([la,lo],i)=>{const a=angOf(lo),x=Math.cos(a)*rr0(2),y=Math.sin(a)*rr0(2);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();
       const n=pas.places.length,k=Math.min(n-1,Math.floor((Date.now()-pas.t0)/9000));const a=angOf(pas.places[k][1]);cx.globalAlpha=1;cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(Math.cos(a)*rr0(2),Math.sin(a)*rr0(2),5,0,7);cx.fill()}}
+  /* the feasts: the still Sun darkens the disc and lets it come back; the balance turns a day and a night around it every twenty-four seconds */
+  if(pas&&pas.k==='still'){const f=(Date.now()-pas.t0)/1000/pas.dur,v=pas.winter?(f<.3?f/.3:f<.56?1:Math.max(0,1-(f-.56)/.4)):0;
+    if(pas.winter){cx.globalAlpha=.55*v;cx.fillStyle='#000';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}else{cx.globalAlpha=.1*Math.min(1,f*5);cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}}
+  if(pas&&pas.k==='balance'){const b=-Math.PI/2+((Date.now()-pas.t0)/24000)*Math.PI*2;cx.globalAlpha=.5;cx.strokeStyle='#fff3c4';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-Math.cos(b)*R0,-Math.sin(b)*R0);cx.lineTo(Math.cos(b)*R0,Math.sin(b)*R0);cx.stroke()}
   cx.restore();
+  /* the two columns, on wide screens: on the left THE SKY and its times (what it is doing to the music), on the right what is sounding now */
+  if(PAN){const mono=' ui-monospace,Menlo,Consolas,monospace',edge=Rz+40,lx=24,lw=X-edge-48,rx=X+edge+24,rw=W-rx-24;cx.textBaseline='alphabetic';
+    /* THE SKY */
+    {const M=SKY.B.Moon,Su=SKY.B.Sun,A=SKY.asc.sign,rows=[];
+      rows.push(['MOON',moonWords(),tideWords()+(M.alt>0?' · up for you':' · below your horizon')]);
+      rows.push(['SUN',`${dms(Su.sign.deg)} ${Su.sign.name} · ${Su.sign.el}, ${Su.sign.mod}`,`before the stars of ${SKY.cons}`]);
+      rows.push(['YEAR',`${SKY.season} for you`,SKY.feast?SKY.feast.name+', now':`${SKY.next.name} in ${daysWords(SKY.next.days)}`]);
+      rows.push(['RISING',`${A.name} · ${A.el}`,'the sign on your eastern horizon']);
+      const fav={};for(const [e,f] of [[Su.sign.el,1.25],[M.sign.el,1.35],[A.el,1.2]])for(const k of EL_SPH[e])fav[k]=(fav[k]||1)*f;
+      rows.push(['SPHERES',Object.entries(fav).sort((a,b)=>b[1]-a[1]).map(([k,f])=>`${k} ×${fmt(f,2)}`).join(' · '),'favoured by the elements of the signs']);
+      SKY.asp.slice(0,2).forEach((q,j)=>rows.push([j?'':'ASPECTS',`${q.a} ${q.glyph} ${q.b} · ${q.name}`,`${q.interval} in the chord`]));
+      const ret=['Mercury','Venus','Mars','Jupiter','Saturn'].filter(k=>SKY.B[k].retro);if(ret.length)rows.push(['RETRO',ret.join(', '),SKY.B.Mercury.retro?'Mercury: the messages come back as echoes':'']);
+      const st=starNow();if(st)rows.push(['STAR',`${st.name} at your meridian`,'the highest voice of the chord']);
+      rows.push(['GREAT YEAR',`the spring point at ${dms(SKY.vp.sign.deg)} Pisces`,`the Moon’s voice ${fmt(SKY.ayan,1)} cents out of tune`]);
+      let y=top+18;cx.textAlign='left';cx.globalAlpha=.5;cx.fillStyle='#fff';cx.font='700 9px'+mono;cx.fillText('THE SKY · ITS TIMES',lx,y);y+=18;
+      const kw=Math.min(76,lw*.3);for(const [k,a,b] of rows){if(y>H-bot-10)break;cx.globalAlpha=.85;cx.fillStyle='#f3e7b0';cx.font='700 8px'+mono;cx.fillText(k,lx,y);cx.globalAlpha=.85;cx.fillStyle='#fff';cx.font='9px'+mono;const ls=wrapS(cx,a,lw-kw,2);ls.forEach((l,j)=>cx.fillText(l,lx+kw,y+j*11));y+=(ls.length-1)*11;
+        if(b){cx.globalAlpha=.45;cx.font='8px'+mono;cx.fillText(fitS(cx,b,lw-kw),lx+kw,y+11)}y+=b?27:17}}
+    /* NOW SOUNDING */
+    {const act=SC.ev.filter(e=>now-e.t0<e.dur).sort((a,b)=>b.t0-a.t0);let y=top+18;cx.textAlign='left';cx.globalAlpha=.5;cx.fillStyle='#fff';cx.font='700 9px'+mono;cx.fillText('NOW SOUNDING',rx,y);y+=18;
+      if(!act.length){cx.globalAlpha=.35;cx.font='9px'+mono;cx.fillText('the sensors are listened to in silence',rx,y)}
+      for(const e of act){if(y>H-bot-30)break;const D=descOf(e),col=catOf(e.k).col,age=now-e.t0,fa=Math.min(1,age/2)*Math.min(1,(e.dur-age)/4+.25);
+        cx.globalAlpha=fa;cx.fillStyle=col;cx.fillRect(rx,y-7,6,6);cx.font='700 8px'+mono;cx.fillText(fitS(cx,(D.instr+' · '+D.sound).toUpperCase(),rw-12),rx+12,y);
+        cx.globalAlpha=fa*.9;cx.fillStyle='#fff';cx.font='9px'+mono;cx.fillText(fitS(cx,D.place||(e.lon==null?'the whole planet':''),rw-12),rx+12,y+12);
+        if(D.detail){cx.globalAlpha=fa*.45;cx.font='8px'+mono;cx.fillText(fitS(cx,D.detail,rw-12),rx+12,y+23)}y+=D.detail?36:26}}
+    cx.textBaseline='middle'}
   /* what the planet is doing, in the centre at the bottom: the last mood, light or passage */
   if(SC.sys&&now-SC.sys.t0<SC.sys.dur+4){cx.globalAlpha=Math.min(1,(SC.sys.dur+4-(now-SC.sys.t0))/4)*.85;cx.fillStyle='#fff';cx.font='700 11px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';const t=SC.sys.text;cx.fillText(t.length>140?t.slice(0,139)+'…':t,W/2,H-bot+4)}
   cx.globalAlpha=1;requestAnimationFrame(scFrame)}
@@ -1126,6 +1345,7 @@ const LEGEND={
   city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens and schools put on balconies and roofs — Sensor.Community in cities from Bangkok to Mexico City, Tashkent, Tokyo, Johannesburg, Santiago, Cairo and Europe; openSenseMap in South Asia, South America, East and Southeast Asia, Africa; the air monitors of Shanghai: temperature, humidity and fine dust, one reading after another, a bell for each. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
   mic:['#2ee6e6','Open microphones','Microphones left open, live, in gardens, forests, ponds, rooftops, harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.'],
   mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Brazil, Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. POWER also from Brazil (ONS, minute by minute). UNDERGROUND and TRAFFIC: the next trains of the Hong Kong MTR, every free taxi of Singapore by its GPS, the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
+  stars:['#f3e7b0','The sky and its times','A third clock, wider than the day, computed from the real positions of the bodies. THE MOON: dark nights at the new Moon, its light opening the night when it is up and full; the music grows as it waxes; spring tides at new and full Moon make the sea weigh more. THE YEAR: the season of your hemisphere (winter slower, nearer the earth, the deep sea and the cosmos); the solstices bring THE STILL SUN, the equinoxes THE BALANCE. THE SIGNS: the element of the sign of the Sun, of the Moon and of the sign rising on your horizon favours its spheres (fire: sky and cosmos; earth: earth and machines; air: air and cities; water: the sea); cardinal signs make shorter scenes, fixed signs longer ones, mutable signs more passages. THE PLANETS: their aspects sound in the chord as intervals, after Kepler (opposition an octave, trine a fifth, square a fourth, sextile a minor third, conjunction a unison); Mercury retrograde sends everything back as an echo. THE STARS: the bright star at your meridian at night is the highest voice of the chord. THE GREAT YEAR: the Moon’s voice is out of tune by as many cents as the degrees the signs have slipped from the stars.'],
   sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, the cosmos, cities, machines, or all of it.']};
 {const pop=document.getElementById('pop'),TOUCH=matchMedia('(pointer: coarse)').matches;let hideT;
  const show=k=>{const [c,t,x]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML='<b style="color:'+c+'">'+t+'</b>'+x;pop.classList.add('on');clearTimeout(hideT);if(TOUCH)hideT=setTimeout(()=>pop.classList.remove('on'),12000)};
@@ -1162,7 +1382,7 @@ async function start(){
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();passageLoop();
-  chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
+  skyLoop();chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 start();
