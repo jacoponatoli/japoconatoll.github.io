@@ -166,7 +166,7 @@ function impulse(sec,dec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.cre
   for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<n;i++){const k=i/n,fc=5000*Math.pow(1-k,2.2)+250,a=1-Math.exp(-2*Math.PI*fc/sr);y+=a*((R()*2-1)-y);d[i]=y*Math.pow(1-k,dec)*1.6}}
   return b}
 function setup(){
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'})}catch(e){ctx=new (window.AudioContext||window.webkitAudioContext)()}   /* larger buffers: no stutter on slow machines */
   master=ctx.createGain();master.gain.value=0;
   /* kind to the ear: the 3 kHz zone a little lower, the highest highs softened, then a gentle compressor and a limiter */
   const ear=filt('peaking',3200,.9);ear.gain.value=-4;const sh=filt('highshelf',6000);sh.gain.value=-4;const top=filt('lowpass',11000,.5);
@@ -538,7 +538,10 @@ const KIND_LAYER={WIND:'wind',DAWN:'wind',RAIN:'rain',WAVES:'waves',TIDE:'tide',
   INTERNET:'net',ROUTING:'net',BITCOIN:'coin',UNDERGROUND:'transit',TRAFFIC:'transit',VOLCANO:'volcano',FIRE:'fire',BUOY:'buoy',SALT:'salt',ICE:'salt','OCEAN CURRENT':'salt',DUST:'dust',CARBON:'dust',BIRDS:'birds',METEOR:'meteor',
   'FIELD IN ORBIT':'belts','RADIATION BELTS':'belts',RADIATION:'radiation','SMART CITIZEN':'radiation',SHIPS:'move',TRAINS:'move',BIKES:'move',AIRCRAFT:'move',"THE PLANET'S CHORD":'chord'};
 function fxSetup(){
-  FX.far=ctx.createConvolver();FX.far.buffer=impulse(22,3.4);const fh=filt('highpass',90),fl=filt('lowpass',2600,.5),fg=ctx.createGain();fg.gain.value=.55;FX.far.connect(fh);fh.connect(fl);fl.connect(fg);fg.connect(master);FX.farG=fg;
+  /* the far space: not a second long convolution (too heavy), but four delays that feed each other through a dark filter, a tail of about ten seconds */
+  FX.far=ctx.createGain();const fh=filt('highpass',90),fg=ctx.createGain();fg.gain.value=.55;FX.far.connect(fh);fg.connect(master);FX.farG=fg;
+  const fdn=[.1129,.1693,.2237,.2971].map((d,i)=>{const dl=ctx.createDelay(1),lp=filt('lowpass',2200-i*250,.5),fb=ctx.createGain(),pn=panNode([-.7,.7,-.3,.3][i]);dl.delayTime.value=d*1.9;fb.gain.value=.78;fh.connect(dl);dl.connect(lp);lp.connect(fb);lp.connect(pn);pn.connect(fg);return {dl,fb}});
+  fdn.forEach((a,i)=>{a.fb.connect(fdn[i].dl);a.fb.connect(fdn[(i+1)%4].dl)});fdn.forEach(a=>a.fb.gain.value=.4);
   FX.echoIn=ctx.createGain();FX.echo=ctx.createDelay(4);FX.echo.delayTime.value=2.56;const eb=ctx.createGain();eb.gain.value=.34;const el=filt('lowpass',1700,.6),eh=filt('highpass',160),eo=ctx.createGain();eo.gain.value=.55;
   FX.echoIn.connect(FX.echo);FX.echo.connect(el);el.connect(eh);eh.connect(eb);eb.connect(FX.echo);eh.connect(eo);eo.connect(master);const ef=ctx.createGain();ef.gain.value=.25;eo.connect(ef);ef.connect(FX.far);FX.echoFb=eb;
   FX.loopIn=ctx.createGain();FX.loop=ctx.createDelay(12);FX.loop.delayTime.value=4;const lb=ctx.createGain();lb.gain.value=.55;const lbp=filt('bandpass',900,.35),ll2=filt('lowpass',3200,.5),lo=ctx.createGain();lo.gain.value=.5;
