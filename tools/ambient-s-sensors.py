@@ -233,7 +233,8 @@ def smartcitizen():
     recent = []
     for d in world:
         t = d.get("last_reading_at")
-        if not t or d.get("latitude") is None:
+        loc = d.get("location") or {}
+        if not t or loc.get("latitude") is None:
             continue
         try:
             age = (NOW - datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds()
@@ -263,9 +264,11 @@ def smartcitizen():
                     sens["pm25"] = round(v, 1)
             if not sens:
                 continue
-            loc = full.get("location") or {}
-            out.append({"name": (full.get("name") or "")[:50], "city": loc.get("city") or d.get("city") or "", "country": loc.get("country") or "",
-                        "lat": round(loc.get("latitude") or d.get("latitude"), 3), "lon": round(loc.get("longitude") or d.get("longitude"), 3), **sens})
+            loc = full.get("location") or d.get("location") or {}
+            if loc.get("latitude") is None:
+                continue
+            out.append({"name": (full.get("name") or "")[:50], "city": loc.get("city") or "", "country": loc.get("country") or "",
+                        "lat": round(loc["latitude"], 3), "lon": round(loc["longitude"], 3), **sens})
         except Exception:
             continue
     return out
@@ -300,7 +303,7 @@ def cosmic():
 
 
 def gw():
-    j = getj("https://gracedb.ligo.org/api/superevents/?format=json&count=40", 40)
+    j = getj("https://gracedb.ligo.org/api/superevents/?format=json&count=8&query=Production", 40)
     out = []
     for s in j.get("superevents", []):
         if s.get("category") != "Production":
