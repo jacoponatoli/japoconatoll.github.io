@@ -17,24 +17,85 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 #stage div{line-height:.92;flex:none;animation:in 1.2s}
 #r{position:absolute;left:-99999px;top:0;font-size:100px;visibility:hidden}
 #msg{position:fixed;bottom:58px;left:24px;right:24px;font-size:10px;letter-spacing:.15em;opacity:.45;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#foot{position:fixed;bottom:14px;line-height:1.8;left:24px;right:130px;font-size:10px;letter-spacing:.16em;opacity:.35;text-transform:uppercase}
-#foot .lg{cursor:help;padding:6px 0;transition:opacity .3s}
-#foot:hover{opacity:.7}
-#pop{position:fixed;left:24px;bottom:64px;max-width:min(430px,86vw);padding:12px 15px 13px;background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-left:3px solid #fff;font-size:11px;line-height:1.55;letter-spacing:.03em;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:5}
-#pop.on{opacity:1;transform:none}
-#pop b{display:block;font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:10px;margin-bottom:6px}
 #sc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}body.score #sc{opacity:1}body.score #stage{opacity:0}#stage{transition:opacity 1.2s}
-#vw{position:fixed;right:24px;bottom:14px;font-size:10px;letter-spacing:.2em;opacity:.55;cursor:pointer;z-index:5;padding:6px 0}#vw:hover{opacity:1}#vw b{font-weight:700}
 @keyframes in{from{opacity:0}to{opacity:1}}
-@media (max-width:700px){#foot{right:24px;letter-spacing:.2em}}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(7px) saturate(.8);backdrop-filter:blur(7px) saturate(.8);opacity:0;transition:opacity .45s;pointer-events:none;z-index:5}
+#veil.on{opacity:1}
+#pop{position:fixed;left:50%;top:50%;width:min(50vw,720px);max-height:78vh;overflow:auto;box-sizing:border-box;padding:30px 36px 32px;background:#f5f3ee;color:#161616;border-left:8px solid #161616;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;opacity:0;transform:translate(-50%,-48%);transition:opacity .4s,transform .4s;pointer-events:none;z-index:6}
+#pop.on{opacity:1;transform:translate(-50%,-50%)}#pop.long{pointer-events:auto}
+#pop b{display:block;font-family:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:800;font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;font-size:26px;line-height:1.05;margin-bottom:14px;color:#161616}
+#pop p{margin:0 0 12px}#pop p:last-child{margin-bottom:0}
+#pop i{font-style:normal;display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6a665e;margin-bottom:8px}
+#pop .x{position:sticky;float:right;top:0;margin:-14px -18px 0 12px;width:44px;height:44px;border:0;background:none;font:22px/1 ui-monospace,Menlo,monospace;color:#161616;cursor:pointer}
+@media (max-width:820px){#pop{width:88vw;padding:24px 22px 26px;font-size:14px}#pop b{font-size:21px}}
+/* the bar, as in AMBIENET: one rounded bar, the families of the disc; each family opens its own page, in its own type and colour */
+#foot{position:fixed;bottom:14px;left:18px;right:18px;z-index:7;font-size:11px}
+#bar{display:flex;align-items:center;gap:22px;height:58px;padding:0 20px;border-radius:14px;background:rgba(18,18,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .35s}
+#bar.hot{background:var(--hot)}
+#bar .logo{display:flex;flex-direction:column;line-height:1.1;color:#fff;flex:none}
+#bar .logo .nm{font:700 15px/1 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.32em;cursor:pointer}
+#bar .logo small{font:400 9px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+#bar .logo small .lg{color:inherit;border-bottom:1px solid rgba(255,255,255,.5);cursor:pointer}#bar .logo small .lg:hover{border-bottom-color:#fff}
+#bar .fams{flex:1;display:flex;justify-content:space-around;gap:6px;min-width:0}
+#bar .fw{all:unset;cursor:pointer;font:500 clamp(14px,1.3vw,22px)/1 "Archivo","Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#fff;white-space:nowrap;padding:8px 4px;transition:color .25s,opacity .25s}
+#bar .fw::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--fc);margin-right:.38em;vertical-align:.12em;transition:transform .3s}
+#bar .fw.on::before{transform:scale(1.5)}#bar.hot .fw.on::before{background:#fff}
+#bar.hot .fw{opacity:.55}#bar.hot .fw.on{opacity:1}
+#bar .fw sup{display:inline-block;min-width:.7em;font:400 10px/1 ui-monospace,Menlo,monospace;margin-left:.2em;vertical-align:.9em;opacity:.75}
+#bar .vw{flex:none;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;cursor:pointer;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;-webkit-user-select:none;user-select:none}
+#bar .vw i{font-style:normal;padding:8px 10px;color:#fff;opacity:.6;transition:background-color .25s,color .25s,opacity .25s}#bar .vw i.on{background:#fff;color:#000;opacity:1}
+#stage,#msg,#sc{transition:opacity .6s}body.deck:not(.score) #stage,body.score.deck #sc{opacity:.22!important}body.deck #msg{opacity:0}
+#foot .pn{position:absolute;left:0;right:0;bottom:68px;border-radius:14px;padding:22px 26px 24px;max-height:52vh;overflow:auto;box-sizing:border-box;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#foot .pn.on{opacity:1;transform:none;pointer-events:auto;z-index:2}
+#foot .pn.from-l{transform:translateX(-60px);transition:none}#foot .pn.from-r{transform:translateX(60px);transition:none}
+#foot .pn.out-l{opacity:0;transform:translateX(-60px) scale(.98);z-index:1}#foot .pn.out-r{opacity:0;transform:translateX(60px) scale(.98);z-index:1}
+#foot .ph{display:flex;align-items:baseline;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+#foot .ph span{font-size:34px;line-height:1}#foot .ph em{font-style:normal;opacity:.7;font-size:12px;letter-spacing:.08em}
+#foot .it{white-space:nowrap;cursor:pointer;transition:opacity .25s,background-color .25s,color .25s}
+#foot .it b{display:inline-block;width:.55em;height:.55em;border-radius:50%;border:1.5px solid currentColor;margin-right:.45em;vertical-align:.08em;box-sizing:border-box}
+#foot .it.on b{background:currentColor}#foot .it.off{opacity:.38}
+/* earth: an ochre ground, a serif of stone */
+#foot .p-earth{background:#2b1d0d;color:#f0c98a;font-family:Georgia,"Times New Roman",serif;border:1px solid rgba(224,164,88,.35)}
+#foot .p-earth .pi{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 26px}#foot .p-earth .it{font-size:25px;line-height:1.15;padding:6px 0;white-space:normal}
+/* sea: a deep blue, italic words like waves */
+#foot .p-sea{background:linear-gradient(180deg,#082a47 0%,#0d4a78 100%);color:#c4e8ff;font-family:Georgia,"Times New Roman",serif}
+#foot .p-sea .ph span{font-style:italic}#foot .p-sea .pi{font-size:28px;line-height:1.35;font-style:italic}#foot .p-sea .it{margin-right:.9em}
+/* air: a frosted pale glass, spaced letters */
+#foot .p-air{background:rgba(214,236,255,.13);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(214,236,255,.35);color:#eef7ff;font-family:Georgia,"Times New Roman",serif}
+#foot .p-air .ph span{letter-spacing:.3em;text-transform:uppercase;font-size:24px}#foot .p-air .pi{display:flex;flex-wrap:wrap;gap:10px 34px}#foot .p-air .it{font-size:15px;letter-spacing:.32em;text-transform:uppercase;padding:6px 0}
+/* sky: an orange field, heavy capitals */
+#foot .p-sky{background:#ff8a3d;color:#1c0c00;font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+#foot .p-sky .ph span{font-weight:800;font-stretch:125%;text-transform:uppercase}#foot .p-sky .pi{display:flex;flex-wrap:wrap;gap:6px 26px}#foot .p-sky .it{font-size:21px;font-weight:800;font-stretch:125%;text-transform:uppercase;padding:4px 0}
+/* cities: green pills, like the stations on a map */
+#foot .p-city{background:linear-gradient(180deg,#1f8a3c 0%,#6fd08a 60%,#d2f3dc 100%);color:#062010;font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+#foot .p-city .ph span{font-weight:600}#foot .p-city .pi{display:flex;flex-wrap:wrap;gap:9px}#foot .p-city .it{font-size:15px;font-weight:600;padding:8px 15px;border:1.5px solid #062010;border-radius:999px;background:rgba(255,255,255,.18)}#foot .p-city .it.on{background:#062010;color:#d2f3dc}
+/* machines: a dark magenta grid of hairlines */
+#foot .p-mach{background:#16061a;color:#ffb8f6;font-family:ui-monospace,Menlo,Consolas,monospace;border:1px solid rgba(255,92,240,.35)}
+#foot .p-mach .ph span{text-transform:lowercase;font-size:26px}#foot .p-mach .pi{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));border-top:1px solid rgba(255,92,240,.35);border-left:1px solid rgba(255,92,240,.35)}
+#foot .p-mach .it{font-size:13px;text-transform:lowercase;padding:12px 12px 22px;border-right:1px solid rgba(255,92,240,.35);border-bottom:1px solid rgba(255,92,240,.35)}#foot .p-mach .it:hover{background:rgba(255,92,240,.12)}
+/* cosmos: a violet night, lowercase italics */
+#foot .p-cosmos{background:#110c2c;color:#d4ccff;font-family:Georgia,"Times New Roman",serif;border:1px solid rgba(169,155,255,.3)}
+#foot .p-cosmos .ph span{font-style:italic;text-transform:lowercase}#foot .p-cosmos .pi{font-size:27px;line-height:1.4;font-style:italic;text-transform:lowercase}#foot .p-cosmos .it{margin-right:.9em}
+/* the sky and its times: pale gold on the dark, small capitals with stars between */
+#foot .p-stars{background:#0c0e1d;color:#f3e7b0;font-family:Georgia,"Times New Roman",serif;border:1px solid rgba(243,231,176,.3)}
+#foot .p-stars .ph span{letter-spacing:.12em;text-transform:uppercase;font-size:28px}#foot .p-stars .pi{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:8px}#foot .p-stars .it{font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+#foot .p-stars .it:not(:last-child)::after{content:"✦";font-size:12px;margin:0 .9em;opacity:.55;vertical-align:.15em}
+/* passages: a gold field, the words joined by arrows */
+#foot .p-pass{background:#f2c33a;color:#1c1400;font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+#foot .p-pass .ph span{font-weight:800;font-stretch:125%;text-transform:uppercase}#foot .p-pass .pi{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:8px}
+#foot .p-pass .it{font-size:20px;line-height:1.2;font-weight:800;font-stretch:125%;text-transform:uppercase}#foot .p-pass .it:not(:last-child)::after{content:"→";font-weight:400;font-stretch:100%;margin:0 .5em;opacity:.55}
+/* when the words do not fit in one line (measured), the bar folds in two */
+#foot.tight #bar{height:auto;flex-wrap:wrap;padding:10px 14px;gap:8px 12px}#foot.tight #bar .logo{margin-right:auto}#foot.tight #bar .fams{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;gap:14px;scrollbar-width:none}#foot.tight #bar .fw{font-size:16px}#foot.tight .pn{bottom:calc(100% + 10px)}
+@media (max-width:520px){#foot .p-mach .pi{grid-template-columns:1fr 1fr}#foot .p-mach .it{font-size:11px;white-space:normal}#foot .p-earth .pi{grid-template-columns:1fr 1fr}#foot .p-earth .it{font-size:18px}#foot .p-sea .pi,#foot .p-cosmos .pi{font-size:21px}}
+
 </style>
 </head>
 <body>
 <div id="tap">touch anywhere for sound · best with headphones</div>
 <div id="now"></div>
 <div id="stage"></div><span id="r" aria-hidden="true"></span><div id="msg"></div>
-<div id="foot">AMBIENET S — endless ambient music made only of sensors · A project by Jacopo Natoli<br><span class="lg" data-k="chord" style="color:#ff2a1a">the planet's chord</span> · <span class="lg" data-k="air" style="color:#d6ecff">air</span> · <span class="lg" data-k="sea" style="color:#3fb6ff">sea and rivers</span> · <span class="lg" data-k="earth" style="color:#e0a458">earth</span> · <span class="lg" data-k="sky" style="color:#ff8a3d">sun and sky</span> · <span class="lg" data-k="cosmos" style="color:#a99bff">cosmos</span> · <span class="lg" data-k="city" style="color:#22d65a">citizen sensors</span> · <span class="lg" data-k="mic" style="color:#2ee6e6">open microphones</span> · <span class="lg" data-k="mach" style="color:#ff5cf0">machines</span> · <span class="lg" data-k="stars" style="color:#f3e7b0">the sky and its times</span> · <span class="lg" data-k="sys" style="color:#ffffff">the planet's mood</span></div>
-<div id="pop" role="tooltip"></div>
+<div id="foot"><div id="bar"><div class="logo"><span class="lg ab nm" data-k="about">A M B I E N E T &nbsp;S</span><small>Jacopo Natoli · <span class="lg ab" data-k="about">about</span></small></div><nav class="fams"><button class="fw" aria-expanded="false" data-f="earth" style="--fc:#e0a458">Earth<sup></sup></button><button class="fw" aria-expanded="false" data-f="sea" style="--fc:#3fb6ff">Sea<sup></sup></button><button class="fw" aria-expanded="false" data-f="air" style="--fc:#d6ecff">Air<sup></sup></button><button class="fw" aria-expanded="false" data-f="sky" style="--fc:#ff8a3d">Sky<sup></sup></button><button class="fw" aria-expanded="false" data-f="city" style="--fc:#22d65a">Cities<sup></sup></button><button class="fw" aria-expanded="false" data-f="mach" style="--fc:#ff5cf0">Machines<sup></sup></button><button class="fw" aria-expanded="false" data-f="cosmos" style="--fc:#a99bff">Cosmos<sup></sup></button><button class="fw" aria-expanded="false" data-f="stars" style="--fc:#f3e7b0">The sky<sup></sup></button><button class="fw" aria-expanded="false" data-f="pass" style="--fc:#f2c33a">Passages<sup></sup></button></nav><span class="vw" id="viewbtn" role="button" tabindex="0" title="score or words (V)" aria-label="switch between the score and the words"><i data-v="score">score</i><i data-v="words">words</i></span></div><div class="pn p-earth" data-f="earth"><div class="ph"><span>Earth</span><em>the ground, made audible: what it says now</em></div><div class="pi"><span class="lg it" data-k="SEISMOGRAM"><b></b>seismograms</span><span class="lg it" data-k="EARTHQUAKE"><b></b>earthquakes</span><span class="lg it" data-k="VOLCANO"><b></b>volcanoes</span><span class="lg it" data-k="FIRE"><b></b>fires, only in the dark</span></div></div><div class="pn p-sea" data-f="sea"><div class="ph"><span>Sea</span><em>under the water, on the surface, in the rivers</em></div><div class="pi"><span class="lg it" data-k="HYDROPHONE"><b></b>hydrophones</span><span class="lg it" data-k="WAVES"><b></b>waves</span><span class="lg it" data-k="BUOY"><b></b>buoys</span><span class="lg it" data-k="TIDE"><b></b>tides</span><span class="lg it" data-k="RIVER"><b></b>rivers</span><span class="lg it" data-k="SALT"><b></b>salt</span><span class="lg it" data-k="ICE"><b></b>ice</span><span class="lg it" data-k="OCEAN CURRENT"><b></b>currents</span></div></div><div class="pn p-air" data-f="air"><div class="ph"><span>Air</span><em>what moves in the air, and what it carries</em></div><div class="pi"><span class="lg it" data-k="WIND"><b></b>wind</span><span class="lg it" data-k="RAIN"><b></b>rain</span><span class="lg it" data-k="DAWN"><b></b>dawn</span><span class="lg it" data-k="DUST"><b></b>dust</span><span class="lg it" data-k="CARBON"><b></b>carbon</span><span class="lg it" data-k="BIRDS"><b></b>birds</span></div></div><div class="pn p-sky" data-f="sky"><div class="ph"><span>Sky</span><em>the Sun, and the field that protects the Earth</em></div><div class="pi"><span class="lg it" data-k="SOLAR WIND"><b></b>solar wind</span><span class="lg it" data-k="SUN"><b></b>sun</span><span class="lg it" data-k="MAGNETIC FIELD"><b></b>magnetic field</span><span class="lg it" data-k="FIELD IN ORBIT"><b></b>field in orbit</span><span class="lg it" data-k="RADIATION BELTS"><b></b>radiation belts</span><span class="lg it" data-k="SPACE STATION"><b></b>space station</span></div></div><div class="pn p-city" data-f="city"><div class="ph"><span>Cities</span><em>the sensors that citizens put on balconies and roofs</em></div><div class="pi"><span class="lg it" data-k="CITIZEN SENSORS"><b></b>citizen sensors</span><span class="lg it" data-k="NOISE METER"><b></b>noise meters</span><span class="lg it" data-k="OPEN MICROPHONE"><b></b>open microphones</span><span class="lg it" data-k="SMART CITIZEN"><b></b>smart citizen kits</span><span class="lg it" data-k="RADIATION"><b></b>radiation</span></div></div><div class="pn p-mach" data-f="mach"><div class="ph"><span>Machines</span><em>the sensors of technology</em></div><div class="pi"><span class="lg it" data-k="MAINS HUM"><b></b>mains hum</span><span class="lg it" data-k="POWER"><b></b>power</span><span class="lg it" data-k="INTERNET"><b></b>internet</span><span class="lg it" data-k="ROUTING"><b></b>routing</span><span class="lg it" data-k="BITCOIN"><b></b>bitcoin</span><span class="lg it" data-k="UNDERGROUND"><b></b>underground</span><span class="lg it" data-k="TRAFFIC"><b></b>traffic</span><span class="lg it" data-k="SHIPS"><b></b>ships</span><span class="lg it" data-k="TRAINS"><b></b>trains</span><span class="lg it" data-k="BIKES"><b></b>bikes</span><span class="lg it" data-k="AIRCRAFT"><b></b>aircraft</span></div></div><div class="pn p-cosmos" data-f="cosmos"><div class="ph"><span>Cosmos</span><em>what listens beyond the sky</em></div><div class="pi"><span class="lg it" data-k="DEEP SPACE"><b></b>deep space</span><span class="lg it" data-k="ORBITS"><b></b>orbits</span><span class="lg it" data-k="SATELLITE RADIO"><b></b>satellite radio</span><span class="lg it" data-k="THE SUN ON THE RADIO"><b></b>the Sun on the radio</span><span class="lg it" data-k="AURORA"><b></b>aurora</span><span class="lg it" data-k="ASTEROID"><b></b>asteroids</span><span class="lg it" data-k="COSMIC RAYS"><b></b>cosmic rays</span><span class="lg it" data-k="GRAVITATIONAL WAVE"><b></b>gravitational waves</span><span class="lg it" data-k="LAUNCH"><b></b>launches</span><span class="lg it" data-k="METEOR"><b></b>meteors</span></div></div><div class="pn p-stars" data-f="stars"><div class="ph"><span>The sky</span><em>its times: the Moon, the year, the signs, the planets, the stars</em></div><div class="pi"><span class="lg it" data-k="MOON"><b></b>the Moon</span><span class="lg it" data-k="THE YEAR"><b></b>the year</span><span class="lg it" data-k="SIGNS"><b></b>the signs</span><span class="lg it" data-k="RISING"><b></b>rising</span><span class="lg it" data-k="ENCOUNTER"><b></b>encounters</span><span class="lg it" data-k="STAR"><b></b>the star</span><span class="lg it" data-k="THE GREAT YEAR"><b></b>the Great Year</span></div></div><div class="pn p-pass" data-f="pass"><div class="ph"><span>Passages</span><em>how the music passes from one state to another</em></div><div class="pi"><span class="lg it" data-k="THE PLANET'S CHORD"><b></b>the chord</span><span class="lg it" data-k="MOOD"><b></b>mood</span><span class="lg it" data-k="LIGHT"><b></b>light</span><span class="lg it" data-k="ONE BODY"><b></b>one body</span><span class="lg it" data-k="THE LIGHT PASSES"><b></b>the light passes</span><span class="lg it" data-k="THE DAWN GOES AROUND THE WORLD"><b></b>the dawn goes around</span><span class="lg it" data-k="EMERGENCE"><b></b>emergence</span><span class="lg it" data-k="VOID"><b></b>void</span><span class="lg it" data-k="THE STILL SUN"><b></b>the still Sun</span><span class="lg it" data-k="THE BALANCE"><b></b>the balance</span></div></div></div>
+<div id="veil"></div><div id="pop" role="dialog" aria-live="polite"></div>
 <script>
 'use strict';
 /* AMBIENET S — an endless ambient composed only with sensors.
@@ -67,11 +128,13 @@ const iso=d=>d.toISOString().slice(0,19);
 
 /* ============ the screen: what is sounding now, as large as possible, one line per sensor ============ */
 const nowEl=document.getElementById('now'),stage=document.getElementById('stage'),ruler=document.getElementById('r'),msgEl=document.getElementById('msg');
-const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN|DAWN)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM)$/],
-  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC)$/],['stars','#f3e7b0',/^(MOON|THE YEAR|SIGNS|RISING|ENCOUNTER|STAR|THE GREAT YEAR|THE STILL SUN|THE BALANCE)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
+const CATS=[['chord','#ff2a1a',/^(THE PLANET'S CHORD)$/],['air','#d6ecff',/^(WIND|RAIN|DAWN|DUST|CARBON|BIRDS)$/],['sea','#3fb6ff',/^(HYDROPHONE|WAVES|TIDE|RIVER|BUOY|SALT|ICE|OCEAN CURRENT)$/],['earth','#e0a458',/^(EARTHQUAKE|SEISMOGRAM|VOLCANO|FIRE)$/],
+  ['sky','#ff8a3d',/^(SOLAR WIND|SUN|MAGNETIC FIELD|SPACE STATION|FIELD IN ORBIT|RADIATION BELTS)$/],['cosmos','#a99bff',/^(DEEP SPACE|ORBITS|SATELLITE RADIO|THE SUN ON THE RADIO|AURORA|ASTEROID|COSMIC RAYS|GRAVITATIONAL WAVE|LAUNCH|METEOR)$/],['city','#22d65a',/^(CITIZEN SENSORS|NOISE METER|RADIATION|SMART CITIZEN)$/],['mic','#2ee6e6',/^(OPEN MICROPHONE)$/],['mach','#ff5cf0',/^(MAINS HUM|POWER|INTERNET|ROUTING|BITCOIN|UNDERGROUND|TRAFFIC|SHIPS|TRAINS|BIKES|AIRCRAFT)$/],['stars','#f3e7b0',/^(MOON|THE YEAR|SIGNS|RISING|ENCOUNTER|STAR|THE GREAT YEAR|THE STILL SUN|THE BALANCE)$/],['sys','#ffffff',/^(VOID|MOOD)$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='chord'||c==='sea'||c==='earth'||c==='mach'};return{c:'sys',col:'#fff',big:false}};
 const live=new Map();let liveId=0,flash=null;
+const ACT={};
 function log(k,t,liveSec,geo){
+  ACT[k]=Math.max(ACT[k]||0,performance.now()+(liveSec>0?liveSec:liveSec<0?30:6)*1000);
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};try{scoreEvent(k,text,liveSec,geo)}catch(e){}
   if(liveSec===0){msgEl.textContent=text;return null}
   if(liveSec>0&&liveSec<5){flash={it,until:performance.now()+liveSec*1000};render();setTimeout(render,liveSec*1000+50);return null}
@@ -115,6 +178,7 @@ function setup(){
   mk('chord',.5);mk('wind',.35);mk('rain',.3);mk('waves',.3);mk('tide',.6);mk('river',.35);mk('hydro',.25);mk('seismo',.5);
   mk('sun',.7);mk('mag',.6);mk('iss',.8);mk('citizen',.8);mk('noise',.6);mk('mic',.2);mk('grid',.25);mk('power',.6);mk('net',.5);mk('coin',.6);mk('transit',.4);
   mk('dsn',.55);mk('orbits',.6);mk('satradio',.45);mk('far',.6);
+  mk('volcano',.5);mk('fire',.4);mk('buoy',.6);mk('salt',.7);mk('dust',.4);mk('birds',.35);mk('meteor',.7);mk('belts',.6);mk('radiation',.5);mk('move',.5);
   mk('quake',.6);L.quake.gain.value=.9; /* the earthquakes: outside the scenes, always */
   master.gain.setTargetAtTime(.85,ctx.currentTime,3);
 }
@@ -405,16 +469,16 @@ async function skyLoop(){await sleep(25000);let last=Date.now();
 
 /* ============ SPHERES: each scene listens to one part of the planet ============ */
 const SPHERES={
-  air:{label:'air',w:{wind:1,rain:.8,chord:.8,mic:.4,iss:.25,citizen:.25}},
-  sea:{label:'sea',w:{hydro:1,waves:1,tide:.7,chord:.6,river:.4,mic:.25}},
-  earth:{label:'earth',w:{seismo:1,chord:.9,river:.5,mag:.45,mic:.3}},
-  sky:{label:'sun and sky',w:{sun:1,mag:.9,iss:.8,chord:.8,wind:.25}},
-  cosmos:{label:'the cosmos',w:{dsn:1,orbits:.9,satradio:.8,far:1,iss:.5,sun:.35,chord:.6}},
-  city:{label:'cities',w:{citizen:1,noise:.8,mic:.9,chord:.55,rain:.3}},
-  machines:{label:'machines',w:{grid:1,power:.9,net:.9,coin:.6,transit:.7,chord:.4}},
-  all:{label:'the whole planet',w:{grid:.35,power:.3,net:.35,coin:.25,transit:.25,chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5,dsn:.35,orbits:.3,satradio:.25,far:.3}}};
-const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','dsn','orbits','satradio','far','citizen','noise','mic','grid','power','net','coin','transit'];
-const BASE={dsn:.8,orbits:.7,satradio:.75,far:.8,grid:.75,power:.7,net:.6,coin:.65,transit:.6,chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9};
+  air:{label:'air',w:{wind:1,rain:.8,chord:.8,mic:.4,iss:.25,citizen:.25,dust:.7,birds:.8}},
+  sea:{label:'sea',w:{hydro:1,waves:1,tide:.7,chord:.6,river:.4,mic:.25,buoy:.9,salt:.7}},
+  earth:{label:'earth',w:{seismo:1,chord:.9,river:.5,mag:.45,mic:.3,volcano:.8,fire:.5}},
+  sky:{label:'sun and sky',w:{sun:1,mag:.9,iss:.8,chord:.8,wind:.25,belts:.7}},
+  cosmos:{label:'the cosmos',w:{dsn:1,orbits:.9,satradio:.8,far:1,iss:.5,sun:.35,chord:.6,meteor:.8}},
+  city:{label:'cities',w:{citizen:1,noise:.8,mic:.9,chord:.55,rain:.3,radiation:.7,birds:.3}},
+  machines:{label:'machines',w:{grid:1,power:.9,net:.9,coin:.6,transit:.7,chord:.4,move:.9}},
+  all:{label:'the whole planet',w:{grid:.35,power:.3,net:.35,coin:.25,transit:.25,chord:.7,wind:.5,rain:.35,waves:.5,hydro:.5,tide:.35,river:.35,seismo:.5,sun:.45,mag:.35,iss:.3,citizen:.4,noise:.3,mic:.5,dsn:.35,orbits:.3,satradio:.25,far:.3,volcano:.3,fire:.25,buoy:.35,salt:.3,dust:.3,birds:.35,meteor:.3,belts:.25,radiation:.25,move:.3}}};
+const LAYERS=['chord','wind','rain','waves','tide','river','hydro','seismo','sun','mag','iss','dsn','orbits','satradio','far','citizen','noise','mic','grid','power','net','coin','transit','volcano','fire','buoy','salt','dust','birds','meteor','belts','radiation','move'];
+const BASE={dsn:.8,orbits:.7,satradio:.75,far:.8,grid:.75,power:.7,net:.6,coin:.65,transit:.6,chord:.8,wind:.75,rain:.6,waves:.8,tide:.6,river:.6,hydro:.95,seismo:.9,sun:.55,mag:.7,iss:.45,citizen:.65,noise:.55,mic:.9,volcano:.7,fire:.6,buoy:.75,salt:.7,dust:.6,birds:.8,meteor:.7,belts:.6,radiation:.6,move:.65};
 let lastSphere='';
 async function sceneLoop(){
   while(true){
@@ -607,12 +671,21 @@ async function tideDeck(){
 }
 const RIVERS=[['07010000','the Mississippi at St. Louis'],['03612600','the Ohio at Metropolis'],['06934500','the Missouri at Hermann'],['14105700','the Columbia at The Dalles'],['09380000','the Colorado at Lees Ferry'],
   ['01646500','the Potomac near Washington'],['15565447','the Yukon at Pilot Station'],['08330000','the Rio Grande at Albuquerque'],['01463500','the Delaware at Trenton'],['11447650','the Sacramento at Freeport'],['01358000','the Hudson at Green Island']];
+const WORLD_RIVERS=[['the Nile at Cairo',30.05,31.23],['the Amazon at Óbidos',-1.9,-55.5],['the Congo at Kinshasa',-4.3,15.3],['the Ganges at Patna',25.6,85.1],['the Brahmaputra in Assam',26.2,91.7],['the Yangtze at Wuhan',30.6,114.3],
+  ['the Mekong at Phnom Penh',11.6,104.9],['the Niger at Niamey',13.5,2.1],['the Danube at Belgrade',44.8,20.45],['the Volga at Volgograd',48.7,44.5],['the Paraná at Rosario',-32.95,-60.6],['the Orinoco at Ciudad Bolívar',8.13,-63.55],
+  ['the Zambezi at Victoria Falls',-17.9,25.85],['the Indus at Hyderabad',25.4,68.4],['the Tigris at Baghdad',33.3,44.4],['the Murray at Mildura',-34.2,142.15],['the Yenisei at Krasnoyarsk',56,92.9],['the Mackenzie at Fort Simpson',61.86,-121.35],
+  ['the Tiber at Rome',41.9,12.47],['the Po at Pontelagoscuro',44.89,11.6],['the Rhône at Beaucaire',43.8,4.65],['the Irrawaddy at Mandalay',21.97,96.08]];
 async function riverDeck(){
   await sleep(9000);
   while(true){
     if(T.river<.01){await sleep(5000);continue}
-    const [id,name]=pick(RIVERS);let q=null;
-    try{const j=await fetchJSON(`https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${id}&parameterCd=00060&siteStatus=active`);const ts=j.value.timeSeries[0].values[0].value;q=parseFloat(ts[ts.length-1].value)}catch(e){}
+    /* three sources: the gauges of the USGS (discharge every quarter of an hour), the great rivers of the world (GloFAS, the
+       daily discharge of the Copernicus flood service), the rivers of Germany (the water level at the gauges of the WSV) */
+    const src=wpick({usgs:1,world:1.4,pegel:.7});let q=null,name='',where=null,what='',lq0=null;
+    if(src==='usgs'){const [id,nm]=pick(RIVERS);name=nm;try{const j=await fetchJSON(`https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${id}&parameterCd=00060&siteStatus=active`);const ts=j.value.timeSeries[0].values[0].value;q=parseFloat(ts[ts.length-1].value);what=`${fmt(q)} cubic feet per second, now`}catch(e){}}
+    else if(src==='world'){const r0=pickLight(WORLD_RIVERS,1,x=>[x[1],x[2]])[0];name=r0[0];where=[r0[1],r0[2]];try{const j=await fetchJSON(`https://flood-api.open-meteo.com/v1/flood?latitude=${r0[1]}&longitude=${r0[2]}&daily=river_discharge&past_days=2&forecast_days=1`);const d=j.daily.river_discharge.filter(x=>x!=null);const m3=d[d.length-1];q=m3*35.3147;what=`${fmt(m3)} cubic metres a second today${d.length>1?(m3>=d[0]?', rising':', falling'):''} · GloFAS`}catch(e){}}
+    else{const w=pick(['RHEIN','ELBE','DONAU','MOSEL','WESER']);try{const P=await fetchJSON(`https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?waters=${w}&includeTimeseries=true&includeCurrentMeasurement=true`);const st=pick(P.filter(x=>x.latitude&&x.timeseries&&x.timeseries[0]&&x.timeseries[0].currentMeasurement));const cm=st.timeseries[0].currentMeasurement.value;
+      name=`the ${({RHEIN:'Rhine',ELBE:'Elbe',DONAU:'Danube',MOSEL:'Moselle',WESER:'Weser'})[w]} at ${st.longname.charAt(0)+st.longname.slice(1).toLowerCase()}`;where=[st.latitude,st.longitude];lq0=clamp(2.5+cm/200,2.5,6.5);q=Math.pow(10,lq0);what=`${fmt(cm)} cm of water at the gauge, now · WSV`}catch(e){}}
     if(q==null||isNaN(q)||q<0){await sleep(15000);continue}
     /* the discharge, measured every quarter of an hour: more water, more and lower grains of water */
     const lq=Math.log10(Math.max(1,q)),dens=clamp(6+lq*7,6,45),center=clamp(2200-lq*300,500,1800),dur=rr(60,130),t=ctx.currentTime+.1;
@@ -620,7 +693,7 @@ async function riverDeck(){
     const rum=noiseSrc(t,dur),rl=filt('lowpass',140+lq*10),rg=ctx.createGain();rg.gain.value=.04+lq*.02;rum.connect(rl);rl.connect(rg);rg.connect(g);
     const nG=Math.floor(dens*dur);for(let i=0;i<nG;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',center*rr(.6,1.6),rr(6,14)),gg=ctx.createGain(),d=rr(.02,.07);
       gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.15,.45),tt+d*.3);gg.gain.linearRampToValueAtTime(0,tt+d);const p=panNode(rr(-.7,.7));src.connect(bp);bp.connect(gg);gg.connect(p);p.connect(g);src.start(tt,rr(0,3.5),d+.02)}
-    log('RIVER',`${name} · ${fmt(q)} cubic feet per second, now`,dur);
+    log('RIVER',`${name} · ${what}${where?placeTag(where[0],where[1]):''}`,dur,where?{lat:where[0],lon:where[1],v:clamp(lq/6,.2,1)}:null);
     await sleep(rr(dur*.6,dur+30)*1000);
   }
 }
@@ -1181,6 +1254,215 @@ async function transitDeck(){
   }
 }
 
+/* ============ MORE SENSORS (20 December 2026) ============
+   a wider net of instruments. EARTH: the volcanoes on alert (USGS, GeoNet New Zealand, NASA EONET) and the fires
+   seen from orbit, heard only in the dark. SEA: the buoys of NOAA rung like bell buoys, the salt measured by the
+   Argo floats, the sea ice of the two poles (NSIDC), the currents of the open ocean, the great rivers of the world
+   (GloFAS) and the rivers of Germany. AIR: the dust over the deserts and the cities (Copernicus CAMS), the carbon of
+   the air of the whole planet (Mauna Loa), real birds heard by the microphones of the BirdNET stations
+   (BirdWeather). SKY: the magnetic field at 36,000 km and the electrons of the radiation belts (GOES). CITIES: the
+   citizens' Geiger counters (Safecast) and the Smart Citizen kits (light, noise). MACHINES: the ships of the Baltic
+   (AIS), the trains of Finland, the docks of bike sharing, the aircraft in the air (OpenSky), the power system of
+   Denmark. COSMOS: yesterday's meteors (Global Meteor Network). What a browser cannot read by itself is read every
+   twenty minutes by a GitHub Action (tools/ambient-s-sensors.py) and left in the branch cosmo-data. */
+const SENS_URL='https://raw.githubusercontent.com/jacoponatoli/japoconatoll.github.io/cosmo-data/sensors.json';
+let SENSX=null,SENSX_AT=0;
+async function loadSensX(){if(SENSX&&Date.now()-SENSX_AT<15*60e3)return SENSX;try{SENSX=await fetchJSON(SENS_URL+'?t='+Math.floor(Date.now()/600e3),25000);SENSX_AT=Date.now()}catch(e){}return SENSX}
+const agoW=s=>{const m=(Date.now()-Date.parse(s))/60e3;return !isFinite(m)?'':m<2?'just now':m<90?Math.round(m)+' minutes ago':m<48*60?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago'};
+const latlon=(la,lo)=>`${fmt(Math.abs(la),1)}°${la>=0?'N':'S'} ${fmt(Math.abs(lo),1)}°${lo>=0?'E':'W'}`;
+let EON=null,EON_AT=0;
+async function loadEonet(){if(EON&&Date.now()-EON_AT<30*60e3)return EON;const j=await fetchJSON('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30',30000);
+  EON=j.events.map(e=>{const g=e.geometry[e.geometry.length-1],c=g&&g.type==='Point'?g.coordinates:g&&g.coordinates&&g.coordinates[0]&&g.coordinates[0][0];return {title:e.title,cat:e.categories[0].id,ll:c?[c[1],c[0]]:null,date:g&&g.date}});EON_AT=Date.now();return EON}
+/* EARTH: the volcanoes on alert */
+const VOLC={'Kilauea':[19.41,-155.29],'Mauna Loa':[19.48,-155.6],'Great Sitkin':[52.08,-176.11],'Shishaldin':[54.76,-163.97],'Pavlof':[55.42,-161.89],'Cleveland':[52.82,-169.94],'Semisopochnoi':[51.93,179.58],'Spurr':[61.3,-152.25],
+  'Ahyi':[20.42,145.03],'Atka':[52.33,-174.14],'Bogoslof':[53.93,-168.03],'Veniaminof':[56.17,-159.38],'Kanaga':[51.92,-177.16],'Takawangha':[51.87,-178.01],'St. Helens':[46.2,-122.18],'Rainier':[46.85,-121.76],
+  'Trident':[58.24,-155.1],'Aniakchak':[56.88,-158.17],'Gareloi':[51.79,-178.79],'Makushin':[53.89,-166.92],'Redoubt':[60.49,-152.74],'Augustine':[59.36,-153.43],'Okmok':[53.43,-168.13]};
+const volcLL=n=>{for(const k in VOLC)if(n&&n.includes(k))return VOLC[k];return null};
+async function volcanoDeck(){await sleep(14000);
+  while(true){if(T.volcano<.01){await sleep(5000);continue}
+    const list=[];
+    try{for(const v of await fetchJSON('https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes'))list.push({name:v.volcano_name,obs:v.obs_fullname,lvl:{NORMAL:0,ADVISORY:1,WATCH:2,WARNING:3}[v.alert_level]??1,txt:`${String(v.alert_level).toLowerCase()}, aviation colour ${String(v.color_code).toLowerCase()}`,ll:volcLL(v.volcano_name)})}catch(e){}
+    try{const g=await fetchJSON('https://api.geonet.org.nz/volcano/val');for(const f of g.features){const p=f.properties;if(p.level>=1)list.push({name:p.volcanoTitle+', New Zealand',obs:'GeoNet',lvl:Math.min(3,p.level),txt:`level ${p.level}, ${String(p.activity).replace(/\.$/,'').toLowerCase()}`,ll:[f.geometry.coordinates[1],f.geometry.coordinates[0]]})}}catch(e){}
+    try{for(const v of (await loadEonet()).filter(x=>x.cat==='volcanoes'))list.push({name:v.title.replace(/ Volcano$/,''),obs:'NASA EONET',lvl:1,txt:'active, seen from orbit',ll:v.ll})}catch(e){}
+    if(!list.length){await sleep(60000);continue}
+    const v=pickLight(list,1,x=>x.ll,x=>1+x.lvl)[0],dur=rr(70,140),t=ctx.currentTime+.1,a=.5+v.lvl*.22;
+    const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(v.ll?lightNode(v.ll[0],v.ll[1],L.volcano,dur):L.volcano);
+    /* the fire under the earth: a deep rumble that breathes, as loud as the alert, and the root two octaves down */
+    const n=noiseSrc(t,dur),lp=filt('lowpass',70+v.lvl*25,1.2),ng=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();ng.gain.value=.5*a;lf.frequency.value=rr(.03,.09);lg.gain.value=.25*a;lf.connect(lg);lg.connect(ng.gain);n.connect(lp);lp.connect(ng);ng.connect(g);lf.start(t);lf.stop(t+dur);
+    tone(mtof(S.root-24),t,dur,{gain:.05*a,attack:dur*.3,dest:g});tone(mtof(S.root-17),t+dur*.2,dur*.7,{gain:.025*a,attack:dur*.25,dest:g});
+    log('VOLCANO',`${v.name} · ${v.txt} · ${v.obs}${v.ll?placeTag(v.ll[0],v.ll[1]):''}`,dur,v.ll?{lat:v.ll[0],lon:v.ll[1],v:.3+v.lvl*.2}:null);
+    await sleep(rr(dur*.7,dur+40)*1000)}}
+/* EARTH: the fires seen from orbit — heard only in the dark (the fire that appears in the night, as in the myth) */
+async function fireDeck(){await sleep(20000);
+  while(true){if(T.fire<.01||!NIGHT()){await sleep(8000);continue}
+    let ev=[];try{ev=(await loadEonet()).filter(x=>x.cat==='wildfires'&&x.ll)}catch(e){}
+    if(!ev.length){await sleep(60000);continue}
+    const f=pickLight(ev,1,x=>x.ll)[0],dur=rr(60,120),t=ctx.currentTime+.1;
+    const g=ctx.createGain();env(g,t,dur,1,dur*.25,dur*.35);g.connect(lightNode(f.ll[0],f.ll[1],L.fire,dur));
+    /* a warm low breath and a soft crackle */
+    const n=noiseSrc(t,dur),lp=filt('lowpass',260,.7),ng=ctx.createGain();ng.gain.value=.18;n.connect(lp);lp.connect(ng);ng.connect(g);
+    const nC=Math.floor(dur*rr(2,5));for(let i=0;i<nC;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',rr(900,2400),rr(3,8)),lp2=filt('lowpass',3000),gg=ctx.createGain(),d=rr(.006,.03);
+      gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.05,.2),tt+.002);gg.gain.exponentialRampToValueAtTime(.0001,tt+d);src.connect(bp);bp.connect(lp2);lp2.connect(gg);const p=panNode(rr(-.6,.6));gg.connect(p);p.connect(g);src.start(tt,rr(0,3.5),d+.02)}
+    tone(mtof(deg(4,S.root)),t,dur,{gain:.02,attack:dur*.3,dest:g,cutoff:900});
+    log('FIRE',`${f.title.replace(/^Wildfire\s*-?\s*/i,'')} · a fire seen from orbit, NASA EONET · heard only in the dark${placeTag(f.ll[0],f.ll[1])}`,dur,{lat:f.ll[0],lon:f.ll[1],v:.5});
+    await sleep(rr(dur*.8,dur+60)*1000)}}
+/* SEA: the buoys of NOAA, rung like bell buoys */
+async function buoyDeck(){await sleep(11000);
+  while(true){if(T.buoy<.01){await sleep(5000);continue}
+    const s=await loadSensX(),B=(s&&s.ndbc||[]).filter(b=>b.lat!=null&&b.wvht!=null);
+    if(!B.length){await sleep(60000);continue}
+    const b=pickLight(B,1,x=>[x.lat,x.lon])[0],H=b.wvht,P=clamp(b.dpd||8,3,20),dur=rr(70,130),t=ctx.currentTime+.1,name=b.name||('buoy '+b.id);
+    const g=ctx.createGain();env(g,t,dur,1,8,14);g.connect(lightNode(b.lat,b.lon,L.buoy,dur));
+    /* every wave may ring the bell, the higher the sea the more often; the bell is tuned by the water's temperature */
+    const wt=b.wtmp??12,f0=mtof(deg(clamp(Math.round((wt+2)/3),0,12),S.root+12)),pRing=clamp(H/3,.15,.95);
+    for(let tt=t+rr(1,P);tt<t+dur-4;tt+=P*rr(.85,1.15))if(R()<pRing)bell(f0*rr(.995,1.005),tt,rr(4,7),.03+.02*Math.min(1,H/4),g,rr(-.4,.4));
+    if(b.wspd!=null){const n=noiseSrc(t,dur),bp=filt('bandpass',180+b.wspd*25,1.4),ng=ctx.createGain();ng.gain.value=.05+Math.min(.12,b.wspd/120);n.connect(bp);bp.connect(ng);ng.connect(g)}
+    const sw=noiseSrc(t,dur),sl=filt('lowpass',380,.8),sg=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();sg.gain.value=.08;lf.frequency.value=1/P;lg.gain.value=.07;lf.connect(lg);lg.connect(sg.gain);sw.connect(sl);sl.connect(sg);sg.connect(g);lf.start(t);lf.stop(t+dur);
+    log('BUOY',`${name} · ${fmt(H,1)} m waves every ${fmt(P,0)} s${b.wtmp!=null?' · water '+fmt(b.wtmp,1)+' °C':''}${b.wspd!=null?' · wind '+fmt(b.wspd*3.6)+' km/h':''} · NOAA${placeTag(b.lat,b.lon)}`,dur,{lat:b.lat,lon:b.lon,v:Math.min(1,H/5)});
+    await sleep(rr(dur*.7,dur+30)*1000)}}
+/* SEA: the salt, the ice, the currents */
+const OPEN_SEA=[['the middle of the Pacific',0,-140],['the North Atlantic',45,-35],['the Sargasso Sea',28,-60],['the Indian Ocean',-20,75],['the Southern Ocean',-55,30],['the Kuroshio, off Japan',33,138],['the Gulf Stream',37,-70],
+  ['the Agulhas, off South Africa',-36,24],['the Arabian Sea',15,62],['the Coral Sea',-18,155],['the Benguela, off Namibia',-24,12],['the Humboldt, off Peru',-15,-78],['the Mediterranean',35,18],['the Bay of Bengal',15,88]];
+async function saltDeck(){await sleep(16000);
+  while(true){if(T.salt<.01){await sleep(5000);continue}
+    const s=await loadSensX(),kind=wpick({salt:s&&s.argo&&s.argo.length?1:0,ice:s&&s.ice&&(s.ice.north||s.ice.south)?.8:0,current:1});let dur=0;const t=ctx.currentTime+.1;
+    try{
+    if(kind==='salt'){const a=pickLight(s.argo,1,x=>[x.lat,x.lon])[0];dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(a.lat,a.lon,L.salt,dur));
+      /* the salt of the sea, measured by a drifting float: crystals of high notes, denser the saltier the water */
+      const x=clamp((a.psal-33)/4,0,1),n=Math.round(4+x*10);for(let i=0;i<n;i++){const f=mtof(deg(ri(12,20),S.root+12)),st=t+R()*dur*.7,d=rr(6,14);tone(f,st,d,{gain:.008+.006*x,attack:rr(1.5,4),dest:g,pan:rr(-.8,.8)});tone(f*1.0015,st+.05,d,{gain:.005,attack:rr(1.5,4),dest:g,pan:rr(-.8,.8)})}
+      log('SALT',`Argo float ${a.id} · ${fmt(a.psal,2)} grams of salt in a kilogram of sea${a.temp!=null?' · '+fmt(a.temp,1)+' °C':''} · ${latlon(a.lat,a.lon)}${placeTag(a.lat,a.lon)}`,dur,{lat:a.lat,lon:a.lon,v:x})}
+    else if(kind==='ice'){const pole=s.ice.north&&(!s.ice.south||R()<.6)?'north':'south',I=s.ice[pole];dur=rr(80,150);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(L.salt);
+      /* the ice of a pole, as glassy bells that ring long: as many as its millions of square kilometres */
+      const n=Math.round(clamp(I.extent,1,18)),d=I.year_ago!=null?I.extent-I.year_ago:0;for(let i=0;i<n;i++){const f=mtof(deg(ri(9,16),S.root+12)),st=t+i/n*dur*.8+rr(0,4);tone(f,st,rr(8,16),{gain:.018,attack:.01,dest:g,pan:rr(-.7,.7),cutoff:2600});tone(f*2.01,st,rr(3,6),{gain:.005,attack:.01,dest:g,cutoff:2600})}
+      log('ICE',`the sea ice of the ${pole==='north'?'Arctic':'Antarctic'} · ${fmt(I.extent,2)} million km²${I.year_ago!=null?' · '+fmt(Math.abs(d),2)+(d<0?' less':' more')+' than a year ago':''} · NSIDC, ${I.date}`,dur)}
+    else{const p=pickLight(OPEN_SEA,1,x=>[x[1],x[2]])[0],j=await fetchJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${p[1]}&longitude=${p[2]}&current=sea_surface_temperature,ocean_current_velocity,ocean_current_direction`),c=j.current;if(!c||c.ocean_current_velocity==null)throw 0;
+      dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(p[1],p[2],L.salt,dur));
+      /* a current of the open ocean: a slow glide, wider the faster the water moves; warmer water, a brighter tone */
+      const v=c.ocean_current_velocity,sst=c.sea_surface_temperature??15,f0=mtof(deg(ri(0,4),S.root)),o=ctx.createOscillator(),og=ctx.createGain(),lp=filt('lowpass',300+sst*40,.7);o.type='triangle';
+      o.frequency.setValueAtTime(f0,t);for(let k=1;k<6;k++)o.frequency.linearRampToValueAtTime(f0*Math.pow(2,(R()-.5)*clamp(v/3,.05,.6)/6),t+k*dur/6);og.gain.value=.06;o.connect(lp);lp.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.1);
+      log('OCEAN CURRENT',`${p[0]} · ${fmt(v,1)} km/h toward ${compass(c.ocean_current_direction)} · the surface at ${fmt(sst,1)} °C${placeTag(p[1],p[2])}`,dur,{lat:p[1],lon:p[2],v:clamp(v/3,0,1)})}
+    }catch(e){dur=0}
+    await sleep((dur?rr(dur*.7,dur+30):20)*1000)}}
+/* AIR: the dust, the carbon */
+const DUST_PLACES=[['the Sahara, Tamanrasset',22.8,5.5],['the Sahara, Bilma',18.7,12.9],['the Bodélé depression, Chad',17,18],['the Gobi',43,105],['the Taklamakan',39,83],['the Arabian desert, Riyadh',24.7,46.7],['the Thar desert',27,71],
+  ['the Atacama',-24,-69],['Lake Eyre, Australia',-28.4,137.3],['the Kalahari',-23,22],['Delhi',28.6,77.2],['Beijing',39.9,116.4],['Cairo',30.04,31.24],['Lagos',6.5,3.4],['Mexico City',19.43,-99.13],['Rome',41.9,12.5],
+  ['the Canary Islands',28.1,-15.4],['Dakar',14.7,-17.4],['Kuwait',29.4,47.98],['Tehran',35.7,51.4],['Phoenix, Arizona',33.45,-112.07]];
+async function dustDeck(){await sleep(18000);
+  while(true){if(T.dust<.01){await sleep(5000);continue}
+    let dur=0;const t=ctx.currentTime+.1;
+    try{
+    if(R()<.78){const ps=pickLight(DUST_PLACES,4,x=>[x[1],x[2]]),j=await fetchJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+ps.map(p=>p[1]).join(',')+'&longitude='+ps.map(p=>p[2]).join(',')+'&current=dust,aerosol_optical_depth,pm10,uv_index'),arr=Array.isArray(j)?j:[j];
+      let best=null;arr.forEach((x,i)=>{const d=x.current&&x.current.dust;if(d!=null&&(!best||d>best.d))best={d,p:ps[i],c:x.current}});if(!best)throw 0;const p=best.p,dv=best.d;
+      dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(p[1],p[2],L.dust,dur));
+      /* a cloud of tiny grains, as dense as the micrograms in a cubic metre: the earth carried by the wind */
+      const x=clamp(Math.log10(dv+1)/3,0,1),nG=Math.floor(dur*(3+x*40));for(let i=0;i<nG;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',rr(2200,4400),rr(8,18)),gg=ctx.createGain(),d=rr(.004,.015);gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.04,.11),tt+d*.3);gg.gain.linearRampToValueAtTime(0,tt+d);src.connect(bp);bp.connect(gg);const pn=panNode(rr(-.9,.9));gg.connect(pn);pn.connect(g);src.start(tt,rr(0,3.5),d+.02)}
+      const h=noiseSrc(t,dur),hb=filt('bandpass',1600,.6),hl=filt('lowpass',4000),hg=ctx.createGain();hg.gain.value=.012+x*.028;h.connect(hb);hb.connect(hl);hl.connect(hg);hg.connect(g);
+      log('DUST',`${p[0]} · ${fmt(dv)} µg of dust in a cubic metre of air${best.c.aerosol_optical_depth!=null?' · the sky veiled '+fmt(best.c.aerosol_optical_depth,2):''} · Copernicus CAMS${placeTag(p[1],p[2])}`,dur,{lat:p[1],lon:p[2],v:x})}
+    else{const s=await loadSensX(),c=s&&s.co2;if(!c)throw 0;dur=rr(80,150);const g=ctx.createGain();env(g,t,dur,1,dur*.4,dur*.4);g.connect(L.dust);
+      /* the parts per million become hertz (427 ppm, 85.4 Hz), beating slowly against the same note a year ago */
+      const f=c.ppm/5,fa=(c.year_ago||c.ppm-2.5)/5;tone(f,t,dur,{gain:.07,attack:dur*.4,dest:g});tone(fa,t,dur,{gain:.05,attack:dur*.4,dest:g});tone(f*2,t,dur,{gain:.02,attack:dur*.4,dest:g,cutoff:600});
+      log('CARBON',`Mauna Loa · ${fmt(c.ppm,1)} parts per million of CO2 in the air of the whole planet${c.year_ago?' · '+fmt(c.ppm-c.year_ago,1)+' more than a year ago':''} · heard as ${fmt(f,1)} Hz against ${fmt(fa,1)} · NOAA, ${c.date}`,dur,{lat:19.54,lon:-155.58,v:.6})}
+    }catch(e){dur=0}
+    await sleep((dur?rr(dur*.7,dur+30):20)*1000)}}
+/* AIR: real birds, heard by the microphones of the BirdNET stations (BirdWeather) */
+let BIRDS=[],BIRDS_AT=0;
+async function birdsDeck(){await sleep(22000);
+  while(true){if(T.birds<.01){await sleep(5000);continue}
+    let dur=0;
+    try{if(!BIRDS.length||Date.now()-BIRDS_AT>8*60e3){const q={query:'{ detections(first: 60) { edges { node { timestamp confidence species { commonName scientificName } station { name coords { lat lon } } soundscape { url startTime endTime } } } } }'};
+        const r=await fetch('https://app.birdweather.com/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)}),j=await r.json();
+        BIRDS=j.data.detections.edges.map(e=>e.node).filter(n=>n.soundscape&&n.soundscape.url&&n.station&&n.station.coords&&n.confidence>.75);BIRDS_AT=Date.now()}
+      if(!BIRDS.length)throw 0;const b=pickLight(BIRDS,1,x=>[x.station.coords.lat,x.station.coords.lon])[0];BIRDS=BIRDS.filter(x=>x.soundscape.url!==b.soundscape.url);
+      const buf=await ctx.decodeAudioData(await fetchBuf(b.soundscape.url)),t=ctx.currentTime+.2,slow=R()<.25?rr(.6,.85):1;dur=buf.duration/slow;
+      const src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=slow;const hp=filt('highpass',300),lp=filt('lowpass',8000,.5),g=ctx.createGain();env(g,t,dur,.6,Math.min(2,dur*.25),Math.min(2.5,dur*.3));
+      const la=b.station.coords.lat,lo=b.station.coords.lon;src.connect(hp);hp.connect(lp);lp.connect(g);const pn=panNode(rr(-.5,.5));g.connect(pn);pn.connect(lightNode(la,lo,L.birds,dur));src.start(t);src.stop(t+dur+.1);
+      log('BIRDS',`${b.species.commonName} · heard ${agoW(b.timestamp)} by the BirdNET station ${b.station.name} · ${Math.round(b.confidence*100)}% sure${slow<1?' · slowed':''}${placeTag(la,lo)}`,Math.max(8,dur),{lat:la,lon:lo,v:.6})
+    }catch(e){dur=0}
+    await sleep((dur?rr(20,70):30)*1000)}}
+/* SKY: the field in orbit, the radiation belts */
+async function beltsDeck(){await sleep(13000);
+  while(true){if(T.belts<.01){await sleep(5000);continue}
+    let dur=0;const t=ctx.currentTime+.1;
+    try{if(R()<.6){const m=await fetchJSON('https://services.swpc.noaa.gov/json/goes/primary/magnetometers-6-hour.json'),v=m.map(x=>x.Hp).filter(x=>x!=null&&isFinite(x));if(v.length<60)throw 0;
+        const lo=Math.min(...v),hi=Math.max(...v),n=Math.min(v.length,400),st=v.length/n,c=new Float32Array(n);dur=rr(90,170);for(let i=0;i<n;i++){const x=(v[Math.floor(i*st)]-lo)/Math.max(1,hi-lo);c[i]=mtof(S.root-12)*Math.pow(2,(x*2-1)/12)}
+        const g=ctx.createGain();env(g,t,dur,1,dur*.25,dur*.3);g.connect(L.belts);const lp=filt('lowpass',700,1.5);lp.connect(g);
+        /* six hours of the field 36,000 km up bend a drone, an octave above the field of the ground */
+        for(const [mul,gn] of [[1,.06],[1.5,.03],[2.002,.025]]){const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueCurveAtTime(c.map(x=>x*mul),t,dur);const og=ctx.createGain();og.gain.value=gn;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)}
+        log('FIELD IN ORBIT',`GOES-${m[m.length-1].satellite} · the magnetic field 36,000 km above the Earth · six hours in ${Math.round(dur/60)} minutes · ${fmt(v[v.length-1])} nT, it moved ${fmt(hi-lo)}`,dur)}
+      else{const e=await fetchJSON('https://services.swpc.noaa.gov/json/goes/primary/integral-electrons-6-hour.json'),v=e.filter(x=>x.energy==='>=2 MeV').map(x=>x.flux).filter(x=>x>0);if(!v.length)throw 0;const f=v[v.length-1],x=clamp(Math.log10(f)/5,0,1);
+        dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(L.belts);
+        /* the electrons of the outer belt: a shimmering band of high air, as dense as their flux */
+        const n=noiseSrc(t,dur),bp=filt('bandpass',2200+x*1500,4),lp=filt('lowpass',5000),ng=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();ng.gain.value=.02+x*.025;lf.frequency.value=rr(.1,.4);lg.gain.value=.012;lf.connect(lg);lg.connect(ng.gain);n.connect(bp);bp.connect(lp);lp.connect(ng);ng.connect(g);lf.start(t);lf.stop(t+dur);
+        for(let i=0;i<5;i++)tone(mtof(deg(14+i*2,S.root)),t+i*dur/8,dur*.6,{gain:.006+.006*x,attack:dur*.2,dest:g,pan:rr(-.7,.7)});
+        log('RADIATION BELTS',`the electrons of the outer belt seen by GOES · ${fmt(f)} particles per cm² per second above 2 MeV`,dur)}
+    }catch(er){dur=0}
+    await sleep((dur?rr(dur*.7,dur+30):20)*1000)}}
+/* CITIES: the citizens' Geiger counters, the Smart Citizen kits */
+async function radiationDeck(){await sleep(15000);
+  while(true){if(T.radiation<.01){await sleep(5000);continue}
+    const s=await loadSensX();let dur=0;const t=ctx.currentTime+.1;
+    try{const useSC=s&&s.smart&&s.smart.length&&R()<.5;
+      if(!useSC){const A=(s&&s.safecast||[]).filter(m=>m.unit==='cpm'||/usv/i.test(m.unit||''));if(!A.length)throw 0;const m=pickLight(A,1,x=>[x.lat,x.lon])[0],cpm=/usv/i.test(m.unit)?m.value*334:m.value;
+        dur=rr(60,110);const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(lightNode(m.lat,m.lon,L.radiation,dur));
+        /* the clicks as they come, at the real rate of the counts per minute, soft and far */
+        const rate=clamp(cpm/60,.1,6);for(let tt=t+1;tt<t+dur-1;tt+=-Math.log(1-R())/rate)tone(rr(1800,2400),tt,.006,{gain:rr(.01,.025),attack:.0005,dest:g,pan:rr(-.5,.5),cutoff:3000});
+        tone(mtof(S.root-12),t,dur,{gain:.03,attack:dur*.3,dest:g});
+        log('RADIATION',`${m.place||latlon(m.lat,m.lon)} · ${fmt(m.value,m.value<1?3:0)} ${m.unit==='cpm'?'counts per minute':'µSv/h'} · a citizen's Geiger counter, Safecast${placeTag(m.lat,m.lon)}`,dur,{lat:m.lat,lon:m.lon,v:clamp(cpm/80,.1,1)})}
+      else{const d=pickLight(s.smart,1,x=>[x.lat,x.lon])[0];dur=rr(60,110);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(d.lat,d.lon,L.radiation,dur));
+        /* the light it measures opens a tone (a dark street, a closed tone); the noise of the street gives its pulse */
+        const lx=d.light??0,x=clamp(Math.log10(lx+1)/4.5,0,1),f=mtof(deg(ri(7,11),S.root)),o=ctx.createOscillator(),lp=filt('lowpass',200+x*2600,.8),og=ctx.createGain();o.type='sawtooth';o.frequency.value=f;og.gain.value=.035;o.connect(lp);lp.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.1);
+        if(d.noise!=null){const lf=ctx.createOscillator(),lg=ctx.createGain();lf.frequency.value=clamp((d.noise-30)/30,.1,2);lg.gain.value=.02;lf.connect(lg);lg.connect(og.gain);lf.start(t);lf.stop(t+dur)}
+        log('SMART CITIZEN',`${d.name}${d.city?', '+d.city:''}${d.light!=null?' · '+fmt(d.light)+' lux of light':''}${d.noise!=null?' · '+fmt(d.noise)+' dBA of street':''}${d.temp!=null?' · '+fmt(d.temp,1)+' °C':''}${placeTag(d.lat,d.lon)}`,dur,{lat:d.lat,lon:d.lon,v:x})}
+    }catch(e){dur=0}
+    await sleep((dur?rr(dur*.7,dur+30):25)*1000)}}
+/* MACHINES: ships, trains, bikes, aircraft, the power of Denmark */
+const BIKES=[['velib','Paris'],['bikemi','Milan'],['citi-bike-nyc','New York'],['bicing','Barcelona'],['santander-cycles','London'],['divvy','Chicago'],['ecobici','Mexico City']];
+async function moveDeck(){await sleep(17000);
+  while(true){if(T.move<.01){await sleep(5000);continue}
+    const kind=wpick({ships:1,trains:.8,bikes:.9,air:1,dk:.6});let dur=0;const t=ctx.currentTime+.1;
+    try{
+    if(kind==='ships'){const a=await fetchJSON('https://meri.digitraffic.fi/api/ais/v1/locations?from='+(Date.now()-10*60e3),30000),mv=a.features.filter(f=>f.properties.sog>1&&f.properties.sog<40);if(mv.length<3)throw 0;
+      dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,10,14);g.connect(lightNode(60,22,L.move,dur));const sm=shuffle(mv).slice(0,ri(5,10));
+      /* each ship a low soft horn far away, higher the faster it goes */
+      sm.forEach((f,i)=>{const p=f.properties,st=t+i/sm.length*dur*.8+rr(0,5),d=rr(5,10),fr=mtof(deg(clamp(Math.round(p.sog/3),0,8),S.root-12));tone(fr,st,d,{type:'triangle',gain:.035,attack:d*.35,dest:g,cutoff:500,pan:clamp((f.geometry.coordinates[0]-22)/8,-.8,.8)});tone(fr*1.5,st,d,{gain:.012,attack:d*.4,dest:g,cutoff:500})});
+      log('SHIPS',`the Baltic Sea and the Gulf of Finland · ${mv.length} ships moving now · the fastest at ${fmt(Math.max(...mv.map(f=>f.properties.sog)),1)} knots · Digitraffic, AIS`,dur,{lat:60,lon:22,v:.5})}
+    else if(kind==='trains'){const tr=(await fetchJSON('https://rata.digitraffic.fi/api/v1/train-locations/latest',30000)).filter(x=>x.speed>5);if(tr.length<3)throw 0;
+      dur=rr(60,110);const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(lightNode(62,25,L.move,dur));
+      /* each train a pulse, as fast as the train; together a slow polyrhythm */
+      shuffle(tr).slice(0,8).forEach((x,i)=>{const per=clamp(60/x.speed*6,1.2,9),f=mtof(deg(i%5*2,S.root));for(let tt=t+rr(0,per);tt<t+dur-1;tt+=per)tone(f,tt,.5,{gain:.02,attack:.01,dest:g,cutoff:1200,pan:rr(-.6,.6)})});
+      log('TRAINS',`Finland · ${tr.length} trains running now, by their GPS · the fastest at ${fmt(Math.max(...tr.map(x=>x.speed)))} km/h · Digitraffic`,dur,{lat:62,lon:25,v:.5})}
+    else if(kind==='bikes'){const [id,city]=pick(BIKES),c=await fetchJSON('https://api.citybik.es/v2/networks/'+id,30000),st=c.network.stations.filter(x=>x.free_bikes!=null);if(!st.length)throw 0;const la=c.network.location.latitude,lo=c.network.location.longitude;
+      const free=st.reduce((a,x)=>a+x.free_bikes,0),slots=st.reduce((a,x)=>a+(x.empty_slots||0),0),x=free/Math.max(1,free+slots);
+      dur=rr(60,110);const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(lightNode(la,lo,L.move,dur));
+      /* each dock a small bell: high if it is full of bikes, low if they have all gone */
+      shuffle(st).slice(0,24).forEach((s2,i)=>{const fx=s2.free_bikes/Math.max(1,s2.free_bikes+(s2.empty_slots||0));bell(mtof(deg(Math.round(fx*7),S.root+12)),t+2+i*(dur-8)/24+rr(0,2),rr(2,4),.02,g,rr(-.7,.7))});
+      log('BIKES',`${city} · ${fmt(free)} bikes free in ${st.length} stations · ${Math.round(x*100)}% of the docks full · CityBikes${placeTag(la,lo)}`,dur,{lat:la,lon:lo,v:x})}
+    else if(kind==='air'){const s=await loadSensX(),A=s&&s.opensky;if(!A||!A.sample||!A.sample.length)throw 0;
+      dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,10,14);g.connect(L.move);const sm=pickLight(A.sample.filter(x=>x.alt!=null),ri(6,12),x=>[x.lat,x.lon]);
+      /* each aircraft a long glide, as high as it flies, rising or falling with it */
+      sm.forEach((x,i)=>{const st=t+i/sm.length*dur*.8+rr(0,4),d=rr(8,14),f0=mtof(deg(clamp(Math.round((x.alt||0)/1500),0,9),S.root)),o=ctx.createOscillator(),og=ctx.createGain(),lp=filt('lowpass',900),pn=panNode(clamp(Math.sin((x.lon-SUN.lon)*RAD),-1,1)*.8);
+        o.type='triangle';o.frequency.setValueAtTime(f0,st);o.frequency.linearRampToValueAtTime(f0*Math.pow(2,clamp((x.vr||0)/10,-1,1)/12),st+d);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(.03,st+d*.4);og.gain.linearRampToValueAtTime(0,st+d);o.connect(lp);lp.connect(og);og.connect(pn);pn.connect(g);o.start(st);o.stop(st+d+.1)});
+      const top=Object.keys(A.countries||{}).slice(0,3).join(', '),x0=sm[0];
+      log('AIRCRAFT',`${fmt(A.n)} aircraft in the air now · ${sm.length} of them heard${x0&&x0.cs?', the first '+x0.cs:''}${top?' · most from '+top:''} · OpenSky Network`,dur,x0?{lat:x0.lat,lon:x0.lon,v:.5}:null)}
+    else{const s=await loadSensX(),D=s&&s.denmark;if(!D)throw 0;const parts=[['offshore wind',D.OffshoreWindPower,4],['onshore wind',D.OnshoreWindPower,7],['sun',D.SolarPower,9],['power stations',(D.ProductionGe100MW||0)+(D.ProductionLt100MW||0),0]].filter(p=>p[1]>0),tot=parts.reduce((a,p)=>a+p[1],0);if(!tot)throw 0;
+      dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(56,10,L.move,dur));
+      /* each source a voice of a chord, as loud as its share */
+      parts.forEach(([n,v,dg])=>tone(mtof(deg(dg,S.root)),t,dur,{type:'triangle',gain:.07*v/tot,attack:dur*.3,dest:g,cutoff:900,pan:rr(-.5,.5)}));
+      log('POWER',`Denmark · ${parts.map(([n,v])=>n+' '+Math.round(v/tot*100)+'%').join(' · ')} · ${fmt(D.CO2Emission)} g of CO2 per kWh · Energinet`,dur,{lat:56,lon:10,v:.6})}
+    }catch(e){dur=0}
+    await sleep((dur?rr(dur*.7,dur+30):20)*1000)}}
+/* COSMOS: yesterday's meteors */
+async function meteorDeck(){await sleep(24000);
+  while(true){if(T.meteor<.01){await sleep(5000);continue}
+    const s=await loadSensX(),M=s&&s.meteors;if(!M||!M.sample||!M.sample.length){await sleep(60000);continue}
+    const ms=shuffle(M.sample.slice()).slice(0,ri(6,14)),dur=rr(60,110),t=ctx.currentTime+.2,g=ctx.createGain();env(g,t,dur,1,4,8);g.connect(L.meteor);
+    /* each meteor a falling note: faster meteors fall faster, brighter ones are louder; the cosmic dust that reaches the Earth */
+    ms.forEach((m,i)=>{const st=t+2+i/ms.length*(dur-8)+rr(0,3),d=clamp(1.6-(m.v||40)/60,.25,1.4),f0=mtof(deg(ri(16,22),S.root+12)),o=ctx.createOscillator(),og=ctx.createGain(),pn=panNode(m.lon!=null?clamp(Math.sin((m.lon-SUN.lon)*RAD),-1,1)*.8:rr(-.8,.8)),a=.012+.02*clamp((1-(m.mag??-1))/6,0,1);
+      o.frequency.setValueAtTime(f0,st);o.frequency.exponentialRampToValueAtTime(f0*.5,st+d);og.gain.setValueAtTime(0,st);og.gain.linearRampToValueAtTime(a,st+.02);og.gain.exponentialRampToValueAtTime(.0001,st+d);o.connect(og);og.connect(pn);pn.connect(g);og.connect(reverb);o.start(st);o.stop(st+d+.05)});
+    const sh=Object.entries(M.showers||{}).filter(([k])=>k&&!/^(\.\.\.|None|0|-1)$/.test(k)).slice(0,3).map(([k,v])=>k+' '+v).join(', '),m0=ms[0];
+    log('METEOR',`${fmt(M.n)} meteors over the Earth yesterday · ${ms.length} of them falling now${sh?' · showers '+sh:''} · Global Meteor Network`,dur,m0&&m0.lat!=null?{lat:m0.lat,lon:m0.lon,v:.5}:null);
+    await sleep(rr(dur*.8,dur+50)*1000)}}
+
 /* ============ THE LIVE SCORE: the disc that turns with the Earth ============
    the same disc as the printed score, alive. Noon is at the top, midnight at the bottom: the places turn with the
    Earth, from the morning on the left to the evening on the right, one turn every twenty-four hours, and the night
@@ -1204,7 +1486,11 @@ const INSTR={WIND:['anemometer','a band of air'],DAWN:['anemometer at sunrise','
   ASTEROID:['asteroid survey','slow glides',-1],'COSMIC RAYS':['neutron monitor','a click for each particle'],'GRAVITATIONAL WAVE':['LIGO, Virgo, KAGRA','a chirp'],LAUNCH:['launch countdown','a rumble'],
   'CITIZEN SENSORS':['balcony sensors','a bell for each reading'],'NOISE METER':['street sound meter','a pulse for each measure'],'OPEN MICROPHONE':['open microphone','live, as it is'],
   'MAINS HUM':['grid frequency','the hum of 50 Hz'],POWER:['power stations','a chord of sources'],INTERNET:['RIPE Atlas probes','a blip for each answer',-1],ROUTING:['route collector','a grain for each update',-1],
-  BITCOIN:['bitcoin network','noise, and a gong',-1],UNDERGROUND:['trains','a chime for each train'],TRAFFIC:['taxis, road counters','grains'],"THE PLANET'S CHORD":['the planet’s chord','tuned by the sensors and the sky',-1]};
+  BITCOIN:['bitcoin network','noise, and a gong',-1],UNDERGROUND:['trains','a chime for each train'],TRAFFIC:['taxis, road counters','grains'],
+  VOLCANO:['volcano observatory','a deep rumble that breathes'],FIRE:['satellites, NASA EONET','a warm breath and a crackle'],BUOY:['ocean buoy','a bell buoy'],SALT:['Argo float','crystals of high notes'],ICE:['sea ice, NSIDC','glassy bells',-1],
+  'OCEAN CURRENT':['ocean model','a slow glide'],DUST:['Copernicus CAMS','a cloud of grains'],CARBON:['Mauna Loa observatory','ppm heard as hertz'],BIRDS:['BirdNET microphone','a real bird, recorded'],
+  'FIELD IN ORBIT':['GOES magnetometer','a drone that bends',-1],'RADIATION BELTS':['GOES particle sensor','a shimmering band',-1],RADIATION:['Geiger counter','clicks at the real rate'],'SMART CITIZEN':['Smart Citizen kit','light opens a tone'],
+  SHIPS:['ship transponders, AIS','low horns far away'],TRAINS:['train GPS','pulses as fast as the trains'],BIKES:['bike docks','a bell for each dock'],AIRCRAFT:['aircraft transponders','long glides',-1],METEOR:['meteor cameras','falling notes',-1],"THE PLANET'S CHORD":['the planet’s chord','tuned by the sensors and the sky',-1]};
 function descOf(e){const f=e.text.split(' · '),I=INSTR[e.k]||[e.k.toLowerCase(),''],ix=I[2]??1,place=ix<0?'':(f[ix]||''),rest=f.filter((x,j)=>j>0&&j!==ix&&!/sun time/.test(x));return {instr:I[0],sound:I[1],place,detail:rest.slice(0,2).join(' · ')}}
 const cutS=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 function wrapS(cx,t,w,n){const out=[];let cur='';for(const x of t.split(' ')){const c=cur?cur+' '+x:x;if(cx.measureText(c).width>w&&cur){out.push(cur);cur=x}else cur=c}if(cur)out.push(cur);if(out.length>n){out.length=n;out[n-1]=fitS(cx,out[n-1]+' …',w)}return out}
@@ -1212,7 +1498,7 @@ function fitS(cx,t,w){if(cx.measureText(t).width<=w)return t;let lo=0,hi=t.lengt
 function scInit(){const cv=document.createElement('canvas');cv.id='sc';document.body.appendChild(cv);SC.cv=cv;SC.cx=cv.getContext('2d');const rs=()=>{const d=Math.min(2,devicePixelRatio||1);SC.d=d;SC.W=innerWidth;SC.H=innerHeight;cv.width=SC.W*d;cv.height=SC.H*d};rs();addEventListener('resize',rs)}
 const angOf=lon=>-Math.PI/2+((((lon-SUN.lon)%360)+540)%360-180)*RAD;
 function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.cx,W=SC.W,H=SC.H,now=performance.now()/1000;cx.setTransform(SC.d,0,0,SC.d,0,0);cx.clearRect(0,0,W,H);
-  const top=56,bot=104,PAN=W>=1000,R0=Math.max(96,Math.min((H-top-bot)/2-56,PAN?W/2-300-56:W/2-50)/1.13),Rz=R0*1.13+36,X=W/2,Y=top+(H-top-bot)/2,rr0=i=>R0*(.24+i*.115),pas=S.pass,emergeC=pas&&pas.k==='emerge'?catOf(({dsn:'DEEP SPACE',far:'DEEP SPACE',orbits:'ORBITS',satradio:'SATELLITE RADIO',hydro:'HYDROPHONE',mic:'OPEN MICROPHONE',seismo:'SEISMOGRAM',wind:'WIND',rain:'RAIN',waves:'WAVES',tide:'TIDE',river:'RIVER',sun:'SUN',mag:'MAGNETIC FIELD',iss:'SPACE STATION',citizen:'CITIZEN SENSORS',noise:'NOISE METER',grid:'MAINS HUM',power:'POWER',net:'INTERNET',coin:'BITCOIN',transit:'TRAFFIC'})[pas.layer]||'').c:null;
+  const top=56,bot=Math.max(104,(SC.footH||72)+34),PAN=W>=1100,R0=Math.max(96,Math.min((H-top-bot)/2-56,PAN?W/2-370-56:W/2-50)/1.13),Rz=R0*1.13+36,X=W/2,Y=top+(H-top-bot)/2,rr0=i=>R0*(.24+i*.115),pas=S.pass,emergeC=pas&&pas.k==='emerge'?catOf(({dsn:'DEEP SPACE',far:'DEEP SPACE',orbits:'ORBITS',satradio:'SATELLITE RADIO',hydro:'HYDROPHONE',mic:'OPEN MICROPHONE',seismo:'SEISMOGRAM',wind:'WIND',rain:'RAIN',waves:'WAVES',tide:'TIDE',river:'RIVER',sun:'SUN',mag:'MAGNETIC FIELD',iss:'SPACE STATION',citizen:'CITIZEN SENSORS',noise:'NOISE METER',grid:'MAINS HUM',power:'POWER',net:'INTERNET',coin:'BITCOIN',transit:'TRAFFIC'})[pas.layer]||'').c:null;
   const breath=pas&&pas.k==='body'&&pas.kind==='breath'?1+.025*Math.sin(now*2*Math.PI/8):1;
   cx.save();cx.translate(X,Y);cx.scale(breath,breath);
   /* day and night: the half in light, the twilight, the night */
@@ -1275,6 +1561,12 @@ function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.
       case 'WIND':case 'DAWN':for(let k=0;k<4;k++){const o=((age*.6+k/4)%1)*2-1,L1=z*.9;cx.beginPath();cx.moveTo(px+tx*(o*z*2)+Math.cos(a)*(k-1.5)*3,py+ty*(o*z*2)+Math.sin(a)*(k-1.5)*3);cx.lineTo(px+tx*(o*z*2+L1)+Math.cos(a)*(k-1.5)*3,py+ty*(o*z*2+L1)+Math.sin(a)*(k-1.5)*3);cx.stroke()}break;
       case 'RAIN':{const rs=lsRand2(e.seed+Math.floor(age*6));for(let k=0;k<10;k++){cx.beginPath();cx.arc(px+(rs()-.5)*z*2.4,py+(rs()-.5)*z*2.4,1.3,0,7);cx.fill()}break}
       case 'MAGNETIC FIELD':case 'SUN':case 'SOLAR WIND':for(let k=-2;k<=2;k++){const b=a+k*.05;cx.beginPath();cx.moveTo(Math.cos(b)*(r-z*.3),Math.sin(b)*(r-z*.3));cx.lineTo(Math.cos(b)*(r+z*(1+.3*Math.sin(age*2+k))),Math.sin(b)*(r+z*(1+.3*Math.sin(age*2+k))));cx.stroke()}break;
+      case 'VOLCANO':case 'FIRE':{const fl=e.k==='FIRE'?1+.15*Math.sin(age*9+e.seed):1;cx.beginPath();cx.moveTo(px+Math.cos(a)*z*.9*fl,py+Math.sin(a)*z*.9*fl);cx.lineTo(px-Math.cos(a)*z*.45+tx*z*.6,py-Math.sin(a)*z*.45+ty*z*.6);cx.lineTo(px-Math.cos(a)*z*.45-tx*z*.6,py-Math.sin(a)*z*.45-ty*z*.6);cx.closePath();e.k==='FIRE'?cx.fill():cx.stroke();break}
+      case 'BUOY':cx.beginPath();cx.arc(px,py,z*.35,0,7);cx.stroke();cx.beginPath();cx.moveTo(px,py);cx.lineTo(px+Math.cos(a)*z*.9,py+Math.sin(a)*z*.9);cx.stroke();{const q=(age*.4)%1;cx.globalAlpha=fa*dim*(1-q);cx.beginPath();cx.arc(px,py,z*(.4+q),0,7);cx.stroke()}break;
+      case 'BIRDS':for(let k=-1;k<=1;k+=2){cx.beginPath();cx.arc(px+tx*k*z*.35,py+ty*k*z*.35+Math.sin(age*3)*2,z*.35,Math.PI*1.1,Math.PI*1.9);cx.stroke()}break;
+      case 'SALT':case 'ICE':for(let k=0;k<4;k++){const o=k*Math.PI/4+age*.2;cx.beginPath();cx.moveTo(px+Math.cos(o)*z*.6,py+Math.sin(o)*z*.6);cx.lineTo(px-Math.cos(o)*z*.6,py-Math.sin(o)*z*.6);cx.stroke()}break;
+      case 'DUST':{const rs=lsRand2(e.seed+Math.floor(age*4));for(let k=0;k<16;k++){cx.fillRect(px+(rs()-.5)*z*2.6,py+(rs()-.5)*z*2.6,1.2,1.2)}break}
+      case 'METEOR':{const q=(age*.7)%1;cx.globalAlpha=fa*dim*(1-q);cx.beginPath();cx.moveTo(px+tx*z*(1-q*2),py+ty*z*(1-q*2)-z*q);cx.lineTo(px+tx*z*(1.6-q*2),py+ty*z*(1.6-q*2)-z*(q+.4));cx.stroke();break}
       case 'OPEN MICROPHONE':cx.beginPath();cx.arc(px,py,z*.35,0,7);cx.fill();cx.beginPath();cx.arc(px,py,z*(.7+.15*Math.sin(age*3)),0,7);cx.stroke();break;
       case 'DEEP SPACE':cx.beginPath();cx.arc(px,py,3,0,7);cx.fill();cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(px,py);cx.lineTo(Math.cos(a)*(R0*1.22),Math.sin(a)*(R0*1.22));cx.stroke();cx.setLineDash([]);
         {const pr=((age*.4)%1);cx.beginPath();cx.arc(px+(Math.cos(a)*R0*1.22-px)*pr,py+(Math.sin(a)*R0*1.22-py)*pr,2,0,7);cx.fill()}break;
@@ -1314,43 +1606,67 @@ function scFrame(){if(!SC.on){requestAnimationFrame(scFrame);return}const cx=SC.
       const ret=['Mercury','Venus','Mars','Jupiter','Saturn'].filter(k=>SKY.B[k].retro);if(ret.length)rows.push(['RETRO',ret.join(', '),SKY.B.Mercury.retro?'Mercury: the messages come back as echoes':'']);
       const st=starNow();if(st)rows.push(['STAR',`${st.name} at your meridian`,'the highest voice of the chord']);
       rows.push(['GREAT YEAR',`the spring point at ${dms(SKY.vp.sign.deg)} Pisces`,`the Moon’s voice ${fmt(SKY.ayan,1)} cents out of tune`]);
-      let y=top+18;cx.textAlign='left';cx.globalAlpha=.5;cx.fillStyle='#fff';cx.font='700 9px'+mono;cx.fillText('THE SKY · ITS TIMES',lx,y);y+=18;
-      const kw=Math.min(76,lw*.3);for(const [k,a,b] of rows){if(y>H-bot-10)break;cx.globalAlpha=.85;cx.fillStyle='#f3e7b0';cx.font='700 8px'+mono;cx.fillText(k,lx,y);cx.globalAlpha=.85;cx.fillStyle='#fff';cx.font='9px'+mono;const ls=wrapS(cx,a,lw-kw,2);ls.forEach((l,j)=>cx.fillText(l,lx+kw,y+j*11));y+=(ls.length-1)*11;
-        if(b){cx.globalAlpha=.45;cx.font='8px'+mono;cx.fillText(fitS(cx,b,lw-kw),lx+kw,y+11)}y+=b?27:17}}
+      let y=top+22;cx.textAlign='left';cx.globalAlpha=.6;cx.fillStyle='#fff';cx.font='700 13px'+mono;cx.fillText('THE SKY · ITS TIMES',lx,y);y+=26;
+      const kw=Math.min(96,lw*.3);for(const [k,a,b] of rows){if(y>H-bot-30)break;cx.globalAlpha=.9;cx.fillStyle='#f3e7b0';cx.font='700 10.5px'+mono;cx.fillText(k,lx,y);cx.globalAlpha=.92;cx.fillStyle='#fff';cx.font='13px'+mono;const ls=wrapS(cx,a,lw-kw,2);ls.forEach((l,j)=>cx.fillText(l,lx+kw,y+j*16));y+=(ls.length-1)*16;
+        if(b){cx.globalAlpha=.55;cx.font='11px'+mono;const lb=wrapS(cx,b,lw-kw,2);lb.forEach((l,j)=>cx.fillText(l,lx+kw,y+16+j*14));y+=(lb.length-1)*14}y+=b?38:24}}
     /* NOW SOUNDING */
-    {const act=SC.ev.filter(e=>now-e.t0<e.dur).sort((a,b)=>b.t0-a.t0);let y=top+18;cx.textAlign='left';cx.globalAlpha=.5;cx.fillStyle='#fff';cx.font='700 9px'+mono;cx.fillText('NOW SOUNDING',rx,y);y+=18;
-      if(!act.length){cx.globalAlpha=.35;cx.font='9px'+mono;cx.fillText('the sensors are listened to in silence',rx,y)}
-      for(const e of act){if(y>H-bot-30)break;const D=descOf(e),col=catOf(e.k).col,age=now-e.t0,fa=Math.min(1,age/2)*Math.min(1,(e.dur-age)/4+.25);
-        cx.globalAlpha=fa;cx.fillStyle=col;cx.fillRect(rx,y-7,6,6);cx.font='700 8px'+mono;cx.fillText(fitS(cx,(D.instr+' · '+D.sound).toUpperCase(),rw-12),rx+12,y);
-        cx.globalAlpha=fa*.9;cx.fillStyle='#fff';cx.font='9px'+mono;cx.fillText(fitS(cx,D.place||(e.lon==null?'the whole planet':''),rw-12),rx+12,y+12);
-        if(D.detail){cx.globalAlpha=fa*.45;cx.font='8px'+mono;cx.fillText(fitS(cx,D.detail,rw-12),rx+12,y+23)}y+=D.detail?36:26}}
+    {const act=SC.ev.filter(e=>now-e.t0<e.dur).sort((a,b)=>b.t0-a.t0);let y=top+22;cx.textAlign='left';cx.globalAlpha=.6;cx.fillStyle='#fff';cx.font='700 13px'+mono;cx.fillText('NOW SOUNDING',rx,y);y+=26;
+      if(!act.length){cx.globalAlpha=.4;cx.font='13px'+mono;cx.fillText('the sensors are listened to in silence',rx,y)}
+      for(const e of act){if(y>H-bot-40)break;const D=descOf(e),col=catOf(e.k).col,age=now-e.t0,fa=Math.min(1,age/2)*Math.min(1,(e.dur-age)/4+.25);
+        cx.globalAlpha=fa;cx.fillStyle=col;cx.fillRect(rx,y-9,8,8);cx.font='700 11px'+mono;cx.fillText(fitS(cx,(D.instr+' · '+D.sound).toUpperCase(),rw-16),rx+16,y);
+        cx.globalAlpha=fa*.95;cx.fillStyle='#fff';cx.font='13px'+mono;cx.fillText(fitS(cx,D.place||(e.lon==null?'the whole planet':''),rw-16),rx+16,y+17);
+        if(D.detail){cx.globalAlpha=fa*.55;cx.font='11px'+mono;cx.fillText(fitS(cx,D.detail,rw-16),rx+16,y+32)}y+=D.detail?50:36}}
     cx.textBaseline='middle'}
   /* what the planet is doing, in the centre at the bottom: the last mood, light or passage */
   if(SC.sys&&now-SC.sys.t0<SC.sys.dur+4){cx.globalAlpha=Math.min(1,(SC.sys.dur+4-(now-SC.sys.t0))/4)*.85;cx.fillStyle='#fff';cx.font='700 11px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';const t=SC.sys.text;cx.fillText(t.length>140?t.slice(0,139)+'…':t,W/2,H-bot+4)}
   cx.globalAlpha=1;requestAnimationFrame(scFrame)}
 const lsRand2=s=>{let x=(s>>>0)||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}};
-function setView(v){SC.on=v==='score';try{localStorage.setItem('ambs_view',v)}catch(e){}document.body.classList.toggle('score',SC.on);const b=document.getElementById('vw');if(b)b.innerHTML=SC.on?'<b>SCORE</b> · words':'score · <b>WORDS</b>'}
-{scInit();const b=document.createElement('div');b.id='vw';document.body.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();setView(SC.on?'words':'score')});
-  addEventListener('keydown',e=>{if(e.key==='v'||e.key==='V')setView(SC.on?'words':'score')});let v='score';try{v=localStorage.getItem('ambs_view')||'score'}catch(e){}setView(v);requestAnimationFrame(scFrame)}
+function setView(v){SC.on=v==='score';try{localStorage.setItem('ambs_view',v)}catch(e){}document.body.classList.toggle('score',SC.on);document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v))}
+{scInit();const b=document.getElementById('viewbtn');b.addEventListener('click',e=>{e.stopPropagation();setView(SC.on?'words':'score')});b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setView(SC.on?'words':'score')}});
+  addEventListener('keydown',e=>{if((e.key==='v'||e.key==='V')&&!e.metaKey&&!e.ctrlKey)setView(SC.on?'words':'score')});let v='score';try{v=localStorage.getItem('ambs_view')||'score'}catch(e){}setView(v);requestAnimationFrame(scFrame)}
 
 /* ============ legend ============ */
 
-const LEGEND={
-  chord:['#ff2a1a',"The planet's chord",'The only generated sound, and it too is decided by the sensors: a slow chord in the key that the average temperature of fifty places gives, in the mode that their clouds give (clear skies lydian or major, overcast dorian, aeolian, phrygian). The magnetic agitation of the Earth (Kp) widens the beating between its voices, the average wind makes it breathe.'],
-  air:['#d6ecff','Air','The anemometers and rain gauges of seventy places on every continent, from Svalbard to Antarctica, from Timbuktu to Ürümqi (Open-Meteo); the 1,300 automatic stations of Japan (AMeDAS); the rain gauges of Singapore and Hong Kong. WIND: each wind a band of air in its place of the stereo field, moving between the wind and its gusts as they are measured; above 18 km/h it makes the partials of the root sing, like an aeolian harp. RAIN: wherever it rains now, every millimetre becomes drops.'],
-  sea:['#3fb6ff','Sea and rivers','HYDROPHONE: microphones under the sea (Orcasound, near Seattle and Vancouver Island, and on a tall ship in Norway), live — orcas, ships, rain on the surface, the sea itself. WAVES: on eighteen coasts and open oceans, each wave with the real height and period of the sea there. TIDE: two or three days of the sea level of a tide gauge — Chennai, Lamu, Mauritius, Hakodate, Shenzhen, Ambon, Galápagos, Antofagasta and more (the IOC network of UNESCO), or NOAA — sung in a few minutes. RIVER: the discharge of the great rivers measured by the USGS every quarter of an hour, as grains of water.'],
-  earth:['#e0a458','Earth','SEISMOGRAM: an hour of the ground under a station of the Global Seismographic Network (EarthScope) — Uganda, Madagascar, Algeria, Djibouti, Pakistan, Thailand, Sulawesi, Hokkaido, Ecuador, Chile, Brazil and more — the real waveform of the seismometer, played two to four hundred times faster: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow. EARTHQUAKE: every new earthquake of the planet, the moment it is published (USGS, EMSC, and for Japan the seismic intensity network of the JMA, with the shindo felt), heard as a seismogram — the P wave, the S wave, the long surface waves. Outside the scenes: always.'],
-  sky:['#ff8a3d','Sun and sky','SOLAR WIND: measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears. SUN: the X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter. MAGNETIC FIELD: a day of the Earth’s field at one of the observatories of INTERMAGNET — Kakioka, Hyderabad, Beijing, Addis Ababa, Mbour, Hermanus, Huancayo, Tatuoca in the Amazon, Tahiti and more — bends a deep drone. SPACE STATION: the ISS, live — its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.'],
-  cosmos:['#a99bff','Cosmos','What listens beyond the sky. DEEP SPACE: the three great antennas of NASA’s Deep Space Network — Goldstone, Madrid, Canberra — talking now with the probes of the solar system, Voyager at the edge of it, Juno at Jupiter, the rovers on Mars: each probe a tone, low the farther it is, loud as the signal received; a call goes out and its answer comes back one second for every hour that light takes. ORBITS: real satellites — the space station, Hubble, the weather satellites, GPS, radio-amateur satellites — each a note at every turn around the Earth, six hundred times faster, at the real phase of its orbit (CelesTrak). SATELLITE RADIO: recordings made in the last hours by the amateur ground stations of SatNOGS around the world while a satellite passed over them: beacons, telemetry, carriers in the noise. THE SUN ON THE RADIO: the radio telescopes that listen to the Sun at eight frequencies, from 245 MHz to 15 GHz, as the partials of a chord. AURORA: how much of the sky is lit now, north and south (NOAA). ASTEROID: the asteroids passing the Earth today (NASA), each a slow glide, higher the closer. COSMIC RAYS: the neutron monitors that count the particles coming from outside the solar system (NMDB), a click each. GRAVITATIONAL WAVE: the last ripple of spacetime registered by LIGO, Virgo and KAGRA, as a chirp. LAUNCH: the next rocket, a rumble that grows as the countdown shortens.'],
-  city:['#22d65a','Citizen sensors','CITIZEN SENSORS: the small stations that citizens and schools put on balconies and roofs — Sensor.Community in cities from Bangkok to Mexico City, Tashkent, Tokyo, Johannesburg, Santiago, Cairo and Europe; openSenseMap in South Asia, South America, East and Southeast Asia, Africa; the air monitors of Shanghai: temperature, humidity and fine dust, one reading after another, a bell for each. NOISE METER: the sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.'],
-  mic:['#2ee6e6','Open microphones','Microphones left open, live, in gardens, forests, ponds, rooftops, harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.'],
-  mach:['#ff5cf0','Machines','The sensors of technology. MAINS HUM: the frequency of the electricity grid of Great Britain, measured every fifteen seconds (Elexon), heard as the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50 as the grid speeds up and slows down. POWER: what the power stations of Brazil, Great Britain or France are producing now, as a chord, each source as loud as its share. INTERNET: RIPE Atlas probes in homes and offices of the world ping a root server, a blip for each answer; ROUTING: every BGP update seen by a route collector, live, a grain each. BITCOIN: the queue of transactions as a mass of noise, every block mined a gong. POWER also from Brazil (ONS, minute by minute). UNDERGROUND and TRAFFIC: the next trains of the Hong Kong MTR, every free taxi of Singapore by its GPS, the lines of the London Underground and the road counters of Paris. The coolers of the AI data centres have no public sensor: what is heard is what feeds them and what runs through them.'],
-  stars:['#f3e7b0','The sky and its times','A third clock, wider than the day, computed from the real positions of the bodies. THE MOON: dark nights at the new Moon, its light opening the night when it is up and full; the music grows as it waxes; spring tides at new and full Moon make the sea weigh more. THE YEAR: the season of your hemisphere (winter slower, nearer the earth, the deep sea and the cosmos); the solstices bring THE STILL SUN, the equinoxes THE BALANCE. THE SIGNS: the element of the sign of the Sun, of the Moon and of the sign rising on your horizon favours its spheres (fire: sky and cosmos; earth: earth and machines; air: air and cities; water: the sea); cardinal signs make shorter scenes, fixed signs longer ones, mutable signs more passages. THE PLANETS: their aspects sound in the chord as intervals, after Kepler (opposition an octave, trine a fifth, square a fourth, sextile a minor third, conjunction a unison); Mercury retrograde sends everything back as an echo. THE STARS: the bright star at your meridian at night is the highest voice of the chord. THE GREAT YEAR: the Moon’s voice is out of tune by as many cents as the degrees the signs have slipped from the stars.'],
-  sys:['#ffffff','The planet’s mood','Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events. Each scene listens to one part of the planet: air, sea, earth, sun and sky, the cosmos, cities, machines, or all of it.']};
-{const pop=document.getElementById('pop'),TOUCH=matchMedia('(pointer: coarse)').matches;let hideT;
- const show=k=>{const [c,t,x]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML='<b style="color:'+c+'">'+t+'</b>'+x;pop.classList.add('on');clearTimeout(hideT);if(TOUCH)hideT=setTimeout(()=>pop.classList.remove('on'),12000)};
- document.querySelectorAll('#foot .lg').forEach(el=>{el.addEventListener('mouseenter',()=>{if(!TOUCH)show(el.dataset.k)});el.addEventListener('mouseleave',()=>{if(!TOUCH)pop.classList.remove('on')});
-   el.addEventListener('click',e=>{e.stopPropagation();if(running===false)start();show(el.dataset.k)})})}
+const LEGEND={"SEISMOGRAM": ["#e0a458", "Seismograms", "An hour of the ground under a station of the Global Seismographic Network (EarthScope): Uganda, Madagascar, Algeria, Djibouti, Pakistan, Thailand, Sulawesi, Hokkaido, Ecuador, Chile, Brazil and more. The real waveform of the seismometer, played two to four hundred times faster: the breathing of the oceans on the crust becomes a hum, a far earthquake a blow.", "Earth"], "EARTHQUAKE": ["#e0a458", "Earthquakes", "Every new earthquake of the planet, the moment it is published (USGS, EMSC, and for Japan the seismic intensity network of the JMA), heard as a seismogram: the P wave, the S wave, the long surface waves. Outside the scenes: always.", "Earth"], "VOLCANO": ["#e0a458", "Volcanoes", "The volcanoes on alert now: the observatories of the USGS (Alaska, Hawaii, the Cascades, the Marianas), the volcanic alert levels of GeoNet in New Zealand, the eruptions seen from orbit by NASA EONET. A deep rumble that breathes, as loud as the alert, with the root two octaves down.", "Earth"], "FIRE": ["#e0a458", "Fires, only in the dark", "The fires seen from orbit (NASA EONET). They are heard only when it is night for you: the fire that appears in the dark. A warm low breath and a soft crackle.", "Earth"], "HYDROPHONE": ["#3fb6ff", "Hydrophones", "Microphones under the sea (Orcasound, near Seattle and Vancouver Island, and on a tall ship in Norway), live: orcas, ships, rain on the surface, the sea itself.", "Sea"], "WAVES": ["#3fb6ff", "Waves", "On eighteen coasts and open oceans, each wave with the real height and period of the sea there.", "Sea"], "BUOY": ["#3fb6ff", "Buoys", "The buoys of NOAA on every ocean, their last observation: the height and period of the waves, the wind, the water. Rung like a bell buoy: every wave may ring the bell, the higher the sea the more often; the bell is tuned by the temperature of the water.", "Sea"], "TIDE": ["#3fb6ff", "Tides", "Two or three days of the sea level of a tide gauge (the IOC network of UNESCO, or NOAA), sung in a few minutes.", "Sea"], "RIVER": ["#3fb6ff", "Rivers", "The rivers of the world: the discharge of the great rivers measured by the USGS every quarter of an hour; the Nile, the Amazon, the Congo, the Ganges, the Yangtze, the Mekong, the Danube, the Tiber and more from the Copernicus flood service (GloFAS); the Rhine, the Elbe, the Danube and the Weser at the gauges of Germany. As grains of water.", "Sea"], "SALT": ["#3fb6ff", "Salt", "The salt of the sea, measured by the Argo floats drifting in every ocean: crystals of high notes, denser the saltier the water.", "Sea"], "ICE": ["#3fb6ff", "Ice", "The sea ice of the Arctic and the Antarctic, day by day (NSIDC): glassy bells that ring long, as many as its millions of square kilometres, compared with a year ago.", "Sea"], "OCEAN CURRENT": ["#3fb6ff", "Currents", "The currents of the open ocean (the Kuroshio, the Gulf Stream, the Agulhas, the Humboldt…), their speed and direction now: a slow glide, wider the faster the water; warmer water, a brighter tone.", "Sea"], "WIND": ["#d6ecff", "Wind", "The anemometers of seventy places on every continent (Open-Meteo) and the 1,300 automatic stations of Japan (AMeDAS). Each wind a band of air in its place of the stereo field, moving between the wind and its gusts; above 18 km/h it makes the partials of the root sing, like an aeolian harp.", "Air"], "RAIN": ["#d6ecff", "Rain", "Wherever it rains now, among the seventy places, in Japan, Singapore and Hong Kong: every millimetre becomes drops.", "Air"], "DAWN": ["#d6ecff", "Dawn", "The wind of the places where the Sun is rising, one after the other, with a bell.", "Air"], "DUST": ["#d6ecff", "Dust", "The dust in the air over the deserts and the cities (the Sahara, the Bodélé, the Gobi, the Taklamakan, the Atacama, Delhi, Beijing, Cairo…), from the Copernicus atmosphere service: a cloud of tiny grains, as dense as the micrograms in a cubic metre. The earth carried by the wind.", "Air"], "CARBON": ["#d6ecff", "Carbon", "The carbon dioxide of the air of the whole planet, measured on Mauna Loa: the parts per million become hertz (431 ppm, 86.3 Hz), beating slowly against the same note a year ago.", "Air"], "BIRDS": ["#d6ecff", "Birds", "Real birds, heard minutes ago by the microphones of the BirdNET stations of BirdWeather, all over the world: the recording itself, the species recognised, sometimes slowed.", "Air"], "SOLAR WIND": ["#ff8a3d", "Solar wind", "Measured live a million and a half kilometres from us, toward the Sun (NOAA): its speed is the height of a band of air, its density a crackle; when its magnetic field points south a minor second appears.", "Sky"], "SUN": ["#ff8a3d", "Sun", "The X-rays of the Sun seen by the GOES satellites become bells, its protons the clicks of a Geiger counter.", "Sky"], "MAGNETIC FIELD": ["#ff8a3d", "Magnetic field", "A day of the Earth’s field at one of the observatories of INTERMAGNET (Kakioka, Hyderabad, Beijing, Addis Ababa, Mbour, Hermanus, Huancayo, Tatuoca, Tahiti and more), bending a deep drone.", "Sky"], "FIELD IN ORBIT": ["#ff8a3d", "Field in orbit", "The magnetic field 36,000 km above the Earth, measured by the GOES satellite: six hours of it bend a drone, an octave above the field of the ground.", "Sky"], "RADIATION BELTS": ["#ff8a3d", "Radiation belts", "The electrons of the outer radiation belt, counted by GOES: a shimmering band of high air, as dense as their flux.", "Sky"], "SPACE STATION": ["#ff8a3d", "Space station", "The ISS, live: its latitude is the pitch, its longitude the place in the stereo field, sunlight or shadow its brightness.", "Sky"], "CITIZEN SENSORS": ["#22d65a", "Citizen sensors", "The small stations of Sensor.Community and openSenseMap in cities of every continent, and the air monitors of Shanghai: temperature, humidity and fine dust, a bell for each reading.", "Cities"], "NOISE METER": ["#22d65a", "Noise meters", "The sound level meters of streets, published on ThingSpeak: their last measurements, one pulse each.", "Cities"], "OPEN MICROPHONE": ["#22d65a", "Open microphones", "Microphones left open, live, in gardens, forests, ponds, rooftops and harbours of the world (the Locus Sonus soundmap): heard as they are, barely filtered.", "Cities"], "SMART CITIZEN": ["#22d65a", "Smart citizen kits", "The Smart Citizen kits publishing now: the light they measure opens a tone (a dark street, a closed tone), the noise of the street gives its pulse.", "Cities"], "RADIATION": ["#22d65a", "Radiation", "The Geiger counters of the citizens of Safecast: the clicks as they come, at the real rate of the counts per minute, soft and far.", "Cities"], "MAINS HUM": ["#ff5cf0", "Mains hum", "The frequency of the electricity grid of Great Britain, every fifteen seconds (Elexon): the hum of every transformer, 50 Hz and its harmonics, beating against a fixed 50.", "Machines"], "POWER": ["#ff5cf0", "Power", "What the power stations of Brazil, Great Britain, France and Denmark are producing now, as a chord, each source as loud as its share.", "Machines"], "INTERNET": ["#ff5cf0", "Internet", "RIPE Atlas probes in homes and offices of the world ping a root server: a blip for each answer.", "Machines"], "ROUTING": ["#ff5cf0", "Routing", "Every BGP update seen by a route collector, live: a grain each.", "Machines"], "BITCOIN": ["#ff5cf0", "Bitcoin", "The queue of transactions as a mass of noise, every block mined a gong.", "Machines"], "UNDERGROUND": ["#ff5cf0", "Underground", "The next trains of the Hong Kong MTR, the lines of the London Underground.", "Machines"], "TRAFFIC": ["#ff5cf0", "Traffic", "Every free taxi of Singapore by its GPS, the road counters of Paris.", "Machines"], "SHIPS": ["#ff5cf0", "Ships", "The ships of the Baltic and the Gulf of Finland, by their transponders (AIS, Digitraffic): each a low soft horn far away, higher the faster it goes.", "Machines"], "TRAINS": ["#ff5cf0", "Trains", "Every train running in Finland, by its GPS (Digitraffic): each a pulse as fast as the train, together a slow polyrhythm.", "Machines"], "BIKES": ["#ff5cf0", "Bikes", "The docks of bike sharing in Paris, Milan, New York, Barcelona, London, Chicago, Mexico City (CityBikes): each dock a small bell, high if it is full of bikes, low if they have gone.", "Machines"], "AIRCRAFT": ["#ff5cf0", "Aircraft", "The aircraft in the air now, seen by the receivers of the OpenSky Network: each a long glide, as high as it flies, rising or falling with it.", "Machines"], "DEEP SPACE": ["#a99bff", "Deep space", "The three great antennas of NASA’s Deep Space Network (Goldstone, Madrid, Canberra) talking now with the probes of the solar system: each probe a tone, low the farther it is; a call goes out and its answer comes back one second for every hour that light takes.", "Cosmos"], "ORBITS": ["#a99bff", "Orbits", "Real satellites (the space station, Hubble, the weather satellites, GPS, radio-amateur satellites): each a note at every turn around the Earth, six hundred times faster (CelesTrak).", "Cosmos"], "SATELLITE RADIO": ["#a99bff", "Satellite radio", "Recordings made in the last hours by the amateur ground stations of SatNOGS while a satellite passed over them: beacons, telemetry, carriers in the noise.", "Cosmos"], "THE SUN ON THE RADIO": ["#a99bff", "The Sun on the radio", "The radio telescopes that listen to the Sun at eight frequencies, from 245 MHz to 15 GHz, as the partials of a chord.", "Cosmos"], "AURORA": ["#a99bff", "Aurora", "How much of the sky is lit now by the aurora, north and south (NOAA).", "Cosmos"], "ASTEROID": ["#a99bff", "Asteroids", "The asteroids passing the Earth today (NASA): each a slow glide, higher the closer.", "Cosmos"], "COSMIC RAYS": ["#a99bff", "Cosmic rays", "The neutron monitors (Oulu, the South Pole, Jungfraujoch, Thule, Mexico City, Rome, Kerguelen…) counting the particles that come from outside the solar system: a click each.", "Cosmos"], "GRAVITATIONAL WAVE": ["#a99bff", "Gravitational waves", "The last ripple of spacetime registered by LIGO, Virgo and KAGRA, as a chirp.", "Cosmos"], "LAUNCH": ["#a99bff", "Launches", "The next rocket: a rumble that grows as the countdown shortens.", "Cosmos"], "METEOR": ["#a99bff", "Meteors", "Yesterday’s meteors, seen by the cameras of the Global Meteor Network: each a falling note, faster for faster meteors, louder for brighter ones. The cosmic dust that reaches the Earth.", "Cosmos"], "MOON": ["#f3e7b0", "The Moon", "Its phase decides how dark the night is (new Moon: darker, more voids; the Moon up: its light opens the night as much as it is lit), how dense the music grows, how much the sea weighs (spring tides at new and full Moon). Its rising and setting for you are told.", "The sky"], "THE YEAR": ["#f3e7b0", "The year", "The season of your hemisphere (winter slower, nearer the earth, the deep sea and the cosmos; summer more open). The solstices bring THE STILL SUN, the equinoxes THE BALANCE.", "The sky"], "SIGNS": ["#f3e7b0", "The signs", "The sign of the Sun (a month), of the Moon (two days and a half): their element favours its spheres (fire: sky and cosmos; earth: earth and machines; air: air and cities; water: the sea); cardinal signs make shorter scenes, fixed signs longer ones, mutable signs more passages.", "The sky"], "RISING": ["#f3e7b0", "Rising", "The sign rising on your eastern horizon, the ascendant, every two hours: its element favours its spheres too.", "The sky"], "ENCOUNTER": ["#f3e7b0", "Encounters", "The aspects between the Sun, the Moon and the planets sound in the planet’s chord as intervals, after Kepler: the opposition an octave, the trine a fifth, the square a fourth, the sextile a minor third, the conjunction a unison. Mercury retrograde sends everything back as an echo.", "The sky"], "STAR": ["#f3e7b0", "The star", "The bright star crossing your meridian at night is the highest voice of the chord: higher if blue, louder if bright.", "The sky"], "THE GREAT YEAR": ["#f3e7b0", "The Great Year", "The spring point slips through the constellations one degree every 72 years: the Moon’s voice in the chord is out of tune by as many cents as the degrees the signs have slipped from the stars.", "The sky"], "THE PLANET'S CHORD": ["#f2c33a", "The chord", "The only generated sound, and it too is decided by the planet: the key from the average temperature of fifty places, the mode from their clouds; the magnetic agitation widens its beating, the wind makes it breathe; above it the voices of the sky.", "Passages"], "MOOD": ["#f2c33a", "Mood", "Order and chaos are not chosen here: the magnetic storm, the earthquakes of the last hour, the wind and the solar wind decide them. A calm planet gives few layers, long sounds and more voids; an agitated planet more layers and denser events.", "Passages"], "LIGHT": ["#f2c33a", "Light", "Each scene chooses a light (your light, the dawn going around the world, the sunset, noon, midnight, the antipodes) and listens to the places that are in it.", "Passages"], "ONE BODY": ["#f2c33a", "One body", "For a while all the sensors pass through one filter chosen by the planet: under water, a veil, a breathing at the period of a real wave, a phaser that turns with the magnetic storm, a dark dub echo.", "Passages"], "THE LIGHT PASSES": ["#f2c33a", "The light passes", "A dawn or a sunset crosses the whole music.", "Passages"], "THE DAWN GOES AROUND THE WORLD": ["#f2c33a", "The dawn goes around", "The places where the Sun is rising, one after the other, in the order the Sun reached them.", "Passages"], "EMERGENCE": ["#f2c33a", "Emergence", "One sensor stays alone and everything else withdraws, then comes back.", "Passages"], "VOID": ["#f2c33a", "Void", "Almost nothing: only the earthquakes go on.", "Passages"], "THE STILL SUN": ["#f2c33a", "The still Sun", "At the solstices. In winter the longest night: everything withdraws to the ground, the deep sea and the far antennas, almost dark, then the light comes back. In summer the shortest night: everything opens.", "Passages"], "THE BALANCE": ["#f2c33a", "The balance", "At the equinoxes, day and night of the same length: a day and a night in twenty-four seconds, four times.", "Passages"], "about": ["#ffffff", "AMBIENET S", "<p>An endless ambient music made only of sensors. Everything that sounds comes from an instrument already installed somewhere in the world and already connected to the internet: seismometers, hydrophones, buoys, open microphones, magnetometers, anemometers, rain gauges, tide gauges, river gauges, the satellites that watch the Sun, the space station, the antennas that talk with the probes, the Geiger counters and the small stations that citizens put on their balconies, the transponders of ships and aircraft, the microphones that recognise birds.</p><p>Some are heard as they are; the others are numbers, and the numbers are turned into sound. Nothing is recorded, nothing is invented: if the sensors are quiet, the music is quiet. The key, the mode, order and chaos are decided by the planet; where we listen is decided by the real rotation of the Earth; the Moon, the year, the signs, the planets and the stars give a third clock, wider than the day.</p><p>The disc turns with the Earth: noon at the top, midnight at the bottom, every sound lit on its ring at the longitude of its instrument. SCORE and WORDS switch with the button or the V key. A project by Jacopo Natoli.</p>", ""]};
+{const pop=document.getElementById('pop'),foot=document.getElementById('foot'),veil=document.getElementById('veil'),TOUCH=matchMedia('(pointer: coarse)').matches;let cur=null,hideT;
+ /* keep the grey line, the words and the score above the bar, however many lines the bar takes (phones) */
+ const place=()=>{const fh=foot.offsetHeight;msgEl.style.bottom=(fh+22)+'px';stage.style.bottom=(fh+60)+'px';SC.footH=fh};
+ place();addEventListener('resize',()=>{place();render()});
+ const show=(k,long)=>{const [c,t,x,fam]=LEGEND[k];pop.style.borderLeftColor=c;pop.innerHTML=(long?'<button class="x" aria-label="close">×</button>':'')+(fam?'<i style="color:'+c+';filter:brightness(.62)">'+fam+'</i>':'')+'<b>'+t+'</b>'+(x.startsWith('<p>')?x:'<p>'+x+'</p>');pop.classList.toggle('long',!!long);pop.scrollTop=0;pop.classList.add('on');veil.classList.add('on');cur=k;popPlace();clearTimeout(hideT);if(TOUCH&&!long)hideT=setTimeout(hide,15000);const bx=pop.querySelector('.x');if(bx)bx.onclick=e=>{e.stopPropagation();hide()}};
+ const hide=()=>{pop.classList.remove('on','long');veil.classList.remove('on');cur=null};
+ const bar=document.getElementById('bar'),FW=[...foot.querySelectorAll('.fw')],PN=[...foot.querySelectorAll('.pn')];let openF=null;
+ const HOT={"earth": "#5a3a12", "sea": "#0f4a78", "air": "#4a6a86", "sky": "#a4440c", "city": "#1d7a3a", "mach": "#6a1a62", "cosmos": "#3a2a86", "stars": "#5a5020", "pass": "#8a6a00"};
+ const popPlace=()=>{const p=foot.querySelector('.pn.on');if(p&&!foot.classList.contains('tight')){const top=p.getBoundingClientRect().top;pop.style.top=Math.max(120,top/2+8)+'px';pop.style.maxHeight=Math.max(180,top-36)+'px'}else{pop.style.top='';pop.style.maxHeight=''}};
+ const openFam=f=>{const i=FW.findIndex(b=>b.dataset.f===f),j=FW.findIndex(b=>b.dataset.f===openF);
+   PN.forEach(p=>{p.classList.remove('out-l','out-r');if(p.classList.contains('on')&&p.dataset.f!==f){p.classList.remove('on');if(f)p.classList.add(i>j?'out-l':'out-r')}});
+   FW.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
+   openF=f;bar.classList.toggle('hot',!!f);document.body.classList.toggle('deck',!!f);if(!f){if(cur)hide();return}
+   bar.style.setProperty('--hot',HOT[f]);const p=PN[PN.findIndex(x=>x.dataset.f===f)];
+   if(j>=0){p.classList.add(i>j?'from-r':'from-l');void p.offsetWidth;p.classList.remove('from-l','from-r')}
+   p.classList.add('on');p.scrollTop=0;if(foot.classList.contains('tight'))FW[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
+ /* with a mouse it is enough to pass over a word: the page opens and the bar takes its colour; leaving the bar closes it */
+ const HOVER=!TOUCH&&matchMedia('(hover: hover)').matches;let hovT=null;
+ FW.forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();if(running===false)start();if(HOVER&&openF===b.dataset.f)return;openFam(openF===b.dataset.f?null:b.dataset.f)});
+   if(HOVER)b.addEventListener('mouseenter',()=>{clearTimeout(hovT);if(openF===b.dataset.f)return;if(openF)openFam(b.dataset.f);else hovT=setTimeout(()=>openFam(b.dataset.f),120)})});
+ if(HOVER){foot.addEventListener('mouseleave',()=>{clearTimeout(hovT);hovT=setTimeout(()=>{if(!pop.classList.contains('long'))openFam(null)},450)});foot.addEventListener('mouseenter',()=>clearTimeout(hovT));
+   bar.querySelectorAll('.logo,.vw').forEach(el=>el.addEventListener('mouseenter',()=>{clearTimeout(hovT);if(openF)hovT=setTimeout(()=>openFam(null),300)}))}
+ const fams=bar.querySelector('.fams'),fit=()=>{foot.classList.remove('tight');if(innerWidth<=760||fams.scrollWidth>fams.clientWidth+2)foot.classList.add('tight');place();popPlace()};
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+ /* the bar listens: each family counts the sensors of its family sounding now, each item fills its dot */
+ const ITEMS=[...foot.querySelectorAll('.it')];
+ setInterval(()=>{const now=performance.now(),n={};
+   for(const el of ITEMS){const k=el.dataset.k;let on=(ACT[k]||0)>now;if(k==='MOON')on=on||SKY.B.Moon.alt>0;if(k==='STAR')on=on||!!starNow();if(k==='SIGNS'||k==='RISING')on=true;
+     el.classList.toggle('on',on);if(on){const f=el.closest('.pn').dataset.f;n[f]=(n[f]||0)+1}}
+   for(const b of FW){const sp=b.querySelector('sup')||b.appendChild(document.createElement('sup'));sp.textContent=n[b.dataset.f]||''}
+   if(!foot.classList.contains('tight')&&fams.scrollWidth>fams.clientWidth+2)fit()},700);
+ document.querySelectorAll('#foot .lg').forEach(el=>{const long=el.dataset.k==='about';
+   el.addEventListener('mouseenter',()=>{if(!TOUCH&&!long&&!pop.classList.contains('long'))show(el.dataset.k)});
+   el.addEventListener('mouseleave',()=>{if(!TOUCH&&!long&&!pop.classList.contains('long'))hide()});
+   el.addEventListener('click',e=>{e.stopPropagation();if(running===false)start();cur===el.dataset.k?hide():show(el.dataset.k,long||TOUCH)})});
+ addEventListener('pointerdown',e=>{if(cur&&!e.target.closest('#foot .lg')&&!e.target.closest('#pop'))hide();if(openF&&!e.target.closest('#foot')&&!e.target.closest('#pop'))openFam(null)});
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(cur)hide();else if(openF)openFam(null)});
+ if(/[?&#]about\b/.test(location.search+location.hash))setTimeout(()=>show('about',true),600);
+}
 
 /* ============ start ============ */
 /* phones: iOS mutes the Web Audio of a page when the ringer switch is on silent, and unlocks sound only on a real
@@ -1382,7 +1698,7 @@ async function start(){
   log('MOOD','listening to the sensors of the planet',6);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();passageLoop();
-  skyLoop();chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
+  skyLoop();volcanoDeck();fireDeck();buoyDeck();saltDeck();dustDeck();birdsDeck();beltsDeck();radiationDeck();moveDeck();meteorDeck();chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
 }
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 start();
