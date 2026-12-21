@@ -396,8 +396,10 @@ def antarctica():
             yr, jd = int(last[1][:4]), int(last[1][4:])
             hh = last[2].zfill(4)
             t = datetime(yr, 1, 1, int(hh[:2]), int(hh[2:]), tzinfo=timezone.utc) + timedelta(days=jd - 1)
-        except Exception:
+        except Exception as ex:
             empty += 1
+            if empty <= 2:
+                print("  antarctica line", sid, last, ex)
             continue
         if t < NOW - timedelta(days=3):
             stale += 1
