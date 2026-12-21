@@ -384,9 +384,13 @@ def antarctica():
         for line in txt.splitlines():
             q = line.split()
             if len(q) >= 8 and re.match(r"^\d{7}$", q[1] or ""):
-                last = q
+                tv, wv = num(q[3]), num(q[5])
+                if (tv is not None and abs(tv) < 444) or (wv is not None and abs(wv) < 444):
+                    last = q
         if not last:
             empty += 1
+            if empty <= 2:
+                print("  antarctica sample", sid, repr(txt[-240:]))
             continue
         try:
             yr, jd = int(last[1][:4]), int(last[1][4:])
