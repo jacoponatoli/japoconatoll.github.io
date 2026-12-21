@@ -59,7 +59,7 @@ body.deck #ls,body.deck #lsl{opacity:.45}
 #bar .fw.on::before{transform:scale(1.5)}#bar.hot .fw.on::before{background:#fff}
 #bar.hot .fw{opacity:.55}#bar.hot .fw.on{opacity:1}
 #bar .fw sup{display:inline-block;min-width:.7em;font:400 10px/1 ui-monospace,Menlo,monospace;margin-left:.2em;vertical-align:.9em;opacity:.75}
-#stage,#msg{transition:opacity .6s}body.deck #stage{opacity:.22}body.deck #msg{opacity:0}
+#stage,#msg{transition:opacity .6s}body.scoring #msg{opacity:0!important}#clk{position:fixed;bottom:58px;left:24px;right:24px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}body.scoring #clk{opacity:.5}#clk b{font-weight:700;opacity:1}#clk span{margin-right:2.2em}body.deck #stage{opacity:.22}body.deck #msg{opacity:0}
 #bar .vw{flex:none;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;cursor:pointer;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;-webkit-user-select:none;user-select:none}
 #bar .vw i{font-style:normal;padding:8px 10px;color:#fff;opacity:.6;transition:background-color .25s,color .25s,opacity .25s}
 #bar .vw i.on{background:#fff;color:#000;opacity:1}
@@ -4535,7 +4535,7 @@ const LEGEND={
 };
 {const pop=document.getElementById('pop'),foot=document.getElementById('foot'),TOUCH=matchMedia('(pointer: coarse)').matches;let cur=null,hideT;
  // keep the grey scene line and the popup above the legend, however many lines the legend takes (phones)
- const place=()=>{const fh=foot.offsetHeight;msgEl.style.bottom=(fh+22)+'px';stage.style.bottom=(fh+60)+'px';try{if(LS.cv)lsLayout()}catch(e){}};
+ const place=()=>{const fh=foot.offsetHeight;msgEl.style.bottom=(fh+22)+'px';{const c=document.getElementById('clk');if(c)c.style.bottom=(fh+22)+'px'}stage.style.bottom=(fh+60)+'px';try{if(LS.cv)lsLayout()}catch(e){}};
  place();addEventListener('resize',()=>{place();render()});
  const veil=document.getElementById('veil');
  const FAM_OF={"soundtrack": "from the archives", "invent": "made here", "gen": "made here", "minimal": "made here", "themes": "made here", "gong": "made here", "kick": "made here", "techno": "made here", "dub": "made here", "game": "made here", "illusion": "made here", "arch": "from the archives", "mix": "from the archives", "organ": "from the archives", "winds": "from the archives", "windsclean": "from the archives", "violins": "from the archives", "guitar": "from the archives", "jazz": "from the archives", "song": "from the archives", "mantra": "from the archives", "sacred": "from the archives", "hiphop": "from the archives", "question": "voices", "poem": "voices", "spoken": "voices", "word": "voices", "net": "the world", "sensor": "the world", "cosmos": "the world", "forecast": "the world", "animals": "the world", "body": "the world", "live": "the world", "room": "the world", "haunt": "memory and time", "ghost": "memory and time", "common": "memory and time", "millennium": "memory and time", "without": "memory and time", "hardware": "machines", "lang": "machines", "first": "machines", "servers": "machines", "taste": "machines", "error": "machines", "static": "machines", "change": "passages", "form": "passages", "era": "passages", "melos": "passages", "accord": "passages", "emerge": "passages", "filter": "passages"};
@@ -4630,10 +4630,10 @@ function lsInit(){
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
-  {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+10);LS.top=LS.ocY+90}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
+  {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+14);LS.top=LS.ocY+104}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
 LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.atTop=LS.dens-34;LS.g=Math.max(3.5,Math.min(5.5,H/160));LS.stH=Math.round(LS.g*17);LS.stTop=LS.atTop-LS.stH-4;LS.stMid=LS.stTop+LS.stH/2;LS.bot=LS.stTop-8;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.querySelectorAll(':scope>span')];
-  {const oc=LS.labEl.querySelectorAll('#lsoc span'),yOf=d=>LS.ocY+(1-d)*LS.ocH;[.85,.5,.15].forEach((d,i)=>{oc[i].style.top=(yOf(d)-4)+'px'});oc[3].style.top=(LS.ocY+LS.ocH+6)+'px';if(oc[4])oc[4].style.top=(LS.ocY+LS.ocH+20)+'px';LS.ocCur=null}
+  {const oc=LS.labEl.querySelectorAll('#lsoc span'),yOf=d=>LS.ocY+(1-d)*LS.ocH;[.85,.5,.15].forEach((d,i)=>{oc[i].style.top=(yOf(d)-4)+'px'});oc[3].style.top=(LS.ocY+LS.ocH+6)+'px';if(oc[4])oc[4].style.top=(LS.ocY+LS.ocH+16)+'px';oc[3].style.display='none';LS.ocCur=null}
   LS_FAMS.forEach((f,i)=>{const t=LS.top+i*LS.sh;f[2].forEach((k,j)=>{LS.y[k]=t+LS.sh*(j+.5)/f[2].length;LS.sp[k]=LS.sh/f[2].length});sp[i].style.top=(t+3)+'px'});
   sp[sp.length-2].style.top=(LS.stTop+2)+'px';sp[sp.length-1].style.top=(LS.atTop+8)+'px'}
 let lsLast=0,lsAcc=0,lsT=0;
@@ -4683,6 +4683,8 @@ function wordEnter(it,id,secs){if(!scoreView())return false;if(it.c==='question'
   const same=LSO.texts.filter(o=>o.k===k&&lsT-o.t<(o.hold||8)+3);
   if(!same.some(o=>o.text===TX&&lsT-o.t<5)){
     same.sort((p,q)=>q.t-p.t).slice(2).forEach(o=>{const age=lsT-o.t;if(o.life>age+3){o.hold=Math.min(o.hold||9,age);o.life=age+3}});
+    /* one name large at a time: the one arriving; those still large step back and begin to shrink */
+    for(const q of LSO.texts){const ag=lsT-q.t,h=q.hold||Math.min(9,3.5+q.text.length*.12);if(ag<h)q.hold=Math.max(1.2,ag+.5)}
     LSO.texts.push({t:lsNow,n:LS.tn=(LS.tn||0)+1,y,k,text:TX,col:it.col,life:rr(16,26),mode:lsExitPick(),ord:pick(['ltr','rtl','rnd']),spd:rr(.7,1.3),script:pick(LS_SCRIPTS)})}
   if(k)try{lsRel(it,k,y)}catch(e){}
   if(k)try{lsFxEvent(k,it.text,secs)}catch(e){}
@@ -4761,7 +4763,7 @@ function lsRelDraw(){const cx=LS.cx;
   LSK.census=LSK.census.filter(C=>{const x=lsX(C.t);if(x<-60)return false;cx.save();cx.globalAlpha=.55;cx.fillStyle='#fff';cx.fillRect(Math.round(x),LS.atTop+2,1,LS.dens-LS.atTop-4);
     cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='top';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(C.m+"'",x+3,LS.atTop+3);
     cx.globalAlpha=.95;C.a.forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(Math.round(x+3+(i%6)*6),Math.round(LS.atTop+14+(i/6|0)*6),5,5)});cx.restore();return true});
-  LSK.rel=LSK.rel.filter(L=>{const xr=lsX(Math.max(L.t1,L.t2||L.t1));if(xr<-40)return false;const age=lsNow-L.born,g=Math.min(1,age/.8),fa=age<20?.85:Math.max(.45,.85-(age-20)/40);
+  LSK.rel=LSK.rel.filter(L=>{const xr=lsX(Math.max(L.t1,L.t2||L.t1));if(xr<-40)return false;const age=lsNow-L.born,g=Math.min(1,age/.8),fa=age<12?.75:Math.max(.2,.75-(age-12)/30);
     cx.save();cx.lineWidth=1;cx.globalAlpha=fa;let lx=0,ly=0;
     if(L.m==='together'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle='#fff';cx.globalAlpha=fa*.55;cx.beginPath();cx.moveTo(x1,L.y1);cx.lineTo(x1+(x2-x1)*g,L.y1+(L.y2-L.y1)*g);cx.stroke();
       cx.globalAlpha=fa;cx.beginPath();cx.arc(x1,L.y1,2,0,7);cx.fill();if(g>=1){cx.beginPath();cx.arc(x2,L.y2,2,0,7);cx.fill()}}
@@ -4769,7 +4771,7 @@ function lsRelDraw(){const cx=LS.cx;
     else if(L.m==='converge'){const x1=lsX(L.t1),x2=lsX(L.t2);cx.strokeStyle=cx.fillStyle=L.col;L.from.forEach(q=>{cx.strokeStyle=q.col;lsArrow(cx,x1,q.y,x2,L.y2,g)});lx=x2+5;ly=L.y2}
     else if(L.m==='chord'){const x=lsX(L.t1),y0=Math.min(...L.ys),y1=Math.max(...L.ys);cx.strokeStyle=L.col;cx.beginPath();cx.moveTo(x,y0-6);cx.lineTo(x,y0-6+(y1-y0+12)*g);cx.stroke();
       L.ys.forEach((y,i)=>{cx.fillStyle=L.cols[i];cx.beginPath();cx.arc(x,y,3,0,7);cx.fill()});lx=x+5;ly=y0-6}
-    if(L.word&&g>=1){cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle=L.col;cx.globalAlpha=fa;cx.fillText(L.word,lx,ly-7)}
+    if(L.word&&g>=1&&age<25){cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle=L.col;cx.globalAlpha=fa;cx.fillText(L.word,lx,ly-7)}
     cx.restore();return true})}
 
 /* ============ persistence: what leaves leaves an afterimage ============
@@ -4781,7 +4783,7 @@ function lsPhInit(){if(!LS.cv)return;const W=LS.cv.width,H=LS.cv.height;if(!LSP.
   if(LSP.cv.width!==W||LSP.cv.height!==H){LSP.cv.width=W;LSP.cv.height=H;LSP.cx=LSP.cv.getContext('2d')}}
 function lsStamp(x,y,w,h){try{lsPhInit();const d=LS.d,sx=Math.max(0,Math.round(x*d)),sy=Math.max(0,Math.round(y*d)),sw=Math.min(LS.cv.width-sx,Math.round(w*d)),sh=Math.min(LS.cv.height-sy,Math.round(h*d));if(sw<4||sh<4)return;
   const k=pick([3,4,6]),t=LSP.tmp;t.width=Math.max(1,sw/k|0);t.height=Math.max(1,sh/k|0);const tx=t.getContext('2d');tx.drawImage(LS.cv,sx,sy,sw,sh,0,0,t.width,t.height);
-  const p=LSP.cx;p.save();p.imageSmoothingEnabled=false;p.globalAlpha=.32;p.drawImage(t,0,0,t.width,t.height,sx,sy,sw,sh);p.restore()}catch(e){}}
+  const p=LSP.cx;p.save();p.imageSmoothingEnabled=false;p.globalAlpha=.18;p.drawImage(t,0,0,t.width,t.height,sx,sy,sw,sh);p.restore()}catch(e){}}
 function lsPhFrame(dt){if(!LSP.cx)return;const p=LSP.cx,W=LSP.cv.width,H=LSP.cv.height;LSP.acc+=LS_SPEED*dt*LS.d;const n=Math.floor(LSP.acc);
   if(n>0){LSP.acc-=n;p.save();p.globalCompositeOperation='copy';p.drawImage(LSP.cv,-n,0);p.restore()}
   LSP.dec+=dt;if(LSP.dec>1.5){LSP.dec=0;p.save();p.globalCompositeOperation='destination-out';p.fillStyle='rgba(0,0,0,.06)';p.fillRect(0,0,W,H);p.restore()}
@@ -4952,9 +4954,9 @@ function lsPost(dt){const cv=LS.cv,cx=LS.cx,W=cv.width,H=cv.height,st=LS.st||{},
   if(typeof KICK_ON!=='undefined'&&KICK_ON&&!f)cv.style.transform=`scale(${(1+(LEVEL.kick||0)*.012).toFixed(4)})`;else if(!f&&cv.style.transform)cv.style.transform=''}
 function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
-  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;render()}lsLast=ts;return}
+  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;document.body.classList.remove('scoring');render()}lsLast=ts;return}
   if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
-  if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';if(!LS.edges)lsBands();render()}
+  if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';document.body.classList.add('scoring');if(!LS.edges)lsBands();render()}
   const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}try{lsFxFrame(dt)}catch(e){}
   cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
   /* the lanes: the sounds playing in a family share its stave */
@@ -4976,7 +4978,7 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   LSO.vlines=LSO.vlines.filter(o=>{const x=lsX(o.t);if(x<-20)return false;cx.save();cx.strokeStyle=cx.fillStyle=o.col;cx.globalAlpha=o.a;cx.lineWidth=o.z==='tick'?2.2:1.3;cx.beginPath();
     if(o.z==='tick'){cx.moveTo(x,o.y-o.h*.42);cx.lineTo(x,o.y+o.h*.42)}else if(o.z==='zig'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top-6);cx.lineTo(x,LS.bot)}cx.stroke();
     if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;const d=o.w0?(o.dur!=null?o.dur:Date.now()/1000-o.w0):null;cx.fillText(o.text+(d!=null?' · '+hms(d):''),x+4,LS.top-8)}cx.restore();return true});
-  try{lsClockDraw()}catch(e){}
+
   LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
   try{lsStaffDraw()}catch(e){}
   try{lsFxMarks()}catch(e){}
@@ -4994,12 +4996,11 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
     if(!o.ch){const L=[...o.text],sav=cx.font;cx.font='800 10px Archivo,"Arial Black",Arial,sans-serif';o.ch=L.map((c,i)=>({c,w:cx.measureText(c).width/10,r:R(),syl:lsSylBreak(L,i)}));cx.font=sav}
     if(!o.mode){o.mode='pixel';o.ord='rnd';o.spd=1;o.script=LS_SCRIPTS[0]}
     lsExitDraw(o,x,y,size,shrink,a,ease);
-    if(!o.st&&shrink>.45){o.st=1;const w=o.w||100;LSO.stampQ=(LSO.stampQ||[]);LSO.stampQ.push([x-w-4,y-size*1.2,w+8,size*1.6])}
     cx.restore();return true});
   try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}
   /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
-  {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-14);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
-    cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-20);cx.lineTo(nx+5,LS.top-20);cx.lineTo(nx+.5,LS.top-14);cx.closePath();cx.fill();
+  {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-19);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
+    cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-26);cx.lineTo(nx+5,LS.top-26);cx.lineTo(nx+.5,LS.top-20);cx.closePath();cx.fill();
     try{bnaDraw(nx)}catch(e){}
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
       cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill();
@@ -5123,12 +5124,12 @@ function bnaNext(cx){if(!BNA.run.length)BNA.run=bnaRun();const text=BNA.run.shif
    every crossing, a dot at NOW, and the words of the trajectory. On the left the three names, the present one lit. */
 /* THE GUIDE, under the strip of order and chaos, on the same twenty minutes: a band coloured by the guide of each
    stretch, with its name where it begins; the present guide is written at NOW; where nobody leads the band is empty. */
-function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+17,h=11,x0=126,x1=LS.nowX,span=1200,t=Date.now()/1000,xOf=s=>x1-(t-s)/span*(x1-x0),F='ui-monospace,Menlo,Consolas,monospace';
+function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+14,h=11,x0=126,x1=LS.nowX,span=1200,t=Date.now()/1000,xOf=s=>x1-(t-s)/span*(x1-x0),F='ui-monospace,Menlo,Consolas,monospace';
   cx.save();cx.globalAlpha=.25;cx.strokeStyle='#fff';cx.lineWidth=.6;cx.strokeRect(x0+.5,y+.5,x1-x0,h);cx.textBaseline='middle';cx.font='8px '+F;
   const H=GU.hist;for(let i=0;i<H.length;i++){const a=Math.max(x0,xOf(H[i].t)),b=i<H.length-1?xOf(H[i+1].t):x1;if(b<x0||!H[i].g)continue;const G=GUIDES[H[i].g],fade=Math.min(b-a,GU.fade/span*(x1-x0));
     const gr=cx.createLinearGradient(a,0,a+Math.max(1,fade),0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,G.col);cx.globalAlpha=.42;cx.fillStyle=gr;cx.fillRect(a,y,b-a,h);
     cx.globalAlpha=.8;cx.fillStyle='#fff';cx.fillRect(Math.round(a),y-2,1,h+4);if(b-a>cx.measureText(G.n).width+10&&i<H.length-1){cx.globalAlpha=.85;cx.fillStyle=G.col;cx.textAlign='left';cx.fillText(G.n,a+4,y+h/2+.5)}}
-  const g=guideNow(),lab=g?'LED BY '+GUIDES[g].n.toUpperCase():'NOBODY LEADS';cx.font='700 9px '+F;cx.textAlign='right';cx.lineWidth=3;cx.strokeStyle='#000';cx.globalAlpha=1;cx.strokeText(lab,x1-12,y+h/2+.5);cx.fillStyle=g?GUIDES[g].col:'#999';cx.fillText(lab,x1-12,y+h/2+.5);
+  const g=guideNow();cx.globalAlpha=1;cx.fillStyle=g?GUIDES[g].col:'#999';
   if(g){cx.beginPath();cx.arc(x1+.5,y+h/2,3.2,0,7);cx.fill()}
   if(LS.guCur!==g){LS.guCur=g;const e=LS.labEl&&LS.labEl.querySelector('#lsoc span[data-g]');if(e){e.textContent=g?'guide: '+GUIDES[g].n:'guide';e.style.color=g?GUIDES[g].col:'#ffe2b0';e.classList.toggle('on',!!g)}}
   cx.restore()}
@@ -5136,13 +5137,16 @@ function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+17,h=11,x0=126,x1=LS.nowX,
    listening has lasted, all the listening of this browser with how many times the piece has been opened here, and the
    listening of everyone, everywhere: all the time the piece has been heard and how many listenings. */
 const hms=x=>{x=Math.max(0,Math.floor(x));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
-const CLK={sess:0,tot:0,n:0,counted:false};try{const o=JSON.parse(localStorage.getItem('ambienet_clock')||'{}');CLK.tot=o.tot||0;CLK.n=o.n||0}catch(e){}
+const CLK={sess:0,tot:0,n:0,counted:false,t0:Date.now()/1000};try{const o=JSON.parse(localStorage.getItem('ambienet_clock')||'{}');CLK.tot=o.tot||0;CLK.n=o.n||0}catch(e){}
 /* ALL THE LISTENERS: an external counter (Abacus, free, no account): one hit when a listening begins, one hit for every
    minute listened; read again every few minutes. If it cannot be reached, nothing is shown. */
 const GLB={url:'https://abacus.jasoncameron.dev',ns:'jacoponatoli-ambienet',n:null,min:null};
 const glbHit=k=>fetch(`${GLB.url}/hit/${GLB.ns}/${k}`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value!=null)GLB[k==='listens'?'n':'min']=j.value}).catch(()=>{});
 const glbGet=k=>fetch(`${GLB.url}/get/${GLB.ns}/${k}`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value!=null)GLB[k==='listens'?'n':'min']=j.value}).catch(()=>{});
 setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return;if(!CLK.counted){CLK.counted=true;CLK.n++;glbHit('listens');glbGet('minutes')}if(CLK.sess>0&&CLK.sess%60===0)glbHit('minutes');else if(CLK.sess%300===150){glbGet('listens');glbGet('minutes')}CLK.sess++;CLK.tot++;if(CLK.sess%10===0||CLK.sess===1)try{localStorage.setItem('ambienet_clock',JSON.stringify({tot:CLK.tot,n:CLK.n}))}catch(e){}},1000);
+const clkEl=(()=>{const e=document.createElement('div');e.id='clk';document.body.appendChild(e);return e})();
+setInterval(()=>{if(!document.body.classList.contains('scoring'))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null),w0=sc?sc.w0:CLK.t0;
+  clkEl.innerHTML=`<span><b>scene ${S.scene||1}</b> ${hms(Date.now()/1000-w0)}</span>`+`<span>this listening ${hms(CLK.sess)}</span><span>all your listening ${hms(CLK.tot)} · ${CLK.n} ${CLK.n===1?'time':'times'}</span>`+(GLB.min!=null||GLB.n!=null?`<span>all listeners ${GLB.min!=null?hms(GLB.min*60):'—'}${GLB.n!=null?' · '+GLB.n+' listenings':''}</span>`:'')},1000);
 function lsClockDraw(){const cx=LS.cx,y=LS.ocY-7,x1=LS.nowX,F='ui-monospace,Menlo,Consolas,monospace';if(!(y>0))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null);
   const parts=[];if(sc)parts.push(['SCENE '+S.scene+' · '+hms(Date.now()/1000-sc.w0),'#fff']);parts.push(['THIS LISTENING '+hms(CLK.sess),'#bbb']);parts.push(['ALL YOUR LISTENING '+hms(CLK.tot)+' · '+CLK.n+(CLK.n===1?' TIME':' TIMES'),'#888']);if(GLB.min!=null||GLB.n!=null)parts.push(['ALL LISTENERS '+(GLB.min!=null?hms(GLB.min*60):'—')+(GLB.n!=null?' · '+GLB.n+' LISTENINGS':''),'#777']);
   cx.save();cx.font='700 9px '+F;cx.textBaseline='middle';cx.textAlign='right';let x=x1;for(let i=parts.length-1;i>=0;i--){const [t,c]=parts[i];cx.fillStyle=c;cx.globalAlpha=.9;cx.fillText(t,x,y);x-=cx.measureText(t).width+18}cx.restore()}
@@ -5168,7 +5172,7 @@ function lsOcDraw(){const cx=LS.cx,y0=LS.ocY,h=LS.ocH,x0=126,x1=LS.nowX,span=120
   /* the words of the trajectory, inside the strip, away from the dot */
   const yw=yN<y0+h/2?y0+h-6:y0+7;cx.font='700 9px '+F;cx.textAlign='right';cx.lineWidth=3;cx.strokeStyle='#000';cx.globalAlpha=1;cx.strokeText(w,x1-12,yw);cx.fillStyle=ib?'#fff':OC_COL[cur];cx.fillText(w,x1-12,yw);
   cx.restore()}
-function bnaDraw(nx){const cx=LS.cx,yT=LS.top-17,F='9px ui-monospace,Menlo,Consolas,monospace',room=LS.W-nx-10;cx.save();cx.textBaseline='middle';cx.textAlign='left';
+function bnaDraw(nx){const cx=LS.cx,yT=LS.top-22,F='9px ui-monospace,Menlo,Consolas,monospace',room=LS.W-nx-10;cx.save();cx.textBaseline='middle';cx.textAlign='left';
   /* NOW: changes slowly, often comes back */
   if(lsT>BNA.nowT){const back=BNA.now!=='NOW'&&R()<.55;let w='NOW';if(!back){cx.font='700 '+F;const ok=BNA_N.filter(x=>cx.measureText(x.toUpperCase()).width<=room*.62);w=(pick(ok.length?ok:['now'])).toUpperCase()}
     BNA.now=w;BNA.nowT=lsT+(w==='NOW'?rr(6,14):rr(3,7))}
@@ -5217,10 +5221,10 @@ function lsFxFrame(dt){const act=Object.keys(LSO.v).filter(k=>LS_FAM_OF[k]!=='pa
     V.fx={rev:Math.max(rev,ev&&ev.rev?.8:0),del:Math.max(L0.del,ev&&ev.del?.4:0),far:!!(ev&&ev.far),rate:ev?ev.rate:1};V.rate=V.fx.rate;
     /* the words under the line */
     const tags=[];if(V.fx.rev>=.55)tags.push('riv.');if(V.fx.del>=.15)tags.push('eco');if(ev)for(const t of ev.tags)if(!tags.includes(t))tags.push(t);
-    const sig=tags.join(' · ');if(sig&&(sig!==V.fxs||lsNow-(V.fxt||-99)>30)&&e>.05){V.fxs=sig;V.fxt=lsNow;LSO.fxm=LSO.fxm||[];LSO.fxm.push({t:lsNow,k,text:sig,col:V.col})}}
+    const sig=tags.join(' · ');if(sig&&sig!==V.fxs&&e>.05){V.fxs=sig;V.fxt=lsNow;LSO.fxm=LSO.fxm||[];LSO.fxm.push({t:lsNow,k,text:sig,col:V.col})}}
   LS.lead=lead&&mx-sec>.08&&act.length>1?lead:null}
 function lsFxMarks(){const cx=LS.cx;if(!LSO.fxm)return;cx.save();cx.font='italic 8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='top';
-  LSO.fxm=LSO.fxm.filter(o=>{const x=lsX(o.t);if(x<-200)return false;const V=LSO.v[o.k],y=V?V.y+Math.min(V.h*.42,16):null;if(y==null)return x>-200;cx.globalAlpha=.75*(V.pa??1);cx.fillStyle=o.col;cx.fillText(o.text,x+2,y);return true});cx.restore()}
+  LSO.fxm=LSO.fxm.filter(o=>{const x=lsX(o.t);if(x<-200)return false;const V=LSO.v[o.k],y=V?V.y+Math.min(V.h*.42,16):null;if(y==null)return x>-200;cx.globalAlpha=.5*(V.pa??1);cx.fillStyle=o.col;cx.fillText(o.text,x+2,y);return true});cx.restore()}
 
 lsInit();
 {const vb=document.getElementById('viewbtn');setView(VIEW);
