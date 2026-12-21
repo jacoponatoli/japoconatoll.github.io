@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-20",
+  "aggiornato": "2026-12-21",
   "parole": {
     "good": [
       "sanità:fs",
@@ -214,7 +214,10 @@
       "amicizie:fp",
       "brindisi:mp",
       "serenate:fp",
-      "tregue:fp"
+      "tregue:fp",
+      "alveare:ms",
+      "tregua:fs",
+      "contatto:ms"
     ],
     "bad": [
       "riarmo:ms",
@@ -491,7 +494,11 @@
       "prefetture:fp",
       "parametri:mp",
       "mance:fp",
-      "maratone:fp"
+      "maratone:fp",
+      "targhe:fp",
+      "fotocamere:fp",
+      "aliquote:fp",
+      "cartellino:ms"
     ],
     "subj": [
       "liceali:mp",
@@ -590,7 +597,9 @@
       "giocolieri:mp",
       "complici:mp",
       "coristi:mp",
-      "cori:mp"
+      "cori:mp",
+      "api:fp",
+      "chiacchieroni:mp"
     ],
     "place": [
       "licei:mp",
@@ -3481,6 +3490,53 @@
         "Simpoiesi: nessun modello si addestra da solo",
         "Il mutuo appoggio non si scarica, si pratica"
       ]
+    },
+    {
+      "d": "2026-12-21",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "fiducia, condono, alveare, contatto, errore, libera associazione",
+      "t": [
+        "Il governo pone la fiducia, noi poniamo il vuoto",
+        "Fiducia sulla manovra, sfiducia nel lavoro",
+        "Rush finale alla Camera, slow finale in piazza",
+        "Sette norme da ritoccare, sette desideri da toccare",
+        "Condono per tutti i baci arretrati",
+        "Silenzio-assenso per ogni piacere pendente",
+        "Rottamazione quinquies del cartellino",
+        "Stop, per sempre, al badge",
+        "Targhe personalizzate? Vite non targate",
+        "La felicità rinviata a un prossimo provvedimento? No grazie",
+        "Sconto del 30% agli under 30: la gioventù non si svende",
+        "Senza spazio per modifiche? Allora modifichiamo lo spazio",
+        "Svilimento del Parlamento, svelamento del desiderio",
+        "Concessioni idroelettriche? Concessioni di goduria",
+        "L'energia non si contrattualizza: si regala",
+        "Ape sociale confermata: ora tutto l'alveare",
+        "Quota 64 anni di lavoro? Quota zero, subito",
+        "Aliquota sul piacere: zero per cento",
+        "Nonostante le regole sulla protesta: poesia",
+        "Vivere sotto sicurezza? Vivere sotto il cielo",
+        "Lean on me: mutuo appoggio formalizzato",
+        "Conforme alla specifica, tradisce l'intenzione: si chiama lavoro",
+        "Il 97% del rendimento in 28 ore? Il 100% del cielo in un pomeriggio",
+        "Alto volume? Altissimo silenzio",
+        "Ti vede dalla fotocamera? Guardami tu",
+        "Un milione di contesto, zero contatto",
+        "Crittografia debole, amicizia forte",
+        "Licenza d'ozio: nessuno escluso",
+        "Il parser verificato sbaglia: viva l'errore",
+        "Dichiarazioni di voto? Dichiarazioni di siesta",
+        "Chiama alle venti, pisolino alle diciannove",
+        "Condono per tutto il tempo perso a lavorare",
+        "Né fiducia né sfiducia: libera associazione",
+        "Azione diretta: un pomeriggio senza notifiche",
+        "Natale del popolo: niente da vendere, corpi da festeggiare",
+        "Una risata vi seppellirà 2.0: una carezza vi disarmerà",
+        "L'immaginazione al potere, il vuoto al governo",
+        "Bellezza inutile: nessun provvedimento la finanzia",
+        "Nessuna manovra si fa da sola: simpoiesi dal basso",
+        "Pour Noël, nous voulons flâner"
+      ]
     }
   ],
   "letti": [
@@ -5650,6 +5706,40 @@
         "first open-weights model: 1.1T parameters",
         "open models trail the frontier by 2 to 5 months",
         "Most are untested",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
+      ]
+    },
+    {
+      "d": "2026-12-21",
+      "t": [
+        "Manovra, il governo pone la fiducia: martedì il voto",
+        "La manovra arriva al rush finale alla Camera",
+        "sono sette le norme che vanno ritoccate",
+        "si impegna a finanziarla in un prossimo provvedimento",
+        "condono edilizio per smaltire circa 4,26 milioni di pratiche arretrate",
+        "silenzio-assenso per le domande ancora pendenti",
+        "Si riapre la rottamazione quinquies",
+        "Stop, per sempre, al pagamento del bollo",
+        "le targhe personalizzate, la più 'pop' delle misure",
+        "Quota 64 per l'uscita dal lavoro",
+        "Confermata l'Ape sociale per tutto il 2027",
+        "Sconto Irpef del 30% per gli under 30",
+        "approvazione senza spazio per eventuali modifiche",
+        "svilimento del ruolo del Parlamento",
+        "tensioni sulle concessioni per l'idroelettrico",
+        "quota di energia da contrattualizzare",
+        "Despite strict regulations on protest during the G20 summit",
+        "Doral lives under G20 security",
+        "No to apartheid and segregation",
+        "posts a conjecture proof — with a Lean formalization",
+        "proofs match the spec, not intent",
+        "97% of roofline in 28 hours",
+        "high-volume model replaces Hydrogen",
+        "voice model now sees through your camera",
+        "adds video input and 1M context",
+        "alerts for weak and pre-quantum cryptography",
+        "an MIT-style license that excludes",
+        "Le Noël du Peuple / Pour Noël, nous voulons vivre (19 dicembre)",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
       ]
     }
