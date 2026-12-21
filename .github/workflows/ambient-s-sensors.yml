@@ -1,7 +1,8 @@
 name: AMBIENT S sensori
 # Legge ogni venti minuti i sensori del mondo che un browser non può leggere da solo (boe NOAA, Safecast, OpenSky,
 # ghiaccio NSIDC, Argo, meteore GMN, CO2 di Mauna Loa, Smart Citizen, centri tsunami, rete elettrica danese,
-# monitor di neutroni, onde gravitazionali, lanci) e scrive sensors.json e cosmo.json nel ramo "cosmo-data",
+# monitor di neutroni, onde gravitazionali, lanci, stazioni DART sul fondo dell'oceano, stazioni meteo antartiche AMRDC,
+# ionosonde GIRO via KC2G, fiumi del Brasile ANA) e scrive sensors.json e cosmo.json nel ramo "cosmo-data",
 # da cui AMBIENT S li ascolta.
 on:
   push:
