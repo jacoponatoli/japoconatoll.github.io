@@ -601,12 +601,24 @@ const GUIDES={
     d:'the kick, techno, dub, hip hop'},
   world:{n:'world',col:'#9cf07a',layers:['nature','animals','cosmos','city','forecast','net','hum'],colors:{ambient:1.4},leads:{},ax:{order:.8,complexity:1,disorder:1.5},emo:{aria:1.5},
     d:'nature, animals, the cosmos, cities, the forecast'}};
-const GU={cur:null,prev:null,t0:0,fade:90,hist:[],last:[]};
-function guideW(g){if(!g)return 0;const u=Math.min(1,(Date.now()/1000-GU.t0)/GU.fade),s=u*u*(3-2*u);return (g===GU.cur?s:0)+(g===GU.prev?1-s:0)}
-const guideNow=()=>GU.cur&&guideW(GU.cur)>.5?GU.cur:null;
+/* CROSSINGS: now and then two guides lead together, and the crossing has a name of its own. Both guides weigh, each
+   with its share; the voices the two have in common weigh most, so the crossing sounds like neither of the two alone:
+   the mantras with the kick are a trance, the archive voices over field sounds a documentary. Sometimes the guide of
+   the moment stays and another joins it; sometimes the crossing arrives whole. */
+const CROSS={'minimal+spirit':'meditation','spirit+spoken':'prayers','melodic+spirit':'hymns','classical+spirit':'requiem','pulse+spirit':'trance','spirit+world':'rituals',
+  'melodic+minimal':'lullabies','classical+minimal':'repetitive music','minimal+spoken':'voice loops','minimal+pulse':'minimal techno','minimal+world':'field recordings',
+  'classical+melodic':'romantic','melodic+spoken':'melodrama','melodic+pulse':'dance','melodic+world':'folk','classical+spoken':'radio drama','classical+pulse':'orchestral beats',
+  'classical+world':'pastoral','pulse+spoken':'hip hop','spoken+world':'documentary','pulse+world':'world beat'};
+const crossName=(a,b)=>CROSS[[a,b].sort().join('+')]||(GUIDES[a].n+' × '+GUIDES[b].n);
+const GU={cur:null,x:null,xs:0,prev:null,px:null,pxs:0,t0:0,fade:90,hist:[],last:[]};
+function guideW(g){if(!g)return 0;const u=Math.min(1,(Date.now()/1000-GU.t0)/GU.fade),s=u*u*(3-2*u);
+  const w=(c,x,xs)=>(g===c?1-(x?xs:0):0)+(g===x?xs:0);return s*w(GU.cur,GU.x,GU.xs)+(1-s)*w(GU.prev,GU.px,GU.pxs)}
+const guideNow=()=>GU.cur&&guideW(GU.cur)+guideW(GU.x)>.5?GU.cur:null;
+const guideCross=()=>guideNow()&&GU.x?GU.x:null;
+const guideName=()=>{const g=guideNow(),x=guideCross();return g?(x?crossName(g,x):GUIDES[g].n):null};
 const guideAll=()=>{let t=0;for(const g in GUIDES)t+=guideW(g);return Math.min(1,t)};
-const guideMul=k=>{let m=1,inG=false;for(const g in GUIDES){const w=guideW(g);if(w&&GUIDES[g].layers.includes(k)){m+=2.2*w;inG=true}}return inG?m:1-.35*guideAll()};
-const guideAdd=k=>{let a=0;for(const g in GUIDES){const w=guideW(g);if(w&&GUIDES[g].layers.includes(k))a+=.22*w}return a};
+const guideMul=k=>{let w=0,inG=false;for(const g in GUIDES){const v=guideW(g);if(v&&GUIDES[g].layers.includes(k)){w+=v;inG=true}}return inG?1+2.2*Math.min(1,w*1.5):1-.35*guideAll()};
+const guideAdd=k=>{let w=0;for(const g in GUIDES){const v=guideW(g);if(v&&GUIDES[g].layers.includes(k))w+=v}return .22*Math.min(1,w*1.5)};
 const guideCol=c=>{let m=1;for(const g in GUIDES)m+=((GUIDES[g].colors[c]||1)-1)*guideW(g);return m};
 const guideIs=(...gs)=>gs.reduce((a,g)=>a+guideW(g),0);   /* how much these guides lead now, 0..1 */
 const guideSleep=(...gs)=>1-.6*Math.min(1,guideIs(...gs));   /* the processes of the guide come back sooner */
@@ -615,9 +627,13 @@ async function guideLoop(){await sleep(rr(90,200)*1000);
   while(true){
     let next=null;
     if(!(GU.cur&&R()<.12)){const A=AXW(),W={};for(const g in GUIDES){const G=GUIDES[g];let w=A.order*G.ax.order+A.complexity*G.ax.complexity+A.disorder*G.ax.disorder;for(const e in G.emo)w*=1+(G.emo[e]-1)*(EM.w[e]||0);if(GU.last.includes(g))w*=.05;W[g]=w}next=wpick(W)}
-    GU.prev=guideW(GU.cur)>.5?GU.cur:GU.prev;GU.cur=next;GU.t0=Date.now()/1000;GU.fade=rr(60,120);if(next){GU.last.unshift(next);GU.last.length=Math.min(2,GU.last.length)}
-    GU.hist.push({t:Date.now()/1000,g:next});if(GU.hist.length>60)GU.hist.shift();
-    try{log('GUIDE',next?`${GUIDES[next].n} leads · ${GUIDES[next].d}`:'nobody leads for a while',20)}catch(e){}
+    /* a crossing: the guide of the moment stays and another joins it, or two arrive together */
+    let x=null,xs=0;if(next&&R()<.35){const A=AXW(),W={};for(const g in GUIDES){if(g===next)continue;const G=GUIDES[g];W[g]=(A.order*G.ax.order+A.complexity*G.ax.complexity+A.disorder*G.ax.disorder)*(g===GU.cur?3:1)}
+      if(GU.cur&&GU.cur!==next&&!GU.x&&R()<.5){x=next;next=GU.cur}else x=wpick(W);xs=rr(.35,.5)}
+    const live=guideW(GU.cur)+guideW(GU.x)>.5;if(live){GU.prev=GU.cur;GU.px=GU.x;GU.pxs=GU.xs}
+    GU.cur=next;GU.x=x;GU.xs=xs;GU.t0=Date.now()/1000;GU.fade=rr(60,120);if(next){GU.last.unshift(next);GU.last.length=Math.min(2,GU.last.length)}
+    GU.hist.push({t:Date.now()/1000,g:next,x,xs});if(GU.hist.length>60)GU.hist.shift();
+    try{log('GUIDE',!next?'nobody leads for a while':x?`${crossName(next,x)} · ${GUIDES[next].n} × ${GUIDES[x].n} · ${GUIDES[next].d}; ${GUIDES[x].d}`:`${GUIDES[next].n} leads · ${GUIDES[next].d}`,20)}catch(e){}
     await sleep((next?rr(420,960):rr(150,300))*1000)}}
 /* OVERLOAD: only in disorder, now and then, a few seconds of many unique short sounds at once */
 async function overloadLoop(){
@@ -673,7 +689,7 @@ function newScene(first){
     retuneDrone();
   }
   const on={};for(const k in BASE)on[k]=phMul(k)>0&&R()<(C.prob[k]||0)*axMul(k)*emoMul(k)*guideMul(k)*phMul(k)+(RHYTHMIC.includes(k)?0:emoAdd(k))+guideAdd(k);
-  {const g=guideNow();if(g&&!GUIDES[g].layers.some(k=>on[k]&&k!=='drone'&&k!=='bigdrone')){const av=GUIDES[g].layers.filter(k=>k in BASE&&k!=='drone'&&k!=='bigdrone'&&!(KICK_ON&&(k==='techno'||k==='dub')));if(av.length)on[pick(av)]=true}}   /* the guide always has a voice in the scene */ /* AFTER US: the machine's taste, and nobody listening */
+  for(const g of [guideNow(),guideCross()]){if(g&&!GUIDES[g].layers.some(k=>on[k]&&k!=='drone'&&k!=='bigdrone')){const av=GUIDES[g].layers.filter(k=>k in BASE&&k!=='drone'&&k!=='bigdrone'&&!(KICK_ON&&(k==='techno'||k==='dub')));if(av.length)on[pick(av)]=true}}   /* the guide (both guides, in a crossing) always has a voice in the scene */ /* AFTER US: the machine's taste, and nobody listening */
   if(first){on.drone=on.loops=true}
   if(NO_RADIO)on.radio=on.airwaves=false; // live radios switched off
   if(on.arp&&on.phase)on[R()<.5?'arp':'phase']=false;
@@ -684,9 +700,11 @@ function newScene(first){
   if(!on.drone&&!on.bigdrone)on[R()<.6?'drone':'bigdrone']=true;
   if(!['loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant'].some(k=>on[k]))on[pick(['loops','grains','archive'])]=true;
   // few things at once: the drone bed + at most 3 other layers, of which at most 1 accent
-  {const acc=shuffle(ACCENTS.filter(k=>on[k])).sort((a,b)=>(a==='slogan'?-1:0)-(b==='slogan'?-1:0));while(acc.length>AX(1,1,2))on[acc.pop()]=false}
+  /* in a crossing the second guide keeps at least one voice: the strongest of its own is never cut */
+  const GXP=(()=>{const x=guideCross();return x?Object.keys(on).filter(k=>on[k]&&GUIDES[x].layers.includes(k)&&k!=='drone'&&k!=='bigdrone').sort((a,b)=>guideMul(b)-guideMul(a))[0]:null})(),prot=k=>k==='slogan'||k===GXP?-1:0;
+  {const acc=shuffle(ACCENTS.filter(k=>on[k])).sort((a,b)=>prot(a)-prot(b));while(acc.length>AX(1,1,2))on[acc.pop()]=false}
   {const TEX=['forecast','violins','themes','dub','techno','haunt','animals','jazz','soundtrack','guitar','winds','windsclean','loops','grains','archive','sho','nature','tanpura','phrase','bowls','chant','remnant','organ','sacred','cosmos','mantra','gen2','song'],keep=TEX.filter(k=>on[k]).sort((a,b)=>emoMul(b)*guideMul(b)-emoMul(a)*guideMul(a))[0]; /* the texture closest to the emotion of the moment */
-   const act=shuffle(Object.keys(on).filter(k=>on[k]&&k!=='drone'&&k!=='bigdrone'&&k!=='binaural'&&k!==keep)).sort((a,b)=>((a==='slogan'?-1:0)-(b==='slogan'?-1:0))||(emoMul(b)*guideMul(b)-emoMul(a)*guideMul(a))); /* the slogan is never the one cut; then the voices of the guide and of the emotion */const MAX=Math.max(1,(keep?2:3)+AX(-1,0,1)-(guideIs('minimal','spoken')>.5?1:0));while(act.length>MAX)on[act.pop()]=false}
+   const act=shuffle(Object.keys(on).filter(k=>on[k]&&k!=='drone'&&k!=='bigdrone'&&k!=='binaural'&&k!==keep)).sort((a,b)=>(prot(a)-prot(b))||(emoMul(b)*guideMul(b)-emoMul(a)*guideMul(a))); /* the slogan is never the one cut; then the voices of the guide and of the emotion */const MAX=Math.max(1,(keep?2:3)+AX(-1,0,1)-(guideIs('minimal','spoken')>.5?1:0));while(act.length>MAX)on[act.pop()]=false}
   if(back){for(const k in on)on[k]=!!back.on[k]; /* the same voices; sometimes one is exchanged */
     if(R()<.5){const a=Object.keys(on).filter(k=>on[k]&&!['drone','bigdrone','binaural'].includes(k)&&!ACCENTS.includes(k)),cand=Object.keys(BASE).filter(k=>!on[k]&&(C.prob[k]||0)>.15&&!ACCENTS.includes(k)&&!RHYTHMIC.includes(k)&&k!=='radio'&&k!=='airwaves');
       if(a.length&&cand.length){on[pick(a)]=false;on[pick(cand)]=true}}}
@@ -705,7 +723,7 @@ function newScene(first){
   const act=Object.keys(on).filter(k=>on[k]);
   const key=C.raga?`Sa = ${NOTES[S.root%12]} · ${S.scaleName}`:`${NOTES[S.root%12]} ${S.scaleName}`;
   const ret=back?` ↺ ${back.n}`:'';
-  nowEl.textContent=`scene ${S.scene}${ret}${guideNow()?' · led by '+GUIDES[guideNow()].n:''} · ${S.color} · ${key} · ${act.join(' · ')}`;
+  nowEl.textContent=`scene ${S.scene}${ret}${guideNow()?' · led by '+(guideCross()?guideName()+' ('+GUIDES[guideNow()].n+' × '+GUIDES[guideCross()].n+')':guideName()):''} · ${S.color} · ${key} · ${act.join(' · ')}`;
   log('SCENE '+S.scene+ret,`${S.color} — ${key} — ${act.join(', ')}`,0);
   MEM.push({n:S.scene,color:S.color,root:S.root,scaleName:S.scaleName,scale:S.scale,on:{...on},loops:loops.map(v=>({d:v.d,period:v.period,pan:v.pan,soft:v.soft}))});if(MEM.length>30)MEM.shift();
   const dur=AX(rr(300,480),rr(240,420),rr(120,260))*(MELOS?1.35:1)*(1+.3*guideIs('minimal','spirit')-.15*guideIs('pulse'));
@@ -4630,7 +4648,7 @@ function lsInit(){
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
 function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
-  {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+14);LS.top=LS.ocY+104}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
+  {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+14);LS.top=LS.ocY+96}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
 LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.atTop=LS.dens-34;LS.g=Math.max(3.5,Math.min(5.5,H/160));LS.stH=Math.round(LS.g*17);LS.stTop=LS.atTop-LS.stH-4;LS.stMid=LS.stTop+LS.stH/2;LS.bot=LS.stTop-8;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.querySelectorAll(':scope>span')];
   {const oc=LS.labEl.querySelectorAll('#lsoc span'),yOf=d=>LS.ocY+(1-d)*LS.ocH;[.85,.5,.15].forEach((d,i)=>{oc[i].style.top=(yOf(d)-4)+'px'});oc[3].style.top=(LS.ocY+LS.ocH+6)+'px';if(oc[4])oc[4].style.top=(LS.ocY+LS.ocH+16)+'px';oc[3].style.display='none';LS.ocCur=null}
@@ -4683,9 +4701,7 @@ function wordEnter(it,id,secs){if(!scoreView())return false;if(it.c==='question'
   const same=LSO.texts.filter(o=>o.k===k&&lsT-o.t<(o.hold||8)+3);
   if(!same.some(o=>o.text===TX&&lsT-o.t<5)){
     same.sort((p,q)=>q.t-p.t).slice(2).forEach(o=>{const age=lsT-o.t;if(o.life>age+3){o.hold=Math.min(o.hold||9,age);o.life=age+3}});
-    /* one name large at a time: the one arriving; those still large step back and begin to shrink */
-    for(const q of LSO.texts){const ag=lsT-q.t,h=q.hold||Math.min(9,3.5+q.text.length*.12);if(ag<h)q.hold=Math.max(1.2,ag+.5)}
-    LSO.texts.push({t:lsNow,n:LS.tn=(LS.tn||0)+1,y,k,text:TX,col:it.col,life:rr(16,26),mode:lsExitPick(),ord:pick(['ltr','rtl','rnd']),spd:rr(.7,1.3),script:pick(LS_SCRIPTS)})}
+    LSO.texts.push({t:lsNow,n:LS.tn=(LS.tn||0)+1,y,k,text:TX,col:it.col,life:rr(16,26)})}
   if(k)try{lsRel(it,k,y)}catch(e){}
   if(k)try{lsFxEvent(k,it.text,secs)}catch(e){}
   if(k)lsAddShape(k,y,.7,true,it.text);return true}
@@ -4988,20 +5004,16 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   {const byK={};for(const o of LSO.texts)(byK[o.k]||(byK[o.k]=[])).push(o);
     for(const k in byK){let off=0,left=1e9,prev=null;for(const o of byK[k].sort((p,q)=>q.t-p.t||(q.n||0)-(p.n||0))){const ox=lsX(o.t);
       if(prev&&ox>left-8){off-=(prev.sz||22)*1.1;left=Math.min(left,ox-(o.w||0))}else{off=0;left=ox-(o.w||0)}o.dyT=off;prev=o}}}
-  LSO.texts=LSO.texts.filter(o=>{const age=lsT-o.t,x=lsX(o.t),hold=o.hold||(o.hold=Math.min(9,3.5+o.text.length*.12));if(x<-700)return false;
-    const shrink=Math.max(0,Math.min(1,(age-hold)/Math.max(4,o.life-hold))),ease=shrink*shrink*(3-2*shrink),size=22-ease*14,a=Math.min(1,age/.4)*(1-Math.max(0,(shrink-.82)/.18));if(a<=0.01&&age>hold)return false;
+  LSO.texts=LSO.texts.filter(o=>{const age=lsT-o.t,x=lsX(o.t),hold=o.hold||(o.hold=Math.min(10,4+o.text.length*.13));if(x<-700)return false;
+    const size=20,a=Math.min(1,age/.4)*(1-Math.max(0,Math.min(1,(age-hold)/1.2)));if(age>hold+1.2)return false;
     cx.save();cx.font='800 '+size.toFixed(1)+'px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textBaseline='bottom';
     o.sz=size;o.dy=(o.dy||0)+((o.dyT||0)-(o.dy||0))*Math.min(1,dt*5);const y=o.y+o.dy-4-size*.25;cx.globalAlpha=a;cx.lineWidth=Math.max(3,size*.3);cx.lineJoin='round';cx.strokeStyle='#000';cx.fillStyle=o.col;
-    if(shrink<=0){cx.textAlign='right';if(!o.wt||lsT-o.wt>.25){o.w=cx.measureText(o.text).width;o.wt=lsT}cx.strokeText(o.text,x,y);cx.fillText(o.text,x,y);cx.restore();return true}
-    if(!o.ch){const L=[...o.text],sav=cx.font;cx.font='800 10px Archivo,"Arial Black",Arial,sans-serif';o.ch=L.map((c,i)=>({c,w:cx.measureText(c).width/10,r:R(),syl:lsSylBreak(L,i)}));cx.font=sav}
-    if(!o.mode){o.mode='pixel';o.ord='rnd';o.spd=1;o.script=LS_SCRIPTS[0]}
-    lsExitDraw(o,x,y,size,shrink,a,ease);
-    cx.restore();return true});
+    {cx.textAlign='right';if(!o.wt||lsT-o.wt>.25){o.w=cx.measureText(o.text).width;o.wt=lsT}cx.strokeText(o.text,x,y);cx.fillText(o.text,x,y);cx.restore();return true}});
   try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}
   /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
   {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-19);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-26);cx.lineTo(nx+5,LS.top-26);cx.lineTo(nx+.5,LS.top-20);cx.closePath();cx.fill();
-    try{bnaDraw(nx)}catch(e){}
+    cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.globalAlpha=.95;cx.fillText('NOW',nx+8,LS.top-22);
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
       cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill();
       if(LS.lead===k){const r=7+e*3;cx.strokeStyle='#fff';cx.lineWidth=1;cx.globalAlpha=.9;cx.strokeRect(nx+.5-r,V.y-r,r*2,r*2);cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='bottom';cx.fillStyle='#fff';cx.fillText((LEGEND[k]?LEGEND[k][1]:k).toUpperCase(),nx+r+3,V.y-r+2)}}
@@ -5127,11 +5139,13 @@ function bnaNext(cx){if(!BNA.run.length)BNA.run=bnaRun();const text=BNA.run.shif
 function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+14,h=11,x0=126,x1=LS.nowX,span=1200,t=Date.now()/1000,xOf=s=>x1-(t-s)/span*(x1-x0),F='ui-monospace,Menlo,Consolas,monospace';
   cx.save();cx.globalAlpha=.25;cx.strokeStyle='#fff';cx.lineWidth=.6;cx.strokeRect(x0+.5,y+.5,x1-x0,h);cx.textBaseline='middle';cx.font='8px '+F;
   const H=GU.hist;for(let i=0;i<H.length;i++){const a=Math.max(x0,xOf(H[i].t)),b=i<H.length-1?xOf(H[i+1].t):x1;if(b<x0||!H[i].g)continue;const G=GUIDES[H[i].g],fade=Math.min(b-a,GU.fade/span*(x1-x0));
-    const gr=cx.createLinearGradient(a,0,a+Math.max(1,fade),0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,G.col);cx.globalAlpha=.42;cx.fillStyle=gr;cx.fillRect(a,y,b-a,h);
-    cx.globalAlpha=.8;cx.fillStyle='#fff';cx.fillRect(Math.round(a),y-2,1,h+4);if(b-a>cx.measureText(G.n).width+10&&i<H.length-1){cx.globalAlpha=.85;cx.fillStyle=G.col;cx.textAlign='left';cx.fillText(G.n,a+4,y+h/2+.5)}}
+    const X=H[i].x?GUIDES[H[i].x]:null,hx=X?Math.round(h*H[i].xs):0,nm=X?crossName(H[i].g,H[i].x):G.n;
+    const band=(col,yy,hh)=>{const gr=cx.createLinearGradient(a,0,a+Math.max(1,fade),0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,col);cx.globalAlpha=.42;cx.fillStyle=gr;cx.fillRect(a,yy,b-a,hh)};
+    band(G.col,y,h-hx);if(X)band(X.col,y+h-hx,hx);
+    cx.globalAlpha=.8;cx.fillStyle='#fff';cx.fillRect(Math.round(a),y-2,1,h+4);if(b-a>cx.measureText(nm).width+10&&i<H.length-1){cx.globalAlpha=.85;cx.fillStyle=G.col;cx.textAlign='left';cx.fillText(nm,a+4,y+h/2+.5)}}
   const g=guideNow();cx.globalAlpha=1;cx.fillStyle=g?GUIDES[g].col:'#999';
   if(g){cx.beginPath();cx.arc(x1+.5,y+h/2,3.2,0,7);cx.fill()}
-  if(LS.guCur!==g){LS.guCur=g;const e=LS.labEl&&LS.labEl.querySelector('#lsoc span[data-g]');if(e){e.textContent=g?'guide: '+GUIDES[g].n:'guide';e.style.color=g?GUIDES[g].col:'#ffe2b0';e.classList.toggle('on',!!g)}}
+  const gk=g?g+'+'+(guideCross()||''):'';if(LS.guCur!==gk){LS.guCur=gk;const e=LS.labEl&&LS.labEl.querySelector('#lsoc span[data-g]');if(e){e.textContent=g?'guide: '+guideName():'guide';e.style.color=g?GUIDES[g].col:'#ffe2b0';e.classList.toggle('on',!!g)}}
   cx.restore()}
 /* THE CLOCKS: how long the present scene has lasted (and, on every scene line, how long each lasted), how long this
    listening has lasted, all the listening of this browser with how many times the piece has been opened here, and the
