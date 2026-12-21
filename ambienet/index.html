@@ -4667,7 +4667,7 @@ const LSO={v:{},shapes:[],texts:[],vlines:[]};let lsNow=0;
 const lsX=t=>LS.nowX-(lsNow-t)*LS_SPEED;
 /*lsAddShape moved below*/
 function lsEvent(k,c,liveSec,text){if(!LS.on||!LS.y)return;if(liveSec>0&&c){LS.st=LS.st||{};LS.st[c]={from:lsT,until:lsT+liveSec,text:String(text||'').toLowerCase()}}
-  if(/^SCENE /.test(k)){LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase()});return}
+  if(/^SCENE /.test(k)){const now=Date.now()/1000;for(const o of LSO.vlines)if(o.w0&&o.dur==null)o.dur=now-o.w0;LSO.vlines.push({t:lsNow,col:'#fff',a:.5,z:'line',text:k.toLowerCase(),w0:now});return}
   if(!LEGEND[c])return;if(LS_PASS.has(c)&&lsEvery('ev_'+c,4))LSO.vlines.push({t:lsNow,col:LEGEND[c][0],a:1,z:c==='change'?'zig':'line'})}
 function scoreView(){try{return VIEW==='score'&&!!(LS.cv&&LS.on&&LS.y)}catch(e){return false}}
 /* the questions are written out, whole, over the stave of the voices, for as long as they are asked */
@@ -4975,7 +4975,8 @@ function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){ls
   for(const k in LSO.v){const V=LSO.v[k];if(!V.p.length){if(lsT-(LS.seen[k]??-99)>3)delete LSO.v[k];continue}lsDrawVoice(k,V)}
   LSO.vlines=LSO.vlines.filter(o=>{const x=lsX(o.t);if(x<-20)return false;cx.save();cx.strokeStyle=cx.fillStyle=o.col;cx.globalAlpha=o.a;cx.lineWidth=o.z==='tick'?2.2:1.3;cx.beginPath();
     if(o.z==='tick'){cx.moveTo(x,o.y-o.h*.42);cx.lineTo(x,o.y+o.h*.42)}else if(o.z==='zig'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top-6);cx.lineTo(x,LS.bot)}cx.stroke();
-    if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;cx.fillText(o.text,x+4,LS.top-8)}cx.restore();return true});
+    if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;const d=o.w0?(o.dur!=null?o.dur:Date.now()/1000-o.w0):null;cx.fillText(o.text+(d!=null?' · '+hms(d):''),x+4,LS.top-8)}cx.restore();return true});
+  try{lsClockDraw()}catch(e){}
   LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
   try{lsStaffDraw()}catch(e){}
   try{lsFxMarks()}catch(e){}
@@ -5131,6 +5132,14 @@ function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+17,h=11,x0=126,x1=LS.nowX,
   if(g){cx.beginPath();cx.arc(x1+.5,y+h/2,3.2,0,7);cx.fill()}
   if(LS.guCur!==g){LS.guCur=g;const e=LS.labEl&&LS.labEl.querySelector('#lsoc span[data-g]');if(e){e.textContent=g?'guide: '+GUIDES[g].n:'guide';e.style.color=g?GUIDES[g].col:'#ffe2b0';e.classList.toggle('on',!!g)}}
   cx.restore()}
+/* THE CLOCKS: how long the present scene has lasted (and, on every scene line, how long each lasted), how long this
+   listening has lasted, and all the listening of this browser, with how many times the piece has been opened here. */
+const hms=x=>{x=Math.max(0,Math.floor(x));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+const CLK={sess:0,tot:0,n:0,counted:false};try{const o=JSON.parse(localStorage.getItem('ambienet_clock')||'{}');CLK.tot=o.tot||0;CLK.n=o.n||0}catch(e){}
+setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return;if(!CLK.counted){CLK.counted=true;CLK.n++}CLK.sess++;CLK.tot++;if(CLK.sess%10===0||CLK.sess===1)try{localStorage.setItem('ambienet_clock',JSON.stringify({tot:CLK.tot,n:CLK.n}))}catch(e){}},1000);
+function lsClockDraw(){const cx=LS.cx,y=LS.ocY-7,x1=LS.nowX,F='ui-monospace,Menlo,Consolas,monospace';if(!(y>0))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null);
+  const parts=[];if(sc)parts.push(['SCENE '+S.scene+' · '+hms(Date.now()/1000-sc.w0),'#fff']);parts.push(['THIS LISTENING '+hms(CLK.sess),'#bbb']);parts.push(['ALL YOUR LISTENING '+hms(CLK.tot)+' · '+CLK.n+(CLK.n===1?' TIME':' TIMES'),'#888']);
+  cx.save();cx.font='700 9px '+F;cx.textBaseline='middle';cx.textAlign='right';let x=x1;for(let i=parts.length-1;i>=0;i--){const [t,c]=parts[i];cx.fillStyle=c;cx.globalAlpha=.9;cx.fillText(t,x,y);x-=cx.measureText(t).width+18}cx.restore()}
 const OC_COL={order:'#3fa6e0',complexity:'#f4c92a',disorder:'#ff2a1a'};
 function lsOcDraw(){const cx=LS.cx,y0=LS.ocY,h=LS.ocH,x0=126,x1=LS.nowX,span=1200,t=Date.now()/1000,yOf=d=>y0+(1-d)*h,xOf=s=>x1-(t-s)/span*(x1-x0),F='ui-monospace,Menlo,Consolas,monospace';
   if(!h)return;if(lsEvery('ocnow',2)){const ne=document.getElementById('now');if(ne&&Math.abs(Math.round(ne.getBoundingClientRect().bottom)-LS.nowB)>3){lsLayout();return}}const cur=axis(),ib=inBetween();cx.save();cx.textBaseline='middle';
