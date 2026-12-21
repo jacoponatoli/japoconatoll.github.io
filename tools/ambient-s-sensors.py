@@ -9,7 +9,7 @@ rockets. This script reads them every twenty minutes (GitHub Actions) and writes
 and cosmo.json, in the branch "cosmo-data", from where AMBIENT S reads them. Nothing is invented: if a source does
 not answer, its part is simply missing. Standard library only.
 """
-import csv, io, json, os, re, sys, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import csv, io, json, os, re, sys, time, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "AMBIENT-S/1.0 (jacoponatoli.net/ambient-s; art project, sensors only)"}
@@ -84,7 +84,13 @@ def argo():
     """the Argo floats: salinity and temperature of the sea surface, the last profile of each float in three days"""
     q = ("platform_number,time,latitude,longitude,pres,psal,temp&time%3E=now-3days&pres%3C=8&psal%3E=1"
          "&orderByMax(%22platform_number,time%22)")
-    j = getj("https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?" + q, 90)
+    try:
+        j = getj("https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?" + q, 90)
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        # ERDDAP answers 404 when nothing matches: the floats report late, look a week back
+        j = getj("https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?" + q.replace("now-3days", "now-8days"), 90)
     cols = j["table"]["columnNames"]
     out = []
     for r in j["table"]["rows"]:
@@ -366,9 +372,9 @@ def antarctica():
         if m.group(1) not in [i for i, _ in ids]:
             ids.append((m.group(1), m.group(2).strip()))
     out = []
-    for sid, name in ids[:70]:
+    for sid, name in ids[:160]:
         try:
-            txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 15)
+            txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 10)
         except Exception:
             continue
         last = None
@@ -399,6 +405,8 @@ def iono():
     """the ionosondes of the world (GIRO, through prop.kc2g.com): the radio mirror of the upper air, its critical
     frequency foF2 and the highest frequency it reflects over 3000 km"""
     j = getj("https://prop.kc2g.com/api/stations.json", 40)
+    if isinstance(j, dict):
+        j = j.get("stations") or j.get("data") or list(j.values())
     out = []
     for r in j:
         st = r.get("station") or {}
@@ -413,21 +421,8 @@ def iono():
             continue
         out.append({"name": st.get("name"), "code": st.get("code"), "lat": num(st.get("latitude")), "lon": num(st.get("longitude")),
                     "t": t[:16], "fof2": fo, "mufd": num(r.get("mufd")), "hmf2": num(r.get("hmf2")), "cs": r.get("cs")})
-    return out
-
-
-def ioda():
-    """the internet outages of the last hours seen by IODA (Georgia Tech): countries and regions that go dark"""
-    end = int(NOW.timestamp())
-    j = getj(f"https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from={end - 6 * 3600}&until={end}&limit=40", 40)
-    data = j.get("data") or []
-    out = []
-    for e in data[:60]:
-        loc = e.get("location") or {}
-        out.append({"code": e.get("location", "") if isinstance(loc, str) else loc.get("code"), "name": e.get("location_name") or (loc.get("name") if isinstance(loc, dict) else None),
-                    "type": e.get("datasource") or e.get("type"), "from": e.get("start"), "dur": e.get("duration"), "score": e.get("score")})
     if not out:
-        print("  ioda sample:", json.dumps(j)[:400])
+        print("  iono sample:", type(j).__name__, len(j), json.dumps(j[:2] if isinstance(j, list) else j)[:500])
     return out
 
 
@@ -470,13 +465,13 @@ def main():
     s = {}
     for name, fn in [("ndbc", ndbc), ("argo", argo), ("ice", ice), ("tsunami", tsunami), ("meteors", meteors), ("co2", co2),
                      ("sunspots", sunspots), ("opensky", opensky), ("safecast", safecast), ("smart", smartcitizen), ("denmark", denmark),
-                     ("dart", dart), ("antarctica", antarctica), ("iono", iono), ("ioda", ioda), ("amazon", amazon)]:
+                     ("dart", dart), ("antarctica", antarctica), ("iono", iono), ("amazon", amazon)]:
         step(name, fn, s)
     # what failed this time keeps its last value, if it is not too old (the slow daily sources)
     for k in ("argo", "ice", "meteors", "co2", "sunspots", "smart", "safecast"):
         if k not in s and k in prev:
             s[k] = prev[k]
-    for k in ("dart", "antarctica", "iono", "ioda", "amazon"):
+    for k in ("dart", "antarctica", "iono", "amazon"):
         if k in s:
             print(f"  {k}: {len(s[k])} items, first {json.dumps(s[k][0], ensure_ascii=False)[:300]}")
     s["at"] = NOW.isoformat()[:19] + "Z"
