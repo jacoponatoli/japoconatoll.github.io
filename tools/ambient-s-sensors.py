@@ -321,6 +321,145 @@ def launches():
     return out
 
 
+# ---------------- more sensors (21 December 2026) ----------------
+def dart():
+    """the DART stations of the tsunami network: the pressure of the whole ocean on the sea floor, 4-6 km down,
+    as the height of the water column above the sensor, every 15 minutes (NOAA NDBC)"""
+    root = ET.fromstring(get("https://www.ndbc.noaa.gov/activestations.xml", 40))
+    st = [(s.get("id"), s.get("name", ""), num(s.get("lat")), num(s.get("lon"))) for s in root.iter("station") if (s.get("type") or "").lower() == "dart"]
+    out = []
+    for sid, name, la, lo in st[:40]:
+        try:
+            txt = get(f"https://www.ndbc.noaa.gov/data/realtime2/{sid}.dart", 20)
+        except Exception:
+            continue
+        rows = []
+        for line in txt.splitlines():
+            if line.startswith("#"):
+                continue
+            q = line.split()
+            if len(q) < 8:
+                continue
+            h = num(q[7])
+            if h is None or h > 9000:
+                continue
+            try:
+                t = datetime(int(q[0]), int(q[1]), int(q[2]), int(q[3]), int(q[4]), int(q[5]), tzinfo=timezone.utc)
+            except Exception:
+                continue
+            rows.append((t, h, q[6]))
+        rows = [r for r in rows if r[2] == "1"] or rows
+        rows.sort()
+        rows = [r for r in rows if r[0] > NOW - timedelta(days=2)]
+        if len(rows) < 12:
+            continue
+        out.append({"id": sid, "name": re.sub(r"\s+", " ", name).strip()[:70], "lat": la, "lon": lo, "t": rows[-1][0].isoformat()[:16],
+                    "h": [round(r[1], 3) for r in rows[-192:]]})
+    return out
+
+
+def antarctica():
+    """the automatic weather stations on the ice of Antarctica (University of Wisconsin, AMRDC): their last observation"""
+    page = get("https://amrdc.ssec.wisc.edu/real-time-data/surface/aws-text-listings", 40)
+    ids = []
+    for m in re.finditer(r"web_products/([0-9A-Za-z]+)\.txt[^>]*>([^<]*)<", page):
+        if m.group(1) not in [i for i, _ in ids]:
+            ids.append((m.group(1), m.group(2).strip()))
+    out = []
+    for sid, name in ids[:70]:
+        try:
+            txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 15)
+        except Exception:
+            continue
+        last = None
+        for line in txt.splitlines():
+            q = line.split()
+            if len(q) >= 10 and re.match(r"^\d{7}$", q[1] or ""):
+                last = q
+        if not last:
+            continue
+        try:
+            yr, jd = int(last[1][:4]), int(last[1][4:])
+            hh = last[2].zfill(4)
+            t = datetime(yr, 1, 1, int(hh[:2]), int(hh[2:]), tzinfo=timezone.utc) + timedelta(days=jd - 1)
+        except Exception:
+            continue
+        if t < NOW - timedelta(days=2):
+            continue
+        bad = lambda v: v is None or abs(v) >= 444
+        T, P, W, D, H, la, lo = (num(x) for x in last[3:10])
+        if bad(T) and bad(W):
+            continue
+        out.append({"id": sid, "name": name[:50] or sid, "t": t.isoformat()[:16], "temp": None if bad(T) else T, "pres": None if bad(P) else P,
+                    "wspd": None if bad(W) else W, "wdir": None if bad(D) else D, "rh": None if bad(H) else H, "lat": la, "lon": lo})
+    return out
+
+
+def iono():
+    """the ionosondes of the world (GIRO, through prop.kc2g.com): the radio mirror of the upper air, its critical
+    frequency foF2 and the highest frequency it reflects over 3000 km"""
+    j = getj("https://prop.kc2g.com/api/stations.json", 40)
+    out = []
+    for r in j:
+        st = r.get("station") or {}
+        t = r.get("time") or ""
+        try:
+            if datetime.fromisoformat(t.replace("Z", "+00:00")) < NOW - timedelta(hours=3):
+                continue
+        except Exception:
+            continue
+        fo = num(r.get("fof2"))
+        if fo is None:
+            continue
+        out.append({"name": st.get("name"), "code": st.get("code"), "lat": num(st.get("latitude")), "lon": num(st.get("longitude")),
+                    "t": t[:16], "fof2": fo, "mufd": num(r.get("mufd")), "hmf2": num(r.get("hmf2")), "cs": r.get("cs")})
+    return out
+
+
+def ioda():
+    """the internet outages of the last hours seen by IODA (Georgia Tech): countries and regions that go dark"""
+    end = int(NOW.timestamp())
+    j = getj(f"https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from={end - 6 * 3600}&until={end}&limit=40", 40)
+    data = j.get("data") or []
+    out = []
+    for e in data[:60]:
+        loc = e.get("location") or {}
+        out.append({"code": e.get("location", "") if isinstance(loc, str) else loc.get("code"), "name": e.get("location_name") or (loc.get("name") if isinstance(loc, dict) else None),
+                    "type": e.get("datasource") or e.get("type"), "from": e.get("start"), "dur": e.get("duration"), "score": e.get("score")})
+    if not out:
+        print("  ioda sample:", json.dumps(j)[:400])
+    return out
+
+
+def amazon():
+    """the great rivers of Brazil measured now by the telemetric stations of ANA: level, rain, discharge"""
+    stations = [("14990000", "Rio Negro at Manaus", -3.14, -60.03), ("17050001", "the Amazon at Óbidos", -1.92, -55.51),
+                ("15400000", "the Madeira at Porto Velho", -8.74, -63.92), ("66825000", "the Paraguay at Ladário, Pantanal", -19.0, -57.6),
+                ("12351000", "the Solimões at Itapéua", -4.06, -63.03), ("46902000", "the São Francisco at Morpará", -11.56, -43.28)]
+    d0 = (NOW - timedelta(days=2)).strftime("%d/%m/%Y")
+    d1 = NOW.strftime("%d/%m/%Y")
+    out = []
+    for code, name, la, lo in stations:
+        try:
+            x = get(f"https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao={code}&dataInicio={d0}&dataFim={d1}", 40)
+        except Exception as ex:
+            print("  amazon", code, ex)
+            continue
+        rows = []
+        for m in re.finditer(r"<DadosHidrometereologicos[^>]*>(.*?)</DadosHidrometereologicos>", x, re.S):
+            b = m.group(1)
+            g = lambda tag: (re.search(f"<{tag}>([^<]*)</{tag}>", b) or [None, None])[1]
+            rows.append({"t": (g("DataHora") or "").strip()[:16], "nivel": num(g("Nivel")), "chuva": num(g("Chuva")), "vazao": num(g("Vazao"))})
+        rows = [r for r in rows if r["nivel"] is not None]
+        if not rows:
+            print("  amazon", code, "no rows:", x[:200].replace("\n", " "))
+            continue
+        rows.sort(key=lambda r: r["t"])
+        out.append({"code": code, "name": name, "lat": la, "lon": lo, "t": rows[-1]["t"], "level": rows[-1]["nivel"], "rain": sum(r["chuva"] or 0 for r in rows[-96:]),
+                    "flow": rows[-1]["vazao"], "series": [r["nivel"] for r in rows[-96:]]})
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     prev = {}
@@ -330,12 +469,16 @@ def main():
         pass
     s = {}
     for name, fn in [("ndbc", ndbc), ("argo", argo), ("ice", ice), ("tsunami", tsunami), ("meteors", meteors), ("co2", co2),
-                     ("sunspots", sunspots), ("opensky", opensky), ("safecast", safecast), ("smart", smartcitizen), ("denmark", denmark)]:
+                     ("sunspots", sunspots), ("opensky", opensky), ("safecast", safecast), ("smart", smartcitizen), ("denmark", denmark),
+                     ("dart", dart), ("antarctica", antarctica), ("iono", iono), ("ioda", ioda), ("amazon", amazon)]:
         step(name, fn, s)
     # what failed this time keeps its last value, if it is not too old (the slow daily sources)
     for k in ("argo", "ice", "meteors", "co2", "sunspots", "smart", "safecast"):
         if k not in s and k in prev:
             s[k] = prev[k]
+    for k in ("dart", "antarctica", "iono", "ioda", "amazon"):
+        if k in s:
+            print(f"  {k}: {len(s[k])} items, first {json.dumps(s[k][0], ensure_ascii=False)[:300]}")
     s["at"] = NOW.isoformat()[:19] + "Z"
     json.dump(s, open(os.path.join(OUT, "sensors.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     c = {}
