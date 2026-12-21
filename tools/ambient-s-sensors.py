@@ -372,32 +372,42 @@ def antarctica():
         if m.group(1) not in [i for i, _ in ids]:
             ids.append((m.group(1), m.group(2).strip()))
     out = []
+    err = stale = empty = 0
     for sid, name in ids[:160]:
+        time.sleep(0.2)
         try:
             txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 15)
         except Exception:
+            err += 1
             continue
         last = None
         for line in txt.splitlines():
             q = line.split()
-            if len(q) >= 10 and re.match(r"^\d{7}$", q[1] or ""):
+            if len(q) >= 8 and re.match(r"^\d{7}$", q[1] or ""):
                 last = q
         if not last:
+            empty += 1
             continue
         try:
             yr, jd = int(last[1][:4]), int(last[1][4:])
             hh = last[2].zfill(4)
             t = datetime(yr, 1, 1, int(hh[:2]), int(hh[2:]), tzinfo=timezone.utc) + timedelta(days=jd - 1)
         except Exception:
+            empty += 1
             continue
         if t < NOW - timedelta(days=3):
+            stale += 1
             continue
         bad = lambda v: v is None or abs(v) >= 444
-        T, P, W, D, H, la, lo = (num(x) for x in last[3:10])
+        vals = [num(x) for x in last[3:10]] + [None] * 7
+        T, P, W, D, H, la, lo = vals[:7]
         if bad(T) and bad(W):
+            empty += 1
             continue
         out.append({"id": sid, "name": name[:50] or sid, "t": t.isoformat()[:16], "temp": None if bad(T) else T, "pres": None if bad(P) else P,
-                    "wspd": None if bad(W) else W, "wdir": None if bad(D) else D, "rh": None if bad(H) else H, "lat": la, "lon": lo})
+                    "wspd": None if bad(W) else W, "wdir": None if bad(D) else D, "rh": None if bad(H) else H,
+                    "lat": la if la is not None and -91 < la < -40 else None, "lon": lo if lo is not None and -361 < lo < 361 else None})
+    print(f"  antarctica: {len(ids)} stations listed, {err} not answering, {stale} silent for days, {empty} empty, {len(out)} live")
     return out
 
 
@@ -422,7 +432,10 @@ def iono():
         fo = num(r.get("fof2"))
         if fo is None:
             continue
-        out.append({"name": st.get("name"), "code": st.get("code"), "lat": num(st.get("latitude")), "lon": num(st.get("longitude")),
+        lo = num(st.get("longitude"))
+        if lo is not None and lo > 180:
+            lo -= 360
+        out.append({"name": st.get("name"), "code": st.get("code"), "lat": num(st.get("latitude")), "lon": lo,
                     "t": t[:16], "fof2": fo, "mufd": num(r.get("mufd")), "hmf2": num(r.get("hmf2")), "cs": r.get("cs")})
     if not out:
         print("  iono sample:", type(j).__name__, len(j), json.dumps(j[:2] if isinstance(j, list) else j)[:500])
@@ -474,6 +487,12 @@ def main():
     for k in ("argo", "ice", "meteors", "co2", "sunspots", "smart", "safecast"):
         if k not in s and k in prev:
             s[k] = prev[k]
+    # the stations on the ice answer slowly: those read in the last day stay, if this time they did not answer
+    if prev.get("antarctica"):
+        have = {a["id"] for a in s.get("antarctica", [])}
+        keep = [a for a in prev["antarctica"] if a["id"] not in have and a.get("t", "") > (NOW - timedelta(days=1)).isoformat()[:16]]
+        if keep:
+            s["antarctica"] = s.get("antarctica", []) + keep
     for k in ("dart", "antarctica", "iono", "amazon"):
         if k in s:
             print(f"  {k}: {len(s[k])} items, first {json.dumps(s[k][0], ensure_ascii=False)[:300]}")
