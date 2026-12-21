@@ -407,7 +407,7 @@ def antarctica():
         if bad(T) and bad(W):
             empty += 1
             continue
-        out.append({"id": sid, "name": name[:50] or sid, "t": t.isoformat()[:16], "temp": None if bad(T) else T, "pres": None if bad(P) else P,
+        out.append({"id": sid, "name": name.strip(" !*")[:50] or sid, "t": t.isoformat()[:16], "temp": None if bad(T) else T, "pres": None if P is None or P <= 0 or P == 444 else P,
                     "wspd": None if bad(W) else W, "wdir": None if bad(D) else D, "rh": None if bad(H) else H,
                     "lat": la if la is not None and -91 < la < -40 else None, "lon": lo if lo is not None and -361 < lo < 361 else None})
     print(f"  antarctica: {len(ids)} stations listed, {err} not answering, {stale} silent for days, {empty} empty, {len(out)} live")
