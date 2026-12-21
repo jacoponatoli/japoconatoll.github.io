@@ -374,7 +374,7 @@ def antarctica():
     out = []
     for sid, name in ids[:160]:
         try:
-            txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 10)
+            txt = get(f"https://amrdc.ssec.wisc.edu/web_products/{sid}.txt", 15)
         except Exception:
             continue
         last = None
@@ -390,7 +390,7 @@ def antarctica():
             t = datetime(yr, 1, 1, int(hh[:2]), int(hh[2:]), tzinfo=timezone.utc) + timedelta(days=jd - 1)
         except Exception:
             continue
-        if t < NOW - timedelta(days=2):
+        if t < NOW - timedelta(days=3):
             continue
         bad = lambda v: v is None or abs(v) >= 444
         T, P, W, D, H, la, lo = (num(x) for x in last[3:10])
@@ -412,7 +412,10 @@ def iono():
         st = r.get("station") or {}
         t = r.get("time") or ""
         try:
-            if datetime.fromisoformat(t.replace("Z", "+00:00")) < NOW - timedelta(hours=3):
+            tt = datetime.fromisoformat(t.replace("Z", "+00:00"))
+            if tt.tzinfo is None:
+                tt = tt.replace(tzinfo=timezone.utc)
+            if tt < NOW - timedelta(hours=3):
                 continue
         except Exception:
             continue
