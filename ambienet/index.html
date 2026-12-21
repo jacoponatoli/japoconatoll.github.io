@@ -5133,12 +5133,18 @@ function lsGuideDraw(){const cx=LS.cx,y=LS.ocY+LS.ocH+17,h=11,x0=126,x1=LS.nowX,
   if(LS.guCur!==g){LS.guCur=g;const e=LS.labEl&&LS.labEl.querySelector('#lsoc span[data-g]');if(e){e.textContent=g?'guide: '+GUIDES[g].n:'guide';e.style.color=g?GUIDES[g].col:'#ffe2b0';e.classList.toggle('on',!!g)}}
   cx.restore()}
 /* THE CLOCKS: how long the present scene has lasted (and, on every scene line, how long each lasted), how long this
-   listening has lasted, and all the listening of this browser, with how many times the piece has been opened here. */
+   listening has lasted, all the listening of this browser with how many times the piece has been opened here, and the
+   listening of everyone, everywhere: all the time the piece has been heard and how many listenings. */
 const hms=x=>{x=Math.max(0,Math.floor(x));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 const CLK={sess:0,tot:0,n:0,counted:false};try{const o=JSON.parse(localStorage.getItem('ambienet_clock')||'{}');CLK.tot=o.tot||0;CLK.n=o.n||0}catch(e){}
-setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return;if(!CLK.counted){CLK.counted=true;CLK.n++}CLK.sess++;CLK.tot++;if(CLK.sess%10===0||CLK.sess===1)try{localStorage.setItem('ambienet_clock',JSON.stringify({tot:CLK.tot,n:CLK.n}))}catch(e){}},1000);
+/* ALL THE LISTENERS: an external counter (Abacus, free, no account): one hit when a listening begins, one hit for every
+   minute listened; read again every few minutes. If it cannot be reached, nothing is shown. */
+const GLB={url:'https://abacus.jasoncameron.dev',ns:'jacoponatoli-ambienet',n:null,min:null};
+const glbHit=k=>fetch(`${GLB.url}/hit/${GLB.ns}/${k}`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value!=null)GLB[k==='listens'?'n':'min']=j.value}).catch(()=>{});
+const glbGet=k=>fetch(`${GLB.url}/get/${GLB.ns}/${k}`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value!=null)GLB[k==='listens'?'n':'min']=j.value}).catch(()=>{});
+setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return;if(!CLK.counted){CLK.counted=true;CLK.n++;glbHit('listens');glbGet('minutes')}if(CLK.sess>0&&CLK.sess%60===0)glbHit('minutes');else if(CLK.sess%300===150){glbGet('listens');glbGet('minutes')}CLK.sess++;CLK.tot++;if(CLK.sess%10===0||CLK.sess===1)try{localStorage.setItem('ambienet_clock',JSON.stringify({tot:CLK.tot,n:CLK.n}))}catch(e){}},1000);
 function lsClockDraw(){const cx=LS.cx,y=LS.ocY-7,x1=LS.nowX,F='ui-monospace,Menlo,Consolas,monospace';if(!(y>0))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null);
-  const parts=[];if(sc)parts.push(['SCENE '+S.scene+' · '+hms(Date.now()/1000-sc.w0),'#fff']);parts.push(['THIS LISTENING '+hms(CLK.sess),'#bbb']);parts.push(['ALL YOUR LISTENING '+hms(CLK.tot)+' · '+CLK.n+(CLK.n===1?' TIME':' TIMES'),'#888']);
+  const parts=[];if(sc)parts.push(['SCENE '+S.scene+' · '+hms(Date.now()/1000-sc.w0),'#fff']);parts.push(['THIS LISTENING '+hms(CLK.sess),'#bbb']);parts.push(['ALL YOUR LISTENING '+hms(CLK.tot)+' · '+CLK.n+(CLK.n===1?' TIME':' TIMES'),'#888']);if(GLB.min!=null||GLB.n!=null)parts.push(['ALL LISTENERS '+(GLB.min!=null?hms(GLB.min*60):'—')+(GLB.n!=null?' · '+GLB.n+' LISTENINGS':''),'#777']);
   cx.save();cx.font='700 9px '+F;cx.textBaseline='middle';cx.textAlign='right';let x=x1;for(let i=parts.length-1;i>=0;i--){const [t,c]=parts[i];cx.fillStyle=c;cx.globalAlpha=.9;cx.fillText(t,x,y);x-=cx.measureText(t).width+18}cx.restore()}
 const OC_COL={order:'#3fa6e0',complexity:'#f4c92a',disorder:'#ff2a1a'};
 function lsOcDraw(){const cx=LS.cx,y0=LS.ocY,h=LS.ocH,x0=126,x1=LS.nowX,span=1200,t=Date.now()/1000,yOf=d=>y0+(1-d)*h,xOf=s=>x1-(t-s)/span*(x1-x0),F='ui-monospace,Menlo,Consolas,monospace';
