@@ -1655,7 +1655,9 @@ async function remnantDeck(){
    that is played once and left to ring. */
 const GTR_Q=['subject:("post-rock" OR "post rock" OR postrock OR shoegaze OR slowcore OR "drone metal" OR "doom drone" OR "guitar drone" OR "ambient guitar" OR "guitar ambient")',
   'title:(guitar AND (drone OR ambient OR ebow OR "e-bow" OR feedback OR reverb OR slow OR swell OR loops OR delay))',
-  'title:("post-rock" OR "post rock" OR shoegaze OR slowcore OR "guitar drone" OR "drone guitar" OR "baritone guitar" OR "lap steel" OR "pedal steel")'];
+  'title:("post-rock" OR "post rock" OR shoegaze OR slowcore OR "guitar drone" OR "drone guitar" OR "baritone guitar" OR "lap steel" OR "pedal steel")',
+  'subject:("drone metal" OR "drone doom" OR "doom drone" OR "drone rock" OR "guitar drone" OR "just intonation" OR "sustained tones")',
+  'title:("drone metal" OR "drone doom" OR "just intonation" OR "sustained guitar" OR "feedback drone" OR "amplifier drone" OR "guitar orchestra")'];
 IAQ.guitar=()=>'mediatype:audio AND '+pick(GTR_Q)+' AND NOT title:(lesson OR tutorial OR tabs OR "how to" OR acoustic OR flamenco OR classical)'+NOBEAT;
 async function guitarDeck(){
   await sleep(rr(70,160)*1000);let fails=0;
@@ -3834,9 +3836,21 @@ async function inventDeck(){
    SHOEGAZE: chords that swell backwards, bent by the whammy bar, fuzz and chorus. HARMONICS: natural harmonics, one
    by one, clean, far apart. And the old way, STRUMMED: open chords strummed very slowly. Always far, never sharp: the
    amplifiers are dark, and each episode opens slowly. And across the hour the guitars open: each episode a little
-   brighter and fuller than the last, until a whole wall — then it starts again from closed. */
+   brighter and fuller than the last, until a whole wall — then it starts again from closed.
+   THE DRONE METAL SIDE, after La Monte Young: full guitar drones that never stand still. JUST WALL (La Monte Young
+   through the amplifiers of Sunn O))): strings tuned to the harmonics of one low note, 1, 2, 3, 4, 6, 7, 9…, held
+   through the fuzz; one string at a time glides to another ratio, another swells, one leaves, one enters, and the tone
+   knob walks slowly through the overtones). EARTH (after Earth 2: a riff of two to four notes slowed until it becomes
+   a drone, the open low string always ringing under it; it comes round again and again, a little different each time:
+   one note longer, one bent, one changed, a fifth added). NIBLOCK (after Phill Niblock: guitars on one note and its
+   octave a few cents apart, each sliding slowly, so the beats between them never stop changing). CHATHAM (after Rhys
+   Chatham's Guitar Trio and Glenn Branca: guitars on one open string struck in even eighths, more guitars and more
+   strings come in, and the overtones come out by themselves). NADJA (after Boris and Nadja: a slow crescendo from
+   one clean note to the whole wall, a melody buried inside it, then it dissolves). These come more often than the
+   others. */
 const GTR={open:.15,last:[]};
-const GTR_SCHOOLS=['doom','sonic','mogwai','ebow','feedback','shoegaze','harmonics','strum'];
+const GTR_SCHOOLS=['doom','sonic','mogwai','ebow','feedback','shoegaze','harmonics','strum','justwall','earth','niblock','chatham','nadja'];
+const GTR_W={doom:1.3,justwall:1.6,earth:1.3,niblock:1.1,chatham:.9,nadja:1.2,sonic:.8,mogwai:.8,ebow:.7,feedback:.7,shoegaze:.8,harmonics:.6,strum:.6};
 const gAt=async t=>{const w=(t-ctx.currentTime-1.2)*1000;if(w>0)await sleep(w)};
 function gAmp(drive,cut,dest,post){const inp=ctx.createGain(),sat=shaper(drive),cab=filt('lowpass',cut,.6),body=filt('peaking',rr(110,160),.8),hp=filt('highpass',55),o=ctx.createGain();body.gain.value=2.5;
   o.gain.value=post??.1;inp.connect(sat);sat.connect(body);body.connect(cab);cab.connect(hp);hp.connect(o);o.connect(dest);return inp}
@@ -3853,10 +3867,18 @@ function gFeed(f,t,len,v,dest){const o=ctx.createOscillator(),o2=ctx.createOscil
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.3,t+len*.3);g.gain.linearRampToValueAtTime(v,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);
   const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=rr(.15,.6);lg.gain.value=rr(4,14);l.connect(lg);lg.connect(o.detune);lg.connect(o2.detune);
   o.connect(g);o2.connect(g2);g2.connect(g);g.connect(dest);[o,o2,l].forEach(x=>{x.start(t);x.stop(t+len+.1)})}
+/* a held string that can move: two saws a few cents apart; it can glide to another note, bend by cents, swell, end */
+function gHold(f,t,{v=.15,det=6,dest,att=6}){const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.connect(dest);
+  const os=[-1,1].map(sg=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.detune.setValueAtTime(sg*det,t);o.connect(g);o.start(t);return o});
+  return {glide(f2,at,tau){os.forEach(o=>o.frequency.setTargetAtTime(f2,at,tau))},cents(c,at,tau){os.forEach((o,i)=>o.detune.setTargetAtTime((i?1:-1)*det+c,at,tau))},
+    swell(v2,at,tau){g.gain.setTargetAtTime(v2,at,tau)},end(at,rel=6){g.gain.cancelScheduledValues(at);g.gain.setTargetAtTime(0,at,rel/4);os.forEach(o=>o.stop(at+rel+.5))}}}
+/* the tone knob turned slowly: a soft peak that walks through the overtones of the wall */
+function gKnob(dest,t0,dur,lo,hi,per){const pk=filt('peaking',lo,2.5);pk.gain.value=6;pk.connect(dest);let t=t0;while(t<t0+dur){pk.frequency.setTargetAtTime(lo*Math.pow(hi/lo,R()),t,per/3);t+=per*rr(.6,1.3)}return pk}
+const lowRoot=(lo,hi)=>{let r=S.root;while(r>hi)r-=12;while(r<lo)r+=12;return r};
 const SY_TUNINGS=[{n:'strings in unison pairs',s:[0,0,7,7,12,12]},{n:'all on two notes',s:[0,7,12,12,19,19]},{n:'a cluster of seconds',s:[0,2,7,12,14,19]},{n:'fifths and a ninth',s:[0,7,14,19,24,26]},{n:'octaves and unisons',s:[0,0,12,12,24,24]}];
 const GTR_PLAY={
   doom:async(t0,dur,dest,op)=>{let r=S.root;while(r>40)r-=12;while(r<33)r+=12;
-    const amp=gAmp(rr(5,9),rr(900,1400)+700*op,dest,.045),n=ri(1,3),seg=dur/n,shapes=[[0,7,12],[0,7,12,15],[0,12,19],[0,5,12],[0,7,12,24]],fb=R()<.55+op*.35;
+    const amp=gAmp(rr(5,9),rr(900,1400)+700*op,gKnob(dest,t0,dur,200,1000,rr(20,40)),.03),n=ri(1,3),seg=dur/n,shapes=[[0,7,12],[0,7,12,15],[0,12,19],[0,5,12],[0,7,12,24]],fb=R()<.55+op*.35;
     for(let c=0;c<n;c++){const t=t0+c*seg,base=r+(c?pick([-2,3,5,-5,0]):0),sh=pick(shapes),len=seg+rr(8,16),bend=R()<.5?-rr(25,80):0;
       sh.forEach((iv,k)=>gSus(mtof(base+iv),t+k*rr(.3,1.6),len,{att:rr(6,14),rel:rr(8,16),v:.2/(1+k*.35),det:rr(5,14),bend,dest:amp}));
       if(fb)gFeed(mtof(base+12)*pick([3,4,5])/2,t+seg*rr(.25,.5),seg*rr(.5,.8),.035+.02*op,dest)}
@@ -3905,6 +3927,50 @@ const GTR_PLAY={
       const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+rr(3,6));o.connect(g);g.connect(dest);g.connect(dl);o.start(t);o.stop(t+6.1);gPluck(f,t,3,.05,dest,true)}
       t+=rr(1.5,6)}})();
     return {d:`natural harmonics, struck one by one · clean, far apart, a long echo`,done}},
+  justwall:async(t0,dur,dest,op)=>{const r=lowRoot(33,40),f0=mtof(r),knob=gKnob(dest,t0,dur,220,1300,rr(16,34)),amp=gAmp(rr(4,7),rr(1000,1400)+500*op,knob,.042);
+    const POOL=[1,2,3,4,6,7,8,9,12],first=[1,pick([2,3]),...shuffle([3,4,6,7,8,9].filter(h=>h*f0<900)).slice(0,ri(2,4))].filter((h,i,a)=>a.indexOf(h)===i);
+    const V=first.map((h,k)=>({h,s:gHold(f0*h,t0+k*rr(1.5,5),{v:.16/Math.sqrt(h),det:rr(3,9),dest:amp,att:rr(8,16)})}));
+    let moves=0,t=t0+rr(14,24);
+    while(t<t0+dur-16){const w=wpick({move:.5,swell:.25,leave:V.length>3?.12:0,enter:V.length<7?.13:0}),live=V.filter(x=>!x.gone);
+      if(w==='move'){const x=pick(live.filter(x=>x.h!==1)),fr=POOL.filter(h=>h*f0<900&&!live.some(y=>y.h===h));if(x&&fr.length){x.h=pick(fr);x.s.glide(f0*x.h,t,rr(2,6));x.s.swell(.16/Math.sqrt(x.h),t,4);moves++}}
+      else if(w==='swell'){const x=pick(live);x.s.swell(.24/Math.sqrt(x.h),t,rr(3,6));x.s.swell(.16/Math.sqrt(x.h),t+rr(8,14),rr(4,8))}
+      else if(w==='leave'){const x=pick(live.filter(x=>x.h!==1));if(x){x.s.end(t,10);x.gone=1}}
+      else{const fr=POOL.filter(h=>h*f0<900&&!live.some(y=>y.h===h));if(fr.length){const h=pick(fr);V.push({h,s:gHold(f0*h,t,{v:.16/Math.sqrt(h),det:rr(3,9),dest:amp,att:rr(8,14)})})}}
+      /* the strings slacken and are tuned again: a few cents, and the beats come and go */
+      if(R()<.4){const x=pick(live);x.s.cents(rr(-9,9),t,rr(4,10))}
+      t+=rr(10,25)}
+    V.forEach(x=>{if(!x.gone)x.s.end(t0+dur-10,10)});const fb=R()<.5;if(fb)gFeed(f0*pick([8,12,16]),t0+dur*rr(.3,.5),dur*rr(.3,.45),.03+.015*op,dest);
+    return {d:`a wall in just intonation, after La Monte Young, through the amplifiers of Sunn O))) · the strings tuned to the harmonics ${first.join(', ')} of a low ${NOTES[r%12]} · one at a time they glide to another ratio, swell, leave, come back · the tone knob walks through the overtones${fb?' · a feedback high in the wall':''}`,done:sleep(dur*1000)}},
+  earth:async(t0,dur,dest,op)=>{const r=lowRoot(33,40),low=gHold(mtof(r),t0,{v:.09,det:5,dest:gAmp(rr(3,5),rr(700,1000),dest,.05),att:10});
+    const knob=gKnob(dest,t0,dur,200,950,rr(20,40)),amp=gAmp(rr(5,8),rr(1000,1400)+500*op,knob,.035);
+    const POOL=[0,3,5,7,10,12,-2,8,15],n=ri(2,4),riff=[0];for(let i=1;i<n;i++)riff.push(pick(POOL.filter(x=>x!==riff[i-1])));
+    const lens=riff.map(()=>rr(6,14)),loop=lens.reduce((a,b)=>a+b,0),times=Math.max(2,Math.floor((dur-12)/loop)),bend=riff.map(()=>0),fifth=riff.map(()=>R()<.3),ch=[];
+    const done=(async()=>{let t=t0+rr(3,6);for(let k=0;k<times;k++){
+        if(k){const i=ri(0,n-1),w=wpick({longer:.35,bend:.25,change:i?.2:0,fifth:.2});ch.push(w);
+          if(w==='longer')lens[i]*=rr(1.15,1.5);else if(w==='bend')bend[i]=bend[i]?0:-rr(30,100);else if(w==='change')riff[i]=pick(POOL.filter(x=>x!==riff[i]));else fifth[i]=!fifth[i]}
+        for(let i=0;i<n;i++){if(t>t0+dur-10)break;await gAt(t);const b=r+12+riff[i],len=lens[i]+1.5;
+          gPluck(mtof(b),t,4,.1,amp,false);gSus(mtof(b),t,len,{att:.6,rel:2.5,v:.15,det:rr(6,12),bend:bend[i],dest:amp});
+          if(fifth[i])gSus(mtof(b+7),t+rr(.1,.4),len,{att:1,rel:2.5,v:.09,det:rr(6,12),bend:bend[i],dest:amp});t+=lens[i]}}
+      low.end(Math.max(t,ctx.currentTime)+2,8)})();
+    return {d:`a riff slowed until it becomes a drone, after Earth 2 · ${n} notes over the open low ${NOTES[r%12]}, ${times} times round · each time a little different: a note longer, one bent, one changed, a fifth added`,done}},
+  niblock:async(t0,dur,dest,op)=>{const r=S.root-12+pick([0,7,-5]),f=mtof(r),n=ri(5,8),sat=shaper(rr(1.4,2.2)),lp=filt('lowpass',rr(1300,1900)+400*op,.5),hp=filt('highpass',70),o=ctx.createGain(),cp=ctx.createDynamicsCompressor();o.gain.value=.17;
+    /* when the strings come into phase they sum: a soft compressor keeps those moments from jumping out */
+    cp.threshold.value=-32;cp.knee.value=12;cp.ratio.value=4;cp.attack.value=.08;cp.release.value=.6;sat.connect(lp);lp.connect(hp);hp.connect(cp);cp.connect(o);o.connect(dest);
+    for(let i=0;i<n;i++){const oct=i>=n-ri(1,2)?2:1,c0=rr(-35,35),ts=t0+i*rr(3,9),h=gHold(f*oct*Math.pow(2,c0/1200),ts,{v:.07/oct,det:rr(1,4),dest:sat,att:rr(10,20)});
+      let t=ts+rr(8,20);while(t<t0+dur-14){h.cents(rr(-40,40),t,rr(6,16));if(R()<.3)h.swell(.07/oct*rr(.5,1.4),t,rr(5,10));t+=rr(12,26)}h.end(t0+dur-12,12)}
+    return {d:`after Phill Niblock · ${n} guitars on ${NOTES[r%12]} and its octave, a few cents apart · each slides slowly, and the beats between them never stop changing`,done:sleep(dur*1000)}},
+  chatham:async(t0,dur,dest,op)=>{const r=lowRoot(40,47),bpm=rr(96,128),e=60/bpm/2,g=ri(3,4),knob=gKnob(dest,t0,dur,300,1150,rr(10,20)),amp=gAmp(rr(2.5,4),rr(950,1300)+300*op,knob,.7);
+    const tun=[...Array(g)].map(()=>rr(-8,8)),lag=[...Array(g)].map(()=>rr(0,.025)),N=Math.floor((dur-10)/e);
+    const done=(async()=>{let t=t0+.5;for(let i=0;i<N;i++){if(i%16===0)await gAt(t);const o=i/N,act=Math.min(g,1+Math.floor(o*g*1.4)),sw=Math.sin(Math.PI*Math.min(1,o*1.1)),acc=(i%2?.7:1)*(.35+.65*sw);
+        for(let j=0;j<act;j++){const strs=[0];if(o>.35&&j%2)strs.push(12);if(o>.6&&j===0)strs.push(7);strs.forEach(iv=>gPluck(mtof(r+iv)*Math.pow(2,tun[j]/1200),t+lag[j]+rr(0,.008),1.1,.045*acc/strs.length**.5,amp,false))}
+        t+=e}})();
+    return {d:`after Rhys Chatham's Guitar Trio and Glenn Branca · ${g} guitars on one open ${NOTES[r%12]} string, struck in even eighths at ${Math.round(bpm)} bpm · more strings come in, and the overtones come out by themselves`,done}},
+  nadja:async(t0,dur,dest,op)=>{const r=lowRoot(33,40),knob=gKnob(dest,t0,dur,250,1100,rr(20,40)),amp=gAmp(rr(4,7),rr(1100,1400)+500*op,knob,.036),clean=filt('lowpass',1500,.5);clean.connect(dest);
+    const first=gHold(mtof(r+24),t0,{v:.03,det:3,dest:clean,att:6});first.end(t0+dur*.55,dur*.2);
+    const lay=[12,0,19,24,7],peak=rr(.6,.75);lay.forEach((iv,k)=>{const te=t0+dur*(.06+peak*.75*k/lay.length),h=gHold(mtof(r+iv),te,{v:.14/(1+k*.3),det:rr(6,14),dest:amp,att:dur*rr(.1,.18)});h.end(t0+dur*rr(peak+.12,.92),dur*.12)});
+    const mel=gHold(mtof(deg(ri(2,5),r+24)),t0+dur*.3,{v:.045,det:4,dest:amp,att:10});let t=t0+dur*.3+rr(6,10),d=ri(2,5);
+    while(t<t0+dur*.9){d=Math.max(0,Math.min(9,d+pick([-2,-1,1,2])));mel.glide(mtof(deg(d,r+24)),t,rr(.8,2));t+=rr(6,12)}mel.end(t0+dur*.88,dur*.1);
+    return {d:`a slow crescendo, after Boris and Nadja · from one clean note to the whole wall, a melody buried inside it · then it dissolves`,done:sleep(dur*1000)}},
   strum:async(t0,dur,dest,op)=>{const r=S.root-12,sat=shaper(rr(2,4)),lp=filt('lowpass',rr(1600,2400)+400*op,.5),hp=filt('highpass',60),dl=ctx.createDelay(2),fb=ctx.createGain(),dlp=filt('lowpass',1800,-3.5),post=ctx.createGain();post.gain.value=.27;
     dl.delayTime.value=rr(.45,.9);fb.gain.value=rr(.35,.5);sat.connect(lp);lp.connect(hp);hp.connect(post);post.connect(dest);hp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(dest);
     const shapes=[[0,7,12,19,24],[0,7,12,14,19],[0,5,12,17,24],[0,7,10,12,19],[0,4,7,12,16]];let n=0;
@@ -3916,8 +3982,8 @@ async function guitarHereDeck(){
   await sleep(rr(100,220)*1000);
   while(true){
     if(T.guitar<.01||GOV.level>=2||ctx.state!=='running'||MELOS){await sleep(10000);continue}
-    const sc=pick(GTR_SCHOOLS.filter(s=>!GTR.last.includes(s)));GTR.last=[sc,...GTR.last].slice(0,3);
-    const op=GTR.open,dur=rr(80,190)*(sc==='mogwai'?1.35:1),t0=ctx.currentTime+.3;
+    const sc=wpick(Object.fromEntries(GTR_SCHOOLS.filter(s=>!GTR.last.includes(s)).map(s=>[s,GTR_W[s]||1])));GTR.last=[sc,...GTR.last].slice(0,3);
+    const op=GTR.open,dur=rr(80,190)*(sc==='mogwai'?1.35:['justwall','earth','niblock','nadja'].includes(sc)?1.4:1),t0=ctx.currentTime+.3;
     const out=ctx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(1,t0+6);out.gain.setValueAtTime(1,t0+dur-12);out.gain.linearRampToValueAtTime(0,t0+dur+6);out.connect(L.guitar);
     /* the opening: the tone of the episode opens slowly, from where the last one began */
     const opn=filt('lowpass',650+900*op,.4);opn.frequency.setValueAtTime(650+900*op,t0);opn.frequency.exponentialRampToValueAtTime(1400+2000*op,t0+dur*.85);opn.connect(out);
@@ -4513,7 +4579,7 @@ const LEGEND={
   mantra:['#71a2f4','Mantra','Sung voices from the archives — Indian mantras above all, sometimes Gregorian chant. A phrase is cut and repeated, a little slowed, muffled, wavering and far away; sometimes reversed, sometimes with a ghost an octave below.'],
   sacred:['#4c82f0','Sacred chant','Gregorian chant and the chant of the Armenian church (sharakan, Komitas), and also Byzantine, Znamenny, Ambrosian, Georgian and Coptic chant, from the Internet Archive. Always spectral: much slowed, often reversed, a phrase cut and repeated, a ghost an octave below, far away in a large reverb.'],
   organ:['#4cc0f0','Organs','Organ music from the Internet Archive — chorales, chorale preludes, toccatas, passacaglias, Buxtehude, Frescobaldi, Sweelinck, the harmonium — treated like the piano remnants: cut and repeated like a tape loop, muffled, slowed, wavering, sometimes reversed, sometimes with a ghost an octave below.'],
-  guitar:['#4ca1f0','Guitars','Slow electric guitars, far, never sharp, as directions and not as quotations. FROM THE ARCHIVE: post-rock, shoegaze, slowcore, drone metal, ambient guitar, ebow and feedback from the Internet Archive — a phrase cut out and slowed, treated each time differently: volume swells, a tremolo, an opening from dark and clean to bright and driven, a shimmer an octave above, a fraction of a second frozen into a tone, reversed. PLAYED HERE, in eight ways, one at a time and never one of the last three: DOOM after Sunn O))) (strings tuned down, chords held for a minute through a fuzz into a warm amplifier, slackening, feedback growing out of the wall); SONIC YOUTH (an open tuning with strings in unison, slow strums, tremolo picking that swells, bells from a screwdriver under the strings); MOGWAI (a clean arpeggio with a dotted echo, repeated, and each time round it opens more: brighter, then tremolo picking, then distortion, then the wall); EBOW (long notes sliding into each other); FEEDBACK (howls growing out of the strings at their harmonics, the amplifier left on); SHOEGAZE (chords swelling backwards, bent by the whammy bar, fuzz and chorus); HARMONICS (natural harmonics one by one); STRUMMED (open chords very slowly). And across the hour the guitars open: each episode a little brighter and fuller than the last, until a whole wall, then again from closed.'],
+  guitar:['#4ca1f0','Guitars','Slow electric guitars, far, never sharp, as directions and not as quotations. FROM THE ARCHIVE: post-rock, shoegaze, slowcore, drone metal, ambient guitar, ebow and feedback from the Internet Archive — a phrase cut out and slowed, treated each time differently: volume swells, a tremolo, an opening from dark and clean to bright and driven, a shimmer an octave above, a fraction of a second frozen into a tone, reversed. PLAYED HERE, in thirteen ways, one at a time and never one of the last three: DOOM after Sunn O))) (strings tuned down, chords held for a minute through a fuzz into a warm amplifier, slackening, feedback growing out of the wall); SONIC YOUTH (an open tuning with strings in unison, slow strums, tremolo picking that swells, bells from a screwdriver under the strings); MOGWAI (a clean arpeggio with a dotted echo, repeated, and each time round it opens more: brighter, then tremolo picking, then distortion, then the wall); EBOW (long notes sliding into each other); FEEDBACK (howls growing out of the strings at their harmonics, the amplifier left on); SHOEGAZE (chords swelling backwards, bent by the whammy bar, fuzz and chorus); HARMONICS (natural harmonics one by one); STRUMMED (open chords very slowly). And the drone metal side, after La Monte Young, which comes more often: JUST WALL, La Monte Young through the amplifiers of Sunn O))) (strings tuned to the harmonics of one low note, held through the fuzz; one at a time they glide to another ratio, swell, leave, come back, and the tone knob walks through the overtones); EARTH, after Earth 2 (a riff slowed until it becomes a drone over the open low string, coming round again and again, a little different each time); NIBLOCK, after Phill Niblock (guitars on one note a few cents apart, each sliding slowly, the beats between them always changing); CHATHAM, after Rhys Chatham and Glenn Branca (guitars on one open string struck in even eighths, the overtones coming out by themselves); NADJA, after Boris and Nadja (a slow crescendo from one clean note to the wall, a melody buried inside, then it dissolves). And across the hour the guitars open: each episode a little brighter and fuller than the last, until a whole wall, then again from closed.'],
   winds:['#71c7f4','Winds','Wind instruments from all of history and from the whole world, from the Internet Archive: aulos, shawms, crumhorns, cornetts and sackbuts, recorders, baroque flutes and oboes, the woodwinds and brass of the orchestra, horns, saxophones, brass bands — and shakuhachi, duduk, ney, bansuri, shehnai, suona, sheng, hichiriki, didgeridoo, quena, panpipes, bagpipes. Treated: a phrase cut and repeated, slowed, often reversed, sometimes with a ghost an octave below, breathing through a slow filter, far in the reverb.'],
   dub:['#f4b271','Dub','The sound system of the dub engineers (King Tubby, Lee Perry, Scientist), played here: a slow one-drop, 70 to 80 beats a minute, with the kick and the rim on the third beat, a deep round bass, the skank of the chords on the off-beat thrown into a tape echo and a spring reverb, sometimes a melodica. And the hands of the engineer on the desk: the echo that swells and comes back, the high-pass that empties everything and fills it again, a soft siren now and then.'],
   ghost:['#f471e2','Ghost','After hauntology: here the ghost is not an old record, it is your own listening. AMBIENET keeps, every few minutes, a snapshot of what it is playing for you; much later — eleven minutes, twenty, forty — one of them comes back, worn, filtered, slightly slowed, far away in the reverb. A memory that only you have, of a music that nobody else heard, and that disappears when you close the page.'],
