@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-21",
+  "aggiornato": "2026-12-22",
   "parole": {
     "good": [
       "sanità:fs",
@@ -217,7 +217,11 @@
       "tregue:fp",
       "alveare:ms",
       "tregua:fs",
-      "contatto:ms"
+      "contatto:ms",
+      "pasticceria:fs",
+      "performance:fs",
+      "ponti:mp",
+      "spiaggia:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -498,7 +502,14 @@
       "targhe:fp",
       "fotocamere:fp",
       "aliquote:fp",
-      "cartellino:ms"
+      "cartellino:ms",
+      "pasticcio:ms",
+      "suk:ms",
+      "fondino:ms",
+      "tormenti:mp",
+      "correzioni:fp",
+      "interdizioni:fp",
+      "fossati:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -599,7 +610,9 @@
       "coristi:mp",
       "cori:mp",
       "api:fp",
-      "chiacchieroni:mp"
+      "chiacchieroni:mp",
+      "pasticceri:mp",
+      "performer:mp"
     ],
     "place": [
       "licei:mp",
@@ -684,7 +697,9 @@
       "stretti:mp",
       "golfi:mp",
       "viali:mp",
-      "balere:fp"
+      "balere:fp",
+      "sagre:fp",
+      "pasticcerie:fp"
     ]
   },
   "slogan": [
@@ -3537,6 +3552,53 @@
         "Nessuna manovra si fa da sola: simpoiesi dal basso",
         "Pour Noël, nous voulons flâner"
       ]
+    },
+    {
+      "d": "2026-12-22",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "arte contemporanea, pasticcio, vita cara, curva del desiderio, carezza, mutuo appoggio",
+      "t": [
+        "La manovra è come l'arte contemporanea: noi siamo la performance",
+        "Bilancio come arte contemporanea? Allora il vuoto è un capolavoro",
+        "La manovra dei tormenti, la piazza dei godimenti",
+        "I malumori restano palpabili, i corpi pure",
+        "Suk notturno per loro, festa notturna per noi",
+        "Fondino parlamentare? Fondo comune di tenerezza",
+        "Dalle sagre alle palestre: tutto, tranne il tempo vuoto",
+        "Rush finale con pasticcio: noi scegliamo la pasticceria",
+        "Pasticcio abnorme, desiderio enorme",
+        "Il Parlamento è stato sequestrato, il pomeriggio liberato",
+        "Procederemo con un disegno di legge: noi con un disegno a matita",
+        "Serve una soluzione rapida? Serve una lentezza profonda",
+        "Sette correzioni in commissione, settanta errori in libertà",
+        "Contro la vita cara, la vita rara",
+        "Contre la vie chère, la vie chérie",
+        "Cher Père Noël, je voudrais pouvoir ne rien faire",
+        "Mobilisation en berne, désir en fête",
+        "Dispositif de sécurité massif, dispositif d'amitié diffus",
+        "Cheaper AI is coming. Free time is not: take it",
+        "L'IA costa dieci volte meno, il pomeriggio non ha prezzo",
+        "Thin AI features get absorbed. Thick friendships don't",
+        "La regolazione è un fossato, l'amicizia un ponte",
+        "Conta la curva del desiderio, non quella dei costi",
+        "Leggiamo le notizie come poesia, non come intelligence",
+        "Hemos perdido tanto que hasta la prisa perdimos",
+        "Aquí estamos: sin producir, juntas",
+        "La alegría reivindicativa toma el vacío",
+        "Proletari di tutti i vuoti, unitevi",
+        "L'immaginazione al potere 2.0: il vuoto al posto del potere",
+        "Lavorare meno, godere tutti",
+        "Una risata vi seppellirà, una carezza vi disarmerà",
+        "Ce n'est qu'un début, continuons le jeu",
+        "La fantasia non passa in commissione",
+        "Nessuno incassa la fiducia da solo: simpoiesi",
+        "Mutuo appoggio, non voto di fiducia",
+        "Poesia: l'unica legge senza bilancio",
+        "Sotto il badge, la spiaggia",
+        "Approvazione finale? Il riposo non si approva, si prende",
+        "Il letto è il nostro fondino parlamentare",
+        "Né servi né sponsor, né badge né padroni"
+      ]
     }
   ],
   "letti": [
@@ -5741,6 +5803,38 @@
         "an MIT-style license that excludes",
         "Le Noël du Peuple / Pour Noël, nous voulons vivre (19 dicembre)",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, ricerca web senza post recenti)"
+      ]
+    },
+    {
+      "d": "2026-12-22",
+      "t": [
+        "La Manovra incassa la fiducia alla Camera",
+        "Le leggi di Bilancio contemporanee sono come l'arte contemporanea",
+        "La Manovra dei tormenti",
+        "i malumori restano palpabili",
+        "suk notturno",
+        "fondino parlamentare",
+        "Dalle sagre alle palestre, l'elenco delle misure in lizza è lungo",
+        "La manovra in Aula per la fiducia, rush finale con pasticcio",
+        "Ritornano in Commissione 7 correzioni",
+        "pasticcio abnorme",
+        "Il Parlamento è stato sequestrato",
+        "Procederemo con un disegno di legge",
+        "Serve una soluzione rapida",
+        "Une nouvelle journée de mobilisation en France contre la vie chère",
+        "Des tensions et une mobilisation en berne",
+        "dispositif de sécurité massif",
+        "Cher Père Noël, je voudrais pouvoir manifester",
+        "Cheaper AI is coming.",
+        "Thin AI features get absorbed.",
+        "Regulation is a moat for those who move early",
+        "The cost curve matters more than the capability curve",
+        "Treat AI news like game intelligence",
+        "La alegría reivindicativa toma el centro de Madrid",
+        "Hemos perdido tanto que hasta el miedo perdimos",
+        "Aquí estamos",
+        "slogan storici: L'immaginazione al potere; Sotto il pavé la spiaggia; Una risata vi seppellirà; Ce n'est qu'un début; Lavorare meno, lavorare tutti; Proletari di tutto il mondo, unitevi",
+        "IL DISERTORE: nessun post nuovo negli ultimi 3 giorni (Gmail vuoto; ultimo post in elenco 'EuRevolution', circa 9 giorni fa)"
       ]
     }
   ]
