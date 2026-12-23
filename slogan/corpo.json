@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-22",
+  "aggiornato": "2026-12-23",
   "parole": {
     "good": [
       "sanità:fs",
@@ -221,7 +221,10 @@
       "pasticceria:fs",
       "performance:fs",
       "ponti:mp",
-      "spiaggia:fs"
+      "spiaggia:fs",
+      "porosità:fs",
+      "stonature:fp",
+      "ondate:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -509,7 +512,11 @@
       "tormenti:mp",
       "correzioni:fp",
       "interdizioni:fp",
-      "fossati:mp"
+      "fossati:mp",
+      "spot:mp",
+      "controlli:mp",
+      "verdetti:mp",
+      "inerzie:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -612,7 +619,10 @@
       "api:fp",
       "chiacchieroni:mp",
       "pasticceri:mp",
-      "performer:mp"
+      "performer:mp",
+      "disertrici:fp",
+      "sfrattate:fp",
+      "coriste:fp"
     ],
     "place": [
       "licei:mp",
@@ -699,7 +709,10 @@
       "viali:mp",
       "balere:fp",
       "sagre:fp",
-      "pasticcerie:fp"
+      "pasticcerie:fp",
+      "pinete:fp",
+      "verande:fp",
+      "sagrati:mp"
     ]
   },
   "slogan": [
@@ -3599,6 +3612,53 @@
         "Il letto è il nostro fondino parlamentare",
         "Né servi né sponsor, né badge né padroni"
       ]
+    },
+    {
+      "d": "2026-12-23",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "fiducia, porosità, spot, frequenze, timidi, giardino di amici, simpoiesi",
+      "t": [
+        "La fiducia non chiude i problemi, il vuoto li apre",
+        "Il primo via libera non è ancora la libertà",
+        "Via libera alla Camera, via libera alla camera da letto",
+        "216 sì al governo, al desiderio basta un sì",
+        "La manovra passa al Senato, noi passiamo al piacere",
+        "Le notizie oltre l'apparenza, i desideri oltre la scadenza",
+        "Il verdetto del giorno: oziare",
+        "L'inerzia di un ufficio è poesia involontaria",
+        "Celebrano la compattezza, noi la porosità dei corpi",
+        "Campo largo? Prato largo, per stare in tanti",
+        "Controlli in vista delle feste, feste senza controlli",
+        "Nel paese delle meraviglie degli spot, disertiamo",
+        "Sei categorie principali: tutte di goduria",
+        "Sales lift? Desire drift",
+        "Pas d'antenne pour la haine, toutes les ondes pour la tendresse",
+        "Débrancher l'écran, brancher les corps",
+        "La jeunesse est dans la rue, le désir aussi",
+        "Cher Père Noël, je voudrais pouvoir désobéir",
+        "Journée d'appel au désordre? Année d'appel au plaisir",
+        "Climat insurrectionnel: les timides se lèvent",
+        "Settantamila in divisa, nessuno in festa",
+        "Attivano miliardi di parametri, noi disattiviamo il lavoro",
+        "L'IA continua a parlare, noi impariamo il silenzio",
+        "Decide da audio e video? Noi decidiamo di non fare niente",
+        "La loro canzone si progetta, la nostra si sbaglia",
+        "Out of the loop, into the garden of friends",
+        "Limiti doppi fino al 3 gennaio, nessun limite al vuoto",
+        "No thanks: la diserzione più gentile",
+        "Hacia la huelga general del deseo",
+        "Contratos indefinidos de amistad",
+        "Expropiemos el tiempo en manos de las pantallas",
+        "Natale in pigiama, sciopero in pantofole",
+        "La sveglia non ha il voto di fiducia",
+        "Mutuo appoggio sotto l'albero, niente sotto il cartellino",
+        "Simpoiesi di Natale: nessuno si scarta da solo",
+        "Il capitale si è fatto ambiente, noi ci facciamo vento",
+        "Né servi né spot",
+        "Un verso al giorno toglie il padrone di torno",
+        "La bellezza inutile non passa al Senato",
+        "Errore 404: lavoro non trovato, piacere trovato"
+      ]
     }
   ],
   "letti": [
@@ -5835,6 +5895,41 @@
         "Aquí estamos",
         "slogan storici: L'immaginazione al potere; Sotto il pavé la spiaggia; Una risata vi seppellirà; Ce n'est qu'un début; Lavorare meno, lavorare tutti; Proletari di tutto il mondo, unitevi",
         "IL DISERTORE: nessun post nuovo negli ultimi 3 giorni (Gmail vuoto; ultimo post in elenco 'EuRevolution', circa 9 giorni fa)"
+      ]
+    },
+    {
+      "d": "2026-12-23",
+      "t": [
+        "La Camera approva la manovra, che passa al Senato",
+        "La fiducia non chiude i problemi",
+        "il primo via libera non equivale ancora alla legge definitiva",
+        "216 voti favorevoli e 134 contrari",
+        "Le notizie oltre l'apparenza",
+        "Il verdetto del giorno",
+        "l'inerzia di un ufficio non dovrebbe diventare il surrogato di una decisione",
+        "celebrare la compattezza del governo",
+        "Campo largo, l'intesa e il confronto sulle primarie",
+        "controlli in vista delle feste",
+        "Una passeggiata nel paese delle meraviglie... degli spot televisivi",
+        "Le 'Big Six' / Sei categorie principali / Sales Lift",
+        "Pas de fréquence pour la haine",
+        "débrancher",
+        "CNews, t'es foutu, la jeunesse est dans la rue!",
+        "Cher Père Noël, je voudrais pouvoir manifester",
+        "C'est une journée d'appel au désordre",
+        "climat insurrectionnel, révolutionnaire",
+        "70.000 policiers et gendarmes",
+        "activates 24B of its 422B parameters per token",
+        "keeps talking while tasks run in the background",
+        "can make choices from audio, video and documents",
+        "lays out a song before generating the music",
+        "Staying in the loop",
+        "double limits on paid plans until January 3",
+        "\"No Thanks\" — 13,000+ reactions",
+        "Hacia la huelga general",
+        "contratos indefinidos",
+        "expropiación de viviendas en manos de determinados fondos",
+        "IL DISERTORE: nessun post nuovo negli ultimi 3 giorni (Gmail vuoto, ricerca web senza post recenti)"
       ]
     }
   ]
