@@ -1721,8 +1721,9 @@ async function riversBrDeck(){await sleep(26000);
    The light chosen by the scene glows on the rim where it falls; you are marked on the rim at your hour. The
    passages are seen on the whole disc. SCORE and WORDS switch with the button or the V key. */
 const SC={on:false,cv:null,cx:null,ev:[],W:0,H:0,d:1,act:{}};
-const RING_OF={earth:0,sea:1,air:2,sky:3,city:4,mic:4,mach:5,cosmos:6,fauna:7};
-const RING_NAME=['EARTH','SEA','AIR','SKY','CITIES','MACHINES','COSMOS','ANIMALS'],RING_COL=['#e0a458','#3fb6ff','#d6ecff','#ff8a3d','#22d65a','#ff5cf0','#a99bff','#ff9fb2'];
+/* from the inside out: the ground, the sea, the air, the animals that live in them, the sky, the cities and the machines that measure it, the cosmos */
+const RING_OF={earth:0,sea:1,air:2,fauna:3,sky:4,city:5,mic:5,mach:6,cosmos:7};
+const RING_NAME=['EARTH','SEA','AIR','ANIMALS','SKY','CITIES','MACHINES','COSMOS'],RING_COL=['#e0a458','#3fb6ff','#d6ecff','#ff9fb2','#ff8a3d','#22d65a','#ff5cf0','#a99bff'];
 function scoreEvent(k,text,liveSec,geo){const c=catOf(k).c,now=performance.now()/1000;if(c==='sys'||c==='stars'){SC.sys={k,text,t0:now,dur:Math.max(6,liveSec||6)};return}
   if(!(c in RING_OF)&&c!=='chord')return;if(k==='SPACE STATION')return;const dur=liveSec>0?liveSec:liveSec<0?20:6;SC.ev.push({k,c,text,t0:now,dur,lat:geo?geo.lat:null,lon:geo?geo.lon:null,v:geo&&geo.v!=null?geo.v:.6,seed:R()*1e6});if(SC.ev.length>160)SC.ev.splice(0,SC.ev.length-160)}
 /* what each sensor is, and how it is heard: shown next to its place on the disc and in the list of what is sounding */
@@ -1796,11 +1797,11 @@ function scDraw(){const cx=SC.cx,W=SC.W,H=SC.H,now=performance.now()/1000;
       default:if(e.c==='mach'){for(let k=-1;k<=1;k++){const s=z*.35;cx.fillRect(px+tx*k*z*.8-s/2,py+ty*k*z*.8-s/2,s,s)}}else if(e.c==='cosmos'){cx.beginPath();cx.arc(px,py,z*.6,0,7);cx.stroke();const o=age*1.5;cx.beginPath();cx.arc(px+Math.cos(o)*z*.6,py+Math.sin(o)*z*.6,2,0,7);cx.fill()}
         else{cx.save();cx.translate(px,py);cx.rotate(a);cx.strokeRect(-z*.4,-z*.4,z*.8,z*.8);cx.restore()}}
     /* its place, and under it what sounds there: the instrument and how it is heard (large for a few seconds, then small) */
-    const D=descOf(e);if(D.place&&age<life){const big=age<6,o2=R0*.06+(i>=4?6:0),ca=Math.cos(a),ox=px+ca*o2*1.2+(ca>.2?6:ca<-.2?-6:0),oy=py+Math.sin(a)*o2*1.2;cx.textAlign=ca<-.2?'right':ca>.2?'left':'center';
+    const D=descOf(e);if(D.place&&age<life){const big=age<6,o2=R0*.06+(i>=5?6:0),ca=Math.cos(a),ox=px+ca*o2*1.2+(ca>.2?6:ca<-.2?-6:0),oy=py+Math.sin(a)*o2*1.2;cx.textAlign=ca<-.2?'right':ca>.2?'left':'center';
       cx.globalAlpha=fa*dim*(big?.95:.5);cx.fillStyle=col;cx.font=(big?'700 10px':'8px')+' ui-monospace,Menlo,Consolas,monospace';cx.fillText(cutS(D.place,34),ox,oy);
       if(big||!PAN){cx.globalAlpha=fa*dim*(big?.7:.38);cx.font=(big?'8px':'7px')+' ui-monospace,Menlo,Consolas,monospace';cx.fillText(cutS((D.instr+' · '+D.sound).toUpperCase(),46),ox,oy+(big?11:9))}}}
   /* the space station, where it is */
-  if(DATA.iss&&T.iss>.01){const a=angOf(DATA.iss.lon),r=rr0(3)+DATA.iss.lat/60*R0*.04;cx.globalAlpha=.95;cx.fillStyle=DATA.iss.day?'#ff8a3d':'#a65a28';cx.beginPath();cx.arc(Math.cos(a)*r,Math.sin(a)*r,3.5,0,7);cx.fill();cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.fillText('ISS',Math.cos(a)*r+6,Math.sin(a)*r)}
+  if(DATA.iss&&T.iss>.01){const a=angOf(DATA.iss.lon),r=rr0(RING_OF.sky)+DATA.iss.lat/60*R0*.04;cx.globalAlpha=.95;cx.fillStyle=DATA.iss.day?'#ff8a3d':'#a65a28';cx.beginPath();cx.arc(Math.cos(a)*r,Math.sin(a)*r,3.5,0,7);cx.fill();cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.fillText('ISS',Math.cos(a)*r+6,Math.sin(a)*r)}
   /* the passages on the whole disc */
   if(pas){const pa=Math.min(1,(Date.now()-pas.t0)/3000);cx.globalAlpha=1;
     if(pas.k==='body'){if(pas.kind==='under water'){cx.globalAlpha=.16*pa;cx.fillStyle='#1a5cff';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}
@@ -1808,8 +1809,8 @@ function scDraw(){const cx=SC.cx,W=SC.W,H=SC.H,now=performance.now()/1000;
       else if(pas.kind==='phaser'){cx.globalAlpha=.5*pa;cx.strokeStyle='#ff8a3d';cx.setLineDash([6,10]);cx.lineDashOffset=-now*20;cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R0*1.08,0,7);cx.stroke();cx.setLineDash([])}
       else if(pas.kind==='dub'){for(let k=1;k<=3;k++){cx.globalAlpha=.25*pa/k;cx.strokeStyle='#e0a458';cx.beginPath();cx.arc(0,0,R0*(1+k*.04)+((now*8)%8),0,7);cx.stroke()}}}
     else if(pas.k==='light'){const f=(Date.now()-pas.t0)/60000,b=a0+(pas.dusk?1:-1)*(Math.PI/2)+(pas.dusk?-1:1)*f*Math.PI;cx.globalAlpha=.6;cx.strokeStyle='#fff3c4';cx.lineWidth=2;cx.beginPath();cx.moveTo(-Math.cos(b)*R0,-Math.sin(b)*R0);cx.lineTo(Math.cos(b)*R0,Math.sin(b)*R0);cx.stroke()}
-    else if(pas.k==='dawn'&&pas.places){cx.strokeStyle='#fff3c4';cx.globalAlpha=.7;cx.lineWidth=1.2;cx.beginPath();pas.places.forEach(([la,lo],i)=>{const a=angOf(lo),x=Math.cos(a)*rr0(2),y=Math.sin(a)*rr0(2);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();
-      const n=pas.places.length,k=Math.min(n-1,Math.floor((Date.now()-pas.t0)/9000));const a=angOf(pas.places[k][1]);cx.globalAlpha=1;cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(Math.cos(a)*rr0(2),Math.sin(a)*rr0(2),5,0,7);cx.fill()}}
+    else if(pas.k==='dawn'&&pas.places){cx.strokeStyle='#fff3c4';cx.globalAlpha=.7;cx.lineWidth=1.2;cx.beginPath();pas.places.forEach(([la,lo],i)=>{const a=angOf(lo),x=Math.cos(a)*rr0(RING_OF.air),y=Math.sin(a)*rr0(RING_OF.air);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();
+      const n=pas.places.length,k=Math.min(n-1,Math.floor((Date.now()-pas.t0)/9000));const a=angOf(pas.places[k][1]);cx.globalAlpha=1;cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(Math.cos(a)*rr0(RING_OF.air),Math.sin(a)*rr0(RING_OF.air),5,0,7);cx.fill()}}
   /* the feasts: the still Sun darkens the disc and lets it come back; the balance turns a day and a night around it every twenty-four seconds */
   if(pas&&pas.k==='still'){const f=(Date.now()-pas.t0)/1000/pas.dur,v=pas.winter?(f<.3?f/.3:f<.56?1:Math.max(0,1-(f-.56)/.4)):0;
     if(pas.winter){cx.globalAlpha=.55*v;cx.fillStyle='#000';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}else{cx.globalAlpha=.1*Math.min(1,f*5);cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(0,0,R0*1.03,0,7);cx.fill()}}
