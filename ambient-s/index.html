@@ -1224,9 +1224,10 @@ async function micDeck(){
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     if(!mics.length){await sleep(60000);mics=null;continue}
     const mll=x=>x.lat!=null&&(x.lng??x.lon)!=null?[+x.lat,+(x.lng??x.lon)]:null,far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=R()<.6?pickLight(mics,1,mll)[0]:far.length&&R()<.5?pick(far):pick(mics),mw=mll(m),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
+    const src0=ctx.createMediaElementSource(a);   /* into the graph before it plays: nothing is heard before its level is set */
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
-    if(!ok){try{a.pause();a.removeAttribute('src');a.load()}catch(e){}await sleep(4000);continue}
-    const src=ctx.createMediaElementSource(a),hp=filt('highpass',45),lp=filt('lowpass',7000,.5),g=ctx.createGain(),dur=rr(90,200),t=ctx.currentTime;env(g,t,dur,1.4,10,14);
+    if(!ok){try{a.pause();src0.disconnect();a.removeAttribute('src');a.load()}catch(e){}await sleep(4000);continue}
+    const src=src0,hp=filt('highpass',45),lp=filt('lowpass',7000,.5),g=ctx.createGain(),dur=rr(90,200),t=ctx.currentTime;env(g,t,dur,1.4,10,14);
     const mc=ctx.createDynamicsCompressor();mc.threshold.value=-28;mc.ratio.value=3;mc.knee.value=10;
     src.connect(hp);hp.connect(lp);lp.connect(mc);mc.connect(g);g.connect(mw?lightNode(mw[0],mw[1],L.mic,dur):L.mic);
     const where=[m.city,m.country].filter(Boolean).join(', ');
@@ -1501,6 +1502,7 @@ async function dustDeck(){await sleep(18000);
 const BWQ='https://app.birdweather.com/graphql',BW_CONT=['Europe','Africa','Asia','Oceania','South America','North America'];
 const BW_SKIP=/^(dog|human|domestic|cat|cattle|cow|horse|donkey|goat|sheep|pig|chicken|rooster|engine|siren|gun|fireworks|power tools|church bells)\b/i;
 const cleanS=t=>String(t||'').replace(/[^\p{L}\p{N} ,.'’()\-]/gu,'').replace(/\s+/g,' ').trim()||'a station';
+const winterAt=la=>{const m=new Date().getUTCMonth();return (la>28&&(m>=10||m<=2))||(la<-28&&m>=4&&m<=8)};
 const panOf=lo=>clamp(Math.sin((((lo-YOU.lon)%360)+360)%360*RAD)*.4,-.4,.4);
 async function bwFetch(cls,cont,hours){
   const q=`{ detections(first: 40, classifications: ["${cls}"]${cont?`, continents: ["${cont}"]`:''}, validSoundscape: true, confidenceGte: 0.8, period: {count: ${hours}, unit: "hour"}) { edges { node { timestamp confidence species { commonName scientificName } soundscape { url duration } station { name country coords { lat lon } } } } } }`;
@@ -1519,15 +1521,15 @@ function faunaDeck(layer,kind,cls){let pool=[],at=0,ci=ri(0,5);
   return async function(){await sleep(rr(4,25)*1000);
     while(true){if(T[layer]<.01){await sleep(4000);continue}let dur=0;
       try{if(!pool.length||Date.now()-at>8*60e3){
-          if(cls==='avian'){const a=BW_CONT[ci++%6],b=BW_CONT[ci++%6];pool=(await Promise.all([bwFetch('avian',a,3),bwFetch('avian',b,3)])).flat()}
-          else pool=await bwFetch(cls,null,12);
+          if(cls==='avian'){const a=BW_CONT[ci++%6],b=BW_CONT[ci++%6];pool=(await Promise.allSettled([bwFetch('avian',a,3),bwFetch('avian',b,3)])).flatMap(r=>r.status==='fulfilled'?r.value:[])}
+          else pool=(await bwFetch(cls,null,12)).filter(n=>!(cls==='amphibian'||cls==='insect')||!winterAt(n.station.coords.lat));   /* a frog or a cricket in the middle of a northern winter is a mistake of the machine */
           pool=shuffle(pool);at=Date.now()}
         if(!pool.length)throw 0;
         const b=pickLight(pool,1,x=>[x.station.coords.lat,x.station.coords.lon])[0];pool=pool.filter(x=>x!==b);
         const buf=await ctx.decodeAudioData(await fetchBuf(b.soundscape.url)),la=b.station.coords.lat,lo=b.station.coords.lon;dur=asIs(buf,L[layer],panOf(lo));
         log(kind,`${b.species.commonName} · ${b.species.scientificName} · heard ${agoW(b.timestamp)} by the microphone ${cleanS(b.station.name)}${b.station.country?', '+b.station.country:''} · ${Math.round(b.confidence*100)}% sure · as it is${placeTag(la,lo)}`,Math.max(6,dur+2),{lat:la,lon:lo,v:.6})
       }catch(e){dur=0}
-      const sec=S.sphere==='animals';await sleep(dur?(sec?rr(dur*.4,dur+7):rr(18,55))*1000:(pool.length?3000:150000))}}}   /* nobody heard: ask again in a few minutes */
+      const sec=S.sphere==='animals';await sleep(dur?(sec?rr(dur*.4,dur+7):rr(18,55))*1000:(pool.length?3000:cls==='avian'?20000:150000))}}}   /* nobody heard: ask again in a while */
 const birdsDeck=faunaDeck('birds','BIRDS','avian'),frogsDeck=faunaDeck('frogs','FROGS','amphibian'),insectsDeck=faunaDeck('insects','INSECTS','insect'),mammalsDeck=faunaDeck('mammals','MAMMALS','mammal');
 /* WHALES: the moments when Orcasound's listeners, a machine or a person, recognised a whale under the sea */
 const OSA='https://live.orcasound.net/api/json/';let ORCA=null;
@@ -1556,9 +1558,10 @@ async function wildDeck(){await sleep(rr(10,40)*1000);
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     const WL=(mics||[]).filter(m=>WILD_RE.test((m.name||'')+' '+(m.city||'')));if(!WL.length){await sleep(60000);mics=null;continue}
     const m=pick(WL),mw=m.lat!=null&&(m.lng??m.lon)!=null?[+m.lat,+(m.lng??m.lon)]:null,a=new Audio();a.crossOrigin='anonymous';a.src=m.url;
+    const src0=ctx.createMediaElementSource(a);   /* into the graph before it plays: nothing is heard before its level is set */
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
-    if(!ok){try{a.pause();a.removeAttribute('src');a.load()}catch(e){}await sleep(20000);continue}
-    const src=ctx.createMediaElementSource(a),an=ctx.createAnalyser(),g=ctx.createGain(),p=panNode(mw?panOf(mw[1]):0),dur=rr(80,180);g.gain.value=0;an.fftSize=2048;src.connect(an);src.connect(g);g.connect(p);p.connect(L.wild);
+    if(!ok){try{a.pause();src0.disconnect();a.removeAttribute('src');a.load()}catch(e){}await sleep(20000);continue}
+    const src=src0,an=ctx.createAnalyser(),g=ctx.createGain(),p=panNode(mw?panOf(mw[1]):0),dur=rr(80,180);g.gain.value=0;an.fftSize=2048;src.connect(an);src.connect(g);g.connect(p);p.connect(L.wild);
     /* its level, listened to for three seconds, brought to the common one; then it opens slowly */
     let ss=0,n=0;const b=new Float32Array(2048);for(let k=0;k<12;k++){await sleep(250);an.getFloatTimeDomainData(b);for(const x of b)ss+=x*x;n+=b.length}
     const v=clamp(.06/Math.max(Math.sqrt(ss/n),1e-4),.2,6),t=ctx.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+6);g.gain.setValueAtTime(v,t+dur-8);g.gain.linearRampToValueAtTime(0,t+dur);
