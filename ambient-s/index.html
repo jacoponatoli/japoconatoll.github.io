@@ -224,7 +224,7 @@ function tone(f,t,dur,o={}){const osc=ctx.createOscillator(),g=ctx.createGain();
   const a=o.attack??.01,peak=o.gain??.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(0,t+a+(o.hold||0),Math.max(.02,(dur-a-(o.hold||0))/4));
   n.connect(g);let out=g;if(o.pan!=null){const p=panNode(o.pan);g.connect(p);out=p}out.connect(o.dest||master);osc.start(t);osc.stop(t+dur+.1);return osc}
 /* the bells: their partials wander between the elements (TB), and the most exact aspect of the sky rings inside them */
-const bell=(f,t,dur,gain,dest,pan)=>{tone(f,t,dur,{gain,dest,pan,attack:.004});tone(f*TB.bp[0],t,dur*.4,{gain:gain*.18,dest,pan,attack:.002});tone(f*TB.bp[1],t,dur*.18,{gain:gain*.06,dest,pan,attack:.002});const a=SKY.asp[0];if(a&&a.ratio>1)tone(f*a.ratio,t+.01,dur*.6,{gain:gain*.14*a.exact,dest,pan,attack:.01})};
+const bell=(f,t,dur,gain,dest,pan)=>{tone(f,t,dur,{gain,dest,pan,attack:.004});tone(f*TB.bp[0],t,dur*.4,{gain:gain*.18,dest,pan,attack:.002});tone(f*TB.bp[1],t,dur*.18,{gain:gain*.06,dest,pan,attack:.002});const a=SKY.asp[0];if(a&&a.ratio>1&&a.exact>.5&&!LOAD.lvl)tone(f*a.ratio,t+.01,dur*.6,{gain:gain*.14*a.exact,dest,pan,attack:.01})};
 
 /* ============ DATA: what the sensors of the world say now ============ */
 const PLACES=[['Reykjavík',64.15,-21.94],['Longyearbyen, Svalbard',78.22,15.65],['Tromsø',69.65,18.96],['Bergen',60.39,5.32],['Edinburgh',55.95,-3.19],['Rome',41.9,12.5],['Palermo',38.12,13.36],['Lisbon',38.72,-9.14],
@@ -587,6 +587,7 @@ function fxUpdate(){if(!FX.far)return;const t=ctx.currentTime,M=SKY.B.Moon,W=MOO
   FX.farG.gain.setTargetAtTime(.5*(dark?1.25:1)*W.far,t,20);FX.chorusLfo.forEach(([lf,lg],i)=>{lg.gain.setTargetAtTime(.002+.005*ex*(water?1.4:1)*W.chorus,t,20)});
   for(const n in SEND){const s=SEND[n],b=FXB[n]||[.2,.05,.05];for(const k in s.d)s.d[k]=clamp(s.d[k]*Math.exp((R()-.5)*.16),.35,1.7);
     s.v.far=b[0]*s.d.far*(dark?1.35:1)*(1+(1-M.illum)*.2)*W.far;s.v.echo=b[1]*s.d.echo*(merc?1.8:1)*W.echo;s.v.loop=b[2]*s.d.loop;s.v.chorus=(.05+.2*ex)*s.d.chorus*(water?1.4:1)*W.chorus;
+    if(LOAD.lvl>=1){s.v.loop=0;s.v.chorus=0}if(LOAD.lvl>=2){s.v.far*=.5;s.v.echo*=.5}
     for(const k of ['far','echo','loop','chorus'])s[k].gain.setTargetAtTime(Math.min(.9,s.v[k]),t,8)}
   /* which effects are really carrying something now, for the bar */
   const tot={far:0,echo:0,loop:0,chorus:0},pn=performance.now();for(const n in SEND)for(const k in tot)tot[k]+=SEND[n].v[k]*(L[n]?L[n].gain.value:0);
@@ -708,7 +709,7 @@ async function sceneLoop(){
     {const W={};for(const k in LIGHTS)W[k]=LIGHTS[k].w*(k===S.light?.3:1);S.light=wpick(W)}
     const lit=PLACES.map(p=>[p[0],lightOf(p[1],p[2])]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(p=>p[0]);
     const W=SPHERES[sp].w,on={};for(const k of LAYERS)on[k]=R()<(W[k]||0);
-    const MAX=Math.max(2,Math.round(AX(3,4,6)*(.85+.3*M.illum)*MOODW().density));let act=   /* the music grows with the Moon */LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
+    const MAX=Math.max(2,Math.round(AX(3,4,6)*(.85+.3*M.illum)*MOODW().density)-Math.min(2,LOAD.lvl));let act=   /* the music grows with the Moon */LAYERS.filter(k=>on[k]).sort((a,b)=>(W[b]||0)-(W[a]||0));while(act.length>MAX)on[act.pop()]=false;
     if(!LAYERS.some(k=>on[k]))on[Object.keys(W)[0]]=true;
     /* the animals that live in this part of the planet are almost always there */
     {const A=FAUNA_OF[sp];if(A&&!A.some(k=>on[k])&&R()<.8)on[pick(A)]=true}
@@ -1318,22 +1319,45 @@ async function noiseDeck(){
 
 /* ============ OPEN MICROPHONES (Locus Sonus soundmap): ears left open in gardens, forests, rooftops, ponds ============ */
 let mics=null;
+/* ONE PLAYER PER DECK: an audio element and its source node are made once and reused for every stream. Chrome never
+   frees a media element source while the page is open, so making a new one for each microphone (and for each one that
+   did not answer) piled up dozens of dead sources in the audio engine, and after half an hour the sound stuttered. */
+const PLAYERS={};
+function player(k){let P=PLAYERS[k];if(!P){const a=new Audio();a.crossOrigin='anonymous';a.preload='none';P=PLAYERS[k]={a,src:ctx.createMediaElementSource(a)}}return P}
+function playerStop(P){try{P.a.pause();P.src.disconnect();P.a.removeAttribute('src');P.a.load()}catch(e){}}
+/* THE STREAM GUARD: a live stream that stops to load sounds broken, in jerks. A stream enters only after three seconds
+   of playing without a pause; if it stops to load while it is heard, it fades out in a second and a half and the deck
+   moves on, instead of stuttering. */
+function stallWatch(a){const w={n:0,fn:null},h=()=>{w.n++;if(w.fn)w.fn()};a.addEventListener('waiting',h);a.addEventListener('stalled',h);w.off=()=>{a.removeEventListener('waiting',h);a.removeEventListener('stalled',h)};return w}
+const streamFor=(sec,w)=>new Promise(res=>{const to=setTimeout(()=>{w.fn=null;res(false)},sec*1000);w.fn=()=>{clearTimeout(to);w.fn=null;res(true)}});
+async function fadeOut(g,sec=1.5){const n=ctx.currentTime;try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+sec)}catch(e){}await sleep(sec*1000+200)}
+/* THE LOAD: if the computer cannot keep up, the clock of the audio falls behind the clock of the wall (the sound goes
+   in jerks). Every five seconds the two are compared; when the audio is late the music gets lighter, a step at a time:
+   1 no loop and no doubling, one layer less, a slower score; 2 half of the far space and of the echo, two layers less,
+   the slowest score; 3 also no live streams. After two minutes without trouble it goes back a step. */
+const LOAD={lvl:0,ok:0,last:null};
+function loadCheck(){if(!ctx||ctx.state!=='running'||document.hidden){LOAD.last=null;return}const n=performance.now(),a=ctx.currentTime;
+  if(LOAD.last){const dw=(n-LOAD.last[0])/1000,da=a-LOAD.last[1];if(dw>2&&dw<30){const r=da/dw;
+    if(r<.985){LOAD.lvl=Math.min(3,LOAD.lvl+1);LOAD.ok=0;loadApply()}else if(++LOAD.ok>=24&&LOAD.lvl>0){LOAD.lvl--;LOAD.ok=0;loadApply()}}}
+  LOAD.last=[n,a]}
+function loadApply(){try{fxUpdate()}catch(e){}try{const q=LOAD.lvl>=2?2:LOAD.lvl>=1?1:0;if(PACE.q<q){PACE.q=q;SC.rs&&SC.rs()}}catch(e){}}
 async function micDeck(){
   await sleep(7000);
   while(true){
-    if(T.mic<.01){await sleep(5000);continue}
+    if(T.mic<.01||LOAD.lvl>=3){await sleep(5000);continue}
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     if(!mics.length){await sleep(60000);mics=null;continue}
-    const mll=x=>x.lat!=null&&(x.lng??x.lon)!=null?[+x.lat,+(x.lng??x.lon)]:null,far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=R()<.6?pickLight(mics,1,mll)[0]:far.length&&R()<.5?pick(far):pick(mics),mw=mll(m),a=new Audio();a.crossOrigin='anonymous';a.preload='none';a.src=m.url;
-    const src0=ctx.createMediaElementSource(a);   /* into the graph before it plays: nothing is heard before its level is set */
+    const mll=x=>x.lat!=null&&(x.lng??x.lon)!=null?[+x.lat,+(x.lng??x.lon)]:null,far=mics.filter(x=>/japan|india|korea|jeju|brasil|brazil|mexico|chile|kenya|africa|china|taiwan|indonesia|thai|viet|peru|argentin/i.test((x.country||'')+' '+(x.city||'')+' '+(x.name||''))),m=R()<.6?pickLight(mics,1,mll)[0]:far.length&&R()<.5?pick(far):pick(mics),mw=mll(m),PL=player('mic'),a=PL.a;a.src=m.url;
+    const src0=PL.src;   /* the same player every time; nothing is heard before its level is set */
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
-    if(!ok){try{a.pause();src0.disconnect();a.removeAttribute('src');a.load()}catch(e){}await sleep(4000);continue}
+    if(!ok){playerStop(PL);await sleep(20000);continue}
+    const SW=stallWatch(a);await sleep(3000);if(SW.n){SW.off();playerStop(PL);await sleep(30000);continue}   /* it must run three seconds without a pause */
     const src=src0,hp=filt('highpass',45),lp=filt('lowpass',7000,.5),g=ctx.createGain(),dur=rr(90,200),t=ctx.currentTime;env(g,t,dur,1.4,10,14);
     const mc=ctx.createDynamicsCompressor();mc.threshold.value=-28;mc.ratio.value=3;mc.knee.value=10;
     src.connect(hp);hp.connect(lp);lp.connect(mc);mc.connect(g);g.connect(mw?lightNode(mw[0],mw[1],L.mic,dur):L.mic);
     const where=[m.city,m.country].filter(Boolean).join(', ');
     log('OPEN MICROPHONE',`${m.name}${where&&!m.name.toLowerCase().includes((m.city||'').toLowerCase())?' · '+where:''} · live${mw?placeTag(mw[0],mw[1]):''}`,dur,mw?{lat:mw[0],lon:mw[1],v:.7}:null);
-    await sleep((dur+.5)*1000);try{a.pause();src.disconnect();a.removeAttribute('src');a.load()}catch(e){}
+    const broke=await streamFor(dur+.5,SW);SW.off();if(broke)await fadeOut(g);playerStop(PL);try{hp.disconnect();lp.disconnect();mc.disconnect();g.disconnect()}catch(e){}
     await sleep(rr(5,30)*1000);
   }
 }
@@ -1676,20 +1700,22 @@ async function whalesDeck(){await sleep(rr(8,30)*1000);let pool=[],at=0;
 /* WILD MICROPHONES: the open microphones of Locus Sonus that stand in nature, live */
 const WILD_RE=/forest|bird|frog|pond|marsh|swamp|wood|jungle|nature|reserve|wild|meadow|wetland|reed|ridge|creek|lake|bosque|forêt|foret|wald|bush|garden/i;
 async function wildDeck(){await sleep(rr(10,40)*1000);
-  while(true){if(T.wild<.01){await sleep(4000);continue}
+  while(true){if(T.wild<.01||LOAD.lvl>=3){await sleep(4000);continue}
     if(!mics){try{mics=(await fetchJSON('https://locusonus.org/soundmap/list/')).filter(m=>/^https:/.test(m.url))}catch(e){mics=[]}}
     const WL=(mics||[]).filter(m=>WILD_RE.test((m.name||'')+' '+(m.city||'')));if(!WL.length){await sleep(60000);mics=null;continue}
-    const m=pick(WL),mw=m.lat!=null&&(m.lng??m.lon)!=null?[+m.lat,+(m.lng??m.lon)]:null,a=new Audio();a.crossOrigin='anonymous';a.src=m.url;
-    const src0=ctx.createMediaElementSource(a);   /* into the graph before it plays: nothing is heard before its level is set */
+    const m=pick(WL),mw=m.lat!=null&&(m.lng??m.lon)!=null?[+m.lat,+(m.lng??m.lon)]:null,PL=player('wild'),a=PL.a;a.src=m.url;
+    const src0=PL.src;   /* the same player every time; nothing is heard before its level is set */
     const ok=await new Promise(res=>{const to=setTimeout(()=>res(false),15000);a.addEventListener('playing',()=>{clearTimeout(to);res(true)},{once:true});a.addEventListener('error',()=>{clearTimeout(to);res(false)},{once:true});a.play().catch(()=>res(false))});
-    if(!ok){try{a.pause();src0.disconnect();a.removeAttribute('src');a.load()}catch(e){}await sleep(20000);continue}
+    if(!ok){playerStop(PL);await sleep(30000);continue}
+    const SW=stallWatch(a);
     const src=src0,an=ctx.createAnalyser(),g=ctx.createGain(),p=panNode(mw?panOf(mw[1]):0),dur=rr(80,180);g.gain.value=0;an.fftSize=2048;src.connect(an);src.connect(g);g.connect(p);p.connect(L.wild);
     /* its level, listened to for three seconds, brought to the common one; then it opens slowly */
     let ss=0,n=0;const b=new Float32Array(2048);for(let k=0;k<12;k++){await sleep(250);an.getFloatTimeDomainData(b);for(const x of b)ss+=x*x;n+=b.length}
+    if(SW.n){SW.off();playerStop(PL);try{an.disconnect();g.disconnect();p.disconnect()}catch(e){}await sleep(30000);continue}   /* it stopped to load while it was measured: another time */
     const v=clamp(.06/Math.max(Math.sqrt(ss/n),1e-4),.2,6),t=ctx.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+6);g.gain.setValueAtTime(v,t+dur-8);g.gain.linearRampToValueAtTime(0,t+dur);
     const where=[m.city,m.country].filter(Boolean).join(', ');
     log('WILD MICROPHONE',`${m.name}${where&&!m.name.toLowerCase().includes((m.city||'').toLowerCase())?' · '+where:''} · live, in nature · as it is${mw?placeTag(mw[0],mw[1]):''}`,dur,mw?{lat:mw[0],lon:mw[1],v:.7}:null);
-    await sleep((dur+.5)*1000);try{a.pause();src.disconnect();an.disconnect();a.removeAttribute('src');a.load()}catch(e){}
+    const broke=await streamFor(dur+.5,SW);SW.off();if(broke)await fadeOut(g);playerStop(PL);try{an.disconnect();g.disconnect();p.disconnect()}catch(e){}
     await sleep((S.sphere==='earth'?rr(3,15):rr(60,180))*1000)}}
 /* SKY: the field in orbit, the radiation belts */
 async function beltsDeck(){await sleep(13000);
@@ -2100,7 +2126,7 @@ async function start(){
   try{await Promise.race([ctx.resume(),sleep(700)])}catch(e){}
   if(ctx.state!=='running')tapEl.classList.add('on');
   log('MOOD','listening to the sensors of the planet',6);
-  locate().then(hereWeather);setInterval(hereWeather,15*60e3);fxUpdate();setInterval(fxUpdate,8000);setInterval(tbTick,10000);
+  locate().then(hereWeather);setInterval(hereWeather,15*60e3);fxUpdate();setInterval(fxUpdate,8000);setInterval(loadCheck,5000);setInterval(tbTick,10000);
   loadSolarWind();setInterval(loadSolarWind,30*60e3);setInterval(loadWeather,10*60e3);setInterval(loadSea,15*60e3);setInterval(loadSpace,8*60e3);
   quakePoll();quakeSocket();jpQuakePoll();loadAsia();setInterval(loadAsia,10*60e3);sceneLoop();passageLoop();
   skyLoop();[volcanoDeck,fireDeck,buoyDeck,saltDeck,dustDeck,birdsDeck,skyBirdsDeck,cityBirdsDeck,frogsDeck,insectsDeck,mammalsDeck,whalesDeck,wildDeck,beltsDeck,radiationDeck,moveDeck,meteorDeck,seafloorDeck,antarcticDeck,ionoDeck,riversBrDeck].forEach(keep);chordDeck();windDeck();rainDeck();wavesDeck();tideDeck();riverDeck();hydroDeck();seismoDeck();sunDeck();magDeck();issDeck();dsnDeck();orbitsDeck();satRadioDeck();farDeck();citizenDeck();noiseDeck();micDeck();gridDeck();powerDeck();netDeck();coinDeck();transitDeck();
