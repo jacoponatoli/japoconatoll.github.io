@@ -24,6 +24,8 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:ui-monospa
 body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);transform:translateX(3px)}
 #veil{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(7px) saturate(.8);backdrop-filter:blur(7px) saturate(.8);opacity:0;transition:opacity .45s;pointer-events:none;z-index:5}
 #veil.on{opacity:1}
+/* lighter: a blur behind something invisible still costs; over the moving score the bar is plain */
+#veil:not(.on),#foot .pn:not(.on){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body.scoring #bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(16,16,16,.88)}
 #pop{position:fixed;left:50%;top:50%;width:min(50vw,720px);max-height:78vh;overflow:auto;box-sizing:border-box;padding:30px 36px 32px;background:#f5f3ee;color:#161616;border-left:8px solid #161616;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;letter-spacing:0;opacity:0;transform:translate(-50%,-48%);transition:opacity .4s,transform .4s;pointer-events:none;z-index:9;box-shadow:0 20px 80px rgba(0,0,0,.5);text-transform:none;white-space:normal}
 #pop.on{opacity:1;transform:translate(-50%,-50%)}
 #pop.long{pointer-events:auto}
@@ -179,6 +181,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* what is sounding right now, in red, as large as possible: one line per sound (like SLOGAN).
    Long-lasting sounds keep their line until they end; short events (an edit, a ping) share one line. */
 const live=new Map();let liveId=0,flash=null;
+/* LIGHTER: the score is drawn thirty times a second, not sixty. If the computer struggles (frames that come late, a
+   drawing that takes long) it goes down to twenty and then fifteen, with fewer pixels; when it breathes, it goes back. */
+const PACE={q:0,n:0,cost:0,late:0,good:0},PACE_MS=[33,49,66],PACE_DPR=[1.5,1.25,1];
+function paceCost(ms,onQ){PACE.cost+=ms;if(++PACE.n<60)return;const avg=PACE.cost/PACE.n;
+  if((avg>14||PACE.late>8)&&PACE.q<2){PACE.q++;PACE.good=0;onQ()}else if(avg<6&&PACE.late<2){if(++PACE.good>=4&&PACE.q>0){PACE.q--;PACE.good=0;onQ()}}else PACE.good=0;
+  PACE.n=0;PACE.cost=0;PACE.late=0}
 /* colour = where the sound comes from:
    red    — generated here (synthesis): larger
    yellow — made here from the archive (loops, grains): larger
@@ -205,12 +213,14 @@ const unlive=id=>{if(id!=null&&live.delete(id))render()};
 function wrap(text,per){const w=text.split(' '),n=Math.max(1,Math.round(text.length/per)),target=text.length/n,lines=[];let cur='';
   for(const x of w){if(cur&&(cur+' '+x).length>target*1.15&&lines.length<n-1){lines.push(cur);cur=x}else cur=cur?cur+' '+x:x}
   if(cur)lines.push(cur);return lines}
-function render(){
+let RQ=false;function render(){if(RQ)return;RQ=true;requestAnimationFrame(()=>{RQ=false;renderNow()})}
+function renderNow(){
   if(scoreView()){stage.textContent='';return}
   const items=[...live.values()];if(flash&&performance.now()<flash.until)items.push(flash.it);
   const W=innerWidth*.92,H=(innerHeight-130)*.94,cap=innerHeight*.18,gap=innerHeight*.025;
-  const rows=[];items.forEach((it,i)=>wrap(it.text,it.big?24:30).forEach((l,j)=>{ruler.textContent=l;const w=ruler.getBoundingClientRect().width||1;
-    rows.push({l,col:it.col,first:j===0&&i>0,sz:Math.min(cap*(it.big?1:.8),(it.big?W:W*.78)/w*100)})}));
+  const lines=[];items.forEach((it,i)=>wrap(it.text,it.big?24:30).forEach((l,j)=>lines.push({l,it,first:j===0&&i>0})));
+  ruler.textContent='';const sp=lines.map(x=>{const e=document.createElement('span');e.textContent=x.l;ruler.appendChild(e);return e}),ws=sp.map(e=>e.getBoundingClientRect().width||1);ruler.textContent='';   /* one measure for all the lines */
+  const rows=lines.map((x,k)=>({l:x.l,col:x.it.col,first:x.first,sz:Math.min(cap*(x.it.big?1:.8),(x.it.big?W:W*.78)/ws[k]*100)}));
   const tot=rows.reduce((a,r)=>a+r.sz*.94+(r.first?gap:0),0),f=Math.min(1,H/tot);
   const old=[...stage.children].map(d=>d.textContent);
   stage.textContent='';stage.style.rowGap='0px';
@@ -220,7 +230,8 @@ addEventListener('resize',render);if(document.fonts&&document.fonts.ready)docume
 async function fetchJSON(u,ms=12000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(to)}}
 
 /* ============ audio graph ============ */
-function impulse(sec,dec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.createBuffer(2,n,sr);
+const IMP={};function impulse(sec,dec){const ik=sec+'_'+dec;if(IMP[ik])return IMP[ik];return IMP[ik]=impulseMake(sec,dec)}
+function impulseMake(sec,dec){const sr=ctx.sampleRate,n=Math.floor(sr*sec),b=ctx.createBuffer(2,n,sr);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<n;i++){const k=i/n,fc=6000*Math.pow(1-k,2.2)+250,a=1-Math.exp(-2*Math.PI*fc/sr);y+=a*((R()*2-1)-y);d[i]=y*Math.pow(1-k,dec)*1.6}}
   return b}
 /* phones: their small speakers do not reproduce the low drones that carry much of AMBIENET, and the music is mixed
@@ -1348,7 +1359,7 @@ async function airDeck(){
 /* ============ PHRASE LOOPS: a phrase cut from the archive and repeated, like a DJ / a tape loop ============
    a 2.5–9 s phrase is cut with a crossfade (no click), repeated by 1–3 voices: same speed,
    slightly different speeds (phasing, Reich), or an octave down; with slow DJ filter sweeps. */
-function reverseBuffer(b){const o=ctx.createBuffer(b.numberOfChannels,b.length,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const a=b.getChannelData(c),d=o.getChannelData(c),n=a.length;for(let i=0;i<n;i++)d[i]=a[n-1-i]}return o}
+function reverseBuffer(b){const o=ctx.createBuffer(b.numberOfChannels,b.length,b.sampleRate);for(let c=0;c<b.numberOfChannels;c++){const d=o.getChannelData(c);d.set(b.getChannelData(c));d.reverse()}return o}
 /* THE LEVEL OF A CLIP, measured like the ear does (a gated loudness, as in broadcast meters): the clip is cut into
    windows of a fifth of a second, silences and pauses are left out, the quieter windows too, and what remains is
    averaged. A plain average would count the pauses of a voice as quiet and push the whole clip too loud. Then the
@@ -4712,7 +4723,7 @@ function lsInit(){
   LS.cv=cv;LS.cx=cv.getContext('2d');LS.labEl=lab;cv.style.opacity=0;lab.style.opacity=0;
   lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff;line-height:1.6">notes<br><span style="position:static;opacity:.8;letter-spacing:.05em;text-transform:none">● written<br>○ heard</span></span><span style="color:#fff">all together</span><div id="lsoc"><span data-z="disorder" style="color:#ff2a1a">disorder</span><span data-z="complexity" style="color:#f4c92a">complexity</span><span data-z="order" style="color:#3fa6e0">order</span><span data-z="note" style="color:#fff;opacity:.35">last 20 min</span><span data-g="guide" style="color:#ffe2b0">guide</span></div>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
-function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
+function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,PACE_DPR[PACE.q]),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
   {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+14);LS.top=LS.ocY+96}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
 LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.atTop=LS.dens-34;LS.g=Math.max(3.5,Math.min(5.5,H/160));LS.stH=Math.round(LS.g*17);LS.stTop=LS.atTop-LS.stH-4;LS.stMid=LS.stTop+LS.stH/2;LS.bot=LS.stTop-8;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
@@ -4861,15 +4872,14 @@ function lsRelDraw(){const cx=LS.cx;
    faint, as on a phosphor screen; this layer scrolls with the score and slowly goes out. What happened a minute ago is
    still there, blurred into pixels, under what is happening now. */
 const LSP={cv:null,cx:null,tmp:null,acc:0,dec:0};
-function lsPhInit(){if(!LS.cv)return;const W=LS.cv.width,H=LS.cv.height;if(!LSP.cv){LSP.cv=document.createElement('canvas');LSP.tmp=document.createElement('canvas')}
-  if(LSP.cv.width!==W||LSP.cv.height!==H){LSP.cv.width=W;LSP.cv.height=H;LSP.cx=LSP.cv.getContext('2d')}}
-function lsStamp(x,y,w,h){try{lsPhInit();const d=LS.d,sx=Math.max(0,Math.round(x*d)),sy=Math.max(0,Math.round(y*d)),sw=Math.min(LS.cv.width-sx,Math.round(w*d)),sh=Math.min(LS.cv.height-sy,Math.round(h*d));if(sw<4||sh<4)return;
-  const k=pick([3,4,6]),t=LSP.tmp;t.width=Math.max(1,sw/k|0);t.height=Math.max(1,sh/k|0);const tx=t.getContext('2d');tx.drawImage(LS.cv,sx,sy,sw,sh,0,0,t.width,t.height);
-  const p=LSP.cx;p.save();p.imageSmoothingEnabled=false;p.globalAlpha=.18;p.drawImage(t,0,0,t.width,t.height,sx,sy,sw,sh);p.restore()}catch(e){}}
-function lsPhFrame(dt){if(!LSP.cx)return;const p=LSP.cx,W=LSP.cv.width,H=LSP.cv.height;LSP.acc+=LS_SPEED*dt*LS.d;const n=Math.floor(LSP.acc);
-  if(n>0){LSP.acc-=n;p.save();p.globalCompositeOperation='copy';p.drawImage(LSP.cv,-n,0);p.restore()}
+function lsPhInit(){if(!LS.cv)return;const k=LSP.k=4,W=Math.ceil(LS.cv.width/k),H=Math.ceil(LS.cv.height/k);if(!LSP.cv)LSP.cv=document.createElement('canvas');
+  if(LSP.cv.width!==W||LSP.cv.height!==H||!LSP.cx){LSP.cv.width=W;LSP.cv.height=H;LSP.cx=LSP.cv.getContext('2d');LSP.acc=0}}
+function lsStamp(x,y,w,h){try{lsPhInit();const d=LS.d,k=LSP.k,sx=Math.max(0,Math.round(x*d)),sy=Math.max(0,Math.round(y*d)),sw=Math.min(LS.cv.width-sx,Math.round(w*d)),sh=Math.min(LS.cv.height-sy,Math.round(h*d));if(sw<4||sh<4)return;
+  const p=LSP.cx;p.save();p.globalAlpha=.18;p.drawImage(LS.cv,sx,sy,sw,sh,(sx+LSP.acc)/k,sy/k,sw/k,sh/k);p.restore()}catch(e){}}
+function lsPhFrame(dt){if(!LSP.cx)return;const p=LSP.cx,k=LSP.k,W=LSP.cv.width,H=LSP.cv.height;LSP.acc+=LS_SPEED*dt*LS.d;const n=Math.floor(LSP.acc/k);
+  if(n>0){LSP.acc-=n*k;p.save();p.globalCompositeOperation='copy';p.drawImage(LSP.cv,-n,0);p.restore()}
   LSP.dec+=dt;if(LSP.dec>1.5){LSP.dec=0;p.save();p.globalCompositeOperation='destination-out';p.fillStyle='rgba(0,0,0,.06)';p.fillRect(0,0,W,H);p.restore()}
-  const cx=LS.cx;cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(LSP.cv,0,0);cx.restore()}
+  const cx=LS.cx;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(LSP.cv,0,0,W,H,-LSP.acc,0,W*k,H*k);cx.restore()}
 function lsLine(k,x,dx,y,w,a){const cx=LS.cx,py=LS.py[k];cx.globalAlpha=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x-dx,py==null?y:py);cx.lineTo(x,y);cx.stroke();LS.py[k]=y}
 const lsFade=(age,life)=>Math.max(0,Math.min(1,age/.5)*(age>life?1-(age-life)/1.6:1));
 /* each kind of sound has its own signs, all geometric: the family gives the ground, the sound its own vocabulary,
@@ -5008,8 +5018,8 @@ function lsPost(dt){const cv=LS.cv,cx=LS.cx,W=cv.width,H=cv.height,st=LS.st||{},
   if(f){const age=lsT-st.filter.from,fade=Math.min(1,age/4,(st.filter.until-lsT)/4);
     if(/codec/.test(f)){LS.off=LS.off||document.createElement('canvas');const o=LS.off,k=R()<.5?10:16;o.width=Math.max(1,W/k|0);o.height=Math.max(1,H/k|0);const ox=o.getContext('2d');ox.drawImage(cv,0,0,o.width,o.height);
       cx.globalAlpha=.75*fade;cx.imageSmoothingEnabled=false;if(R()<.6)cx.drawImage(o,0,0,W,H);cx.imageSmoothingEnabled=true;cx.globalAlpha=1;slices(ri(1,4),30,22)}
-    if(/vapor/.test(f)){for(let y=0;y<H;y+=6*LS.d)cx.drawImage(cv,0,y,W,6*LS.d,Math.sin(y*.004+lsT*.8)*7*LS.d*fade,y,W,6*LS.d);cx.globalCompositeOperation='source-atop';cx.globalAlpha=.22*fade;cx.fillStyle=Math.sin(lsT*.3)>0?'#ff71ce':'#01cdfe';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-    if(/aquatic/.test(f)){const a=9*LS.d*fade;for(let y=0;y<H;y+=4*LS.d)cx.drawImage(cv,0,y,W,4*LS.d,Math.sin(y*.012+lsT*2.2)*a,y,W,4*LS.d)}
+    if(/vapor/.test(f)){for(let y=0;y<H;y+=14*LS.d)cx.drawImage(cv,0,y,W,14*LS.d,Math.sin(y*.004+lsT*.8)*7*LS.d*fade,y,W,14*LS.d);cx.globalCompositeOperation='source-atop';cx.globalAlpha=.22*fade;cx.fillStyle=Math.sin(lsT*.3)>0?'#ff71ce':'#01cdfe';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
+    if(/aquatic/.test(f)){const a=9*LS.d*fade;for(let y=0;y<H;y+=12*LS.d)cx.drawImage(cv,0,y,W,12*LS.d,Math.sin(y*.012+lsT*2.2)*a,y,W,12*LS.d)}
     if(/lo-fi/.test(f)){cx.globalAlpha=.3*fade;cx.fillStyle='#000';for(let y=0;y<H;y+=3*LS.d)cx.fillRect(0,y,W,LS.d);cx.globalAlpha=.5*fade;cx.fillStyle='#fff';for(let i=0;i<120;i++)cx.fillRect(R()*W,R()*H,LS.d,LS.d);cx.globalAlpha=1;cv.style.transform=`translate(${(R()-.5)*1.4}px,${(R()-.5)*1.4}px)`}
     if(/veil/.test(f)){cx.globalAlpha=.35*fade;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
     if(/breath/.test(f))cv.style.opacity=(.55+.45*Math.cos(lsT*.6)).toFixed(3);
@@ -5034,10 +5044,11 @@ function lsPost(dt){const cv=LS.cv,cx=LS.cx,W=cv.width,H=cv.height,st=LS.st||{},
   cx.restore();
   /* the kick: the page beats */
   if(typeof KICK_ON!=='undefined'&&KICK_ON&&!f)cv.style.transform=`scale(${(1+(LEVEL.kick||0)*.012).toFixed(4)})`;else if(!f&&cv.style.transform)cv.style.transform=''}
-function lsFrame(ts){requestAnimationFrame(lsFrame);if(!ctx||document.hidden){lsLast=ts;return}
+function lsFrame(ts){requestAnimationFrame(lsFrame);const t0=performance.now();LS.drew=false;lsDraw(ts);if(LS.drew)paceCost(performance.now()-t0,()=>lsLayout())}
+function lsDraw(ts){if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
   if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;document.body.classList.remove('scoring');render()}lsLast=ts;return}
-  if(ts-lsLast<(lvl>=1?32:15))return;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
+  {const mn=Math.max(PACE_MS[PACE.q],lvl>=1?49:0)-3,gp=ts-lsLast;if(gp<mn)return;if(gp>mn*2.4+3&&gp<2000)PACE.late++}LS.drew=true;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
   if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';document.body.classList.add('scoring');if(!LS.edges)lsBands();render()}
   const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}try{lsFxFrame(dt)}catch(e){}
   cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
