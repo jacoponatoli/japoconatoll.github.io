@@ -5001,9 +5001,9 @@ const CN_DISS = { soglia: .35, geometria: .65, fioritura: .3, dissoluzione: .15,
 const CN_TEMPO = { soglia: 'lento', geometria: 'medio', fioritura: 'medio', dissoluzione: 'veloce', oceano: 'lento', rientro: 'lento', riverbero: 'lento' };   // per il suono di AMBIENET
 const CN_GRADI = { naturale: 'contrast(1.04) saturate(.97)', seppia: 'sepia(.75) contrast(1.12) brightness(.96)', bianconero: 'grayscale(1) contrast(1.18)', freddo: 'saturate(.55) contrast(1.08) brightness(.95) sepia(.2) hue-rotate(160deg)', caldo: 'saturate(1.12) sepia(.12) brightness(1.03)' };
 function cnPartitura() { let p = null; for (let k = 0; k < 12 && !p; k++) p = vgPartitura(); return p || (VIAGGI.length ? pick(VIAGGI) : null); }
-function cnNuovoViaggio() {
-  const part = cnPartitura(); if (!part) return false;
-  ATT.assetto = part.assetto && ASSETTI[part.assetto] ? part.assetto : 'luminoso'; ATT.epoca = part.anno && part.anno < 1950 ? 'antica' : 'moderna';
+function cnCostruisci() {   // un viaggio: la partitura, i suoi momenti, i piani del découpage (con il ritorno al culmine)
+  const part = cnPartitura(); if (!part) return null;
+  ATT.assetto = part.assetto && ASSETTI[part.assetto] ? part.assetto : 'luminoso';
   const momenti = vgCostruisci(part), rc = (part.racconto || []).filter(s => s && s.q && s.q.length && s.m != null), piani = [];
   momenti.forEach((M, mi) => {
     const S = rc.filter(s => s.m === mi), base = CN_DUR[M.k] * (1.15 - .4 * M.i) * clamp(.75 + .35 * M.d, .8, 1.45);   // il momento lungo nel resoconto ha piani più lunghi
@@ -5015,10 +5015,14 @@ function cnNuovoViaggio() {
   // il culmine: dopo il momento più intenso della dissoluzione (o della fioritura) le immagini già viste tornano in fila
   const cand = momenti.map((M, i) => [M, i]).filter(([M]) => M.k === 'dissoluzione').concat(momenti.map((M, i) => [M, i]).filter(([M]) => M.k === 'fioritura'));
   if (cand.length) { const [Mc, ic] = cand.sort((a, b) => b[0].i - a[0].i)[0], j = piani.map(p => p.mi).lastIndexOf(ic); if (j > 1) piani.splice(j + 1, 0, { M: Mc, mi: ic, ritorno: true, d: rnd(5, 7.5), stato: 'pronto', f: 'il ritorno' }); }
+  const antico = part.anno && part.anno < 1950;
+  return { part, momenti, piani, antico, grado: antico ? pick(['seppia', 'bianconero', 'bianconero']) : 'naturale', cartello: cartelloDati(part) };
+}
+function cnNuovoViaggio() {
+  const V = CN.prossimo || cnCostruisci(); CN.prossimo = null; if (!V) return false;
   if (CN.viaggio) for (const q of CN.viaggio.piani) { if (q.stato === 'carica') q.scartato = true; else if (!CN.vista.includes(q)) cnLibera(q); }   // il viaggio di prima si libera
   for (const s of CN.vista) cnLibera(s); CN.vista = [];
-  const antico = ATT.epoca === 'antica';
-  CN.viaggio = { part, momenti, piani, grado: antico ? pick(['seppia', 'bianconero', 'bianconero']) : 'naturale', cartello: cartelloDati(part) };
+  CN.viaggio = V; ATT.epoca = V.antico ? 'antica' : 'moderna';
   CN.pi = -1; CN.cur = null; CN.stato = 'cartello'; CN.ct = 0; CN.attesa = 0; CN.mi = -1;
   S.palTo = S.palFrom = pick(PALETTES); S.palT = 1;   // il colore del suono cambia con il viaggio
   return true;
@@ -5027,7 +5031,8 @@ async function cnCarica(p) {   // prima un video, poi un'immagine vera, poi il m
   p.stato = 'carica'; CN.caricando++;
   try {
     const fine = performance.now() + 40000;
-    if (FI.locale) { const v = Math.random() < .75, el = v ? await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }) : await fotoCarica({ src: pick(['fotoprova1.jpg', 'fotoprova2.jpg']) }); p.media = el ? { k: v ? 'v' : 'i', el } : null;
+    if (FI.locale) { if (/lenta/.test(location.search)) await new Promise(r => setTimeout(r, rnd(5000, 16000))); if (/rotta/.test(location.search) && Math.random() < .5) throw new Error('prova');
+      const v = Math.random() < .75, el = v ? await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }) : await fotoCarica({ src: pick(['fotoprova1.jpg', 'fotoprova2.jpg']) }); p.media = el ? { k: v ? 'v' : 'i', el } : null;
       if (p.sq && p.media) { const e2 = await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }); if (e2) p.sopra = { k: 'v', el: e2 }; } }
     else {
       const qs = [].concat(p.q || []);
@@ -5038,14 +5043,17 @@ async function cnCarica(p) {   // prima un video, poi un'immagine vera, poi il m
       if (p.sq && p.media) p.sopra = await rcMedia([].concat(p.sq), 'film', fine + 10000) || await rcMedia([].concat(p.sq), 'foto', fine + 15000);
     }
   } catch (e) {}
-  CN.caricando--; p.stato = p.media ? 'pronto' : 'vuoto';
-  if (p.scartato) cnLibera(p);
+  CN.caricando--;
+  if (p.scartato) { cnLibera(p); p.stato = 'saltato'; return; }   // scartato mentre arrivava: resta scartato
+  p.stato = p.media ? 'pronto' : 'vuoto';
 }
 function cnLibera(p) { for (const m of [p.media, p.sopra]) if (m && m.k === 'v') { CN.suonando.delete(m.el); filmLibera(m.el); } p.media = p.sopra = null; }
-function cnTick(dt) {   // carica in anticipo i prossimi piani, nell'ordine (due alla volta); quando finisce un viaggio prepara il primo del seguente
+function cnTick(dt) {   // carica in anticipo i prossimi piani, nell'ordine (tre alla volta); verso la fine prepara il viaggio seguente
   if ((CN.tick -= dt) > 0 || !CN.viaggio) return; CN.tick = .4;
-  const L = CN.viaggio.piani; let n = 0;
-  for (let j = Math.max(0, CN.pi + 1); j < L.length && n < 4; j++) { const p = L[j]; if (p.ritorno) continue; n++; if (p.stato === '' && CN.caricando < 2) cnCarica(p); }
+  const L = CN.viaggio.piani; let n = 0, resto = 0;
+  for (let j = Math.max(0, CN.pi + 1); j < L.length; j++) { const p = L[j]; if (p.ritorno || p.stato === 'vuoto' || p.stato === 'saltato') continue; resto++; if (n >= 5) continue; n++; if (p.stato === '' && CN.caricando < 3) cnCarica(p); }
+  if (resto <= 3 && !CN.prossimo) CN.prossimo = cnCostruisci();   // il viaggio seguente: il suo cartello e i suoi primi piani si preparano adesso
+  if (CN.prossimo && resto <= 3) { let k = 0; for (const p of CN.prossimo.piani) { if (p.ritorno) continue; if (++k > 2) break; if (p.stato === '' && CN.caricando < 3) cnCarica(p); } }
 }
 function cnGrado(p) { const V = CN.viaggio, v = p.M ? p.M.v : 0; if (V.grado !== 'naturale') return V.grado; return v < -.3 && Math.random() < .6 ? 'freddo' : v > .5 && Math.random() < .5 ? 'caldo' : 'naturale'; }
 function cnVel(p, md) {   // il rallentatore nei momenti quieti, la corsa e il rallentato insieme nella dissoluzione
@@ -5057,19 +5065,22 @@ function cnVel(p, md) {   // il rallentatore nei momenti quieti, la corsa e il r
 }
 function cnKB(md) { return md && md.k === 'i' ? fotoKB() : Math.random() < .5 ? { z0: 1.01, z1: rnd(1.06, 1.12), x0: .5, y0: .5, x1: rnd(.45, .55), y1: rnd(.45, .55), dolce: true } : { z0: rnd(1.06, 1.12), z1: 1.01, x0: rnd(.45, .55), y0: rnd(.45, .55), x1: .5, y1: .5, dolce: true }; }
 function cnStrato(md, o) { return Object.assign({ md, a: 0, aT: 1, fin: .05, fout: .05, blend: 'source-over', alfa: 1, kb: cnKB(md), t0: performance.now() / 1000, dur: 8, vel: 1, grado: 'naturale' }, o); }
-function cnProssimo() {   // il piano che viene: aspetta un poco quello giusto, poi salta avanti al primo pronto
-  const L = CN.viaggio.piani;
+function cnProssimo() {   // il piano che viene: si aspetta quello giusto; se tarda e dopo ce n'è uno pronto, si salta avanti; -1 aspetta, -2 il viaggio è finito
+  const L = CN.viaggio.piani; let primo = -1;
   for (let j = CN.pi + 1; j < L.length; j++) { const p = L[j];
     if (p.stato === 'vuoto' || p.stato === 'saltato') continue;
-    if (p.ritorno) { if (CN.vista.filter(s => s.media).length >= 2) return j; p.stato = 'saltato'; continue; }
-    if (p.stato === 'pronto') return j;
-    if (CN.attesa > 7) { p.stato = 'saltato'; p.scartato = true; continue; }
-    return -1; }
-  return -2;   // finito
+    if (p.ritorno) { if (CN.vista.filter(s => s.media).length < 2) { p.stato = 'saltato'; continue; } if (primo < 0) return j; continue; }
+    if (p.stato === 'pronto' && !p.media) { p.stato = 'vuoto'; continue; }
+    if (p.stato === 'pronto') { if (primo < 0) return j;
+      if (CN.attesa > 9) { for (let i = primo; i < j; i++) if (!L[i].ritorno && L[i].stato !== 'pronto' && L[i].stato !== 'vuoto') { if (L[i].stato === 'carica') L[i].scartato = true; L[i].stato = 'saltato'; } return j; }
+      return -1; }
+    if (primo < 0) primo = j;   // questo sta arrivando: lo si aspetta, guardando se dopo ce n'è uno già pronto
+  }
+  return primo >= 0 ? -1 : -2;
 }
 function cnAvvia(j) {
   const V = CN.viaggio, p = V.piani[j], prec = CN.cur, now = performance.now() / 1000, k = p.M ? p.M.k : 'soglia';
-  CN.pi = j; CN.cur = p; CN.pt = 0; CN.attesa = 0; REGIA.n++; CN.n++;
+  CN.pi = j; CN.cur = p; CN.pt = 0; CN.attesa = 0; CN.ecoT = 0; REGIA.n++; CN.n++;
   if (p.mi !== CN.mi) { CN.mi = p.mi; REGIA.tempo = p.M && p.M.i > .8 && k === 'dissoluzione' ? 'frenesia' : CN_TEMPO[k] || 'medio'; REGIA.tT = 60; }
   if (prec && prec.media && !prec.ritorno && !CN.vista.includes(prec)) { CN.vista.push(prec); while (CN.vista.length > 6) cnLibera(CN.vista.shift()); }   // le ultime viste restano, per gli echi e per il ritorno
   const diss = prec && Math.random() < CN_DISS[k], fd = diss ? rnd(1.2, 2.2) * (k === 'oceano' ? 1.4 : 1) : .05;
@@ -5087,6 +5098,11 @@ function cnAvvia(j) {
     if (src) CN.strati.push(cnStrato(src, { sopra: true, aT: 1, alfa: nx && src === nx.media ? rnd(.28, .45) : rnd(.18, .32), blend: blend(), fin: rnd(1.8, 3), fout: 1.6, dur, vel: rnd(.5, .9), grado: g0, da: src === (nx && nx.media) ? rnd(.45, .6) : rnd(.15, .35), a2: .97 }));
     if (k === 'dissoluzione' && p.M && p.M.i > .75 && eco.length > 1 && Math.random() < .5) { const e2 = pick(eco).media; if (e2 !== src) CN.strati.push(cnStrato(e2, { sopra: true, aT: 1, alfa: rnd(.15, .28), blend: 'screen', fin: 1.5, fout: 1.2, dur, vel: rnd(1.2, 2), grado: g0, da: rnd(.2, .4), a2: .9 })); }   // al picco, tre strati
   }
+}
+function cnEco() {   // un'immagine già vista che ritorna in dissolvenza, rallentata, mentre si aspetta il piano che viene
+  const L = CN.vista.filter(q => q.media && q.media !== (CN.strati.find(x => x.base) || {}).md); if (!L.length) return; const q = pick(L);
+  for (const x of CN.strati) { x.aT = 0; x.fout = x.base ? rnd(1.5, 2.5) : 1; x.base = false; x.uscente = true; }
+  CN.strati.push(cnStrato(q.media, { base: true, a: 1, dur: 8, vel: rnd(.45, .7), grado: cnGrado(q) })); REGIA.n++;
 }
 function cnRitornoPasso() {   // il ritorno: le immagini del viaggio una dopo l'altra, brevi, ognuna con un'altra che le passa sopra
   const R = CN.rit; R.i++; R.t = 0; R.d = rnd(1, 1.5); if (R.i >= R.lista.length) return;
@@ -5125,9 +5141,14 @@ function cinemaFrame() {
   const W = view.width, H = view.height, g = vctx;
   if (!CN.viaggio && !(VIAGGI.length && cnNuovoViaggio())) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); return; }
   cnTick(dt);
-  if (CN.stato === 'cartello') { CN.ct += dt; const o = CN.viaggio.cartello; SCENE.cartello(g, W, H, CN.ct, dt, o); if (CN.ct > o.dur) { CN.stato = 'nero'; CN.ct = 0; } return; }
-  if (CN.stato === 'nero') { CN.ct += dt; CN.attesa += dt; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    const j = cnProssimo(); if (j >= 0 && CN.ct > .5) { CN.stato = 'film'; cnAvvia(j); } else if (j === -2) cnNuovoViaggio(); else if (CN.ct > 20) { CN.riserva = true; CN.ct = 0; } return; }
+  if (CN.stato === 'cartello') { CN.ct += dt; const o = CN.viaggio.cartello; SCENE.cartello(g, W, H, Math.min(CN.ct, o.dur - .2), dt, o);
+    if (CN.ct > o.dur) { const j = cnProssimo(); CN.attesa = CN.ct - o.dur;
+      if (j >= 0) { CN.stato = 'nero'; CN.ct = 0; }   // il primo piano è pronto: un attimo di nero, poi il film
+      else if (j === -2) cnNuovoViaggio();   // niente di questo viaggio si è lasciato trovare: il seguente
+      else if (CN.ct > o.dur + 14) { CN.riserva = true; CN.stato = 'nero'; CN.ct = 0; } }   // la rete è lenta: intanto l'astratto, finché le immagini non arrivano
+    return; }
+  if (CN.stato === 'nero') { CN.ct += dt; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    if (CN.ct > .5) { const j = cnProssimo(); if (j >= 0) { CN.stato = 'film'; cnAvvia(j); } else if (j === -2) cnNuovoViaggio(); } return; }
   if (CN.stato === 'fine') { CN.ct += dt; for (const L of CN.strati) { L.aT = 0; L.fout = 2.2; L.uscente = true; }
     cnComponi(g, W, H, now, dt); if (!CN.strati.length || CN.ct > 2.5) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = Math.min(1, CN.ct / 2.5); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     if (CN.ct > 3.2) { CN.strati = []; cnNuovoViaggio(); } return; }
@@ -5138,7 +5159,9 @@ function cinemaFrame() {
     const j = cnProssimo();
     if (j >= 0) cnAvvia(j);
     else if (j === -2) { CN.stato = 'fine'; CN.ct = 0; }
-    else { CN.attesa += dt; if (CN.attesa > 30) { CN.riserva = true; CN.attesa = 0; } }   // il piano che viene non è pronto: quello che c'è dura un po' di più
+    else { CN.attesa += dt;   // il piano che viene non è pronto: quello che c'è dura un po' di più; poi, aspettando, tornano piano le immagini già viste
+      if (CN.attesa > 5 && CN.vista.some(q => q.media) && (CN.ecoT = (CN.ecoT || 0) - dt) <= 0) { CN.ecoT = rnd(5, 7); cnEco(); }
+      if (CN.attesa > 45) { CN.riserva = true; CN.attesa = 0; } }
   }
   cnComponi(g, W, H, now, dt);
 }
