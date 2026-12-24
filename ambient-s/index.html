@@ -201,7 +201,7 @@ function setup(){
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.15;
   const trim=ctx.createGain();trim.gain.value=.7;
   const atmLp=filt('lowpass',18000,.5),bodyDry=ctx.createGain(),bodyIn=ctx.createGain(),bodyWet=ctx.createGain();bodyWet.gain.value=0;master.connect(bodyDry);master.connect(bodyIn);bodyDry.connect(atmLp);bodyWet.connect(atmLp);RAW=ctx.createGain();RAW.gain.value=0;RAW.connect(ear);atmLp.connect(ear);ear.connect(sh);sh.connect(top);top.connect(comp);comp.connect(trim);trim.connect(lim);lim.connect(ctx.destination);
-  reverb=ctx.createConvolver();reverb.buffer=impulse(9,2.4);
+  reverb=ctx.createConvolver();reverb.buffer=impulse(6,1.55);   /* six seconds, shaped to keep the same first seconds as the old nine: a third lighter for the convolution */
   const rvHp=filt('highpass',110),rvLp=filt('lowpass',4000,.5),rv=ctx.createGain();rv.gain.value=.45;reverb.connect(rvHp);rvHp.connect(rvLp);rvLp.connect(rv);rv.connect(master);fxSetup();
   ATM={lp:atmLp,rv,dry:bodyDry,inn:bodyIn,wet:bodyWet};atmUpdate(true);setInterval(()=>atmUpdate(),20000);
   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}
@@ -223,6 +223,20 @@ function tone(f,t,dur,o={}){const osc=ctx.createOscillator(),g=ctx.createGain();
   let n=osc;if(o.cutoff){const fl=filt('lowpass',o.cutoff*TB.bright,o.q||.7);n.connect(fl);n=fl}
   const a=o.attack??.01,peak=o.gain??.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(0,t+a+(o.hold||0),Math.max(.02,(dur-a-(o.hold||0))/4));
   n.connect(g);let out=g;if(o.pan!=null){const p=panNode(o.pan);g.connect(p);out=p}out.connect(o.dest||master);osc.start(t);osc.stop(t+dur+.1);return osc}
+/* GRAINS WITHOUT WEIGHT. Rain drops, solar crackles, protons and the clicks of cosmic rays were thousands of little
+   oscillators, all made at once: a heavy rain (sixty drops a second for two minutes) made six thousand notes, twenty-six
+   thousand nodes, and Safari stuttered from the start. Now the grains are written straight into a sound, four seconds at
+   a time, a little ahead, and each piece is played as a single node. Every grain is the same as before: a sine with its
+   attack and its decay, its pan, its soft filter. */
+function grainStream(dest,t,dur,times,gen,CH=4){times.sort((a,b)=>a-b);(async()=>{const sr=ctx.sampleRate;let i=0;
+  for(let c=0;c*CH<dur;c++){const c0=c*CH,c1=Math.min(dur,c0+CH),n=Math.ceil((c1-c0+.35)*sr),b=ctx.createBuffer(2,n,sr),L0=b.getChannelData(0),R0=b.getChannelData(1);
+    while(i<times.length&&times[i]<c1){const q=gen(),st=Math.floor((times[i]-c0)*sr);i++;if(st<0)continue;
+      const len=Math.min(n-st,Math.floor((q.d+.1)*sr)),att=Math.max(1,Math.floor(q.att*sr)),k=Math.exp(-1/(Math.max(.02,(q.d-q.att)/4)*sr)),w=2*Math.PI*q.f/sr,cw=Math.cos(w),sw=Math.sin(w),
+        lv=q.g*(q.cut?.83:1),gl=Math.cos((q.pan+1)*Math.PI/4)*lv,gr=Math.sin((q.pan+1)*Math.PI/4)*lv,a=q.cut?1-Math.exp(-2*Math.PI*q.cut/sr):1;   /* .83: the same level as the old two-pole filter */
+      let x=0,y=1,e=1,lp=0;for(let j=0;j<len;j++){const s2=x*cw+y*sw;y=y*cw-x*sw;x=s2;const en=j<att?j/att:(e*=k);lp+=a*(x*en-lp);L0[st+j]+=lp*gl;R0[st+j]+=lp*gr}}
+    const src=ctx.createBufferSource();src.buffer=b;src.connect(dest);src.start(Math.max(t+c0,ctx.currentTime));src.onended=()=>{try{src.disconnect()}catch(e){}};
+    const wait=(t+c1-2.5-ctx.currentTime)*1000;if(wait>0)await sleep(wait)}})()}
+const evenTimes=(n,dur)=>Array.from({length:Math.max(0,Math.floor(n))},()=>R()*dur);
 /* the bells: their partials wander between the elements (TB), and the most exact aspect of the sky rings inside them */
 const bell=(f,t,dur,gain,dest,pan)=>{tone(f,t,dur,{gain,dest,pan,attack:.004});tone(f*TB.bp[0],t,dur*.4,{gain:gain*.18,dest,pan,attack:.002});tone(f*TB.bp[1],t,dur*.18,{gain:gain*.06,dest,pan,attack:.002});const a=SKY.asp[0];if(a&&a.ratio>1&&a.exact>.5&&!LOAD.lvl)tone(f*a.ratio,t+.01,dur*.6,{gain:gain*.14*a.exact,dest,pan,attack:.01})};
 
@@ -842,7 +856,7 @@ async function rainDeck(){
     const p=pickLight(where.slice(0,12),1,x=>[x.lat,x.lon],x=>.3+Math.min(2,x.precipitation))[0],mm=p.precipitation,dur=rr(50,110),t=ctx.currentTime+.1,dens=clamp(4+mm*14,4,60),pan=clamp(p.lon/150,-1,1)*.7;
     const g=ctx.createGain();env(g,t,dur,2.8,8,12);const pn=panNode(pan);g.connect(pn);pn.connect(lightNode(p.lat,p.lon,L.rain,dur));
     const hs=noiseSrc(t,dur),hp=filt('highpass',900),lp=filt('lowpass',4200),hg=ctx.createGain();hg.gain.value=Math.min(.12,.015+mm*.02);hs.connect(hp);hp.connect(lp);lp.connect(hg);hg.connect(g);
-    const nDrops=Math.floor(dens*dur);for(let i=0;i<nDrops;i++){const tt=t+R()*dur;const f=rr(500,1700);tone(f,tt,rr(.04,.12),{gain:rr(.008,.03),attack:.002,cutoff:2600,dest:g,pan:rr(-.6,.6)})}
+    const cut=2600*TB.bright;grainStream(g,t,dur,evenTimes(dens*dur,dur),()=>({f:rr(500,1700),d:rr(.04,.12),g:rr(.008,.03),att:.002,cut,pan:rr(-.6,.6)}));
     log('RAIN',`${p.name} · ${fmt(mm,1)} mm in the last hour · every drop a grain${placeTag(p.lat,p.lon)}`,dur,{lat:p.lat,lon:p.lon,v:Math.min(1,mm/6)});
     await sleep(rr(dur*.6,dur+30)*1000);
   }
@@ -1056,14 +1070,14 @@ async function sunDeck(){
     if(w){ /* the solar wind: an airy band whose height follows the speed of the last ninety minutes, crackles for its density */
       const sp=w.speeds.length?w.speeds:[w.speed],curve=new Float32Array(sp.length).map((_,i)=>clamp(300+(sp[i]-250)*2.2,300,2400));
       const n=noiseSrc(t,dur),bp=filt('bandpass',curve[0],rr(3,7)),lp=filt('lowpass',2600),ng=ctx.createGain();ng.gain.value=.25;bp.frequency.setValueCurveAtTime(curve,t,dur);n.connect(bp);bp.connect(lp);lp.connect(ng);ng.connect(g);
-      const cr=clamp(w.density*3,1,40);for(let i=0;i<cr*dur/10;i++){const tt=t+R()*dur;tone(rr(900,2000),tt,.03,{gain:rr(.01,.03),attack:.001,cutoff:2400,dest:g,pan:rr(-.8,.8)})}
+      const cr=clamp(w.density*3,1,40);grainStream(g,t,dur,evenTimes(cr*dur/10,dur),()=>({f:rr(900,2000),d:.03,g:rr(.01,.03),att:.001,cut:2400*TB.bright,pan:rr(-.8,.8)}));
       /* Bz pointing south opens the door to storms: a minor second appears in the sky */
       const f=mtof(S.root+12);tone(f,t,dur,{gain:.05,attack:dur*.3,dest:g,pan:-.3});if(w.bz<-2)tone(f*Math.pow(2,1/12),t+dur*.2,dur*.7,{gain:.035*Math.min(3,-w.bz/3),attack:dur*.2,dest:g,pan:.3});
       log('SOLAR WIND',`${fmt(w.speed)} km/s · ${fmt(w.density,1)} protons per cm³ · Bz ${fmt(w.bz,1)} nT${w.bz<-2?', southward':''}`,dur)}
     /* the Sun in X-rays (GOES): the brighter it is, the more bells; protons are counted like a Geiger counter */
     const xf=DATA.xray&&DATA.xray.length?DATA.xray[DATA.xray.length-1]:null;
     if(xf){const lv=clamp((Math.log10(xf)+8)/4,0,1),nb=Math.round(4+lv*30);for(let i=0;i<nb;i++){const tt=t+R()*dur;bell(mtof(deg(ri(7,16),S.root+12)),tt,rr(2,5),.02+lv*.03,g,rr(-.7,.7))}}
-    const pr=DATA.protons;if(pr!=null){const rate=clamp(Math.log10(pr+1)*4+.5,.3,20);for(let i=0;i<rate*dur;i++){const tt=t+R()*dur;tone(rr(1400,2200),tt,.006,{gain:rr(.015,.04),attack:.0005,dest:g,pan:rr(-.5,.5)})}}
+    const pr=DATA.protons;if(pr!=null){const rate=clamp(Math.log10(pr+1)*4+.5,.3,20);grainStream(g,t,dur,evenTimes(rate*dur,dur),()=>({f:rr(1400,2200),d:.006,g:rr(.015,.04),att:.0005,cut:0,pan:rr(-.5,.5)}));}
     log('SUN',`X-rays ${xclass(xf)} · protons ${pr!=null?fmt(pr,2):'—'} pfu · Kp ${DATA.kp!=null?fmt(DATA.kp,1):'—'}${(DATA.kp||0)>=5?', a magnetic storm':(DATA.kp||0)>=4?', unsettled':', quiet'}`,dur);
     await sleep(rr(dur*.6,dur+20)*1000);
   }
@@ -1240,8 +1254,8 @@ async function farDeck(){
       else if(kind==='cosmic'){ /* the neutron monitors: particles from beyond the solar system hitting the atmosphere, counted */
         const c=await loadCosmo();const ks=c&&c.cosmic?Object.keys(c.cosmic):[];if(!ks.length)throw 0;const m=c.cosmic[pick(ks)],v=m.v;
         const lo=Math.min(...v),hi=Math.max(...v),avg=v.reduce((a,b)=>a+b,0)/v.length;dur=rr(70,140);const g=ctx.createGain();env(g,t,dur,1,8,12);g.connect(L.far);
-        const n=v.length;for(let i=0;i<n;i++){const x=(v[i]-lo)/Math.max(.01,hi-lo),t0=t+i/n*dur,cl=Math.round(1+x*4);
-          for(let k=0;k<cl;k++)tone(rr(1500,2600),t0+R()*dur/n,.005,{gain:rr(.01,.03),attack:.0005,dest:g,pan:rr(-.6,.6)})}
+        const n=v.length,ts=[];for(let i=0;i<n;i++){const x=(v[i]-lo)/Math.max(.01,hi-lo),t0=i/n*dur,cl=Math.round(1+x*4);for(let k=0;k<cl;k++)ts.push(t0+R()*dur/n)}
+        grainStream(g,t,dur,ts,()=>({f:rr(1500,2600),d:.005,g:rr(.01,.03),att:.0005,cut:0,pan:rr(-.6,.6)}));
         tone(mtof(S.root-12),t,dur,{gain:.04,attack:dur*.3,dest:g});
         log('COSMIC RAYS',`the neutron monitor of ${m.name} · ${fmt(avg,1)} counts a second, it moved ${fmt((hi-lo)/avg*100,1)}% in a day · each click a particle from outside the solar system`,dur)}
       else if(kind==='gw'){ /* the last gravitational wave seen by LIGO, Virgo and KAGRA: a chirp, two bodies spiralling into one */
@@ -1897,7 +1911,7 @@ const FITC=new Map();function fitS(cx,t,w){const fk=cx.font+'|'+Math.round(w)+'|
 function fitS0(cx,t,w){if(cx.measureText(t).width<=w)return t;let lo=0,hi=t.length;while(lo<hi-1){const m=(lo+hi)>>1;if(cx.measureText(t.slice(0,m)+'…').width<=w)lo=m;else hi=m}return t.slice(0,lo)+'…'}
 /* LIGHTER: the score is drawn thirty times a second, not sixty. If the computer struggles (frames that come late, a
    drawing that takes long) it goes down to twenty and then fifteen, with fewer pixels; when it breathes, it goes back. */
-const PACE={q:0,last:0,n:0,cost:0,late:0,good:0},PACE_MS=[33,49,66],PACE_DPR=[1.5,1.25,1];
+const PACE={q:/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)?1:0,last:0,n:0,cost:0,late:0,good:0},PACE_MS=[33,49,66],PACE_DPR=[1.5,1.25,1];
 function paceGate(ts){const gap=ts-PACE.last;if(gap<PACE_MS[PACE.q]-3)return false;if(PACE.last&&gap>PACE_MS[PACE.q]*2.2&&gap<2000)PACE.late++;PACE.last=ts;return true}
 function paceCost(ms,onQ){PACE.cost+=ms;if(++PACE.n<60)return;const avg=PACE.cost/PACE.n;
   if((avg>14||PACE.late>8)&&PACE.q<2){PACE.q++;PACE.good=0;onQ()}else if(avg<6&&PACE.late<2){if(++PACE.good>=4&&PACE.q>0){PACE.q--;PACE.good=0;onQ()}}else PACE.good=0;
