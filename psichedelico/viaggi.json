@@ -2271,6 +2271,415 @@
      ]
     }
    ]
+  },
+  {
+   "id": "benjamin-marsiglia",
+   "titolo": "Il porto che diventa una tavolozza",
+   "fonte": "Walter Benjamin, Protokolle zu Drogenversuchen (protocollo «29. September, Marseille», 1928), in Selbstzeugnisse",
+   "url": "https://projekt-gutenberg.org/authors/walter-benjamin/books/selbstzeugnisse/chapter/7",
+   "anno": 1928,
+   "sostanza": "hashish",
+   "assetto": "umano",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 1.2,
+     "i": 0.25,
+     "v": -0.1,
+     "s": [
+      "tempo",
+      "parole"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.5,
+     "i": 0.3,
+     "v": -0.3,
+     "s": [
+      "paura"
+     ]
+    },
+    {
+     "k": "soglia",
+     "d": 0.8,
+     "i": 0.45,
+     "v": 0.5,
+     "s": [
+      "folla",
+      "risata"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 0.6,
+     "i": 0.5,
+     "v": 0.7,
+     "s": [
+      "tempo",
+      "vuoto"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1,
+     "i": 0.55,
+     "v": 0.5,
+     "s": [
+      "mare",
+      "risata"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.6,
+     "i": 0.85,
+     "v": 0.6,
+     "s": [
+      "volti",
+      "folla",
+      "musica",
+      "arte"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 0.7,
+     "i": 0.6,
+     "v": 0.5,
+     "s": [
+      "colori",
+      "arte"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.8,
+     "i": 0.6,
+     "v": 0.4,
+     "s": [
+      "mare",
+      "parole",
+      "ricordo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 1.2,
+     "i": 0.7,
+     "v": 0.8,
+     "s": [
+      "musica",
+      "volti",
+      "estasi"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 0.6,
+     "i": 0.3,
+     "v": 0.6,
+     "s": [
+      "ricordo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benjamin-prima",
+   "titolo": "Ali al posto del sorriso",
+   "fonte": "Walter Benjamin, Protokolle zu Drogenversuchen («Hauptzüge der ersten Haschisch-Impression», 18 dicembre 1927), in Selbstzeugnisse",
+   "url": "https://projekt-gutenberg.org/authors/walter-benjamin/books/selbstzeugnisse/chapter/7",
+   "anno": 1927,
+   "sostanza": "hashish",
+   "assetto": "architettonico",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.8,
+     "i": 0.4,
+     "v": -0.2,
+     "s": [
+      "corpo",
+      "creature"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1,
+     "i": 0.6,
+     "v": -0.3,
+     "s": [
+      "architettura",
+      "tunnel",
+      "paura"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.2,
+     "i": 0.7,
+     "v": 0.7,
+     "s": [
+      "volti",
+      "risata",
+      "luce"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1,
+     "i": 0.65,
+     "v": 0.6,
+     "s": [
+      "risata",
+      "parole"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 0.8,
+     "i": 0.5,
+     "v": 0.8,
+     "s": [
+      "uccelli",
+      "estasi"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.6,
+     "i": 0.35,
+     "v": -0.1,
+     "s": [
+      "architettura",
+      "paura"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 0.5,
+     "i": 0.25,
+     "v": 0.6,
+     "s": [
+      "fiori"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benjamin-seconda",
+   "titolo": "La stanza di velluto e di fiamma",
+   "fonte": "Walter Benjamin, Protokolle zu Drogenversuchen (seconda impressione, 15 gennaio 1928), in Selbstzeugnisse",
+   "url": "https://projekt-gutenberg.org/authors/walter-benjamin/books/selbstzeugnisse/chapter/7",
+   "anno": 1928,
+   "sostanza": "hashish",
+   "assetto": "oscuro",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.7,
+     "i": 0.4,
+     "v": 0.0,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 1,
+     "i": 0.65,
+     "v": -0.4,
+     "s": [
+      "colori",
+      "fiamma",
+      "inferno"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1.2,
+     "i": 0.7,
+     "v": 0.1,
+     "s": [
+      "architettura",
+      "folla",
+      "arte",
+      "tempo"
+     ]
+    },
+    {
+     "k": "oceano",
+     "d": 0.4,
+     "i": 0.5,
+     "v": 0.3,
+     "s": [
+      "vuoto"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.3,
+     "i": 0.85,
+     "v": -0.7,
+     "s": [
+      "griglia",
+      "morte",
+      "paura"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.8,
+     "i": 0.4,
+     "v": -0.4,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 0.6,
+     "i": 0.3,
+     "v": 0.4,
+     "s": [
+      "luce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lsd-specchio-p3",
+   "titolo": "Il volto estraneo nello specchio",
+   "fonte": "Bremler et al., Case analysis of long-term negative psychological responses to psychedelics, Scientific Reports, 2023, CC BY 4.0 (partecipante P3)",
+   "url": "https://doi.org/10.1038/s41598-023-41145-x",
+   "anno": 2023,
+   "sostanza": "LSD",
+   "assetto": "oscuro",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 1,
+     "i": 0.4,
+     "v": 0.5,
+     "s": [
+      "luce"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 0.5,
+     "i": 0.6,
+     "v": -0.3,
+     "s": [
+      "specchio",
+      "paura"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.4,
+     "i": 0.95,
+     "v": -0.95,
+     "s": [
+      "specchio",
+      "volti",
+      "paura"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1,
+     "i": 0.85,
+     "v": -0.8,
+     "s": [
+      "vuoto",
+      "paura"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.6,
+     "i": 0.4,
+     "v": -0.5,
+     "s": [
+      "corpo"
+     ]
+    },
+    {
+     "k": "riverbero",
+     "d": 1.2,
+     "i": 0.4,
+     "v": -0.6,
+     "s": [
+      "nebbia",
+      "ricordo",
+      "specchio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psilo-report14",
+   "titolo": "Il corpo che si sgrana in raggi",
+   "fonte": "McCulloch et al., Psilocybin-Induced Mystical-Type Experiences are Related to Persisting Positive Effects, Frontiers in Pharmacology, 2022, CC BY (resoconto 14)",
+   "url": "https://doi.org/10.3389/fphar.2022.841648",
+   "anno": 2022,
+   "sostanza": "psilocibina",
+   "assetto": "luminoso",
+   "momenti": [
+    {
+     "k": "soglia",
+     "d": 0.7,
+     "i": 0.35,
+     "v": 0.3,
+     "s": [
+      "colori"
+     ]
+    },
+    {
+     "k": "geometria",
+     "d": 1.3,
+     "i": 0.7,
+     "v": 0.7,
+     "s": [
+      "geometria",
+      "colori",
+      "fuoco",
+      "neve"
+     ]
+    },
+    {
+     "k": "dissoluzione",
+     "d": 1.3,
+     "i": 0.9,
+     "v": 0.9,
+     "s": [
+      "corpo",
+      "luce",
+      "estasi"
+     ]
+    },
+    {
+     "k": "fioritura",
+     "d": 1,
+     "i": 0.7,
+     "v": 0.7,
+     "s": [
+      "luce",
+      "arte"
+     ]
+    },
+    {
+     "k": "rientro",
+     "d": 0.5,
+     "i": 0.3,
+     "v": 0.1,
+     "s": [
+      "vuoto"
+     ]
+    }
+   ]
   }
  ]
 }
