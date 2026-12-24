@@ -1,5 +1,5 @@
 {
- "nota": "Partiture del film PSICHEDELICO: ogni viaggio è l'andamento di un resoconto vero (pubblico dominio o licenza libera), ridotto a momenti, durate relative (d), intensità (i, 0–1), paura o estasi (v, da -1 a 1) e segni (s). Nessun testo dei resoconti è riportato. Il campo «racconto» è il découpage del resoconto: le inquadrature nell'ordine in cui il testo le racconta, scritte con parole nostre; ognuna ha m (l'indice del momento a cui appartiene), f (la descrizione), q (le parole per cercarla su Wikimedia Commons, dalla più precisa alla più generica), t (film se se ne trova facilmente una ripresa, foto se un'immagine ferma), e a volte s (un'immagine da sovrapporre, la doppia esposizione) e g (un disegno minimo a una linea, fra quelli che il film sa tracciare).",
+ "nota": "Partiture del film PSICHEDELICO: ogni viaggio è l'andamento di un resoconto vero (pubblico dominio o licenza libera), ridotto a momenti, durate relative (d), intensità (i, 0–1), paura o estasi (v, da -1 a 1) e segni (s). Nessun testo dei resoconti è riportato. Il campo «racconto» è il découpage del resoconto: il film (il cinema dei resoconti) lo racconta solo con immagini vere, video da Wikimedia Commons o, se manca, un'immagine ferma. Le inquadrature stanno nell'ordine in cui il testo le racconta, scritte con parole nostre; ognuna ha m (l'indice del momento a cui appartiene), f (la descrizione), q (le parole per cercarla su Wikimedia Commons, dalla più precisa alla più generica), t (film se se ne trova facilmente una ripresa, foto se più probabilmente un'immagine ferma) e a volte s (le parole di un'altra ripresa da sovrapporre, la doppia esposizione).",
  "momenti": [
   "soglia",
   "geometria",
@@ -92,8 +92,7 @@
       "study room lamp",
       "Victorian study"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -103,8 +102,7 @@
       "points of light dark",
       "glitter dark"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 1,
@@ -113,8 +111,7 @@
       "starry sky",
       "night sky stars"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 1,
@@ -134,8 +131,7 @@
       "cathedral tower statues",
       "gothic spire"
      ],
-     "t": "foto",
-     "g": "torre"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -146,8 +142,7 @@
       "jewels"
      ],
      "t": "foto",
-     "s": "gothic tower",
-     "g": "gioiello"
+     "s": "gothic tower"
     },
     {
      "m": 3,
@@ -157,8 +152,7 @@
       "crystal cluster",
       "transparent gems"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -167,8 +161,7 @@
       "rose window",
       "stained glass rose window"
      ],
-     "t": "foto",
-     "g": "stella"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -178,8 +171,7 @@
       "dark sky stars",
       "Milky Way"
      ],
-     "t": "film",
-     "g": "clessidra"
+     "t": "film"
     },
     {
      "m": 5,
@@ -188,8 +180,7 @@
       "morning light wall",
       "sunlight on wall"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     }
    ]
   },
@@ -284,8 +275,7 @@
       "afternoon light window",
       "library reading room"
      ],
-     "t": "foto",
-     "g": "finestra"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -295,8 +285,7 @@
       "open book page",
       "reading lamp light"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -315,8 +304,7 @@
       "firelight dark room",
       "fire flames fireplace"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 2,
@@ -326,8 +314,7 @@
       "mandala pattern",
       "symmetrical ornament"
      ],
-     "t": "foto",
-     "g": "stella"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -337,8 +324,7 @@
       "red green gemstones",
       "jewelry close up"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -348,8 +334,7 @@
       "butterfly wing macro",
       "gemstone flower"
      ],
-     "t": "foto",
-     "g": "farfalla"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -359,8 +344,7 @@
       "Cairo carved wooden lattice",
       "carved wood lattice"
      ],
-     "t": "foto",
-     "g": "arco"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -369,8 +353,7 @@
       "gas flame",
       "candle flame"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 5,
@@ -379,8 +362,7 @@
       "electric lamp light room",
       "dim electric lamp"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -390,8 +372,7 @@
       "Chinese ink figures painting",
       "shadow puppets"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -401,8 +382,7 @@
       "gold wire cage",
       "bird cage gold"
      ],
-     "t": "foto",
-     "g": "pesce"
+     "t": "foto"
     }
    ]
   },
@@ -502,8 +482,7 @@
       "enamel kettle fireplace",
       "blue enamel"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -513,8 +492,7 @@
       "violet glass",
       "amethyst gemstone"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -524,8 +502,7 @@
       "red velvet chair",
       "red glass light"
      ],
-     "t": "foto",
-     "g": "sedia"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -535,8 +512,7 @@
       "dark doorway light",
       "door dark room"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -554,8 +530,7 @@
       "green water bubbles",
       "sparkling water bubbles"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 2,
@@ -575,8 +550,7 @@
       "white flowers spiral",
       "white porcelain flowers"
      ],
-     "t": "foto",
-     "g": "spirale"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -586,8 +560,7 @@
       "stone sculpture figure",
       "carved stone statue"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -607,8 +580,7 @@
       "gas flame blue"
      ],
      "t": "film",
-     "s": "medieval costume",
-     "g": "candela"
+     "s": "medieval costume"
     },
     {
      "m": 4,
@@ -618,8 +590,7 @@
       "green brocade fabric",
       "medieval garment illustration"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -628,8 +599,7 @@
       "Chinese paper lantern glowing",
       "paper lantern light"
      ],
-     "t": "film",
-     "g": "lampada"
+     "t": "film"
     },
     {
      "m": 5,
@@ -639,8 +609,7 @@
       "pendulum clock",
       "clock mechanism"
      ],
-     "t": "foto",
-     "g": "orologio"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -649,8 +618,7 @@
       "hourglass sand",
       "sand falling"
      ],
-     "t": "foto",
-     "g": "clessidra"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -660,8 +628,7 @@
       "cathedral vault ceiling",
       "stone dome interior"
      ],
-     "t": "foto",
-     "g": "cupola"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -671,8 +638,7 @@
       "sea floor creatures",
       "underwater seabed"
      ],
-     "t": "film",
-     "g": "pesce"
+     "t": "film"
     }
    ]
   },
@@ -767,8 +733,7 @@
       "rainbow light",
       "colored light"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 1,
@@ -779,8 +744,7 @@
       "dragon statue"
      ],
      "t": "foto",
-     "s": "steam vapor",
-     "g": "serpente"
+     "s": "steam vapor"
     },
     {
      "m": 1,
@@ -790,8 +754,7 @@
       "steam vapor white",
       "white smoke"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 2,
@@ -801,8 +764,7 @@
       "Gothic nave interior",
       "Gothic cathedral interior"
      ],
-     "t": "foto",
-     "g": "colonne"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -812,8 +774,7 @@
       "Renaissance portrait",
       "Italian renaissance portrait"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -833,8 +794,7 @@
       "people under tree painting",
       "Victorian garden painting"
      ],
-     "t": "foto",
-     "g": "albero"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -844,8 +804,7 @@
       "grand piano keyboard",
       "piano keys"
      ],
-     "t": "foto",
-     "g": "note"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -855,8 +814,7 @@
       "ornate gold breastplate",
       "gold jewels pattern"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -865,8 +823,7 @@
       "moonlit bedroom window",
       "quiet night bedroom"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     }
    ]
   },
@@ -955,8 +912,7 @@
       "dim lamp light",
       "light through curtain"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -966,8 +922,7 @@
       "cloud formation time lapse",
       "clouds drifting"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 2,
@@ -978,8 +933,7 @@
       "bird feathers iridescent"
      ],
      "t": "film",
-     "s": "peacock feathers",
-     "g": "uccelli"
+     "s": "peacock feathers"
     },
     {
      "m": 3,
@@ -989,8 +943,7 @@
       "flower field grass",
       "tall grass meadow wind"
      ],
-     "t": "film",
-     "g": "fiore"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1000,8 +953,7 @@
       "glittering sequin fabric",
       "jewelled fabric"
      ],
-     "t": "film",
-     "g": "gioiello"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1011,8 +963,7 @@
       "sparkling stars night",
       "night sky stars"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 5,
@@ -1022,8 +973,7 @@
       "closed piano lid",
       "dusk quiet room"
      ],
-     "t": "foto",
-     "g": "sole"
+     "t": "foto"
     }
    ]
   },
@@ -1111,8 +1061,7 @@
       "bedroom evening lamp",
       "dim room interior"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -1121,8 +1070,7 @@
       "kaleidoscope colors",
       "colorful geometric pattern"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 2,
@@ -1132,8 +1080,7 @@
       "jewels gemstones",
       "rose window"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -1142,8 +1089,7 @@
       "insect swarm",
       "carnival mask"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -1152,8 +1098,7 @@
       "starry night sky",
       "night sky"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1171,8 +1116,7 @@
       "dawn light window",
       "sunrise window"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 6,
@@ -1181,8 +1125,7 @@
       "light reflection wall",
       "afternoon light wall"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     }
    ]
   },
@@ -1280,8 +1223,7 @@
       "armchair dim room",
       "reclining chair"
      ],
-     "t": "foto",
-     "g": "sedia"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -1290,8 +1232,7 @@
       "pocket watch",
       "antique pocket watch"
      ],
-     "t": "foto",
-     "g": "orologio"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -1301,8 +1242,7 @@
       "drum rhythm",
       "drummer"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 2,
@@ -1312,8 +1252,7 @@
       "spiral galaxy",
       "spiral"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 2,
@@ -1332,8 +1271,7 @@
       "mirror reflection silhouette",
       "mirror reflection"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -1342,8 +1280,7 @@
       "shadowy figures silhouettes",
       "dark doorway shadow"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -1353,8 +1290,7 @@
       "rose window",
       "geometric ornament"
      ],
-     "t": "foto",
-     "g": "stella"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -1363,8 +1299,7 @@
       "closed door shadow",
       "dark hallway door"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -1373,8 +1308,7 @@
       "morning light room",
       "sunrise window room"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 7,
@@ -1383,8 +1317,7 @@
       "mirror double reflection",
       "mirror light reflection"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     }
    ]
   },
@@ -1462,8 +1395,7 @@
       "dusk armchair window",
       "evening soft light room"
      ],
-     "t": "foto",
-     "g": "sedia"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -1481,8 +1413,7 @@
       "hourglass sand",
       "sand falling"
      ],
-     "t": "film",
-     "g": "clessidra"
+     "t": "film"
     },
     {
      "m": 1,
@@ -1491,8 +1422,7 @@
       "hand resting on fabric",
       "hand resting"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -1501,8 +1431,7 @@
       "church pews interior",
       "wooden church bench"
      ],
-     "t": "foto",
-     "g": "arco"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -1520,8 +1449,7 @@
       "faded old portrait",
       "old portrait photograph"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -1539,8 +1467,7 @@
       "corridor perspective",
       "long hallway"
      ],
-     "t": "foto",
-     "g": "scala"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -1549,8 +1476,7 @@
       "water ripples calm",
       "calm water surface"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1559,8 +1485,7 @@
       "wall clock",
       "clock face"
      ],
-     "t": "foto",
-     "g": "orologio"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -1569,8 +1494,7 @@
       "bedroom morning light",
       "unmade bed morning"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     }
    ]
   },
@@ -1665,8 +1589,7 @@
       "checkerboard pattern",
       "square grid pattern"
      ],
-     "t": "foto",
-     "g": "cubo"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -1675,8 +1598,7 @@
       "crowd dancing",
       "folk dance"
      ],
-     "t": "film",
-     "g": "folla"
+     "t": "film"
     },
     {
      "m": 2,
@@ -1685,8 +1607,7 @@
       "hand drumming",
       "drum beat"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 2,
@@ -1704,8 +1625,7 @@
       "hand resting on table",
       "hand on table"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -1714,8 +1634,7 @@
       "long corridor perspective",
       "vanishing point corridor"
      ],
-     "t": "foto",
-     "g": "strada"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -1724,8 +1643,7 @@
       "lantern festival crowd",
       "colorful lanterns night"
      ],
-     "t": "film",
-     "g": "lampada"
+     "t": "film"
     },
     {
      "m": 5,
@@ -1734,8 +1652,7 @@
       "dawn sky colors",
       "sunrise sky"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     }
    ]
   },
@@ -1900,8 +1817,7 @@
       "spiral staircase",
       "spinning wheel machinery"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 1,
@@ -1919,8 +1835,7 @@
       "vast hall interior",
       "grand hall ceiling"
      ],
-     "t": "film",
-     "g": "colonne"
+     "t": "film"
     },
     {
      "m": 3,
@@ -1929,8 +1844,7 @@
       "Venice gondola moonlight canal",
       "Venice canal night"
      ],
-     "t": "film",
-     "g": "barca"
+     "t": "film"
     },
     {
      "m": 3,
@@ -1939,8 +1853,7 @@
       "Alps snowy peak sunrise",
       "snow mountain peak alpenglow"
      ],
-     "t": "film",
-     "g": "montagna"
+     "t": "film"
     },
     {
      "m": 3,
@@ -1949,8 +1862,7 @@
       "tropical rainforest river",
       "giant fern forest"
      ],
-     "t": "film",
-     "g": "bosco"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1959,8 +1871,7 @@
       "hooded figure street night",
       "man walking night street"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 4,
@@ -1969,8 +1880,7 @@
       "old gravestones fog",
       "cemetery gravestones"
      ],
-     "t": "foto",
-     "g": "lapide"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -1979,8 +1889,7 @@
       "heart anatomy engraving",
       "anatomical heart illustration"
      ],
-     "t": "foto",
-     "g": "corpo"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -1989,8 +1898,7 @@
       "fountain water jet",
       "fountain water night"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 5,
@@ -1999,8 +1907,7 @@
       "dark stairwell descent",
       "deep stairs tunnel"
      ],
-     "t": "film",
-     "g": "tunnel"
+     "t": "film"
     },
     {
      "m": 6,
@@ -2009,8 +1916,7 @@
       "open ocean waves",
       "stormy sea waves"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 6,
@@ -2019,8 +1925,7 @@
       "stone staircase long",
       "old stone stairway"
      ],
-     "t": "foto",
-     "g": "scala"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -2029,8 +1934,7 @@
       "cathedral dome light interior",
       "Gothic cathedral light"
      ],
-     "t": "film",
-     "g": "cupola"
+     "t": "film"
     },
     {
      "m": 7,
@@ -2048,8 +1952,7 @@
       "window grille lattice",
       "leaded window panes night"
      ],
-     "t": "foto",
-     "g": "finestra"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -2067,8 +1970,7 @@
       "water lilies pond",
       "lotus flowers water"
      ],
-     "t": "foto",
-     "g": "fiore"
+     "t": "foto"
     },
     {
      "m": 9,
@@ -2086,8 +1988,7 @@
       "pocket watch close up",
       "antique pocket watch"
      ],
-     "t": "foto",
-     "g": "orologio"
+     "t": "foto"
     }
    ]
   },
@@ -2225,8 +2126,7 @@
       "silhouette person standing dusk",
       "lone figure sunset"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -2244,8 +2144,7 @@
       "rosy clouds sunset river",
       "sunset clouds river"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 2,
@@ -2272,8 +2171,7 @@
       "Chinese dragon flag",
       "pagoda flags dragon"
      ],
-     "t": "foto",
-     "g": "serpente"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -2291,8 +2189,7 @@
       "birds flying above clouds",
       "flock of birds sky"
      ],
-     "t": "film",
-     "g": "uccelli"
+     "t": "film"
     },
     {
      "m": 4,
@@ -2319,8 +2216,7 @@
       "singing outdoors meadow",
       "people singing silhouette"
      ],
-     "t": "film",
-     "g": "corpo"
+     "t": "film"
     },
     {
      "m": 6,
@@ -2329,8 +2225,7 @@
       "quiet lane stone bench night",
       "old lane night"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -2339,8 +2234,7 @@
       "moon halo clouds night",
       "lunar halo sky"
      ],
-     "t": "film",
-     "g": "luna"
+     "t": "film"
     },
     {
      "m": 7,
@@ -2358,8 +2252,7 @@
       "fountain water night",
       "fountain water jet"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 8,
@@ -2368,8 +2261,7 @@
       "candle flame dark room",
       "candle flame close up"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 9,
@@ -2378,8 +2270,7 @@
       "Milky Way night sky",
       "starry night sky"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 9,
@@ -2463,8 +2354,7 @@
       "closing door",
       "dim room"
      ],
-     "t": "film",
-     "g": "porta"
+     "t": "film"
     },
     {
      "m": 0,
@@ -2473,8 +2363,7 @@
       "white bed sheets",
       "empty bed"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -2484,8 +2373,7 @@
       "geometric garden",
       "mosaic garden"
      ],
-     "t": "foto",
-     "g": "spirale"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -2494,8 +2382,7 @@
       "mandala",
       "colorful kaleidoscope"
      ],
-     "t": "foto",
-     "g": "stella"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -2505,8 +2392,7 @@
       "bioluminescent jellyfish",
       "underwater light creatures"
      ],
-     "t": "film",
-     "g": "pesce"
+     "t": "film"
     },
     {
      "m": 2,
@@ -2516,8 +2402,7 @@
       "blooming flowers",
       "wildflower meadow"
      ],
-     "t": "film",
-     "g": "fiore"
+     "t": "film"
     },
     {
      "m": 3,
@@ -2528,8 +2413,7 @@
       "mirror room"
      ],
      "t": "film",
-     "s": "infinity mirror",
-     "g": "specchio"
+     "s": "infinity mirror"
     },
     {
      "m": 3,
@@ -2538,8 +2422,7 @@
       "fogged window",
       "misted window glass"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 4,
@@ -2548,8 +2431,7 @@
       "cup of tea table",
       "tea cup morning"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     }
    ]
   },
@@ -2624,8 +2506,7 @@
       "feather falling",
       "white feather"
      ],
-     "t": "film",
-     "g": "letto"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2635,8 +2516,7 @@
       "spiral light",
       "spiral galaxy"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2645,8 +2525,7 @@
       "clock face",
       "old clock"
      ],
-     "t": "film",
-     "g": "orologio"
+     "t": "film"
     },
     {
      "m": 2,
@@ -2655,8 +2534,7 @@
       "old photo album",
       "vintage photographs"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -2665,8 +2543,7 @@
       "empty armchair",
       "warm lamp light"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -2676,8 +2553,7 @@
       "golden sea waves",
       "ocean waves beach"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 3,
@@ -2686,8 +2562,7 @@
       "sunset over ocean",
       "sun reflection sea"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     },
     {
      "m": 4,
@@ -2696,8 +2571,7 @@
       "hand on wood table",
       "wooden table"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     }
    ]
   },
@@ -2758,8 +2632,7 @@
       "thunderstorm clouds",
       "storm over field"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 0,
@@ -2768,8 +2641,7 @@
       "rain on window",
       "rain glass window"
      ],
-     "t": "film",
-     "g": "pioggia"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2779,8 +2651,7 @@
       "tunnel light end",
       "dark tunnel"
      ],
-     "t": "film",
-     "g": "tunnel"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2799,8 +2670,7 @@
       "birds flying over forest",
       "bird flock"
      ],
-     "t": "film",
-     "g": "uccelli"
+     "t": "film"
     },
     {
      "m": 2,
@@ -2809,8 +2679,7 @@
       "sunlight through forest",
       "forest light rays"
      ],
-     "t": "film",
-     "g": "bosco"
+     "t": "film"
     },
     {
      "m": 3,
@@ -2819,8 +2688,7 @@
       "feathers falling",
       "bird feather"
      ],
-     "t": "film",
-     "g": "uccelli"
+     "t": "film"
     }
    ]
   },
@@ -2906,8 +2774,7 @@
       "empty room window light",
       "empty room"
      ],
-     "t": "foto",
-     "g": "sedia"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -2916,8 +2783,7 @@
       "misty forest path",
       "forest path fog"
      ],
-     "t": "film",
-     "g": "bosco"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2926,8 +2792,7 @@
       "kaleidoscope",
       "Islamic geometric pattern"
      ],
-     "t": "film",
-     "g": "cubo"
+     "t": "film"
     },
     {
      "m": 1,
@@ -2936,8 +2801,7 @@
       "crystal mandala",
       "mandala"
      ],
-     "t": "foto",
-     "g": "stella"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -2947,8 +2811,7 @@
       "light silhouettes",
       "silhouette light"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 2,
@@ -2957,8 +2820,7 @@
       "hand against light",
       "open hand sunlight"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -2967,8 +2829,7 @@
       "closing door",
       "empty corridor"
      ],
-     "t": "film",
-     "g": "porta"
+     "t": "film"
     },
     {
      "m": 3,
@@ -2977,8 +2838,7 @@
       "old key",
       "key on table"
      ],
-     "t": "foto",
-     "g": "chiave"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -2987,8 +2847,7 @@
       "sea waves sunlight",
       "ocean light waves"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 5,
@@ -2997,8 +2856,7 @@
       "sunlight floor window",
       "light through window"
      ],
-     "t": "foto",
-     "g": "finestra"
+     "t": "foto"
     }
    ]
   },
@@ -3071,8 +2929,7 @@
       "old pendulum clock",
       "clock ticking"
      ],
-     "t": "film",
-     "g": "orologio"
+     "t": "film"
     },
     {
      "m": 0,
@@ -3081,8 +2938,7 @@
       "hourglass sand",
       "sand hourglass"
      ],
-     "t": "film",
-     "g": "clessidra"
+     "t": "film"
     },
     {
      "m": 1,
@@ -3092,8 +2948,7 @@
       "hypercube",
       "wireframe cube"
      ],
-     "t": "foto",
-     "g": "cubo"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3102,8 +2957,7 @@
       "oscilloscope waveform",
       "light grid lines"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 2,
@@ -3112,8 +2966,7 @@
       "broken mirror",
       "shattered mirror"
      ],
-     "t": "film",
-     "g": "specchio"
+     "t": "film"
     },
     {
      "m": 2,
@@ -3122,8 +2975,7 @@
       "shattered glass",
       "glass shards falling"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 3,
@@ -3132,8 +2984,7 @@
       "mandala flower",
       "colorful mandala"
      ],
-     "t": "foto",
-     "g": "fiore"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -3142,8 +2993,7 @@
       "nautilus shell spiral",
       "spiral shell"
      ],
-     "t": "foto",
-     "g": "spirale"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -3255,8 +3105,7 @@
       "chemistry laboratory engraving",
       "pocket watch"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3266,8 +3115,7 @@
       "glowing ember",
       "candle flame"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 2,
@@ -3276,8 +3124,7 @@
       "light particles dark room",
       "sparkles night"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 3,
@@ -3286,8 +3133,7 @@
       "sunlight dazzling",
       "light through window"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     },
     {
      "m": 4,
@@ -3296,8 +3142,7 @@
       "quill writing manuscript",
       "handwritten manuscript 1800"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -3306,8 +3151,7 @@
       "18th century drawing room",
       "candlelit interior"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -3316,8 +3160,7 @@
       "man writing notebook 19th century",
       "open notebook ink"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -3326,8 +3169,7 @@
       "wine glass candlelight",
       "dusk sky"
      ],
-     "t": "film",
-     "g": "tazza"
+     "t": "film"
     },
     {
      "m": 7,
@@ -3336,8 +3178,7 @@
       "morning light bedroom",
       "sunrise window"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     }
    ]
   },
@@ -3427,8 +3268,7 @@
       "pneumatic trough",
       "chemistry laboratory engraving"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -3437,8 +3277,7 @@
       "spinning motion blur light",
       "vertigo"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 1,
@@ -3447,8 +3286,7 @@
       "hourglass sand",
       "pocket watch"
      ],
-     "t": "film",
-     "g": "clessidra"
+     "t": "film"
     },
     {
      "m": 2,
@@ -3457,8 +3295,7 @@
       "mountain torrent",
       "rushing river rapids"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 3,
@@ -3468,8 +3305,7 @@
       "cloudy sky light"
      ],
      "t": "film",
-     "s": "starry night sky",
-     "g": "nuvola"
+     "s": "starry night sky"
     },
     {
      "m": 4,
@@ -3478,8 +3314,7 @@
       "stormy sea",
       "storm waves painting"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 5,
@@ -3488,8 +3323,7 @@
       "quill writing letter",
       "handwritten letter"
      ],
-     "t": "foto",
-     "g": "lettera"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -3498,8 +3332,7 @@
       "folded letter sealed wax",
       "18th century letter"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     }
    ]
   },
@@ -3594,8 +3427,7 @@
       "half open door",
       "door light"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3605,8 +3437,7 @@
       "hand skin",
       "skin texture close up"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -3616,8 +3447,7 @@
       "blooming flower",
       "flower bud"
      ],
-     "t": "film",
-     "g": "fiore"
+     "t": "film"
     },
     {
      "m": 3,
@@ -3627,8 +3457,7 @@
       "clock face",
       "clock"
      ],
-     "t": "film",
-     "g": "orologio"
+     "t": "film"
     },
     {
      "m": 4,
@@ -3638,8 +3467,7 @@
       "grass field sky",
       "meadow"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 5,
@@ -3648,8 +3476,7 @@
       "crowd faces",
       "people crowd square"
      ],
-     "t": "film",
-     "g": "folla"
+     "t": "film"
     },
     {
      "m": 6,
@@ -3659,8 +3486,7 @@
       "light beams dust",
       "sunbeam dust"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     },
     {
      "m": 7,
@@ -3670,8 +3496,7 @@
       "light reflection water",
       "water ripples"
      ],
-     "t": "foto",
-     "g": "onde"
+     "t": "foto"
     }
    ]
   },
@@ -3749,8 +3574,7 @@
       "mirror face",
       "mirror"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3760,8 +3584,7 @@
       "fog landscape",
       "silhouette fog"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 2,
@@ -3771,8 +3594,7 @@
       "sea waves time lapse",
       "waves"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 3,
@@ -3781,8 +3603,7 @@
       "milky way night sky",
       "night sky stars"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 4,
@@ -3792,8 +3613,7 @@
       "faces close up",
       "people talking"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -3803,8 +3623,7 @@
       "sunlight window",
       "window light"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     }
    ]
   },
@@ -3941,8 +3760,7 @@
       "Paris fog night quay",
       "Seine Paris rain night"
      ],
-     "t": "film",
-     "g": "pioggia"
+     "t": "film"
     },
     {
      "m": 0,
@@ -3952,8 +3770,7 @@
       "Île Saint-Louis hotel facade",
       "Paris 17th century hotel courtyard"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3962,8 +3779,7 @@
       "Paris courtyard staircase",
       "old glass window light"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -3973,8 +3789,7 @@
       "Callot Balli di Sfessania",
       "carnival masks Venice"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -3984,8 +3799,7 @@
       "baroque staircase Paris",
       "chimera sculpture"
      ],
-     "t": "foto",
-     "g": "scala"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -3995,8 +3809,7 @@
       "candlelit salon",
       "Versailles candelabra"
      ],
-     "t": "foto",
-     "g": "folla"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -4006,8 +3819,7 @@
       "grotesque mask sculpture",
       "baroque ceiling"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -4017,8 +3829,7 @@
       "grotesque etching crowd",
       "Callot gobbi"
      ],
-     "t": "foto",
-     "g": "folla"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -4027,8 +3838,7 @@
       "grand piano keyboard",
       "piano concert performance"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 4,
@@ -4038,8 +3848,7 @@
       "Palissy ceramic lizard",
       "Palissy platter"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -4049,8 +3858,7 @@
       "reed marsh",
       "reeds wind"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 5,
@@ -4060,8 +3868,7 @@
       "Venetian mirror",
       "baroque mirror"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -4071,8 +3878,7 @@
       "Piranesi staircase engraving",
       "Piranesi prison"
      ],
-     "t": "foto",
-     "g": "scala"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -4081,8 +3887,7 @@
       "marble statue Paris",
       "Tuileries garden statue"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -4091,8 +3896,7 @@
       "19th century funeral procession",
       "black funeral procession"
      ],
-     "t": "film",
-     "g": "lapide"
+     "t": "film"
     },
     {
      "m": 7,
@@ -4102,8 +3906,7 @@
       "Louis XVI clock",
       "antique longcase clock"
      ],
-     "t": "foto",
-     "g": "orologio"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -4112,8 +3915,7 @@
       "clock hands closeup",
       "clock striking"
      ],
-     "t": "film",
-     "g": "orologio"
+     "t": "film"
     },
     {
      "m": 8,
@@ -4123,8 +3925,7 @@
       "horse carriage Paris",
       "Paris dawn street"
      ],
-     "t": "film",
-     "g": "strada"
+     "t": "film"
     },
     {
      "m": 9,
@@ -4134,8 +3935,7 @@
       "Seine bridge arches",
       "Paris Seine dawn"
      ],
-     "t": "foto",
-     "g": "arco"
+     "t": "foto"
     }
    ]
   },
@@ -4239,8 +4039,7 @@
       "19th century study lamp",
       "oil lamp"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -4249,8 +4048,7 @@
       "sunlight underwater",
       "ocean depth light"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 2,
@@ -4260,8 +4058,7 @@
       "rain"
      ],
      "t": "film",
-     "s": "handwritten manuscript page",
-     "g": "pioggia"
+     "s": "handwritten manuscript page"
     },
     {
      "m": 2,
@@ -4279,8 +4076,7 @@
       "spiral staircase",
       "spiral shell"
      ],
-     "t": "foto",
-     "g": "spirale"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -4289,8 +4085,7 @@
       "dark empty room",
       "dark void"
      ],
-     "t": "film",
-     "g": "tunnel"
+     "t": "film"
     },
     {
      "m": 5,
@@ -4300,8 +4095,7 @@
       "old handwritten notes"
      ],
      "t": "foto",
-     "s": "morning fog",
-     "g": "lettera"
+     "s": "morning fog"
     },
     {
      "m": 6,
@@ -4310,8 +4104,7 @@
       "snowy mountain peak sunset",
       "snowy peak"
      ],
-     "t": "foto",
-     "g": "montagna"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -4320,8 +4113,7 @@
       "old handwritten manuscript",
       "ink manuscript"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     }
    ]
   },
@@ -4424,8 +4216,7 @@
       "dirt path",
       "dirt path footsteps"
      ],
-     "t": "foto",
-     "g": "strada"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -4435,8 +4226,7 @@
       "tree in forest",
       "forest light"
      ],
-     "t": "film",
-     "g": "albero"
+     "t": "film"
     },
     {
      "m": 2,
@@ -4446,8 +4236,7 @@
       "empty corridor",
       "old letter"
      ],
-     "t": "foto",
-     "g": "lettera"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -4457,8 +4246,7 @@
       "dark tunnel",
       "dark void"
      ],
-     "t": "film",
-     "g": "tunnel"
+     "t": "film"
     },
     {
      "m": 4,
@@ -4467,8 +4255,7 @@
       "forest floor leaves",
       "forest floor"
      ],
-     "t": "foto",
-     "g": "bosco"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -4478,8 +4265,7 @@
       "forest path morning",
       "forest path"
      ],
-     "t": "film",
-     "g": "bosco"
+     "t": "film"
     }
    ]
   },
@@ -4573,8 +4359,7 @@
       "white light",
       "light dark room"
      ],
-     "t": "film",
-     "g": "palpebre"
+     "t": "film"
     },
     {
      "m": 2,
@@ -4584,8 +4369,7 @@
       "winding path",
       "labyrinth path"
      ],
-     "t": "film",
-     "g": "spirale"
+     "t": "film"
     },
     {
      "m": 3,
@@ -4604,8 +4388,7 @@
       "colors light",
       "colorful swirl"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 6,
@@ -4614,8 +4397,7 @@
       "hand on chest",
       "person sitting quiet"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     }
    ]
   },
@@ -4677,8 +4459,7 @@
       "Nile sunset felucca",
       "Nile river Egypt"
      ],
-     "t": "film",
-     "g": "barca"
+     "t": "film"
     },
     {
      "m": 0,
@@ -4687,8 +4468,7 @@
       "Nile felucca sail",
       "Nile river evening"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 1,
@@ -4698,8 +4478,7 @@
       "Egyptian boatmen",
       "water jars Egypt"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 1,
@@ -4708,8 +4487,7 @@
       "Nile river boat",
       "Nile felucca river"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 2,
@@ -4727,8 +4505,7 @@
       "Nile sunset desert",
       "Nile dusk"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     }
    ]
   },
@@ -4872,8 +4649,7 @@
       "Damascus old city",
       "Umayyad Mosque courtyard"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 0,
@@ -4882,8 +4658,7 @@
       "Damascus old city rooftops",
       "Damascus rooftops night"
      ],
-     "t": "film",
-     "g": "torre"
+     "t": "film"
     },
     {
      "m": 1,
@@ -4892,8 +4667,7 @@
       "moon clouds night timelapse",
       "night sky clouds moon"
      ],
-     "t": "film",
-     "g": "luna"
+     "t": "film"
     },
     {
      "m": 1,
@@ -4902,8 +4676,7 @@
       "starry night sky",
       "Milky Way desert"
      ],
-     "t": "film",
-     "g": "stelle"
+     "t": "film"
     },
     {
      "m": 2,
@@ -4913,8 +4686,7 @@
       "Umayyad Mosque mosaic",
       "Islamic mosaic arches"
      ],
-     "t": "foto",
-     "g": "arco"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -4924,8 +4696,7 @@
       "Damascus mosaic",
       "Ottoman tiles"
      ],
-     "t": "foto",
-     "g": "gioiello"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -4935,8 +4706,7 @@
       "Giza pyramids sunset",
       "Great Pyramid Giza"
      ],
-     "t": "film",
-     "g": "piramide"
+     "t": "film"
     },
     {
      "m": 3,
@@ -4946,8 +4716,7 @@
       "Sahara dunes sunset",
       "desert dunes"
      ],
-     "t": "film",
-     "g": "barca"
+     "t": "film"
     },
     {
      "m": 4,
@@ -4957,8 +4726,7 @@
       "Damascus gardens",
       "Alhambra gardens"
      ],
-     "t": "film",
-     "g": "fiore"
+     "t": "film"
     },
     {
      "m": 4,
@@ -4968,8 +4736,7 @@
       "marble well flowers",
       "Mughal garden fountain"
      ],
-     "t": "foto",
-     "g": "albero"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -5007,8 +4774,7 @@
       "Damascus street crowd",
       "old city Damascus"
      ],
-     "t": "film",
-     "g": "folla"
+     "t": "film"
     },
     {
      "m": 7,
@@ -5017,8 +4783,7 @@
       "Damascus rooftops night",
       "Damascus flat roofs"
      ],
-     "t": "film",
-     "g": "casa"
+     "t": "film"
     },
     {
      "m": 7,
@@ -5028,8 +4793,7 @@
       "Mughal miniature face",
       "Ottoman portrait"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -5038,8 +4802,7 @@
       "Syrian desert",
       "desert sand dunes"
      ],
-     "t": "film",
-     "g": "clessidra"
+     "t": "film"
     },
     {
      "m": 9,
@@ -5058,8 +4821,7 @@
       "Barada river Damascus",
       "Barada river"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 10,
@@ -5069,8 +4831,7 @@
       "Damascus mosaic floor",
       "Umayyad mosaic"
      ],
-     "t": "foto",
-     "g": "cubo"
+     "t": "foto"
     },
     {
      "m": 10,
@@ -5079,8 +4840,7 @@
       "Islamic painted ceiling",
       "gilded Islamic ceiling"
      ],
-     "t": "foto",
-     "g": "arco"
+     "t": "foto"
     }
    ]
   },
@@ -5216,8 +4976,7 @@
       "London street gas lamps",
       "Victorian London street"
      ],
-     "t": "film",
-     "g": "strada"
+     "t": "film"
     },
     {
      "m": 0,
@@ -5226,8 +4985,7 @@
       "forest glade meadow",
       "Alpine valley meadows"
      ],
-     "t": "film",
-     "g": "montagna"
+     "t": "film"
     },
     {
      "m": 1,
@@ -5237,8 +4995,7 @@
       "Van Dyck portrait",
       "Charles I court"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -5248,8 +5005,7 @@
       "antique book open",
       "Roman legion engraving"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -5259,8 +5015,7 @@
       "Piranesi engraving",
       "Piranesi prison"
      ],
-     "t": "foto",
-     "g": "scala"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -5270,8 +5025,7 @@
       "Byzantine city domes",
       "Venice skyline"
      ],
-     "t": "film",
-     "g": "cupola"
+     "t": "film"
     },
     {
      "m": 3,
@@ -5281,8 +5035,7 @@
       "calm lake mirror",
       "Lake District lake"
      ],
-     "t": "film",
-     "g": "specchio"
+     "t": "film"
     },
     {
      "m": 3,
@@ -5291,8 +5044,7 @@
       "alpine lake reflection",
       "lake mountains reflection"
      ],
-     "t": "film",
-     "g": "montagna"
+     "t": "film"
     },
     {
      "m": 4,
@@ -5302,8 +5054,7 @@
       "ocean waves",
       "North Sea waves"
      ],
-     "t": "film",
-     "g": "onde"
+     "t": "film"
     },
     {
      "m": 4,
@@ -5314,8 +5065,7 @@
       "old engraving faces"
      ],
      "t": "foto",
-     "s": "ocean waves",
-     "g": "volto"
+     "s": "ocean waves"
     },
     {
      "m": 5,
@@ -5324,8 +5074,7 @@
       "Nile crocodile",
       "crocodile river reeds"
      ],
-     "t": "film",
-     "g": "serpente"
+     "t": "film"
     },
     {
      "m": 5,
@@ -5335,8 +5084,7 @@
       "Chinese pagoda",
       "Chinese temple roof"
      ],
-     "t": "foto",
-     "g": "torre"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -5346,8 +5094,7 @@
       "morning light window interior",
       "Victorian bedroom window"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 6,
@@ -5356,8 +5103,7 @@
       "Victorian bedside",
       "Victorian portrait photograph"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -5367,8 +5113,7 @@
       "English churchyard roses",
       "village churchyard England"
      ],
-     "t": "foto",
-     "g": "lapide"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -5388,8 +5133,7 @@
       "coronation procession",
       "military band march"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 8,
@@ -5398,8 +5142,7 @@
       "storm clouds",
       "storm clouds dark"
      ],
-     "t": "film",
-     "g": "nuvola"
+     "t": "film"
     },
     {
      "m": 9,
@@ -5409,8 +5152,7 @@
       "19th century bed",
       "old bedroom interior"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     },
     {
      "m": 9,
@@ -5419,8 +5161,7 @@
       "clasped hands",
       "hands clasped"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     }
    ]
   },
@@ -5545,8 +5286,7 @@
       "old hotel room",
       "hotel room window"
      ],
-     "t": "foto",
-     "g": "finestra"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -5556,8 +5296,7 @@
       "Marseille old street",
       "street from window"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 1,
@@ -5567,8 +5306,7 @@
       "old telegram",
       "telegraph form"
      ],
-     "t": "foto",
-     "g": "lettera"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -5578,8 +5316,7 @@
       "old door dark",
       "door"
      ],
-     "t": "film",
-     "g": "porta"
+     "t": "film"
     },
     {
      "m": 2,
@@ -5600,8 +5337,7 @@
       "Paris cafe interior",
       "cafe crowd"
      ],
-     "t": "foto",
-     "g": "folla"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -5611,8 +5347,7 @@
       "coffee pot vintage",
       "coffee pot handle"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -5621,8 +5356,7 @@
       "Palace of Versailles",
       "Versailles gardens"
      ],
-     "t": "foto",
-     "g": "colonne"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -5642,8 +5376,7 @@
       "Old Port Marseille",
       "Marseille harbour"
      ],
-     "t": "film",
-     "g": "barca"
+     "t": "film"
     },
     {
      "m": 5,
@@ -5653,8 +5386,7 @@
       "harbour bar",
       "dockworkers 1920s"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -5664,8 +5396,7 @@
       "Rembrandt self-portrait",
       "Rembrandt portrait"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -5675,8 +5406,7 @@
       "street traffic 1920s",
       "old cars street"
      ],
-     "t": "film",
-     "g": "note"
+     "t": "film"
     },
     {
      "m": 6,
@@ -5696,8 +5426,7 @@
       "wine glass",
       "glass ice"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 7,
@@ -5707,8 +5436,7 @@
       "fishing boats harbour",
       "boat names harbour"
      ],
-     "t": "film",
-     "g": "barca"
+     "t": "film"
     },
     {
      "m": 7,
@@ -5718,8 +5446,7 @@
       "thread unwinding",
       "yarn"
      ],
-     "t": "foto",
-     "g": "spirale"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -5729,8 +5456,7 @@
       "nightclub 1920s",
       "dance hall"
      ],
-     "t": "foto",
-     "g": "note"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -5740,8 +5466,7 @@
       "doorman uniform",
       "silk costume"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 8,
@@ -5855,8 +5580,7 @@
       "apartment room night",
       "room lamp night"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 0,
@@ -5865,8 +5589,7 @@
       "shadow on wall",
       "shadows wall"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 1,
@@ -5876,8 +5599,7 @@
       "long corridor apartment",
       "long corridor"
      ],
-     "t": "foto",
-     "g": "tunnel"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -5886,8 +5608,7 @@
       "dark corridor",
       "dark hallway"
      ],
-     "t": "film",
-     "g": "porta"
+     "t": "film"
     },
     {
      "m": 2,
@@ -5897,8 +5618,7 @@
       "caricature faces",
       "grotesque faces drawing"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -5908,8 +5628,7 @@
       "wings feathers",
       "angel wings sculpture"
      ],
-     "t": "foto",
-     "g": "uccelli"
+     "t": "foto"
     },
     {
      "m": 3,
@@ -5919,8 +5638,7 @@
       "manuscript handwriting",
       "handwriting"
      ],
-     "t": "foto",
-     "g": "libro"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -5930,8 +5648,7 @@
       "flock of birds",
       "bird flight"
      ],
-     "t": "film",
-     "g": "uccelli"
+     "t": "film"
     },
     {
      "m": 5,
@@ -5940,8 +5657,7 @@
       "door chain",
       "door chain lock"
      ],
-     "t": "foto",
-     "g": "chiave"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -5950,8 +5666,7 @@
       "front door night",
       "apartment door"
      ],
-     "t": "foto",
-     "g": "porta"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -5961,8 +5676,7 @@
       "garden path roses",
       "rose petals"
      ],
-     "t": "foto",
-     "g": "fiore"
+     "t": "foto"
     }
    ]
   },
@@ -6054,8 +5768,7 @@
       "winter afternoon window",
       "room winter light"
      ],
-     "t": "foto",
-     "g": "finestra"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -6065,8 +5778,7 @@
       "red room interior",
       "red curtains"
      ],
-     "t": "film",
-     "g": "candela"
+     "t": "film"
     },
     {
      "m": 1,
@@ -6085,8 +5797,7 @@
       "theatre costumes",
       "costume history"
      ],
-     "t": "foto",
-     "g": "figura"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -6105,8 +5816,7 @@
       "Buddha statue",
       "Buddha"
      ],
-     "t": "foto",
-     "g": "occhio"
+     "t": "foto"
     },
     {
      "m": 4,
@@ -6115,8 +5825,7 @@
       "spider web",
       "cobweb"
      ],
-     "t": "film",
-     "g": "finestra"
+     "t": "film"
     },
     {
      "m": 4,
@@ -6125,8 +5834,7 @@
       "memento mori",
       "vanitas"
      ],
-     "t": "foto",
-     "g": "lapide"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -6135,8 +5843,7 @@
       "bread table",
       "empty plate"
      ],
-     "t": "foto",
-     "g": "tazza"
+     "t": "foto"
     },
     {
      "m": 6,
@@ -6146,8 +5853,7 @@
       "pillow light",
       "bed morning light"
      ],
-     "t": "foto",
-     "g": "letto"
+     "t": "foto"
     }
    ]
   },
@@ -6229,8 +5935,7 @@
       "sunlight room",
       "afternoon light room"
      ],
-     "t": "film",
-     "g": "sole"
+     "t": "film"
     },
     {
      "m": 1,
@@ -6240,8 +5945,7 @@
       "antique mirror",
       "mirror"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -6251,8 +5955,7 @@
       "witch engraving",
       "witch mask"
      ],
-     "t": "foto",
-     "g": "volto"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -6261,8 +5964,7 @@
       "broken mirror",
       "shattered glass"
      ],
-     "t": "film",
-     "g": "specchio"
+     "t": "film"
     },
     {
      "m": 3,
@@ -6272,8 +5974,7 @@
       "dark void",
       "dark staircase"
      ],
-     "t": "film",
-     "g": "tunnel"
+     "t": "film"
     },
     {
      "m": 4,
@@ -6282,8 +5983,7 @@
       "hands on knees",
       "person sitting"
      ],
-     "t": "foto",
-     "g": "mano"
+     "t": "foto"
     },
     {
      "m": 5,
@@ -6302,8 +6002,7 @@
       "shop window reflection",
       "reflection window"
      ],
-     "t": "foto",
-     "g": "specchio"
+     "t": "foto"
     }
    ]
   },
@@ -6377,8 +6076,7 @@
       "purple light room",
       "laboratory room"
      ],
-     "t": "foto",
-     "g": "lampada"
+     "t": "foto"
     },
     {
      "m": 1,
@@ -6389,8 +6087,7 @@
       "ice crystals"
      ],
      "t": "film",
-     "s": "ice crystals",
-     "g": "triangolo"
+     "s": "ice crystals"
     },
     {
      "m": 1,
@@ -6400,8 +6097,7 @@
       "purple crystals",
       "geometric crystals"
      ],
-     "t": "foto",
-     "g": "cubo"
+     "t": "foto"
     },
     {
      "m": 2,
@@ -6411,8 +6107,7 @@
       "sand falling light",
       "sun rays"
      ],
-     "t": "film",
-     "g": "corpo"
+     "t": "film"
     },
     {
      "m": 3,
@@ -6422,8 +6117,7 @@
       "sand art",
       "sand drawing"
      ],
-     "t": "film",
-     "g": "figura"
+     "t": "film"
     },
     {
      "m": 4,
@@ -6436,60 +6130,5 @@
     }
    ]
   }
- ],
- "figure": [
-  "albero",
-  "arco",
-  "barca",
-  "bosco",
-  "candela",
-  "casa",
-  "chiave",
-  "clessidra",
-  "colonne",
-  "corpo",
-  "cubo",
-  "cupola",
-  "farfalla",
-  "figura",
-  "finestra",
-  "fiore",
-  "folla",
-  "gioiello",
-  "lampada",
-  "lapide",
-  "lettera",
-  "letto",
-  "libro",
-  "luna",
-  "mano",
-  "montagna",
-  "note",
-  "nuvola",
-  "occhio",
-  "onde",
-  "orologio",
-  "palpebre",
-  "pesce",
-  "pioggia",
-  "piramide",
-  "porta",
-  "profilo",
-  "scala",
-  "sedia",
-  "serpente",
-  "sole",
-  "specchio",
-  "spirale",
-  "stella",
-  "stelle",
-  "strada",
-  "tazza",
-  "tempio",
-  "torre",
-  "triangolo",
-  "tunnel",
-  "uccelli",
-  "volto"
  ]
 }

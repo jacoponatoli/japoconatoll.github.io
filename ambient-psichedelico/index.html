@@ -25,7 +25,9 @@ if (location.protocol === 'http:' && !/^(localhost|127\.|\[::1\])/.test(location
    Più processi casuali tracciano confini contemporaneamente; entrano ed escono dal quadro
    secondo una catena di Markov; i confini si sommano (incrocio), passano per simmetrie casuali;
    il piano si divide in regioni colorate in modo che due vicine non abbiano mai lo stesso colore.
-   Le palette migrano, le tinte ruotano (cangiante), dentro le regioni scorrono bande concentriche. */
+   Le palette migrano, le tinte ruotano (cangiante), dentro le regioni scorrono bande concentriche.
+   Questo motore astratto è MANDALA PSICHEDELICO (tutto dentro un cerchio) e la PSICHEDELICO di ?astratto; nella pagina di PSICHEDELICO
+   il film è invece il CINEMA DEI RESOCONTI: solo immagini vere, montate seguendo il découpage di un resoconto alla volta (più sotto). */
 
 /* ---------- caso ---------- */
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
@@ -34,6 +36,8 @@ const poisson = l => { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= 
 const pick = a => a[(Math.random() * a.length) | 0];
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+// PSICHEDELICO (e AMBIENET + PSICHEDELICO) sono un film di immagini vere: il CINEMA DEI RESOCONTI. MANDALA PSICHEDELICO e ?astratto restano astratti
+const FIGURATIVO = !window.MANDALA && !/mandala|astratto/.test(location.search);
 
 /* ---------- palette (5 colori sempre distinti) ---------- */
 const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -2429,7 +2433,7 @@ function glitchPost(out) {
 }
 
 // FLICKER: lampeggio bianco/nero, da 1 Hz fino a metà della frequenza dello schermo (30 Hz su uno schermo da 60 Hz)
-const FL = { on: false, until: 0, f0: 1, f1: 1, t0: 0, ok: !/noflicker/.test(location.search) && !window.MANDALA && !/mandala/.test(location.search), hz: 60 };   // nel mandala il lampeggio non c'è
+const FL = { on: false, until: 0, f0: 1, f1: 1, t0: 0, ok: !/noflicker/.test(location.search) && !window.MANDALA && !/mandala/.test(location.search) && !FIGURATIVO, hz: 60 };   // nel mandala il lampeggio non c'è
 const flDiv = document.createElement('div'); flDiv.style.cssText = 'position:fixed;inset:0;pointer-events:none;display:none;z-index:5'; document.body.appendChild(flDiv);
 { let n = 0, t0 = 0; const meas = t => { if (!t0) t0 = t; if (++n < 60) requestAnimationFrame(meas); else FL.hz = Math.round(59000 / (t - t0)); }; requestAnimationFrame(meas); }
 function flicker() {
@@ -4422,7 +4426,7 @@ const FILM_TINTE = { rosso: '#ff2414', blu: '#1438ff', verde: '#16ff5a', magenta
 const FILM_FILTRI = { termico: 'grayscale(1) contrast(1.7) sepia(1) saturate(9) hue-rotate(-35deg)', notte: 'invert(1) hue-rotate(90deg) saturate(3) contrast(1.2)', acido: 'saturate(7) contrast(1.35)', polvere: 'grayscale(1) contrast(2.2) brightness(1.1)', bruciato: 'sepia(1) saturate(4) contrast(1.6) brightness(.9)' };
 const FILM_FILTRI_K = [...Object.keys(FILM_TINTE), ...Object.keys(FILM_TINTE), ...Object.keys(FILM_FILTRI), 'palette', 'palette'];
 const FILM_GRADI = { naturale: 'contrast(1.06) saturate(.95)', seppia: 'sepia(.8) contrast(1.15) brightness(.95) saturate(1.1)', bianconero: 'grayscale(1) contrast(1.25) brightness(1.02)', freddo: 'saturate(.5) contrast(1.1) brightness(.95) sepia(.25) hue-rotate(150deg)' };
-const FI = { ok: !/senzafilm/.test(location.search) && !window.MANDALA && !/mandala/.test(location.search), archivio: [], pronti: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, attivo: null, tick: 1, n: 0, locale: /filmlocale/.test(location.search),
+const FI = { ok: !/senzafilm/.test(location.search) && !window.MANDALA && !/mandala/.test(location.search) && !FIGURATIVO, archivio: [], pronti: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, attivo: null, tick: 1, n: 0, locale: /filmlocale/.test(location.search),
   no: {}, noN: {},   // i temi che non danno niente restano fermi per un po', così non bloccano gli altri
   vt: document.createElement('video'), tc: document.createElement('canvas') };
 FI.tc.width = FI.tc.height = 4; FI.tg = FI.tc.getContext('2d', { willReadFrequently: true });
@@ -4713,7 +4717,7 @@ const FOTO_TEMI = {
 };
 // niente mappe, stemmi, diagrammi, testi, pubblicità; niente corpi nudi né violenza
 const FOTO_NO = /\bmaps?\b|diagram|chart|\bgraph\b|logo|coat of arms|\bflag\b|icon\b|signature|\bstamp|banknote|\bcoin|screenshot|\btable\b|\bplan\b|\bseal\b|emblem|\bnude|naked|nudi|erot|\bsex|porn|corpse|dead body|cadaver|execution|wound|surgery|autopsy|lynch|\bwar\b|battle|bomb|massacre|torture|crucifix|venus|bather|\bbath\b|lingerie|bikini|swastika|nazi/i;
-const FT = { ok: !/senzafoto/.test(location.search), pronti: [], archivio: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, tick: 2, no: {}, noN: {} };
+const FT = { ok: !/senzafoto/.test(location.search) && !FIGURATIVO, pronti: [], archivio: [], visti: new Set(), cache: {}, caricando: 0, pausa: 0, falliti: 0, tick: 2, no: {}, noN: {} };
 async function fotoCandidati(tema) {   // una ricerca su Commons per parole del segno; i risultati restano in memoria e si consumano
   const q = pick(FOTO_TEMI[tema]), key = tema + '|' + q; let c = FT.cache[key];
   if (!c || (!c.lista.some(x => !FT.visti.has(x.titolo)) && !c.fine)) {
@@ -4808,6 +4812,11 @@ function titoloRighe(t) {   // il titolo su una riga o su due, spezzato dove le 
 function cartello(part) {   // restituisce quanto dura (0 se non parte)
   if (!part || !part.titolo) return 0;
   if (SC.on) SC.on = false; MONO.phase = ''; MONO.a = 0; if (FI.velo) { filmArchivia(FI.velo.clips); FI.velo = null; } LN.on = false; MC.on = false;
+  const o = cartelloDati(part), dur = o.dur, ok = scenaInizia('cartello', o);
+  if (ok) { SC.tin = .05; SC.tout = .05; SC.hold = dur - .1; }
+  return ok ? dur : 0;
+}
+function cartelloDati(part) {
   const tit = titoloRighe(part.titolo), punto = x => { x = String(x).toLocaleUpperCase('it').trim(); return /[.!?…]$/.test(x) ? x : x + '.'; };
   const righe = [part.anno ? punto(part.anno) : '', punto(chiDi(part.fonte)), part.sostanza ? punto(part.sostanza) : '', ...tit.map((x, i) => i < tit.length - 1 ? x.toLocaleUpperCase('it') : punto(x))].filter(Boolean);
   const pesi = righe.map((r, i) => i === 0 && part.anno ? .55 : i >= righe.length - tit.length ? (tit.length > 1 ? 1.9 : 2.6) : .75);
@@ -4815,9 +4824,7 @@ function cartello(part) {   // restituisce quanto dura (0 se non parte)
   let colori = r < .62 ? [[255, 255, 255], [0, 0, 0]] : r < .78 ? [[0, 0, 0], [255, 255, 255]] : null;
   if (!colori) { const cp = []; for (const a of P) for (const b of P) if (Math.abs(lum(a) - lum(b)) > 110) cp.push([a, b]); colori = cp.length ? pick(cp) : [[255, 255, 255], [0, 0, 0]]; }
   const dur = .45 + 2.5 + .7 * righe.length;
-  const ok = scenaInizia('cartello', { righe, pesi, colori, nero: .45, hold: dur - .1, alfa1: true, piena: true });
-  if (ok) { SC.tin = .05; SC.tout = .05; SC.hold = dur - .1; }
-  return ok ? dur : 0;
+  return { righe, pesi, colori, nero: .45, hold: dur - .1, alfa1: true, piena: true, dur };
 }
 SCENE.cartello = (g, w, h, t, dt, o) => {
   const [testo, fondo] = o.colori; g.setTransform(1, 0, 0, 1, 0, 0);
@@ -4830,97 +4837,6 @@ SCENE.cartello = (g, w, h, t, dt, o) => {
     const sxx = Math.min(sx, i === 0 ? 1.25 : 1.6);   // l'anno non si deforma troppo: resta a sinistra
     y += hh; g.setTransform(sxx, 0, 0, 1, mx, y); g.fillText(r, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); y += gap * unita; });
 };
-
-/* ---------- I DISEGNI MINIMI: figure a una linea, tracciate come a mano ----------
-   Una porta, una finestra, un occhio, una scala, una barca, l'ipercubo: segni essenziali, bianchi, che si tracciano davanti a chi guarda
-   (la penna percorre le linee una dopo l'altra). Stanno sopra lo spezzone come un'apparizione, o da soli sul nero quando la rete non
-   trova l'immagine. Alcuni si muovono appena: l'orologio, le onde, la fiamma, le ali, il cubo a quattro dimensioni che gira.
-   Coordinate fra -1 e 1, con la y verso il basso; ogni figura è una lista di linee spezzate. */
-const FG = (() => {
-  const T = 6.2832;
-  const arco = (cx, cy, rx, ry, a0 = 0, a1 = T, n = 36) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
-  const cer = (cx, cy, r, n = 36) => arco(cx, cy, r, r, 0, T, n);
-  const ret = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
-  const lin = (...p) => { const L = []; for (let i = 0; i < p.length; i += 2) L.push([p[i], p[i + 1]]); return L; };
-  const qb = (a, b, c, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * v * u * b[0] + u * u * c[0], v * v * a[1] + 2 * v * u * b[1] + u * u * c[1]]; });
-  const sposta = (L, dx, dy, s = 1) => L.map(l => l.map(([x, y]) => [x * s + dx, y * s + dy]));
-  const omino = (dx, dy, s) => sposta([cer(0, -.72, .14, 20), lin(0, -.58, 0, .2), lin(-.36, -.12, 0, -.42, .36, -.12), lin(-.24, .9, 0, .2, .24, .9)], dx, dy, s);
-  const ramo = (x, y, a, l, d, L) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; L.push([[x, y], [x2, y2]]); if (d > 0) { ramo(x2, y2, a - .46, l * .7, d - 1, L); ramo(x2, y2, a + .4, l * .72, d - 1, L); } return L; };
-  return {
-    porta: () => [ret(-.36, -.85, .72, 1.7), ret(-.25, -.74, .5, .62), ret(-.25, .02, .5, .7), cer(.25, 0, .035, 12)],
-    finestra: () => [ret(-.62, -.72, 1.24, 1.44), lin(0, -.72, 0, .72), lin(-.62, 0, .62, 0), lin(-.76, .8, .76, .8)],
-    lettera: () => [ret(-.78, -.48, 1.56, .96), lin(-.78, -.48, 0, .12, .78, -.48)],
-    occhio: t => { const x = Math.sin(t * .4) * .08; return [qb([-.92, 0], [0, -.62], [.92, 0]), qb([-.92, 0], [0, .55], [.92, 0]), cer(x, 0, .28, 28), cer(x, 0, .1, 16)]; },
-    palpebre: () => [qb([-.92, 0], [0, .4], [.92, 0]), ...[-.6, -.3, 0, .3, .6].map(x => lin(x, .17 - Math.abs(x) * .14, x * 1.15, .36 - Math.abs(x) * .1))],
-    volto: () => [arco(0, 0, .56, .76), qb([-.34, -.12], [-.22, -.2], [-.1, -.12]), qb([.1, -.12], [.22, -.2], [.34, -.12]), lin(0, -.08, -.06, .22, .04, .25), qb([-.2, .42], [0, .5], [.2, .42])],
-    profilo: () => [lin(.14, -.95, .1, -.55, .16, -.3, .38, -.06, .16, .02, .22, .18, .13, .26, .2, .36, .1, .46, .12, .64, -.06, .82), arco(-.2, -.15, .38, .72, -Math.PI * .62, -Math.PI * 1.6, 30)],
-    mano: () => { const L = [[-.38, .95], [-.42, .12], [-.78, -.18], [-.66, -.32], [-.37, -.12]];
-      for (const [x, y] of [[-.3, -.62], [-.1, -.82], [.1, -.76], [.3, -.52]]) { L.push([x - .07, -.1], [x - .07, y]); L.push(...arco(x, y, .07, .07, Math.PI, T, 6)); L.push([x + .07, -.1]); }
-      L.push([.37, .1], [.34, .95]); return [L]; },
-    figura: () => omino(0, 0, 1),
-    folla: () => [[-.75, .25, .45], [-.4, .15, .55], [-.05, .2, .5], [.3, .1, .6], [.65, .25, .45], [-.2, .38, .35], [.5, .42, .3]].flatMap(([x, y, s]) => omino(x, y, s)),
-    corpo: () => [cer(-.72, 0, .13, 18), lin(-.58, 0, .5, 0, .9, .08), lin(-.3, 0, -.05, .14, .25, 0), lin(.5, 0, .88, -.08)],
-    scala: () => { const L = []; let x = -.8, y = .8; L.push([x, y]); for (let i = 0; i < 7; i++) { y -= .22; L.push([x, y]); x += .22; L.push([x, y]); } return [L, lin(-.8, .52, .74, -1)]; },
-    casa: () => [ret(-.6, -.15, 1.2, .95), lin(-.72, -.1, 0, -.75, .72, -.1), ret(-.12, .35, .24, .45), ret(.25, .05, .22, .2)],
-    torre: () => [lin(-.28, .95, -.28, -.45, 0, -.98, .28, -.45, .28, .95), lin(-.42, .95, .42, .95), lin(-.28, -.45, .28, -.45), ...[-.25, .1, .45].map(y => [[-.07, y + .15], ...arco(0, y, .07, .1, Math.PI, T, 8), [.07, y + .15], [-.07, y + .15]])],
-    colonne: () => [lin(-.85, -.7, .85, -.7), lin(-.92, -.82, .92, -.82), lin(-.88, .85, .88, .85), ...[-.6, -.2, .2, .6].flatMap(x => [lin(x - .08, -.7, x - .08, .85), lin(x + .08, -.7, x + .08, .85), lin(x - .13, -.63, x + .13, -.63)])],
-    arco: () => [[[-.6, .9], [-.6, -.1], ...arco(0, -.1, .6, .6, Math.PI, T, 30), [.6, .9]], [[-.36, .9], [-.36, -.1], ...arco(0, -.1, .36, .36, Math.PI, T, 24), [.36, .9]]],
-    cupola: () => [arco(0, -.05, .62, .62, Math.PI, T, 32), ret(-.7, -.05, 1.4, .18), ret(-.6, .13, 1.2, .7), ret(-.06, -.82, .12, .16), ...[-.4, -.13, .13, .4].map(x => lin(x, .25, x, .7))],
-    tempio: () => [lin(-.85, -.4, 0, -.85, .85, -.4, -.85, -.4), lin(-.92, .8, .92, .8), lin(-.86, .7, .86, .7), ...[-.65, -.22, .22, .65].flatMap(x => [lin(x - .06, -.4, x - .06, .7), lin(x + .06, -.4, x + .06, .7)])],
-    piramide: () => [lin(-.9, .7, 0, -.8, .9, .7, -.9, .7), lin(0, -.8, .3, .7), lin(-1, .7, 1, .7)],
-    albero: () => ramo(0, .95, -Math.PI / 2, .45, 6, []),
-    bosco: () => [[-.62, .95, .3], [-.2, .95, .4], [.25, .95, .34], [.66, .95, .26]].flatMap(([x, y, l]) => ramo(x, y, -Math.PI / 2, l, 4, [])),
-    fiore: () => [qb([0, .95], [.08, .4], [0, -.1]), qb([.02, .5], [.35, .35], [.45, .45]), ...Array.from({ length: 6 }, (_, i) => { const a = i * T / 6; return cer(Math.cos(a) * .22, -.35 + Math.sin(a) * .22, .2, 16); }), cer(0, -.35, .1, 12)],
-    farfalla: t => { const k = .55 + .45 * Math.abs(Math.sin(t * 2.2)), ala = s => [[...qb([0, -.1], [s * .9 * k, -.95], [s * .85 * k, -.15]), ...qb([s * .85 * k, -.15], [s * .6 * k, .05], [0, 0])], [...qb([0, 0], [s * .7 * k, .2], [s * .45 * k, .65]), ...qb([s * .45 * k, .65], [s * .1 * k, .5], [0, .1])]];
-      return [...ala(1), ...ala(-1), lin(0, -.25, 0, .4), qb([0, -.25], [.08, -.5], [.2, -.62]), qb([0, -.25], [-.08, -.5], [-.2, -.62])]; },
-    uccelli: t => [[-.6, -.3, .3, 0], [-.15, -.52, .25, 1], [.3, -.2, .32, 2], [.62, -.55, .2, 3], [0, .1, .22, 4]].map(([x, y, s, f]) => { const b = Math.sin(t * 3 + f) * .35, dx = Math.sin(t * .2 + f) * .05; return [[x + dx - s, y + b * s], [x + dx - s * .45, y - s * .25], [x + dx, y], [x + dx + s * .45, y - s * .25], [x + dx + s, y + b * s]]; }),
-    pesce: () => [qb([-.7, 0], [-.1, -.5], [.45, 0]), qb([-.7, 0], [-.1, .5], [.45, 0]), lin(.45, 0, .85, -.32, .85, .32, .45, 0), cer(-.45, -.06, .04, 10)],
-    serpente: t => [Array.from({ length: 60 }, (_, i) => { const u = i / 59; return [-.9 + u * 1.6, Math.sin(u * 9 - t * 1.5) * .25 * (1 - u * .4)]; }), arco(.78, Math.sin(9 - t * 1.5) * .15, .13, .08, 0, T, 16)],
-    luna: () => [[...arco(0, 0, .6, .6, -1.9, 1.9, 30), ...qb([-.194, .568], [.35, 0], [-.194, -.568], 20)]],
-    sole: t => [cer(0, 0, .32, 30), ...Array.from({ length: 12 }, (_, i) => { const a = i * T / 12 + t * .08; return [[Math.cos(a) * .45, Math.sin(a) * .45], [Math.cos(a) * .8, Math.sin(a) * .8]]; })],
-    stella: () => [Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .36 : .9; return [Math.cos(a) * r, Math.sin(a) * r]; })],
-    stelle: t => Array.from({ length: 22 }, (_, i) => { const x = Math.sin(i * 12.9898) * .9, y = Math.sin(i * 78.233) * .8, s = .03 + .025 * (1 + Math.sin(t * .8 + i)) / 2; return [[x - s, y], [x + s, y], [x, y], [x, y - s], [x, y + s]]; }),
-    nuvola: () => [lin(-.78, .35, .74, .35), arco(-.45, .12, .3, .26, Math.PI * .95, Math.PI * 1.9, 14), arco(-.05, -.08, .36, .36, Math.PI * 1.05, Math.PI * 1.95, 16), arco(.42, .1, .3, .27, Math.PI * 1.15, Math.PI * 2.05, 14)],
-    pioggia: t => Array.from({ length: 26 }, (_, i) => { const x = (i * .37 % 1) * 1.8 - .9, y0 = ((i * .61 + t * .7) % 1) * 2 - 1; return lin(x, y0 - .12, x - .05, y0 + .12); }),
-    onde: t => [0, 1, 2, 3].map(k => Array.from({ length: 50 }, (_, i) => { const x = -1 + i / 49 * 2; return [x, -.45 + k * .3 + Math.sin(x * 5 + t * 1.2 + k) * .07]; })),
-    montagna: () => [lin(-1, .7, -.45, -.4, -.15, .05, .25, -.7, .65, .1, 1, -.15), lin(.12, -.45, .25, -.38, .36, -.48)],
-    barca: t => sposta([qb([-.75, .3], [0, .75], [.75, .3]), lin(-.75, .3, .75, .3), lin(0, .3, 0, -.85), lin(0, -.8, .55, .2, 0, .2)], 0, Math.sin(t * 1.1) * .03),
-    strada: () => [lin(-.08, -.2, -.95, .95), lin(.08, -.2, .95, .95), lin(-1, -.2, 1, -.2), ...[0, 1, 2, 3].map(k => { const a = -.12 + k * .12 + k * k * .06; return lin(0, a, 0, a + .05 + k * .04); })],
-    tunnel: t => Array.from({ length: 7 }, (_, k) => { const s = Math.pow(.7, k + ((t * .35) % 1)); return ret(-s, -s * .75, 2 * s, 1.5 * s); }),
-    spirale: t => [Array.from({ length: 160 }, (_, i) => { const a = i / 159 * T * 4 + t * .4, r = .03 + i / 159 * .85; return [Math.cos(a) * r, Math.sin(a) * r]; })],
-    cubo: t => {   // l'ipercubo: sedici vertici in quattro dimensioni, ruotati e proiettati due volte
-      const a = t * .35, b = t * .23, c = Math.cos(.5), s = Math.sin(.5), P = [];
-      for (let i = 0; i < 16; i++) { const x = i & 1 ? 1 : -1, y = i & 2 ? 1 : -1, z = i & 4 ? 1 : -1, w = i & 8 ? 1 : -1;
-        const x2 = x * Math.cos(a) - w * Math.sin(a), w2 = x * Math.sin(a) + w * Math.cos(a), y2 = y * Math.cos(b) - z * Math.sin(b), z2 = y * Math.sin(b) + z * Math.cos(b), k4 = 1 / (2.6 - w2);
-        const x3 = x2 * k4, y3 = y2 * k4, z3 = z2 * k4, xr = x3 * c - z3 * s, zr = x3 * s + z3 * c, k3 = 1 / (2.4 - zr); P.push([xr * k3 * 1.7, y3 * k3 * 1.7]); }
-      const L = []; for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) { const d = i ^ j; if (!(d & (d - 1))) L.push([P[i], P[j]]); } return L; },
-    triangolo: t => [0, 1, 2, 3].map(k => { const r = .9 * Math.pow(.62, k), a0 = t * .15 * (k % 2 ? -1 : 1) + k * Math.PI / 3; return Array.from({ length: 4 }, (_, i) => [Math.cos(a0 + i * T / 3 - Math.PI / 2) * r, Math.sin(a0 + i * T / 3 - Math.PI / 2) * r]); }),
-    gioiello: () => [lin(-.8, -.2, -.45, -.6, .45, -.6, .8, -.2, 0, .8, -.8, -.2, .8, -.2), lin(-.45, -.6, -.2, -.2, 0, -.6, .2, -.2, .45, -.6), lin(-.2, -.2, 0, .8, .2, -.2)],
-    candela: t => { const f = Math.sin(t * 5) * .03 + Math.sin(t * 7.3) * .02; return [ret(-.16, -.1, .32, 1), lin(0, -.1, 0, -.22), [...qb([0, -.2], [-.2 + f, -.45], [f * 2, -.82]), ...qb([f * 2, -.82], [.2 + f, -.45], [0, -.2])], lin(-.4, .9, .4, .9)]; },
-    lampada: () => [arco(0, -.25, .42, .45, Math.PI * .72, Math.PI * 2.28, 30), ret(-.18, .25, .36, .3), lin(-.18, .35, .18, .35), lin(-.18, .45, .18, .45), lin(-.1, .2, -.06, -.2, 0, -.05, .06, -.2, .1, .2)],
-    orologio: t => { const L = [cer(0, 0, .8, 48)]; for (let i = 0; i < 12; i++) { const a = i * T / 12; L.push([[Math.cos(a) * .66, Math.sin(a) * .66], [Math.cos(a) * .76, Math.sin(a) * .76]]); }
-      const am = t * .3 - Math.PI / 2, ah = t * .025 - Math.PI / 2; L.push([[0, 0], [Math.cos(am) * .6, Math.sin(am) * .6]], [[0, 0], [Math.cos(ah) * .38, Math.sin(ah) * .38]]); return L; },
-    clessidra: () => [lin(-.5, -.85, .5, -.85), lin(-.5, .85, .5, .85), lin(-.4, -.85, 0, 0, .4, -.85), lin(-.4, .85, 0, 0, .4, .85), lin(0, 0, 0, .55), lin(-.25, .82, 0, .55, .25, .82)],
-    tazza: t => [lin(-.5, -.25, -.4, .45, .4, .45, .5, -.25), lin(-.5, -.25, .5, -.25), arco(.6, .05, .16, .2, -Math.PI / 2, Math.PI / 2, 14), lin(-.75, .55, .75, .55), ...[-.18, .02, .22].map((x, k) => Array.from({ length: 12 }, (_, i) => [x + Math.sin(i * .6 + t * 1.5 + k) * .05, -.35 - i * .04]))],
-    letto: () => [lin(-.9, .1, -.9, -.55), lin(-.9, -.2, .9, -.2, .9, .1), lin(-.9, .1, .9, .1), lin(-.85, .1, -.85, .35), lin(.85, .1, .85, .35), ret(-.82, -.38, .35, .16)],
-    sedia: () => [lin(-.3, -.85, -.3, .85), lin(-.3, .05, .4, .05, .4, .85), lin(-.22, -.85, -.22, .05), lin(-.3, -.85, -.22, -.85), lin(-.3, .2, .4, .2)],
-    chiave: () => [cer(-.55, 0, .25, 28), lin(-.3, 0, .85, 0), lin(.55, 0, .55, .22), lin(.7, 0, .7, .18), lin(.85, 0, .85, .25)],
-    libro: () => [lin(0, -.45, -.9, -.6, -.9, .5, 0, .62, .9, .5, .9, -.6, 0, -.45, 0, .62), ...[0, 1, 2, 3].flatMap(k => [lin(-.75, -.38 + k * .2, -.12, -.28 + k * .2), lin(.12, -.28 + k * .2, .75, -.38 + k * .2)])],
-    specchio: () => [arco(0, -.15, .48, .68, 0, T, 40), arco(0, -.15, .4, .6, 0, T, 40), lin(0, .53, 0, .95), lin(-.25, .95, .25, .95), lin(-.15, -.4, .08, -.6)],
-    lapide: () => [[[-.45, .85], [-.45, -.3], ...arco(0, -.3, .45, .45, Math.PI, T, 20), [.45, .85]], lin(-.9, .85, .9, .85), ...[-.05, .12, .29].map(y => lin(-.25, y, .25, y))],
-    note: t => [...[-.6, -.45, -.3, -.15, 0].map(y => lin(-.95, y + .3, .95, y + .3)), ...[[-.4, .25], [.35, .1]].flatMap(([x, y]) => { const yy = y + Math.sin(t + x) * .02; return [arco(x, yy, .12, .08, 0, T, 14), lin(x + .12, yy, x + .12, yy - .7), qb([x + .12, yy - .7], [x + .35, yy - .5], [x + .3, yy - .25])]; })],
-  };
-})();
-// la figura tracciata: u da 0 a 1 è quanto la penna ha già percorso; il tremito della mano è piccolo e fermo (non vibra)
-function figuraDraw(g, nome, cx, cy, size, u, t, seme, colore, lw) {
-  const F = FG[nome]; if (!F) return; const L = F(t), lun = L.map(l => { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; });
-  let resto = lun.reduce((a, b) => a + b, 0) * clamp(u, 0, 1); const tr = (x, y) => [cx + (x + Math.sin(x * 9.1 + y * 5.3 + seme) * .012) * size, cy + (y + Math.sin(x * 6.7 - y * 8.9 + seme * 1.3) * .012) * size];
-  g.beginPath();
-  L.forEach((l, k) => { if (resto <= 0 || l.length < 2) return; let p = tr(...l[0]); g.moveTo(p[0], p[1]);
-    for (let i = 1; i < l.length && resto > 0; i++) { const d = Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); if (d <= resto) { p = tr(...l[i]); g.lineTo(p[0], p[1]); resto -= d; }
-      else { const f = resto / d, x = l[i - 1][0] + (l[i][0] - l[i - 1][0]) * f, y = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * f; p = tr(x, y); g.lineTo(p[0], p[1]); resto = 0; } } });
-  g.save(); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = lw * 2.8; g.stroke(); g.strokeStyle = colore; g.lineWidth = lw; g.stroke(); g.restore();
-}
 
 /* =================== IL RACCONTO FIGURATIVO: il découpage del resoconto ===================
    Ogni partitura può avere un RACCONTO: le sue inquadrature, nell'ordine del resoconto (dove si era, che cosa si faceva, che cosa
@@ -4964,13 +4880,13 @@ async function rcCarica(s) {
       if (s.s && s.media) s.sopra = await rcMedia([].concat(s.s), 'foto', fine + 10000) || await rcMedia([].concat(s.s), 'film', fine + 15000);
     }
   } catch (e) {}
-  RC.caricando--; s.stato = s.media || s.g ? 'pronto' : 'vuoto';
+  RC.caricando--; s.stato = s.media ? 'pronto' : 'vuoto';
   if (s.scartato) rcLibera(s);
 }
 function rcLibera(s) { for (const m of [s.media, s.sopra]) if (m && m.k === 'v') filmLibera(m.el); s.media = s.sopra = null; }
 function rcPrepara(A, part) {   // il découpage del viaggio, con lo stato di ogni inquadratura
   if (!part || !Array.isArray(part.racconto) || !part.racconto.length || MANDALA || !FI.ok) return null;
-  return part.racconto.filter(s => s && s.m != null && (s.q || s.g)).map((s, i) => ({ ...s, i, stato: '', A }));
+  return part.racconto.filter(s => s && s.m != null && s.q && s.q.length).map((s, i) => ({ ...s, i, stato: '', A }));
 }
 function rcTick(dt) {   // carica in anticipo le prossime inquadrature, nell'ordine; libera quelle passate
   const A = ATT.arco; if (!A || !A.rc) return;
@@ -5001,7 +4917,6 @@ function rcSequenza(shots, dS, ritorno) {
   if (!shots.length || SC.on || MONO.phase || RIT.phase || TD.phase) return false;
   const M = vgMomento(), I = M ? M.i : .5, V = M ? M.v : 0, antico = ATT.epoca === 'antica', oscuro = V < -.3, k = M ? M.k : 'soglia';
   const items = shots.map(s => { const it = { s, d: ritorno ? rnd(1.3, 2.3) : dS * rnd(.85, 1.15), kb: fotoKB(), vel: 1, rev: false, seme: rnd(100), pos: pick([[0, 0], [0, 0], [-.2, 0], [.2, 0]]) };
-    it.fig = s.g && FG[s.g] && (!s.media || (!ritorno && Math.random() < (k === 'geometria' || k === 'dissoluzione' ? .4 : .22))) ? s.g : null;   // il disegno: da solo, o a volte sopra il mondo vero
     if (s.media && s.media.k === 'v') { const vm = pick(I < .4 ? ['lento', 'lento', 'normale'] : oscuro ? ['lento', 'lento', 'normale', 'veloce'] : I > .75 ? ['lento', 'normale', 'veloce', 'velocissimo'] : ['lento', 'normale', 'normale', 'veloce']);
       it.vel = vm === 'lento' ? rnd(.35, .7) : vm === 'normale' ? rnd(.85, 1.1) : vm === 'veloce' ? rnd(1.8, 3) : rnd(3.5, 5); it.rev = Math.random() < (oscuro ? .3 : .12); }
     return it; });
@@ -5047,8 +4962,6 @@ function rcDisegna(q, it, w, h, t, tl, u, o, dt) {   // un piano: il mondo vero 
   } else { q.fillStyle = o.pellicola ? '#0c0a07' : '#000'; q.fillRect(0, 0, w, h); }
   if (o.filtro && (FILM_TINTE[o.filtro] || o.filtro === 'palette')) { const col = o.filtro === 'palette' ? `rgb(${o.P[(Math.floor(t * .5)) % o.P.length].map(Math.round).join(',')})` : FILM_TINTE[o.filtro];
     q.save(); q.globalCompositeOperation = 'color'; q.globalAlpha *= .85; q.fillStyle = col; q.fillRect(0, 0, w, h); q.restore(); }
-  if (it.fig) { const dur = Math.max(1, it.d), uf = clamp(tl / (dur * (md ? .55 : .6)), 0, 1), sz = m * (md ? .3 : .36), a = md ? Math.min(1, tl / .8) : 1;
-    q.save(); q.globalAlpha *= a; figuraDraw(q, it.fig, w / 2 + it.pos[0] * w * (md ? 1 : .3), h / 2 + it.pos[1] * h, sz, uf, t, it.seme, o.figCol, Math.max(1.6, m * .0055)); q.restore(); }
 }
 SCENE.racconto = (g, w, h, t, dt, o) => {
   const S0 = SC, m = Math.min(w, h); let i = 0; while (i < o.items.length - 1 && t >= o.inizi[i + 1]) i++;
@@ -5070,6 +4983,179 @@ SCENE.racconto = (g, w, h, t, dt, o) => {
   if (o.pellicola) pellicola(q, w, h, t, o.tratt === 'scia' ? .3 : 1, o.tratt === 'scia');
   filmUscitaDraw(g, w, h, t, o, S0, m);
 };
+
+/* =================== IL CINEMA DEI RESOCONTI: PSICHEDELICO come film di found footage ===================
+   Nella pagina di PSICHEDELICO (e di AMBIENET + PSICHEDELICO) il film è fatto solo di immagini vere: spezzoni di Wikimedia Commons e,
+   quando un video non si trova, una fotografia o un dipinto percorsi lentamente. Ogni viaggio comincia con il cartello del titolo, poi
+   segue il découpage del resoconto, inquadratura per inquadratura, nell'ordine del testo. Il viaggio psichedelico sta nel montaggio:
+   la durata dei piani, il rallentatore, le dissolvenze, le sovrapposizioni e le trasparenze (il piano che viene affiora in quello che c'è,
+   la doppia esposizione scelta nel découpage, un piano di prima che resta come un'eco), e al culmine le immagini già viste che tornano
+   in fila. I momenti del viaggio decidono il ritmo: la soglia e il rientro tagliano netto e lasciano il mondo com'è; la geometria e
+   l'oceano dissolvono e sovrappongono piano; la fioritura intreccia; la dissoluzione monta fitto. Niente effetti: solo il colore della
+   pellicola (bianco e nero o seppia per i resoconti antichi, più freddo nella paura, appena più caldo nell'estasi).
+   Se la rete non dà niente torna PSICHEDELICO astratto, finché le immagini non arrivano; con ?astratto si vede sempre quello. */
+const CN = { on: FIGURATIVO, viaggio: null, stato: 'attesa', pi: -1, cur: null, pt: 0, ct: 0, strati: [], vista: [], caricando: 0, attesa: 0, riserva: false, ultimo: 0, tick: 0, n: 0, suonando: new Set() };
+const CN_DUR = { soglia: 8.5, geometria: 7.5, fioritura: 5.5, dissoluzione: 4, oceano: 10, rientro: 7, riverbero: 9.5 };
+const CN_SOPRA = { soglia: .12, geometria: .6, fioritura: .45, dissoluzione: .7, oceano: .4, rientro: .12, riverbero: .25 };   // quanto spesso si sovrappone
+const CN_DISS = { soglia: .35, geometria: .65, fioritura: .3, dissoluzione: .15, oceano: .85, rientro: .3, riverbero: .75 };   // quanto spesso si dissolve invece di tagliare
+const CN_TEMPO = { soglia: 'lento', geometria: 'medio', fioritura: 'medio', dissoluzione: 'veloce', oceano: 'lento', rientro: 'lento', riverbero: 'lento' };   // per il suono di AMBIENET
+const CN_GRADI = { naturale: 'contrast(1.04) saturate(.97)', seppia: 'sepia(.75) contrast(1.12) brightness(.96)', bianconero: 'grayscale(1) contrast(1.18)', freddo: 'saturate(.55) contrast(1.08) brightness(.95) sepia(.2) hue-rotate(160deg)', caldo: 'saturate(1.12) sepia(.12) brightness(1.03)' };
+function cnPartitura() { let p = null; for (let k = 0; k < 12 && !p; k++) p = vgPartitura(); return p || (VIAGGI.length ? pick(VIAGGI) : null); }
+function cnNuovoViaggio() {
+  const part = cnPartitura(); if (!part) return false;
+  ATT.assetto = part.assetto && ASSETTI[part.assetto] ? part.assetto : 'luminoso'; ATT.epoca = part.anno && part.anno < 1950 ? 'antica' : 'moderna';
+  const momenti = vgCostruisci(part), rc = (part.racconto || []).filter(s => s && s.q && s.q.length && s.m != null), piani = [];
+  momenti.forEach((M, mi) => {
+    const S = rc.filter(s => s.m === mi), base = CN_DUR[M.k] * (1.15 - .4 * M.i) * clamp(.75 + .35 * M.d, .8, 1.45);   // il momento lungo nel resoconto ha piani più lunghi
+    if (!S.length) {   // un momento senza inquadrature: un piano dal mondo dei suoi segni
+      const temi = M.segni.filter(x => FILM_TEMI[x]), tema = temi.length ? pick(temi) : pick(M.filmFase);
+      piani.push({ M, mi, q: FILM_TEMI[tema].slice(0, 3), t: 'film', d: base * rnd(.9, 1.2), f: tema, stato: '' }); return; }
+    for (const s of S) piani.push({ M, mi, q: s.q, t: s.t, sq: s.s, f: s.f, d: base * rnd(.85, 1.2), stato: '' });
+  });
+  // il culmine: dopo il momento più intenso della dissoluzione (o della fioritura) le immagini già viste tornano in fila
+  const cand = momenti.map((M, i) => [M, i]).filter(([M]) => M.k === 'dissoluzione').concat(momenti.map((M, i) => [M, i]).filter(([M]) => M.k === 'fioritura'));
+  if (cand.length) { const [Mc, ic] = cand.sort((a, b) => b[0].i - a[0].i)[0], j = piani.map(p => p.mi).lastIndexOf(ic); if (j > 1) piani.splice(j + 1, 0, { M: Mc, mi: ic, ritorno: true, d: rnd(5, 7.5), stato: 'pronto', f: 'il ritorno' }); }
+  if (CN.viaggio) for (const q of CN.viaggio.piani) { if (q.stato === 'carica') q.scartato = true; else if (!CN.vista.includes(q)) cnLibera(q); }   // il viaggio di prima si libera
+  for (const s of CN.vista) cnLibera(s); CN.vista = [];
+  const antico = ATT.epoca === 'antica';
+  CN.viaggio = { part, momenti, piani, grado: antico ? pick(['seppia', 'bianconero', 'bianconero']) : 'naturale', cartello: cartelloDati(part) };
+  CN.pi = -1; CN.cur = null; CN.stato = 'cartello'; CN.ct = 0; CN.attesa = 0; CN.mi = -1;
+  S.palTo = S.palFrom = pick(PALETTES); S.palT = 1;   // il colore del suono cambia con il viaggio
+  return true;
+}
+async function cnCarica(p) {   // prima un video, poi un'immagine vera, poi il mondo dei segni del momento
+  p.stato = 'carica'; CN.caricando++;
+  try {
+    const fine = performance.now() + 40000;
+    if (FI.locale) { const v = Math.random() < .75, el = v ? await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }) : await fotoCarica({ src: pick(['fotoprova1.jpg', 'fotoprova2.jpg']) }); p.media = el ? { k: v ? 'v' : 'i', el } : null;
+      if (p.sq && p.media) { const e2 = await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }); if (e2) p.sopra = { k: 'v', el: e2 }; } }
+    else {
+      const qs = [].concat(p.q || []);
+      p.media = await rcMedia(p.t === 'foto' ? qs.slice(0, 1) : qs, 'film', fine);   // per un'immagine ferma si prova lo stesso un video, con le parole più precise
+      if (!p.media) p.media = await rcMedia(qs, 'foto', fine);
+      if (!p.media && p.t === 'foto') p.media = await rcMedia(qs.slice(1), 'film', fine);
+      if (!p.media && p.M) { const temi = p.M.segni.filter(x => FILM_TEMI[x]); if (temi.length) p.media = await rcMedia(FILM_TEMI[pick(temi)].slice(0, 3), 'film', fine + 10000); }
+      if (p.sq && p.media) p.sopra = await rcMedia([].concat(p.sq), 'film', fine + 10000) || await rcMedia([].concat(p.sq), 'foto', fine + 15000);
+    }
+  } catch (e) {}
+  CN.caricando--; p.stato = p.media ? 'pronto' : 'vuoto';
+  if (p.scartato) cnLibera(p);
+}
+function cnLibera(p) { for (const m of [p.media, p.sopra]) if (m && m.k === 'v') { CN.suonando.delete(m.el); filmLibera(m.el); } p.media = p.sopra = null; }
+function cnTick(dt) {   // carica in anticipo i prossimi piani, nell'ordine (due alla volta); quando finisce un viaggio prepara il primo del seguente
+  if ((CN.tick -= dt) > 0 || !CN.viaggio) return; CN.tick = .4;
+  const L = CN.viaggio.piani; let n = 0;
+  for (let j = Math.max(0, CN.pi + 1); j < L.length && n < 4; j++) { const p = L[j]; if (p.ritorno) continue; n++; if (p.stato === '' && CN.caricando < 2) cnCarica(p); }
+}
+function cnGrado(p) { const V = CN.viaggio, v = p.M ? p.M.v : 0; if (V.grado !== 'naturale') return V.grado; return v < -.3 && Math.random() < .6 ? 'freddo' : v > .5 && Math.random() < .5 ? 'caldo' : 'naturale'; }
+function cnVel(p, md) {   // il rallentatore nei momenti quieti, la corsa e il rallentato insieme nella dissoluzione
+  if (!md || md.k !== 'v') return 1; const k = p.M ? p.M.k : 'soglia', i = p.M ? p.M.i : .5;
+  if (k === 'oceano' || k === 'geometria' || k === 'riverbero') return rnd(.45, .72);
+  if (k === 'dissoluzione') return pick([.55, .7, 1, 1.6, 2.2]);
+  if (k === 'fioritura') return pick([.7, .85, 1, 1.25]);
+  return i > .6 ? pick([.75, 1]) : pick([.85, 1, 1]);
+}
+function cnKB(md) { return md && md.k === 'i' ? fotoKB() : Math.random() < .5 ? { z0: 1.01, z1: rnd(1.06, 1.12), x0: .5, y0: .5, x1: rnd(.45, .55), y1: rnd(.45, .55), dolce: true } : { z0: rnd(1.06, 1.12), z1: 1.01, x0: rnd(.45, .55), y0: rnd(.45, .55), x1: .5, y1: .5, dolce: true }; }
+function cnStrato(md, o) { return Object.assign({ md, a: 0, aT: 1, fin: .05, fout: .05, blend: 'source-over', alfa: 1, kb: cnKB(md), t0: performance.now() / 1000, dur: 8, vel: 1, grado: 'naturale' }, o); }
+function cnProssimo() {   // il piano che viene: aspetta un poco quello giusto, poi salta avanti al primo pronto
+  const L = CN.viaggio.piani;
+  for (let j = CN.pi + 1; j < L.length; j++) { const p = L[j];
+    if (p.stato === 'vuoto' || p.stato === 'saltato') continue;
+    if (p.ritorno) { if (CN.vista.filter(s => s.media).length >= 2) return j; p.stato = 'saltato'; continue; }
+    if (p.stato === 'pronto') return j;
+    if (CN.attesa > 7) { p.stato = 'saltato'; p.scartato = true; continue; }
+    return -1; }
+  return -2;   // finito
+}
+function cnAvvia(j) {
+  const V = CN.viaggio, p = V.piani[j], prec = CN.cur, now = performance.now() / 1000, k = p.M ? p.M.k : 'soglia';
+  CN.pi = j; CN.cur = p; CN.pt = 0; CN.attesa = 0; REGIA.n++; CN.n++;
+  if (p.mi !== CN.mi) { CN.mi = p.mi; REGIA.tempo = p.M && p.M.i > .8 && k === 'dissoluzione' ? 'frenesia' : CN_TEMPO[k] || 'medio'; REGIA.tT = 60; }
+  if (prec && prec.media && !prec.ritorno && !CN.vista.includes(prec)) { CN.vista.push(prec); while (CN.vista.length > 6) cnLibera(CN.vista.shift()); }   // le ultime viste restano, per gli echi e per il ritorno
+  const diss = prec && Math.random() < CN_DISS[k], fd = diss ? rnd(1.2, 2.2) * (k === 'oceano' ? 1.4 : 1) : .05;
+  // quello che c'era: con il taglio sparisce, con la dissolvenza si consuma piano sopra il nuovo
+  for (const L of CN.strati) { L.aT = 0; L.fout = diss && L.base ? fd : Math.min(L.fout, .6); L.base = false; L.uscente = true; }
+  if (p.ritorno) { CN.rit = { lista: CN.vista.filter(s => s.media).sort(() => Math.random() - .5).slice(0, 6), i: -1, t: 0 }; cnRitornoPasso(); return; }
+  const g0 = cnGrado(p), dur = p.d + 3;
+  CN.strati.push(cnStrato(p.media, { base: true, a: prec ? 1 : 0, fin: prec ? .05 : 1.6, dur, vel: cnVel(p, p.media), grado: g0 }));
+  // le sovrapposizioni: la doppia esposizione del découpage, il piano che viene che affiora, un piano di prima come un'eco
+  const sp = CN_SOPRA[k] * (p.M ? .7 + .6 * p.M.i : 1), blend = () => pick(p.M && p.M.v < -.3 ? ['screen', 'multiply', 'lighten'] : ['screen', 'screen', 'lighten', 'overlay']);
+  if (p.sopra && Math.random() < .85) CN.strati.push(cnStrato(p.sopra, { sopra: true, aT: 1, alfa: rnd(.32, .55), blend: blend(), fin: rnd(1.5, 2.5), fout: 1.5, dur, vel: cnVel(p, p.sopra), grado: g0, da: rnd(.1, .3), a2: rnd(.75, .95) }));
+  else if (Math.random() < sp) {
+    const nx = V.piani.slice(j + 1).find(q => q.stato === 'pronto' && q.media && !q.ritorno), eco = CN.vista.filter(s => s.media && s !== p);
+    const src = nx && (Math.random() < .55 || !eco.length) ? nx.media : eco.length ? pick(eco).media : null;
+    if (src) CN.strati.push(cnStrato(src, { sopra: true, aT: 1, alfa: nx && src === nx.media ? rnd(.28, .45) : rnd(.18, .32), blend: blend(), fin: rnd(1.8, 3), fout: 1.6, dur, vel: rnd(.5, .9), grado: g0, da: src === (nx && nx.media) ? rnd(.45, .6) : rnd(.15, .35), a2: .97 }));
+    if (k === 'dissoluzione' && p.M && p.M.i > .75 && eco.length > 1 && Math.random() < .5) { const e2 = pick(eco).media; if (e2 !== src) CN.strati.push(cnStrato(e2, { sopra: true, aT: 1, alfa: rnd(.15, .28), blend: 'screen', fin: 1.5, fout: 1.2, dur, vel: rnd(1.2, 2), grado: g0, da: rnd(.2, .4), a2: .9 })); }   // al picco, tre strati
+  }
+}
+function cnRitornoPasso() {   // il ritorno: le immagini del viaggio una dopo l'altra, brevi, ognuna con un'altra che le passa sopra
+  const R = CN.rit; R.i++; R.t = 0; R.d = rnd(1, 1.5); if (R.i >= R.lista.length) return;
+  for (const L of CN.strati) { L.aT = 0; L.fout = .05; L.base = false; L.uscente = true; }
+  const s = R.lista[R.i], o = R.lista[(R.i + 2) % R.lista.length], g0 = CN.viaggio.grado !== 'naturale' ? CN.viaggio.grado : 'naturale';
+  CN.strati.push(cnStrato(s.media, { base: true, a: 1, dur: R.d + 1, vel: pick([.6, 1, 1.8]), grado: g0 }));
+  if (o && o !== s) CN.strati.push(cnStrato(o.media, { sopra: true, a: .3, alfa: rnd(.25, .4), blend: 'screen', dur: R.d + 1, vel: 1, grado: g0, da: 0, a2: 1 }));
+  REGIA.n++;
+}
+function cnDisegna(g, L, W, H, now) {
+  const md = L.md; if (!md) return false; const el = md.el, VW = md.k === 'v' ? el.videoWidth : el.naturalWidth, VH = md.k === 'v' ? el.videoHeight : el.naturalHeight;
+  if (!VW || (md.k === 'v' && el.readyState < 2)) return false;
+  const u = clamp((now - L.t0) / L.dur, 0, 1), K = L.kb, e = K.dolce ? ease(u) : u, z = K.z0 + (K.z1 - K.z0) * e, fx = K.x0 + (K.x1 - K.x0) * e, fy = K.y0 + (K.y1 - K.y0) * e, k = Math.max(W / VW, H / VH) * z, dw = VW * k, dh = VH * k;
+  g.save(); g.globalAlpha = clamp(L.a * L.alfa, 0, 1); g.globalCompositeOperation = L.base || L.uscente && !L.sopra ? 'source-over' : L.blend; g.filter = CN_GRADI[L.grado] || 'none';
+  g.drawImage(el, clamp(W / 2 - fx * dw, W - dw, 0), clamp(H / 2 - fy * dh, H - dh, 0), dw, dh); g.restore(); return true;
+}
+function cnComponi(g, W, H, now, dt) {
+  const p = CN.cur, u = p ? clamp(CN.pt / Math.max(.5, p.d), 0, 1) : 1;
+  for (const L of CN.strati) {   // le dissolvenze: ogni strato va verso il suo bersaglio con il suo passo
+    if (L.sopra && !L.uscente) L.aT = u < L.da ? 0 : u > L.a2 ? 0 : 1;
+    const f = L.aT > L.a ? L.fin : L.fout; L.a = f <= .06 ? L.aT : clamp(L.a + Math.sign(L.aT - L.a) * dt / f, Math.min(L.a, L.aT), Math.max(L.a, L.aT)); }
+  CN.strati = CN.strati.filter(L => L.a > .002 || L.aT > 0);
+  const basi = CN.strati.filter(L => !L.sopra), pronta = basi.some(L => L.md && (L.md.k === 'i' || L.md.el.readyState >= 2));
+  if (!pronta) return;   // niente da mostrare in questo istante: resta il fotogramma di prima, mai un nero improvviso
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  // prima le basi (la nuova sotto, quella che se ne va sopra, che si consuma), poi le sovrapposizioni
+  const ord = basi.filter(L => !L.uscente).concat(basi.filter(L => L.uscente), CN.strati.filter(L => L.sopra));
+  const vivi = new Set();
+  for (const L of ord) { if (L.md && L.md.k === 'v' && L.a > .002 && !vivi.has(L.md.el)) { vivi.add(L.md.el); const v = L.md.el, r = Math.min(4, L.vel); if (Math.abs(v.playbackRate - r) > .01) try { v.playbackRate = r; } catch (e) {} if (v.paused) { v.loop = true; v.play().catch(() => {}); } }
+    cnDisegna(g, L, W, H, now); }
+  for (const v of CN.suonando) if (!vivi.has(v)) try { v.pause(); } catch (e) {}
+  CN.suonando = vivi;
+}
+function cinemaFrame() {
+  const now = performance.now() / 1000, dt = Math.min(.1, now - (CN.ultimo || now)); CN.ultimo = now;
+  const W = view.width, H = view.height, g = vctx;
+  if (!CN.viaggio && !(VIAGGI.length && cnNuovoViaggio())) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); return; }
+  cnTick(dt);
+  if (CN.stato === 'cartello') { CN.ct += dt; const o = CN.viaggio.cartello; SCENE.cartello(g, W, H, CN.ct, dt, o); if (CN.ct > o.dur) { CN.stato = 'nero'; CN.ct = 0; } return; }
+  if (CN.stato === 'nero') { CN.ct += dt; CN.attesa += dt; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const j = cnProssimo(); if (j >= 0 && CN.ct > .5) { CN.stato = 'film'; cnAvvia(j); } else if (j === -2) cnNuovoViaggio(); else if (CN.ct > 20) { CN.riserva = true; CN.ct = 0; } return; }
+  if (CN.stato === 'fine') { CN.ct += dt; for (const L of CN.strati) { L.aT = 0; L.fout = 2.2; L.uscente = true; }
+    cnComponi(g, W, H, now, dt); if (!CN.strati.length || CN.ct > 2.5) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = Math.min(1, CN.ct / 2.5); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    if (CN.ct > 3.2) { CN.strati = []; cnNuovoViaggio(); } return; }
+  // il film
+  CN.pt += dt; const p = CN.cur;
+  if (p && p.ritorno && CN.rit) { CN.rit.t += dt; if (CN.rit.t > CN.rit.d) { cnRitornoPasso(); if (CN.rit.i >= CN.rit.lista.length) CN.pt = p.d; } }
+  if (!p || CN.pt >= p.d) {
+    const j = cnProssimo();
+    if (j >= 0) cnAvvia(j);
+    else if (j === -2) { CN.stato = 'fine'; CN.ct = 0; }
+    else { CN.attesa += dt; if (CN.attesa > 30) { CN.riserva = true; CN.attesa = 0; } }   // il piano che viene non è pronto: quello che c'è dura un po' di più
+  }
+  cnComponi(g, W, H, now, dt);
+}
+function cnSalta() { if (!CN.viaggio) return; if (CN.stato !== 'film') { CN.ct = 99; return; } CN.pt = 1e9; }
+function cnTasto(e) {
+  const k = e.key.toLowerCase();
+  if (k === 'arrowright' || k === ' ') { cnSalta(); note('cinema · piano seguente'); return true; }
+  if (k === 'f9') { const V = CN.viaggio; if (V && CN.cur) { const j = V.piani.findIndex((q, i) => i > CN.pi && q.mi !== CN.cur.mi); if (j > 0) { CN.pi = j - 1; CN.pt = 1e9; } } return true; }
+  if (k === '/' || k === 'n') { for (const L of CN.strati) { L.aT = 0; L.fout = .6; } CN.strati = []; cnNuovoViaggio(); note('cinema · viaggio nuovo: ' + CN.viaggio.part.id); return true; }
+  if (k === 'p') { paused = !paused; for (const v of CN.suonando) try { paused ? v.pause() : v.play().catch(() => {}); } catch (er) {} return true; }
+  return k !== 'f';   // gli altri tasti appartengono a PSICHEDELICO astratto: qui non fanno niente (F resta lo schermo intero)
+}
+function cnInfo() {
+  const V = CN.viaggio, p = CN.cur; if (!V) return 'cinema dei resoconti · in attesa delle partiture';
+  return `cinema dei resoconti · ${V.part.id} · ${V.part.titolo}\n${CN.stato === 'film' && p ? (p.M ? p.M.k + ' · ' : '') + (p.f || '') + (p.media ? ' · ' + (p.media.k === 'v' ? 'video' : 'immagine') + (p.media.titolo ? ': ' + p.media.titolo : '') : '') + ' · strati ' + CN.strati.length : CN.stato}\n` +
+    `→ / spazio: piano seguente · F9: momento seguente · N: viaggio nuovo · P: pausa · F: schermo intero · ?astratto nell'indirizzo: PSICHEDELICO astratto`;
+}
 
 /* =================== IL VIAGGIO: l'arco della regia è un trip ===================
    Sette momenti (Klüver, Siegel, Dittrich, Leary e Grof, i resoconti): SOGLIA (il mondo resta, ma respira), GEOMETRIA (reticoli, spirali,
@@ -5360,7 +5446,7 @@ function mandalaDraw(_, riuso) {   // riuso: il fotogramma intermedio, a 60 al s
 // RESPIRI di 55–95 s (accumulo, picco, rilascio); GANCI ogni 14–26 s (lampo, fermo, vuoto, salto di scala, un attimo di mondo vero);
 // un FILO per ogni arco: il segno che il resoconto nomina di più, che riaffiora a capitoli e si chiude al culmine.
 // Niente si ripete uguale: memoria degli ultimi attrattori. Con ?mostra tutto è più fitto; con ?senzaregia si spegne; con ?senzacartelli niente cartelli.
-const MOSTRA = /mostra/.test(location.search), CARTELLI = !/senzacartelli/.test(location.search);
+const MOSTRA = /mostra/.test(location.search), CARTELLI = !/senzacartelli/.test(location.search) && !FIGURATIVO;
 const ATT = { on: !/senzaregia/.test(location.search), t: 0, arco: null, fili: [], ultimi: [], bias: 0, vuoto: 0, lampo: null, lampoT: 0, scala: 0, nextHook: 20, nextBreath: 40, breath: null, racconto: 4, epoca: 'moderna' };
 function vgFilo(momenti) {   // il segno che il resoconto nomina di più (pesato sull'intensità), se ha immagini da mostrare
   const c = {}; for (const m of momenti) for (const x of m.segni || []) if (FILM_TEMI[x] || FOTO_TEMI[x]) c[x] = (c[x] || 0) + .5 + m.i;
@@ -5993,6 +6079,10 @@ function frame(t, dt) {
 let last = performance.now(), paused = false, showLines = false;
 function loop(t) {
   requestAnimationFrame(loop);
+  if (CN.on) {   // PSICHEDELICO è il cinema dei resoconti; l'astratto solo se la rete non dà immagini (e appena tornano, si riprende)
+    if (!CN.riserva) { if (!paused) cinemaFrame(); return; }
+    cnTick(.016); if ((CN.rt = (CN.rt || 0) + 1) % 30 === 0 && CN.viaggio) { const j = cnProssimo(); if (j >= 0) { CN.riserva = false; CN.stato = 'film'; CN.strati = []; CN.cur = null; cnAvvia(j); return; } if (j === -2) cnNuovoViaggio(); }
+  }
   if (FLU.on && performance.now() > FLU.until) fluido(false);
   if (paused || t - last < (FLU.on ? 12 : 33)) { if (MANDALA && !paused && MD.pronto && MD.costo < 9 && t - last > 8) mandalaDraw(0, true); return; }   // nel mandala il fotogramma intermedio: gira sempre fluido
   const dt = Math.min(.1, (t - last) / 1000); last = t;
@@ -6029,6 +6119,7 @@ const info = document.getElementById('info');
 let noteUntil = 0;
 function updateInfo() {
   if (performance.now() < noteUntil) return;
+  if (CN.on && !CN.riserva) { info.textContent = cnInfo(); return; }
   info.textContent = (REGIA.on ? `${FO.kind ? 'fosfeni: ' + FONOMI[FO.kind] + ' · ' : ''}${FL.on ? 'lampeggio ' + (FL.tipo || '') + (FLF.forma ? ' → ' + FLF.forma : '') + ' · ' : ''}${REGIA.modo} · ${asse()} ${REGIA.dis.toFixed(2)} · tempo: ${REGIA.over ? 'SOVRACCARICO' : REGIA.tempo}${REGIA.voce ? ' · voce' : ''} · velocità ${S.tscale.toFixed(1)} · tagli ${REGIA.n}\n` : '') + `${active.map(a => a.proc.name + (a.target ? '' : ' ↘')).join(' × ')}  ·  ${S.palTo.name}  ·  simmetria: ${S.sym}\n` +
     `mosaico: ${S.tile.nx}×${S.tile.ny} ${S.tile.nx > 1 ? S.tile.mode : ''}  ·  distorsione: ${S.warp.next}  ·  eco: ${S.echo.on ? 'sì' : 'no'}\n` +
     `spazio/clic: nuovo processo · ↓: togli · C: colori · K: simmetria · T: mosaico · D: distorsione · E: eco · M: mandala · V: telecamera · A: figura · O: omaggio · I: illusione · X: lettere · N: monocromo · H: bande · B: Boetti · J: arte islamica · Q: solidi · Y: quadri classici · W: arte concreta · 7: Yturralde · 6: Rorschach · 5: sagome · 4: lettera a piena pagina · 3: entrata nel 3D · 2: labirinto fermo · 1: labirinto nel flusso · Invio: cambia tempo · , canale di Shannon · . gioco del caos · - caso/caos · ? immagine ambigua · ' volto · + natura · < blotter · * fosfeni · 9: tessuto fermo · 8: tessuto nel flusso · U: spirali (girasoli, mosaici romani, dischi polari, Douady–Couder) · R: glitch · Z: lampeggio · 0: lampeggio sì/no · G: fiori · S: serie · L: confini · P: pausa · F: schermo intero · PagSu/F8: spezzone · F7: velo · $: immagine trovata · /: cartello · F9: momento seguente del viaggio`;
@@ -6037,6 +6128,7 @@ let uiTimer;
 function note(msg) { noteUntil = performance.now() + 4000; document.body.classList.add('ui'); info.textContent = msg; clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove('ui'), 4000); }
 addEventListener('mousemove', () => { document.body.classList.add('ui'); updateInfo(); clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove('ui'), 2500); });
 addEventListener('keydown', e => {
+  if (CN.on && !CN.riserva && cnTasto(e)) { updateInfo(); return; }
   const k = e.key.toLowerCase();
   if (k === ' ' || k === 'arrowright' || k === 'arrowup') { if (active.length >= 3) leave(); enter(); }
   else if (k === 'arrowdown') leave();
@@ -6115,7 +6207,7 @@ S.palTo = S.palFrom = pick(PALETTES); newBands();
 if (FL.ok) setTimeout(() => note('attenzione: contiene luci lampeggianti — premi 0 per disattivarle'), 400);
 if (REGIA.on) { S.tscale = S.tscaleT = 2; enter(motoreNuovo()); } else enter(); active[0].p = 1; active[0].shape = 'tutto';
 requestAnimationFrame(loop);
-window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, escher, bosch, drago, BOSCH, ATT, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, FT, foto, cartello, RC, rcSequenza, FG, VIAGGI, vgMomento, vgSalta, attArco, MD, mdSvolta, mdNuovo }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
+window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, escher, bosch, drago, BOSCH, ATT, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, FT, foto, cartello, RC, rcSequenza, CN, cnNuovoViaggio, cnSalta, VIAGGI, vgMomento, vgSalta, attArco, MD, mdSvolta, mdNuovo }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
 }
 </script>
 <script>
