@@ -67,8 +67,8 @@ const QUAL = { liv: /leggero/.test(location.search) ? 2 : 0, ft: 0, n: 0, buoni:
   px: [300000, 200000, 130000, 85000], gl: [1, .75, .55, .42] };
 function qualTick(ft) {
   if (QUAL.fisso) return; QUAL.ft += ft; if (++QUAL.n < 60) return; const m = QUAL.ft / QUAL.n; QUAL.ft = 0; QUAL.n = 0;
-  if (m > 24 && QUAL.liv < 3) { QUAL.liv++; QUAL.buoni = 0; if (!FLU.on) resize(); }
-  else if (m < 11) { if (++QUAL.buoni >= 5 && QUAL.liv > (/leggero/.test(location.search) ? 2 : 0)) { QUAL.liv--; QUAL.buoni = 0; if (!FLU.on) resize(); } } else QUAL.buoni = 0;
+  if (m > 24 && QUAL.liv < 3) { QUAL.liv++; QUAL.buoni = 0; if (!FLU.on) { passaggio(rnd(.8, 1.2), true); resize(); } }
+  else if (m < (MANDALA ? 9 : 11)) { if (++QUAL.buoni >= (MANDALA ? 12 : 5) && QUAL.liv > (/leggero/.test(location.search) ? 2 : 0)) { QUAL.liv--; QUAL.buoni = 0; if (!FLU.on) { passaggio(rnd(.8, 1.2), true); resize(); } } } else QUAL.buoni = 0;
 }
 const glScala = () => QUAL.gl[QUAL.liv];
 function fluido(on) {
@@ -87,7 +87,7 @@ const echoC = document.createElement('canvas'); const ectx = echoC.getContext('2
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  view.width = innerWidth * dpr; view.height = innerHeight * dpr;
+  const vw = Math.round(innerWidth * dpr), vh = Math.round(innerHeight * dpr); if (view.width !== vw || view.height !== vh) { view.width = vw; view.height = vh; }   // riassegnare le misure svuota la tela: solo se cambiano
   const s = Math.min(1, Math.sqrt((FLU.on ? Math.min(FLU.px, QUAL.px[QUAL.liv]) : QUAL.px[QUAL.liv]) * (MANDALA ? .45 : 1) / (innerWidth * innerHeight)));
   W = Math.max(160, Math.round(innerWidth * s)); H = Math.max(100, Math.round(innerHeight * s)); N = W * H;
   for (const c of [work, snap, echoC]) { c.width = W; c.height = H; }
@@ -2526,7 +2526,7 @@ function prossimoFont() {   // mai lo stesso carattere due volte di fila: si sco
   const f = LT_CODA.shift(); LT_CODA.ultimo = f; return f;
 }
 function coloriDallImmagine() {   // i colori più presenti nell'immagine che c'è adesso: la lettera ne è la continuazione
-  const c = document.createElement('canvas'); c.width = 48; c.height = 30; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(view, 0, 0, 48, 30);
+  const c = document.createElement('canvas'); c.width = 48; c.height = 30; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(vistaPura(), 0, 0, 48, 30);
   const d = g.getImageData(0, 0, 48, 30).data, H = new Map();
   for (let k = 0; k < d.length; k += 4) { const q = (d[k] >> 5) << 10 | (d[k + 1] >> 5) << 5 | (d[k + 2] >> 5), e = H.get(q); if (e) { e.n++; e.r += d[k]; e.g += d[k + 1]; e.b += d[k + 2]; } else H.set(q, { n: 1, r: d[k], g: d[k + 1], b: d[k + 2] }); }
   const sat = e => { const r = e.r / e.n, g2 = e.g / e.n, b = e.b / e.n, mx = Math.max(r, g2, b), mn = Math.min(r, g2, b); return mx ? (mx - mn) / mx : 0; };
@@ -2640,7 +2640,7 @@ function paesaggioBase(w, h) {   // un paesaggio semplice da scomporre: cielo, s
 }
 function astratto(kind) {
   if (MONO.phase || RIT.phase || TD.phase) return false;
-  kind = kind || pick(ASTRATTI);
+  kind = kind || pick(ASTRATTI); if (MANDALA && /reinhardt|kline|soulages|malevich_nero/.test(kind)) kind = pick(['rothko', 'klein', 'newman', 'martin', 'louis', 'delaunay', 'afklint']);   // nel mandala niente quadri neri: il cerchio non deve spegnersi
   const cv = MONO.cv; cv.width = Math.round(view.width / 2); cv.height = Math.round(view.height / 2);
   const g = cv.getContext('2d'), w = cv.width, h = cv.height, m = Math.min(w, h), R = (a, b) => rnd(a, b), col = a => pick(a);
   g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -3205,7 +3205,7 @@ const asse = () => REGIA.dis < .3 ? 'ordine' : REGIA.dis > .7 ? 'disordine' : 'c
 const lzAng = () => (Math.atan2(REGIA.lz[1] - REGIA.lz[0] * 0, REGIA.lz[2] - 27) + Math.PI) / (2 * Math.PI);
 const T = () => TEMPI[REGIA.tempo];
 function nuovoTempo() { const M = vgMomento(), L = M ? M.tempi : ['lento', 'medio', 'medio', 'veloce', 'veloce', 'frenesia']; let t, k = 0; do { t = pick(L); } while (t === REGIA.tempo && L.length > 1 && k++ < 12);
-  if (MANDALA && t === 'frenesia') t = 'veloce';
+  if (MANDALA && (t === 'frenesia' || t === 'veloce')) t = 'medio';
   REGIA.tempo = t; REGIA.tT = t === 'frenesia' ? rnd(3, 7) : rnd(5, 12); S.tscaleT = rnd(...T().ts); }
 function motoreNuovo() {   // il motore visto meno di recente, tra quelli non in scena
   if (REGIA.voce && Math.random() < .7) { const t = [P.lettere, P.boetti].filter(q => !active.some(a => a.proc === q && a.target === 1)); if (t.length) return pick(t); }
@@ -3220,7 +3220,7 @@ function motoreNuovo() {   // il motore visto meno di recente, tra quelli non in
 function cambiaMotore() {
   const live = active.filter(a => a.target === 1 && !a.proc.persist), maxA = REGIA.tempo === 'lento' || asse() === 'ordine' ? 2 : 3;
   if (live.length >= maxA || (live.length > 1 && Math.random() < .5)) { const o = live[0]; o.target = 0; o.rate = rnd(...T().tr); o.shape = pick(['cerchio', 'onda', 'cerchio']); o.cx = rnd(W); o.cy = rnd(H); }
-  const q = motoreNuovo(); if (q === P.mandala && Math.random() < .5) { apparizione(P.mandala); return; }
+  const q = motoreNuovo(); if (q === P.mandala && !MANDALA && Math.random() < .5) { apparizione(P.mandala); return; }   // nel mandala niente sosta sul mandala interno (spesso un campo nero)
   enter(q); const a = active[active.length - 1]; a.rate = rnd(...T().tr); a.shape = pick(['cerchio', 'onda', 'tutto', 'cerchio']);
 }
 const MOVES = {
@@ -3349,7 +3349,7 @@ function fosfeni(kind, mid) {
   Object.assign(FO, { kind, t: 0, mid: null, midAt: 1, midDone: false, side: Math.random() < .5 ? -1 : 1, blobs: [], bOn: false });
   FO.dur = { chiusi: rnd(3.2, 6.5), battito: rnd(.3, .45), pressione: rnd(4.5, 7), ganzfeld: rnd(5, 8), mackay: rnd(3, 5), emicrania: rnd(5, 8) }[kind];
   FO.hold = kind !== 'emicrania' && kind !== 'battito'; FO.n++;
-  FO.snapC = foSnapshot(view);
+  FO.snapC = foSnapshot(vistaPura());
   if (kind === 'battito') { FO.mid = mid || (() => foCambio(null)); FO.midAt = .5; FO.lastBlink = performance.now(); }
   if (kind === 'chiusi') {
     FO.var = pick(['glifi', 'glifi', 'archi', 'corteccia', 'cinema']); FO.mid = () => foCambio(BUIO); FO.midAt = .86;
@@ -3647,13 +3647,13 @@ function campoXF() {   // il campo di un passaggio: forme (anche fuse) e rumore,
   if (Math.random() < .3) for (let i = 0; i < F.length; i++) F[i] = 1 - F[i];   // a volte dall'esterno verso l'interno
   return { F, gw, gh, forma: k1 + (k2 ? '+' + k2 : '') + ' · rumore ' + lam.toFixed(2) };
 }
-function passaggio(dur) {
+function passaggio(dur, sempre) {
   if (!view.width) return;
   const d = REGIA.dis;
-  if (!FLU.on && Math.random() < (d < .3 ? .4 : d > .7 ? .1 : .18)) { XF.on = false; return; }   // ogni tanto uno stacco secco
-  if (!TR.on && !REGIA.over && Math.random() < .1 + .12 * d) { XF.on = false; trasparenza('passaggio', view); return; }   // passaggio per trasparenza: la scena di prima resta sopra, combinata, e si consuma
+  if (!MANDALA && !sempre && !FLU.on && Math.random() < (d < .3 ? .4 : d > .7 ? .1 : .18)) { XF.on = false; return; }   // ogni tanto uno stacco secco (nel mandala mai)
+  if (!MANDALA && !sempre && !TR.on && !REGIA.over && Math.random() < .1 + .12 * d) { XF.on = false; trasparenza('passaggio', view); return; }   // passaggio per trasparenza: la scena di prima resta sopra, combinata, e si consuma
   for (const c of [XF.cv, XF.tmp]) if (c.width !== view.width || c.height !== view.height) { c.width = view.width; c.height = view.height; }
-  const g = XF.cv.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(view, 0, 0);
+  const g = XF.cv.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(vistaPura(), 0, 0);
   const C = campoXF(), F = C.F, gw = C.gw, gh = C.gh; XF.mk.width = gw; XF.mk.height = gh;
   const base = { lento: 1.6, medio: 1.1, veloce: .75, frenesia: .5 }[REGIA.tempo] || 1;
   Object.assign(XF, { on: true, t: 0, last: performance.now(), F, gw, gh, id: XF.mk.getContext('2d').createImageData(gw, gh), pw: rnd(.45, 2.2), forma: C.forma,
@@ -3667,7 +3667,7 @@ const LT = { on: false, mem: [], memT: 0, src: document.createElement('canvas'),
 function lottaMemoria(dt) {   // ogni pochi secondi una fotografia del flusso, per i ricordi che tornano
   if ((LT.memT -= dt) > 0 || !view.width) return; LT.memT = rnd(3, 6);
   const c = LT.mem.length >= 8 ? LT.mem.shift() : document.createElement('canvas'); c.width = view.width >> 1; c.height = view.height >> 1;
-  c.getContext('2d').drawImage(view, 0, 0, c.width, c.height); c.t = performance.now(); LT.mem.push(c);
+  c.getContext('2d').drawImage(vistaPura(), 0, 0, c.width, c.height); c.t = performance.now(); LT.mem.push(c);
 }
 function lotta(modo) {
   if (MANDALA) return false;   // pesante: non nel mandala
@@ -3855,7 +3855,7 @@ function scenaInizia(tipo, o) {
   const f = o.piena ? view.width / Math.min(view.width, MANDALA ? 640 : QUAL.liv >= 2 ? 800 : QUAL.liv ? 1100 : 1440) : 2;   // gli spezzoni veri a piena risoluzione
   SC.cv.width = Math.round(view.width / f); SC.cv.height = Math.round(view.height / f);
   LN.on = false; MC.on = false; TR.on = false;
-  Object.assign(SC, { on: true, t: 0, tipo, o, tin: rnd(.7, 1.3), hold: o.hold || rnd(5, 9), tout: rnd(.7, 1.3) }); return true;
+  Object.assign(SC, { on: true, t: 0, tipo, o, tin: MANDALA ? rnd(1.8, 2.6) : rnd(.7, 1.3), hold: o.hold || rnd(5, 9), tout: MANDALA ? rnd(2, 2.8) : rnd(.7, 1.3) }); if (MANDALA) o.alfa1 = false; return true;   // nel mandala le scene entrano ed escono sempre in dissolvenza lunga
 }
 function scenaDraw(dt) {
   if (!SC.on) return; SC.t += dt; const t = SC.t, T2 = SC.tin + SC.hold, T3 = T2 + SC.tout; if (t > T3) { SC.on = false; return; }
@@ -3968,8 +3968,9 @@ const CINE_NOMI = { duchamp: 'Marcel Duchamp, Anémic Cinéma (1926)', richter: 
   fischinger: 'Oskar Fischinger, Studie / An Optical Poem (1929–38)', lye: 'Len Lye, Free Radicals (1958)', mclaren: 'Norman McLaren, Synchromy (1971)', bute: 'Mary Ellen Bute, Abstronic (1952)', whitney: 'John Whitney, Arabesque / Permutations (1968–75)',
   belson: 'Jordan Belson, Samadhi (1967)', brakhage: 'Stan Brakhage, Mothlight / film dipinti (1963–)', snow: 'Michael Snow, Wavelength (1967)', gehr: 'Ernie Gehr, Serene Velocity (1970)', frampton: 'Hollis Frampton, Zorns Lemma (1970)',
   cuba: 'Larry Cuba, 3/78 (1978)', ikeda: 'Ryoji Ikeda, data.matrix (2005–)', sharits: 'Paul Sharits, campi di colore (1960–70, rallentato)' };
+const CINEMI_MD = ['duchamp', 'duchamp', 'eggeling', 'ruttmann', 'fischinger', 'fischinger', 'mclaren', 'bute', 'whitney', 'whitney', 'belson', 'cuba'];   // nel mandala solo il cinema astratto che scorre, niente film a scatti o a lampi
 function cinema(k) {
-  k = k || pick(CINEMI); const P = palCss(), PSI = Math.random() < .35;
+  k = k || pick(MANDALA ? CINEMI_MD : CINEMI); const P = palCss(), PSI = Math.random() < .35;
   const o = { k, P, PSI, sd: rnd(1000), hold: rnd(6, 10) };
   if (k === 'richter') o.q = Array.from({ length: 3 + ((Math.random() * 4) | 0) }, () => ({ x: rnd(.2, .8), y: rnd(.2, .8), w: rnd(.1, .5), h: rnd(.1, .5), f: rnd(.3, 1), ph: rnd(6.28), c: PSI ? pick(P) : pick(['#fff', '#888', '#ccc', '#444']) }));
   if (k === 'fischinger') o.f = Array.from({ length: 10 + ((Math.random() * 20) | 0) }, (_, i) => ({ i, ph: rnd(6.28), f: rnd(.5, 1.5), r: rnd(.01, .05), c: pick(P) }));
@@ -4033,7 +4034,7 @@ SCENE.cinema = (g, w, h, t, dt, o) => {
     case 'sharits': {   // campi di colore pieno che si succedono, rallentati (niente lampeggio)
       const i = Math.floor(t * 1.2), f = (t * 1.2) % 1; o.vivi = o.vivi || P.filter(c => { const v = c.match(/\d+/g).map(Number); return v[0] + v[1] + v[2] > 160; }); const C = j => (o.vivi.length ? o.vivi : P)[((j % (o.vivi.length || P.length)) + (o.vivi.length || P.length)) % (o.vivi.length || P.length)]; g.fillStyle = C(i); g.fillRect(0, 0, w, h); g.globalAlpha = f < .8 ? 0 : (f - .8) / .2; g.fillStyle = C(i + 1); g.fillRect(0, 0, w, h); g.globalAlpha = 1; break; }
   }
-  if (SC.t < SC.tin + 2.2) { g.globalAlpha = clamp(Math.min(SC.t - SC.tin * .5, SC.tin + 2.2 - SC.t), 0, 1) * .8; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 3; g.font = `${Math.round(m * .03)}px "Courier New", monospace`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.strokeText(CINE_NOMI[o.k], m * .04, h - m * .04); g.fillText(CINE_NOMI[o.k], m * .04, h - m * .04); g.globalAlpha = 1; }   // la didascalia, un attimo
+  if (SC.t < SC.tin + 2.2 && !MANDALA) { g.globalAlpha = clamp(Math.min(SC.t - SC.tin * .5, SC.tin + 2.2 - SC.t), 0, 1) * .8; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 3; g.font = `${Math.round(m * .03)}px "Courier New", monospace`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.strokeText(CINE_NOMI[o.k], m * .04, h - m * .04); g.fillText(CINE_NOMI[o.k], m * .04, h - m * .04); g.globalAlpha = 1; }   // la didascalia, un attimo
 };
 
 /* ---------- BAROCCO: cupole, glorie, colonne tortili, colonnati, quadrature, volute, panneggi, facciate ondulate ---------- */
@@ -4488,9 +4489,9 @@ function filmAvanza(M, tema) { if (!M) return; const j = M.film.indexOf(tema); i
 function filmTick(dt) {
   if (FI.attivo && !(SC.on && SC.o === FI.attivo)) { filmArchivia(FI.attivo.clips); FI.attivo = null; }   // la scena è finita: lo spezzone torna in archivio
   if ((FI.tick -= dt) > 0) return; FI.tick = 1.5;
-  if (FI.ok && !FI.velo && !(SC.on && (SC.tipo === 'film' || SC.tipo === 'cartello')) && FI.pronti.length + FI.archivio.length >= 1 && REGIA.on && !(ATT.arco && ATT.t < ATT.arco.t0)) { const M = vgMomento(); if (Math.random() < .12 * (M ? Math.max(.5, pesoDi(M.pesi, 'velo') / 2.5) : 1)) film(null, false, true); }   // il mondo vero affiora da solo, spesso
+  if (FI.ok && !FI.velo && !(SC.on && (SC.tipo === 'film' || SC.tipo === 'cartello')) && FI.pronti.length + FI.archivio.length >= 1 && REGIA.on && !(ATT.arco && ATT.t < ATT.arco.t0)) { const M = vgMomento(); if (Math.random() < .12 * (ATT.arco && ATT.arco.rc ? .3 : 1) * (M ? Math.max(.5, pesoDi(M.pesi, 'velo') / 2.5) : 1)) film(null, false, true); }   // il mondo vero affiora da solo, spesso
   if (!FI.ok || FI.caricando >= 2 || performance.now() < FI.pausa) return;
-  const now = performance.now(), ora = filmTemiOra().filter(t => !(FI.no[t] > now)), poi = (vgProssimo() ? vgProssimo().film : []).filter(t => !(FI.no[t] > now)), max = QUAL.liv >= 2 ? 3 : 5;
+  const now = performance.now(), ora = filmTemiOra().filter(t => !(FI.no[t] > now)), poi = (vgProssimo() ? vgProssimo().film : []).filter(t => !(FI.no[t] > now)), max = ATT.arco && ATT.arco.rc ? 2 : QUAL.liv >= 2 ? 3 : 5;
   if (FI.pronti.length >= max) { if (!FI.pronti.some(p => ora.includes(p.tema))) { const i = FI.pronti.findIndex(p => !poi.includes(p.tema)); filmLibera(FI.pronti.splice(Math.max(0, i), 1)[0].v); } else return; }
   // prima il prossimo segno del racconto, poi il primo del momento che viene, poi gli altri
   const voluti = ora.slice(0, 3).concat(poi.slice(0, 1), ora.slice(3), poi.slice(1)), mancano = voluti.filter(t => !FI.pronti.some(p => p.tema === t));
@@ -4606,6 +4607,10 @@ SCENE.film = (g, w, h, t, dt, o) => {
     if (o.pellicola) pellicola(q, w, h, t, o.tratt === 'scia' ? .3 : 1, o.tratt === 'scia');   // i resoconti antichi: la pellicola vecchia
     if (!o.foto) o.clips[o.i].attesa = false;
   }
+  filmUscitaDraw(g, w, h, t, o, S0, m);
+};
+// la maschera dal flusso e le entrate/uscite (taglio, iride, veneziana, bruciatura, pixel, grana, tendina): comuni agli spezzoni, alle immagini e al racconto
+function filmUscitaDraw(g, w, h, t, o, S0, m) {
   // la maschera dal flusso: il film vive solo dentro certe regioni di colore dell'immagine che c'era (o fuori)
   if (o.maschera && (!o.mkT || t - o.mkT > .12)) { o.mkT = t; if (!o.mk) { o.mk = document.createElement('canvas'); o.mk.width = Math.max(60, w >> 3); o.mk.height = Math.max(34, h >> 3); o.mkg = o.mk.getContext('2d', { willReadFrequently: true }); }
     const mw = o.mk.width, mh = o.mk.height; o.mkg.globalCompositeOperation = 'source-over'; o.mkg.drawImage(view, 0, 0, mw, mh); const id = o.mkg.getImageData(0, 0, mw, mh), a = id.data;
@@ -4631,7 +4636,7 @@ SCENE.film = (g, w, h, t, dt, o) => {
     for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.2832, rr = r * (1 + .1 * Math.sin(a * B.f + B.ph + t * 2) + .05 * Math.sin(a * 7 - t * 3)), X = B.x * w + Math.cos(a) * rr, Y = B.y * h + Math.sin(a) * rr; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath(); }
   if (entra) { g.save(); g.clip(); g.drawImage(o.fc, 0, 0); g.restore(); } else { g.drawImage(o.fc, 0, 0); g.save(); g.globalCompositeOperation = 'destination-out'; g.fill(); g.restore(); }
   g.lineJoin = 'round'; g.strokeStyle = '#000'; g.lineWidth = m * .02; g.stroke(); g.strokeStyle = '#ff7a12'; g.lineWidth = m * .008; g.stroke(); g.strokeStyle = '#fff1b8'; g.lineWidth = Math.max(1, m * .002); g.stroke();
-};
+}
 
 /* ---------- LA PELLICOLA VECCHIA: grana, righe, polvere, la vignettatura, la luce che respira appena (mai un lampeggio) ---------- */
 const PELL = { cv: null, righe: [], t: 0 };
@@ -4750,7 +4755,7 @@ const fotoTemiOra = () => { const M = vgMomento(); if (!M || !M.foto.length) ret
 function fotoTick(dt) {
   if ((FT.tick -= dt) > 0) return; FT.tick = 2;
   if (!FT.ok || MANDALA || FT.caricando >= 2 || performance.now() < FT.pausa) return;
-  const now = performance.now(), ora = fotoTemiOra().filter(t => !(FT.no[t] > now)), P2 = vgProssimo(), poi = (P2 ? P2.foto : []).filter(t => !(FT.no[t] > now)), max = QUAL.liv >= 2 ? 3 : 5;
+  const now = performance.now(), ora = fotoTemiOra().filter(t => !(FT.no[t] > now)), P2 = vgProssimo(), poi = (P2 ? P2.foto : []).filter(t => !(FT.no[t] > now)), max = ATT.arco && ATT.arco.rc ? 2 : QUAL.liv >= 2 ? 3 : 5;
   if (!ora.length && !poi.length) return;
   if (FT.pronti.length >= max) { if (!FT.pronti.some(p => ora.includes(p.tema))) { const i = FT.pronti.findIndex(p => !poi.includes(p.tema)); FT.pronti.splice(Math.max(0, i), 1); } else return; }
   const voluti = ora.slice(0, 2).concat(poi.slice(0, 1), ora.slice(2), poi.slice(1)), mancano = voluti.filter(t => FT.pronti.filter(p => p.tema === t).length < (t === ora[0] ? 2 : 1));
@@ -4790,37 +4795,280 @@ function foto(tema, breve) {
 }
 SCENE.foto = SCENE.film;
 
-/* ---------- IL CARTELLO: all'inizio di ogni viaggio, come nel cinema muto, il titolo della partitura (parole nostre), chi l'ha scritto, l'anno ---------- */
-const CART_T = 7.5;
+/* ---------- IL CARTELLO: all'inizio di ogni viaggio il titolo del film, nello stile di FLICKERING PSICHEDELICO ----------
+   Maiuscolo, nerissimo, ogni riga allargata o stretta fino a toccare i due bordi; una gerarchia: l'anno piccolo, chi l'ha scritto e la
+   sostanza medi, il titolo della partitura (parole nostre) grandissimo. Bianco su nero, a volte rovesciato, a volte nei colori del film.
+   Entra ed esce di taglio, dopo un attimo di nero. */
 function chiDi(fonte) { const s = String(fonte || ''), m = s.match(/^((?:[^,(«]{1,32}, )*[^,(«]{1,32} e [^,(«]{1,32}),/); return (m ? m[1] : s.split(',')[0]).replace(/\s+/g, ' ').trim(); }
-function cartello(part) {
-  if (!part || !part.titolo) return false;
-  if (SC.on) SC.on = false; MONO.phase = ''; MONO.a = 0; if (FI.velo) { filmArchivia(FI.velo.clips); FI.velo = null; } LN.on = false; MC.on = false;
-  const ok = scenaInizia('cartello', { titolo: part.titolo, sotto: [chiDi(part.fonte), part.anno].filter(Boolean).join(' · '), antico: ATT.epoca === 'antica', hold: CART_T - 2.6, cornice: pick(['doppia', 'doppia', 'semplice', 'angoli', 'nessuna']), ornato: Math.random() < .6 });
-  if (ok) { SC.tin = 1.3; SC.tout = 1.3; }
-  return ok;
+function titoloRighe(t) {   // il titolo su una riga o su due, spezzato dove le due metà si somigliano di più
+  const p = String(t).trim().split(/\s+/); if (p.length < 3 || t.length <= 18) return [t];
+  let best = 1, bd = 1e9; for (let i = 1; i < p.length; i++) { const a = p.slice(0, i).join(' ').length, b = p.slice(i).join(' ').length, d = Math.abs(a - b) + (b < a ? 0 : .5); if (d < bd) { bd = d; best = i; } }
+  return [p.slice(0, best).join(' '), p.slice(best).join(' ')];
 }
-function cartelloRighe(g, testo, maxW) { const parole = testo.split(/\s+/), righe = []; let r = '';
-  for (const p of parole) { const prova = r ? r + ' ' + p : p; if (g.measureText(prova).width > maxW && r) { righe.push(r); r = p; } else r = prova; } if (r) righe.push(r); return righe; }
+function cartello(part) {   // restituisce quanto dura (0 se non parte)
+  if (!part || !part.titolo) return 0;
+  if (SC.on) SC.on = false; MONO.phase = ''; MONO.a = 0; if (FI.velo) { filmArchivia(FI.velo.clips); FI.velo = null; } LN.on = false; MC.on = false;
+  const tit = titoloRighe(part.titolo), punto = x => { x = String(x).toLocaleUpperCase('it').trim(); return /[.!?…]$/.test(x) ? x : x + '.'; };
+  const righe = [part.anno ? punto(part.anno) : '', punto(chiDi(part.fonte)), part.sostanza ? punto(part.sostanza) : '', ...tit.map((x, i) => i < tit.length - 1 ? x.toLocaleUpperCase('it') : punto(x))].filter(Boolean);
+  const pesi = righe.map((r, i) => i === 0 && part.anno ? .55 : i >= righe.length - tit.length ? (tit.length > 1 ? 1.9 : 2.6) : .75);
+  const P = currentPalette().c, lum = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2], r = Math.random();
+  let colori = r < .62 ? [[255, 255, 255], [0, 0, 0]] : r < .78 ? [[0, 0, 0], [255, 255, 255]] : null;
+  if (!colori) { const cp = []; for (const a of P) for (const b of P) if (Math.abs(lum(a) - lum(b)) > 110) cp.push([a, b]); colori = cp.length ? pick(cp) : [[255, 255, 255], [0, 0, 0]]; }
+  const dur = .45 + 2.5 + .7 * righe.length;
+  const ok = scenaInizia('cartello', { righe, pesi, colori, nero: .45, hold: dur - .1, alfa1: true, piena: true });
+  if (ok) { SC.tin = .05; SC.tout = .05; SC.hold = dur - .1; }
+  return ok ? dur : 0;
+}
 SCENE.cartello = (g, w, h, t, dt, o) => {
-  const m = Math.min(w, h), ink = o.antico ? '#ece2c8' : '#f3f0e8';
-  g.fillStyle = o.antico ? '#0c0a07' : '#000'; g.fillRect(0, 0, w, h);
-  const mx = Math.max(w * .08, (w - m * 1.5) / 2), my = h * .12, bw = w - 2 * mx, bh = h - 2 * my;
-  g.strokeStyle = ink; g.lineWidth = Math.max(1, m * .0035);
-  if (o.cornice === 'doppia') { g.strokeRect(mx, my, bw, bh); g.lineWidth = Math.max(1, m * .0013); const d = m * .016; g.strokeRect(mx + d, my + d, bw - 2 * d, bh - 2 * d); }
-  else if (o.cornice === 'semplice') g.strokeRect(mx, my, bw, bh);
-  else if (o.cornice === 'angoli') { const L = m * .07; g.beginPath(); for (const [x, y, sx, sy] of [[mx, my, 1, 1], [mx + bw, my, -1, 1], [mx, my + bh, 1, -1], [mx + bw, my + bh, -1, -1]]) { g.moveTo(x + sx * L, y); g.lineTo(x, y); g.lineTo(x, y + sy * L); } g.stroke(); }
-  const fam = o.antico ? 'Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, serif' : 'Georgia, "Times New Roman", serif';
-  let sz = m * .095, righe; const maxW = bw - m * .14;
-  for (; sz > m * .03; sz *= .93) { g.font = `italic ${sz}px ${fam}`; righe = cartelloRighe(g, o.titolo, maxW); if (righe.length <= 3 && righe.length * sz * 1.25 < bh * .6) break; }
-  const lh = sz * 1.24, alto = righe.length * lh + sz * 1.3; let y = h / 2 - alto / 2 + sz * .85;
-  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  righe.forEach((r, i) => g.fillText(r, w / 2, y + i * lh));
-  const ys = y + (righe.length - 1) * lh + sz * .95;
-  if (o.ornato) { g.lineWidth = Math.max(1, m * .0014); g.beginPath(); g.moveTo(w / 2 - m * .07, ys - sz * .2); g.lineTo(w / 2 - m * .012, ys - sz * .2); g.moveTo(w / 2 + m * .012, ys - sz * .2); g.lineTo(w / 2 + m * .07, ys - sz * .2); g.stroke();
-    g.beginPath(); g.arc(w / 2, ys - sz * .2, m * .004, 0, 6.283); g.fill(); }
-  if (o.sotto) { const s2 = Math.max(9, sz * .34); g.font = `${s2}px ${fam}`; try { g.letterSpacing = (s2 * .18).toFixed(1) + 'px'; } catch (e) {} g.fillText(o.sotto.toLocaleUpperCase('it'), w / 2, ys + sz * .55); try { g.letterSpacing = '0px'; } catch (e) {} }
-  if (o.antico) pellicola(g, w, h, t, .9);
+  const [testo, fondo] = o.colori; g.setTransform(1, 0, 0, 1, 0, 0);
+  if (t < o.nero) { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); return; }   // un attimo di nero, poi il titolo
+  g.fillStyle = `rgb(${fondo.map(x => x | 0)})`; g.fillRect(0, 0, w, h); g.fillStyle = `rgb(${testo.map(x => x | 0)})`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif', mx = w * .035, my = h * .045, larg = w - 2 * mx, alt = h - 2 * my, CAP = .72, n = o.righe.length, gap = .22;
+  const unita = alt / (o.pesi.reduce((a, b) => a + b, 0) + gap * (n - 1)); let y = my;
+  o.righe.forEach((r, i) => { const hh = o.pesi[i] * unita; let z = hh / CAP; g.font = `900 ${z}px ${F}`; let ww = g.measureText(r).width, sx = larg / ww;
+    if (sx < .5) { z *= sx / .5; g.font = `900 ${z}px ${F}`; ww = g.measureText(r).width; sx = .5; }
+    const sxx = Math.min(sx, i === 0 ? 1.25 : 1.6);   // l'anno non si deforma troppo: resta a sinistra
+    y += hh; g.setTransform(sxx, 0, 0, 1, mx, y); g.fillText(r, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); y += gap * unita; });
+};
+
+/* ---------- I DISEGNI MINIMI: figure a una linea, tracciate come a mano ----------
+   Una porta, una finestra, un occhio, una scala, una barca, l'ipercubo: segni essenziali, bianchi, che si tracciano davanti a chi guarda
+   (la penna percorre le linee una dopo l'altra). Stanno sopra lo spezzone come un'apparizione, o da soli sul nero quando la rete non
+   trova l'immagine. Alcuni si muovono appena: l'orologio, le onde, la fiamma, le ali, il cubo a quattro dimensioni che gira.
+   Coordinate fra -1 e 1, con la y verso il basso; ogni figura è una lista di linee spezzate. */
+const FG = (() => {
+  const T = 6.2832;
+  const arco = (cx, cy, rx, ry, a0 = 0, a1 = T, n = 36) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+  const cer = (cx, cy, r, n = 36) => arco(cx, cy, r, r, 0, T, n);
+  const ret = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+  const lin = (...p) => { const L = []; for (let i = 0; i < p.length; i += 2) L.push([p[i], p[i + 1]]); return L; };
+  const qb = (a, b, c, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * v * u * b[0] + u * u * c[0], v * v * a[1] + 2 * v * u * b[1] + u * u * c[1]]; });
+  const sposta = (L, dx, dy, s = 1) => L.map(l => l.map(([x, y]) => [x * s + dx, y * s + dy]));
+  const omino = (dx, dy, s) => sposta([cer(0, -.72, .14, 20), lin(0, -.58, 0, .2), lin(-.36, -.12, 0, -.42, .36, -.12), lin(-.24, .9, 0, .2, .24, .9)], dx, dy, s);
+  const ramo = (x, y, a, l, d, L) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; L.push([[x, y], [x2, y2]]); if (d > 0) { ramo(x2, y2, a - .46, l * .7, d - 1, L); ramo(x2, y2, a + .4, l * .72, d - 1, L); } return L; };
+  return {
+    porta: () => [ret(-.36, -.85, .72, 1.7), ret(-.25, -.74, .5, .62), ret(-.25, .02, .5, .7), cer(.25, 0, .035, 12)],
+    finestra: () => [ret(-.62, -.72, 1.24, 1.44), lin(0, -.72, 0, .72), lin(-.62, 0, .62, 0), lin(-.76, .8, .76, .8)],
+    lettera: () => [ret(-.78, -.48, 1.56, .96), lin(-.78, -.48, 0, .12, .78, -.48)],
+    occhio: t => { const x = Math.sin(t * .4) * .08; return [qb([-.92, 0], [0, -.62], [.92, 0]), qb([-.92, 0], [0, .55], [.92, 0]), cer(x, 0, .28, 28), cer(x, 0, .1, 16)]; },
+    palpebre: () => [qb([-.92, 0], [0, .4], [.92, 0]), ...[-.6, -.3, 0, .3, .6].map(x => lin(x, .17 - Math.abs(x) * .14, x * 1.15, .36 - Math.abs(x) * .1))],
+    volto: () => [arco(0, 0, .56, .76), qb([-.34, -.12], [-.22, -.2], [-.1, -.12]), qb([.1, -.12], [.22, -.2], [.34, -.12]), lin(0, -.08, -.06, .22, .04, .25), qb([-.2, .42], [0, .5], [.2, .42])],
+    profilo: () => [lin(.14, -.95, .1, -.55, .16, -.3, .38, -.06, .16, .02, .22, .18, .13, .26, .2, .36, .1, .46, .12, .64, -.06, .82), arco(-.2, -.15, .38, .72, -Math.PI * .62, -Math.PI * 1.6, 30)],
+    mano: () => { const L = [[-.38, .95], [-.42, .12], [-.78, -.18], [-.66, -.32], [-.37, -.12]];
+      for (const [x, y] of [[-.3, -.62], [-.1, -.82], [.1, -.76], [.3, -.52]]) { L.push([x - .07, -.1], [x - .07, y]); L.push(...arco(x, y, .07, .07, Math.PI, T, 6)); L.push([x + .07, -.1]); }
+      L.push([.37, .1], [.34, .95]); return [L]; },
+    figura: () => omino(0, 0, 1),
+    folla: () => [[-.75, .25, .45], [-.4, .15, .55], [-.05, .2, .5], [.3, .1, .6], [.65, .25, .45], [-.2, .38, .35], [.5, .42, .3]].flatMap(([x, y, s]) => omino(x, y, s)),
+    corpo: () => [cer(-.72, 0, .13, 18), lin(-.58, 0, .5, 0, .9, .08), lin(-.3, 0, -.05, .14, .25, 0), lin(.5, 0, .88, -.08)],
+    scala: () => { const L = []; let x = -.8, y = .8; L.push([x, y]); for (let i = 0; i < 7; i++) { y -= .22; L.push([x, y]); x += .22; L.push([x, y]); } return [L, lin(-.8, .52, .74, -1)]; },
+    casa: () => [ret(-.6, -.15, 1.2, .95), lin(-.72, -.1, 0, -.75, .72, -.1), ret(-.12, .35, .24, .45), ret(.25, .05, .22, .2)],
+    torre: () => [lin(-.28, .95, -.28, -.45, 0, -.98, .28, -.45, .28, .95), lin(-.42, .95, .42, .95), lin(-.28, -.45, .28, -.45), ...[-.25, .1, .45].map(y => [[-.07, y + .15], ...arco(0, y, .07, .1, Math.PI, T, 8), [.07, y + .15], [-.07, y + .15]])],
+    colonne: () => [lin(-.85, -.7, .85, -.7), lin(-.92, -.82, .92, -.82), lin(-.88, .85, .88, .85), ...[-.6, -.2, .2, .6].flatMap(x => [lin(x - .08, -.7, x - .08, .85), lin(x + .08, -.7, x + .08, .85), lin(x - .13, -.63, x + .13, -.63)])],
+    arco: () => [[[-.6, .9], [-.6, -.1], ...arco(0, -.1, .6, .6, Math.PI, T, 30), [.6, .9]], [[-.36, .9], [-.36, -.1], ...arco(0, -.1, .36, .36, Math.PI, T, 24), [.36, .9]]],
+    cupola: () => [arco(0, -.05, .62, .62, Math.PI, T, 32), ret(-.7, -.05, 1.4, .18), ret(-.6, .13, 1.2, .7), ret(-.06, -.82, .12, .16), ...[-.4, -.13, .13, .4].map(x => lin(x, .25, x, .7))],
+    tempio: () => [lin(-.85, -.4, 0, -.85, .85, -.4, -.85, -.4), lin(-.92, .8, .92, .8), lin(-.86, .7, .86, .7), ...[-.65, -.22, .22, .65].flatMap(x => [lin(x - .06, -.4, x - .06, .7), lin(x + .06, -.4, x + .06, .7)])],
+    piramide: () => [lin(-.9, .7, 0, -.8, .9, .7, -.9, .7), lin(0, -.8, .3, .7), lin(-1, .7, 1, .7)],
+    albero: () => ramo(0, .95, -Math.PI / 2, .45, 6, []),
+    bosco: () => [[-.62, .95, .3], [-.2, .95, .4], [.25, .95, .34], [.66, .95, .26]].flatMap(([x, y, l]) => ramo(x, y, -Math.PI / 2, l, 4, [])),
+    fiore: () => [qb([0, .95], [.08, .4], [0, -.1]), qb([.02, .5], [.35, .35], [.45, .45]), ...Array.from({ length: 6 }, (_, i) => { const a = i * T / 6; return cer(Math.cos(a) * .22, -.35 + Math.sin(a) * .22, .2, 16); }), cer(0, -.35, .1, 12)],
+    farfalla: t => { const k = .55 + .45 * Math.abs(Math.sin(t * 2.2)), ala = s => [[...qb([0, -.1], [s * .9 * k, -.95], [s * .85 * k, -.15]), ...qb([s * .85 * k, -.15], [s * .6 * k, .05], [0, 0])], [...qb([0, 0], [s * .7 * k, .2], [s * .45 * k, .65]), ...qb([s * .45 * k, .65], [s * .1 * k, .5], [0, .1])]];
+      return [...ala(1), ...ala(-1), lin(0, -.25, 0, .4), qb([0, -.25], [.08, -.5], [.2, -.62]), qb([0, -.25], [-.08, -.5], [-.2, -.62])]; },
+    uccelli: t => [[-.6, -.3, .3, 0], [-.15, -.52, .25, 1], [.3, -.2, .32, 2], [.62, -.55, .2, 3], [0, .1, .22, 4]].map(([x, y, s, f]) => { const b = Math.sin(t * 3 + f) * .35, dx = Math.sin(t * .2 + f) * .05; return [[x + dx - s, y + b * s], [x + dx - s * .45, y - s * .25], [x + dx, y], [x + dx + s * .45, y - s * .25], [x + dx + s, y + b * s]]; }),
+    pesce: () => [qb([-.7, 0], [-.1, -.5], [.45, 0]), qb([-.7, 0], [-.1, .5], [.45, 0]), lin(.45, 0, .85, -.32, .85, .32, .45, 0), cer(-.45, -.06, .04, 10)],
+    serpente: t => [Array.from({ length: 60 }, (_, i) => { const u = i / 59; return [-.9 + u * 1.6, Math.sin(u * 9 - t * 1.5) * .25 * (1 - u * .4)]; }), arco(.78, Math.sin(9 - t * 1.5) * .15, .13, .08, 0, T, 16)],
+    luna: () => [[...arco(0, 0, .6, .6, -1.9, 1.9, 30), ...qb([-.194, .568], [.35, 0], [-.194, -.568], 20)]],
+    sole: t => [cer(0, 0, .32, 30), ...Array.from({ length: 12 }, (_, i) => { const a = i * T / 12 + t * .08; return [[Math.cos(a) * .45, Math.sin(a) * .45], [Math.cos(a) * .8, Math.sin(a) * .8]]; })],
+    stella: () => [Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .36 : .9; return [Math.cos(a) * r, Math.sin(a) * r]; })],
+    stelle: t => Array.from({ length: 22 }, (_, i) => { const x = Math.sin(i * 12.9898) * .9, y = Math.sin(i * 78.233) * .8, s = .03 + .025 * (1 + Math.sin(t * .8 + i)) / 2; return [[x - s, y], [x + s, y], [x, y], [x, y - s], [x, y + s]]; }),
+    nuvola: () => [lin(-.78, .35, .74, .35), arco(-.45, .12, .3, .26, Math.PI * .95, Math.PI * 1.9, 14), arco(-.05, -.08, .36, .36, Math.PI * 1.05, Math.PI * 1.95, 16), arco(.42, .1, .3, .27, Math.PI * 1.15, Math.PI * 2.05, 14)],
+    pioggia: t => Array.from({ length: 26 }, (_, i) => { const x = (i * .37 % 1) * 1.8 - .9, y0 = ((i * .61 + t * .7) % 1) * 2 - 1; return lin(x, y0 - .12, x - .05, y0 + .12); }),
+    onde: t => [0, 1, 2, 3].map(k => Array.from({ length: 50 }, (_, i) => { const x = -1 + i / 49 * 2; return [x, -.45 + k * .3 + Math.sin(x * 5 + t * 1.2 + k) * .07]; })),
+    montagna: () => [lin(-1, .7, -.45, -.4, -.15, .05, .25, -.7, .65, .1, 1, -.15), lin(.12, -.45, .25, -.38, .36, -.48)],
+    barca: t => sposta([qb([-.75, .3], [0, .75], [.75, .3]), lin(-.75, .3, .75, .3), lin(0, .3, 0, -.85), lin(0, -.8, .55, .2, 0, .2)], 0, Math.sin(t * 1.1) * .03),
+    strada: () => [lin(-.08, -.2, -.95, .95), lin(.08, -.2, .95, .95), lin(-1, -.2, 1, -.2), ...[0, 1, 2, 3].map(k => { const a = -.12 + k * .12 + k * k * .06; return lin(0, a, 0, a + .05 + k * .04); })],
+    tunnel: t => Array.from({ length: 7 }, (_, k) => { const s = Math.pow(.7, k + ((t * .35) % 1)); return ret(-s, -s * .75, 2 * s, 1.5 * s); }),
+    spirale: t => [Array.from({ length: 160 }, (_, i) => { const a = i / 159 * T * 4 + t * .4, r = .03 + i / 159 * .85; return [Math.cos(a) * r, Math.sin(a) * r]; })],
+    cubo: t => {   // l'ipercubo: sedici vertici in quattro dimensioni, ruotati e proiettati due volte
+      const a = t * .35, b = t * .23, c = Math.cos(.5), s = Math.sin(.5), P = [];
+      for (let i = 0; i < 16; i++) { const x = i & 1 ? 1 : -1, y = i & 2 ? 1 : -1, z = i & 4 ? 1 : -1, w = i & 8 ? 1 : -1;
+        const x2 = x * Math.cos(a) - w * Math.sin(a), w2 = x * Math.sin(a) + w * Math.cos(a), y2 = y * Math.cos(b) - z * Math.sin(b), z2 = y * Math.sin(b) + z * Math.cos(b), k4 = 1 / (2.6 - w2);
+        const x3 = x2 * k4, y3 = y2 * k4, z3 = z2 * k4, xr = x3 * c - z3 * s, zr = x3 * s + z3 * c, k3 = 1 / (2.4 - zr); P.push([xr * k3 * 1.7, y3 * k3 * 1.7]); }
+      const L = []; for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) { const d = i ^ j; if (!(d & (d - 1))) L.push([P[i], P[j]]); } return L; },
+    triangolo: t => [0, 1, 2, 3].map(k => { const r = .9 * Math.pow(.62, k), a0 = t * .15 * (k % 2 ? -1 : 1) + k * Math.PI / 3; return Array.from({ length: 4 }, (_, i) => [Math.cos(a0 + i * T / 3 - Math.PI / 2) * r, Math.sin(a0 + i * T / 3 - Math.PI / 2) * r]); }),
+    gioiello: () => [lin(-.8, -.2, -.45, -.6, .45, -.6, .8, -.2, 0, .8, -.8, -.2, .8, -.2), lin(-.45, -.6, -.2, -.2, 0, -.6, .2, -.2, .45, -.6), lin(-.2, -.2, 0, .8, .2, -.2)],
+    candela: t => { const f = Math.sin(t * 5) * .03 + Math.sin(t * 7.3) * .02; return [ret(-.16, -.1, .32, 1), lin(0, -.1, 0, -.22), [...qb([0, -.2], [-.2 + f, -.45], [f * 2, -.82]), ...qb([f * 2, -.82], [.2 + f, -.45], [0, -.2])], lin(-.4, .9, .4, .9)]; },
+    lampada: () => [arco(0, -.25, .42, .45, Math.PI * .72, Math.PI * 2.28, 30), ret(-.18, .25, .36, .3), lin(-.18, .35, .18, .35), lin(-.18, .45, .18, .45), lin(-.1, .2, -.06, -.2, 0, -.05, .06, -.2, .1, .2)],
+    orologio: t => { const L = [cer(0, 0, .8, 48)]; for (let i = 0; i < 12; i++) { const a = i * T / 12; L.push([[Math.cos(a) * .66, Math.sin(a) * .66], [Math.cos(a) * .76, Math.sin(a) * .76]]); }
+      const am = t * .3 - Math.PI / 2, ah = t * .025 - Math.PI / 2; L.push([[0, 0], [Math.cos(am) * .6, Math.sin(am) * .6]], [[0, 0], [Math.cos(ah) * .38, Math.sin(ah) * .38]]); return L; },
+    clessidra: () => [lin(-.5, -.85, .5, -.85), lin(-.5, .85, .5, .85), lin(-.4, -.85, 0, 0, .4, -.85), lin(-.4, .85, 0, 0, .4, .85), lin(0, 0, 0, .55), lin(-.25, .82, 0, .55, .25, .82)],
+    tazza: t => [lin(-.5, -.25, -.4, .45, .4, .45, .5, -.25), lin(-.5, -.25, .5, -.25), arco(.6, .05, .16, .2, -Math.PI / 2, Math.PI / 2, 14), lin(-.75, .55, .75, .55), ...[-.18, .02, .22].map((x, k) => Array.from({ length: 12 }, (_, i) => [x + Math.sin(i * .6 + t * 1.5 + k) * .05, -.35 - i * .04]))],
+    letto: () => [lin(-.9, .1, -.9, -.55), lin(-.9, -.2, .9, -.2, .9, .1), lin(-.9, .1, .9, .1), lin(-.85, .1, -.85, .35), lin(.85, .1, .85, .35), ret(-.82, -.38, .35, .16)],
+    sedia: () => [lin(-.3, -.85, -.3, .85), lin(-.3, .05, .4, .05, .4, .85), lin(-.22, -.85, -.22, .05), lin(-.3, -.85, -.22, -.85), lin(-.3, .2, .4, .2)],
+    chiave: () => [cer(-.55, 0, .25, 28), lin(-.3, 0, .85, 0), lin(.55, 0, .55, .22), lin(.7, 0, .7, .18), lin(.85, 0, .85, .25)],
+    libro: () => [lin(0, -.45, -.9, -.6, -.9, .5, 0, .62, .9, .5, .9, -.6, 0, -.45, 0, .62), ...[0, 1, 2, 3].flatMap(k => [lin(-.75, -.38 + k * .2, -.12, -.28 + k * .2), lin(.12, -.28 + k * .2, .75, -.38 + k * .2)])],
+    specchio: () => [arco(0, -.15, .48, .68, 0, T, 40), arco(0, -.15, .4, .6, 0, T, 40), lin(0, .53, 0, .95), lin(-.25, .95, .25, .95), lin(-.15, -.4, .08, -.6)],
+    lapide: () => [[[-.45, .85], [-.45, -.3], ...arco(0, -.3, .45, .45, Math.PI, T, 20), [.45, .85]], lin(-.9, .85, .9, .85), ...[-.05, .12, .29].map(y => lin(-.25, y, .25, y))],
+    note: t => [...[-.6, -.45, -.3, -.15, 0].map(y => lin(-.95, y + .3, .95, y + .3)), ...[[-.4, .25], [.35, .1]].flatMap(([x, y]) => { const yy = y + Math.sin(t + x) * .02; return [arco(x, yy, .12, .08, 0, T, 14), lin(x + .12, yy, x + .12, yy - .7), qb([x + .12, yy - .7], [x + .35, yy - .5], [x + .3, yy - .25])]; })],
+  };
+})();
+// la figura tracciata: u da 0 a 1 è quanto la penna ha già percorso; il tremito della mano è piccolo e fermo (non vibra)
+function figuraDraw(g, nome, cx, cy, size, u, t, seme, colore, lw) {
+  const F = FG[nome]; if (!F) return; const L = F(t), lun = L.map(l => { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; });
+  let resto = lun.reduce((a, b) => a + b, 0) * clamp(u, 0, 1); const tr = (x, y) => [cx + (x + Math.sin(x * 9.1 + y * 5.3 + seme) * .012) * size, cy + (y + Math.sin(x * 6.7 - y * 8.9 + seme * 1.3) * .012) * size];
+  g.beginPath();
+  L.forEach((l, k) => { if (resto <= 0 || l.length < 2) return; let p = tr(...l[0]); g.moveTo(p[0], p[1]);
+    for (let i = 1; i < l.length && resto > 0; i++) { const d = Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); if (d <= resto) { p = tr(...l[i]); g.lineTo(p[0], p[1]); resto -= d; }
+      else { const f = resto / d, x = l[i - 1][0] + (l[i][0] - l[i - 1][0]) * f, y = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * f; p = tr(x, y); g.lineTo(p[0], p[1]); resto = 0; } } });
+  g.save(); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = lw * 2.8; g.stroke(); g.strokeStyle = colore; g.lineWidth = lw; g.stroke(); g.restore();
+}
+
+/* =================== IL RACCONTO FIGURATIVO: il découpage del resoconto ===================
+   Ogni partitura può avere un RACCONTO: le sue inquadrature, nell'ordine del resoconto (dove si era, che cosa si faceva, che cosa
+   si vedeva), scritte con parole nostre, ognuna assegnata a un momento del viaggio. Per ogni inquadratura il film cerca su Wikimedia
+   Commons, con le parole del découpage, uno spezzone vero o un'immagine (una fotografia, un'incisione, un dipinto); a volte una seconda
+   immagine da sovrapporre, la doppia esposizione del found footage; a volte traccia sopra un disegno minimo, che resta da solo sul nero
+   se la rete non trova niente. Le inquadrature di un momento si montano in sequenze di uno, due o tre piani, con il flusso astratto
+   fra l'una e l'altra; quanto spazio prende il mondo vero dipende dal momento (la soglia, la fioritura e il rientro sono quasi tutti
+   racconto; la geometria e la dissoluzione lasciano più posto all'astrazione, e lì il mondo vero si mescola al flusso o vive solo dentro
+   le sue regioni). L'intensità del momento decide il trattamento: poca, il mondo com'è; molta, il mondo trasformato. Al culmine e nei
+   capitoli del filo le immagini già viste ritornano, trasfigurate. */
+const RC = { cache: {}, visti: new Set(), caricando: 0, tick: .5, attivo: null };
+const RC_FRAZ = { soglia: .75, geometria: .45, fioritura: .7, dissoluzione: .5, oceano: .55, rientro: .78, riverbero: .7 };
+async function rcCerca(q, tipo) {   // una ricerca su Commons; i risultati restano in memoria, nell'ordine di pertinenza
+  const key = tipo + '|' + q; if (RC.cache[key]) return RC.cache[key];
+  const video = tipo === 'film', base = { origin: '*', format: 'json', formatversion: '2', action: 'query', generator: 'search', gsrnamespace: '6', gsrlimit: '20' };
+  const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams(video ? { ...base, gsrsearch: 'filetype:video ' + q, prop: 'videoinfo', viprop: 'url|size|mime|mediatype|derivatives' }
+    : { ...base, gsrsearch: 'filetype:bitmap ' + q, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: String(QUAL.liv >= 2 ? 1024 : 1600) });
+  const r = await fetch(u); if (!r.ok) throw new Error('rete');
+  const j = await r.json(), pages = ((j.query && j.query.pages) || []).slice().sort((a, b) => (a.index || 0) - (b.index || 0)), L = [];
+  for (const p of pages) { const t = (p.title || '').replace(/^File:/, '');
+    if (video) { const vi = p.videoinfo && p.videoinfo[0]; if (!vi || FILM_NO.test(t)) continue; if ((vi.duration && vi.duration < 4) || (vi.width && vi.width < 400) || (vi.width && vi.height && vi.width < vi.height * .95)) continue; const src = filmSorgente(vi); if (src) L.push({ titolo: t, src }); }
+    else { const ii = p.imageinfo && p.imageinfo[0]; if (!ii || FOTO_NO.test(t) || !/jpe?g|png|webp/i.test(ii.mime || '')) continue; if (ii.width < 640 || ii.height < 400 || ii.width > ii.height * 3 || ii.height > ii.width * 1.9) continue; L.push({ titolo: t, src: ii.thumburl || ii.url }); } }
+  return RC.cache[key] = L;
+}
+async function rcMedia(qs, tipo, fine) {   // il primo spezzone (o la prima immagine) che si lascia leggere, fra i più pertinenti
+  for (const q of qs) { if (performance.now() > fine) return null;
+    let L; try { L = await rcCerca(q, tipo); } catch (e) { return null; }
+    const c = L.filter(x => !RC.visti.has(x.titolo)), prova = c.slice(0, 1 + (Math.random() < .5 ? 1 : 0)).concat(c.slice(2, 3));
+    for (const x of prova) { if (performance.now() > fine) return null; const el = tipo === 'film' ? await filmCarica({ ...x }) : await fotoCarica(x); if (el) { RC.visti.add(x.titolo); return { k: tipo === 'film' ? 'v' : 'i', el, titolo: x.titolo }; } } }
+  return null;
+}
+async function rcCarica(s) {
+  s.stato = 'carica'; RC.caricando++;
+  try {
+    const fine = performance.now() + 35000;
+    if (FI.locale) { const v = Math.random() < .5; const el = v ? await filmCarica({ src: pick(['filmprova1.webm', 'filmprova2.webm']) }) : await fotoCarica({ src: pick(['fotoprova1.jpg', 'fotoprova2.jpg']) }); s.media = el ? { k: v ? 'v' : 'i', el, titolo: 'prova' } : null; if (s.s && Math.random() < .7) { const e2 = await fotoCarica({ src: 'fotoprova2.jpg' }); if (e2) s.sopra = { k: 'i', el: e2 }; } }
+    else {
+      const qs = [].concat(s.q || []), ordine = s.t === 'foto' ? ['foto', 'film'] : ['film', 'foto'];
+      if (qs.length) for (const tipo of ordine) { s.media = await rcMedia(qs, tipo, fine); if (s.media) break; }
+      if (s.s && s.media) s.sopra = await rcMedia([].concat(s.s), 'foto', fine + 10000) || await rcMedia([].concat(s.s), 'film', fine + 15000);
+    }
+  } catch (e) {}
+  RC.caricando--; s.stato = s.media || s.g ? 'pronto' : 'vuoto';
+  if (s.scartato) rcLibera(s);
+}
+function rcLibera(s) { for (const m of [s.media, s.sopra]) if (m && m.k === 'v') filmLibera(m.el); s.media = s.sopra = null; }
+function rcPrepara(A, part) {   // il découpage del viaggio, con lo stato di ogni inquadratura
+  if (!part || !Array.isArray(part.racconto) || !part.racconto.length || MANDALA || !FI.ok) return null;
+  return part.racconto.filter(s => s && s.m != null && (s.q || s.g)).map((s, i) => ({ ...s, i, stato: '', A }));
+}
+function rcTick(dt) {   // carica in anticipo le prossime inquadrature, nell'ordine; libera quelle passate
+  const A = ATT.arco; if (!A || !A.rc) return;
+  if (RC.attivo && !(SC.on && SC.o === RC.attivo)) { const o = RC.attivo; RC.attivo = null; for (const it of o.items) { if (it.s.media && it.s.media.k === 'v') try { it.s.media.el.pause(); } catch (e) {} if (it.s.sopra && it.s.sopra.k === 'v') try { it.s.sopra.el.pause(); } catch (e) {}
+      if (it.s.A !== A) rcLibera(it.s); else if (!o.ritorno && (it.s.media || it.s.sopra) && !A.rcVisti.includes(it.s)) A.rcVisti.push(it.s); }
+    while (A.rcVisti.length > 6) rcLibera(A.rcVisti.shift()); }   // le ultime viste restano, per ritornare
+  if ((RC.tick -= dt) > 0) return; RC.tick = .5;
+  const mi = Math.max(0, A.mi), pronte = A.rc.filter(s => s.m >= mi && s.stato === 'pronto').length, prossime = pronte >= 6 ? [] : A.rc.filter(s => s.m >= mi && s.m <= mi + 2 && s.stato === '').slice(0, 4);   // solo i due momenti che vengono, e non più di sei pronte
+  for (const s of prossime) { if (RC.caricando >= 2) break; rcCarica(s); }
+}
+function rcPiano(A, M, idx) {   // le sequenze del momento: quante, quando, quanto dura ogni piano
+  M.rcGruppi = []; if (!A.rc) return;
+  for (const s of A.rc) if (s.m < idx && (s.stato === '' || s.stato === 'pronto' || s.stato === 'carica')) { if (s.stato === 'carica') s.scartato = true; else rcLibera(s); s.stato = 'saltato'; }   // il momento è passato
+  const S = A.rc.filter(s => s.m === idx && s.stato !== 'saltato' && s.stato !== 'fatto'); if (!S.length) return;
+  const L = Math.max(4, M.b - M.a), dS = clamp(L * (RC_FRAZ[M.k] || .6) / S.length, 3, 9), per = dS < 4.5 ? 3 : pick([1, 2, 2, 3]), ng = Math.max(1, Math.ceil(S.length / per));
+  for (let k = 0; k < ng; k++) M.rcGruppi.push({ t: M.a + (k === 0 ? rnd(.6, 2) : L * k / ng + rnd(-1, 1)), shots: S.filter((_, i) => Math.floor(i * ng / S.length) === k), dS });
+}
+function rcPasso(A, M, ta) {   // nel momento, al tempo giusto, la sequenza seguente: se le sue inquadrature sono pronte (o se non si può più aspettare)
+  const G = M.rcGruppi && M.rcGruppi[0]; if (!G || ta < G.t) return;
+  const pronti = G.shots.filter(s => s.stato === 'pronto'), attesa = G.shots.some(s => s.stato === 'carica' || s.stato === ''), tardi = ta > G.t + 10 || ta > M.b - 2.5;
+  if (!pronti.length) { if (!attesa || ta > M.b - 1) M.rcGruppi.shift(); return; }
+  if (attesa && !tardi) return;
+  if (SC.on && SC.tipo !== 'racconto' && SC.tipo !== 'cartello' && ta > G.t + 3) SC.on = false;   // un'altra scena lascia il posto al racconto
+  if (SC.on || MONO.phase || TD.phase || RIT.phase || ATT.vuoto > 0) return;
+  if (rcSequenza(pronti, G.dS)) { M.rcGruppi.shift(); for (const s of G.shots) if (s.stato !== 'fatto') { if (s.stato === 'carica') s.scartato = true; s.stato = 'saltato'; } }
+}
+function rcSequenza(shots, dS, ritorno) {
+  if (!shots.length || SC.on || MONO.phase || RIT.phase || TD.phase) return false;
+  const M = vgMomento(), I = M ? M.i : .5, V = M ? M.v : 0, antico = ATT.epoca === 'antica', oscuro = V < -.3, k = M ? M.k : 'soglia';
+  const items = shots.map(s => { const it = { s, d: ritorno ? rnd(1.3, 2.3) : dS * rnd(.85, 1.15), kb: fotoKB(), vel: 1, rev: false, seme: rnd(100), pos: pick([[0, 0], [0, 0], [-.2, 0], [.2, 0]]) };
+    it.fig = s.g && FG[s.g] && (!s.media || (!ritorno && Math.random() < (k === 'geometria' || k === 'dissoluzione' ? .4 : .22))) ? s.g : null;   // il disegno: da solo, o a volte sopra il mondo vero
+    if (s.media && s.media.k === 'v') { const vm = pick(I < .4 ? ['lento', 'lento', 'normale'] : oscuro ? ['lento', 'lento', 'normale', 'veloce'] : I > .75 ? ['lento', 'normale', 'veloce', 'velocissimo'] : ['lento', 'normale', 'normale', 'veloce']);
+      it.vel = vm === 'lento' ? rnd(.35, .7) : vm === 'normale' ? rnd(.85, 1.1) : vm === 'veloce' ? rnd(1.8, 3) : rnd(3.5, 5); it.rev = Math.random() < (oscuro ? .3 : .12); }
+    return it; });
+  let tratt = pick(I < .45 ? ['vero', 'vero', 'vero', 'respiro'] : I > .75 ? ['vero', 'scia', 'colore', 'caleido', 'specchio', 'negativo', 'onda'] : ['vero', 'vero', 'respiro', 'scia', 'specchio', 'colore']);
+  if (ritorno) tratt = pick(['scia', 'colore', 'caleido', 'negativo', 'onda', 'specchio']);
+  if (antico && /colore|negativo/.test(tratt) && Math.random() < .7) tratt = pick(['vero', 'scia', 'respiro']);
+  const grado = tratt === 'colore' ? 'naturale' : antico ? pick(['seppia', 'seppia', 'bianconero', oscuro ? 'freddo' : 'naturale']) : oscuro ? pick(['bianconero', 'freddo', 'seppia']) : M && M.gradi ? pick(M.gradi) : 'naturale';
+  const o = { racconto: true, ritorno: !!ritorno, items, i: -1, tratt, grado, piena: true, alfa1: true, amp: [rnd(.002, .006), rnd(.012, .025)], dissolvi: Math.random() < (k === 'oceano' || k === 'riverbero' || k === 'rientro' ? .65 : .3),
+    entrata: ritorno ? 'taglio' : pick(['taglio', 'taglio', 'iride', 'grana', 'tendina', 'veneziana', 'bruciatura']), uscita: ritorno ? 'taglio' : pick(['taglio', 'taglio', 'grana', 'iride', 'bruciatura', 'tendina']),
+    cx: rnd(.3, .7), cy: rnd(.3, .7), bande: 5 + ((Math.random() * 10) | 0), oriz: Math.random() < .6, spec: pick(['due', 'due', 'quattro']),
+    buchi: Array.from({ length: 3 + ((Math.random() * 6) | 0) }, (_, i) => ({ x: rnd(.1, .9), y: rnd(.1, .9), s: i ? rnd(0, .45) : 0, k: i ? rnd(.5, 1) : 1.1, f: 3 + ((Math.random() * 5) | 0), ph: rnd(6.28) })),
+    P: currentPalette().c.map(c => c.slice(0, 3)), hue: rnd(360), spicchi: pick([4, 5, 6, 8]), giro: rnd(-.06, .06), sopraBlend: pick(oscuro ? ['screen', 'multiply', 'lighten'] : ['screen', 'screen', 'lighten', 'overlay']), sopraAlfa: rnd(.4, .6),
+    figCol: antico ? '#efe5cc' : pick(['#f6f1e6', '#f6f1e6', '#ffffff']) };
+  o.filtro = Math.random() < (antico ? .05 : I > .75 ? .3 : .08) ? pick(oscuro ? ['notte', 'blu', 'viola', 'polvere'] : FILM_FILTRI_K) : null;
+  o.pellicola = antico && Math.random() < .85;
+  // nei momenti alti a volte il mondo vero vive solo dentro le regioni del flusso, o vi si fonde
+  if (!ritorno && (k === 'geometria' || k === 'dissoluzione') && Math.random() < .45) { if (Math.random() < .5) { o.maschera = pick(['chiare', 'scure', 'tinta']); o.soglia = rnd(.35, .65); } else { o.blend = pick(['screen', 'luminosity', 'hard-light', 'overlay', 'lighten']); o.alfa = rnd(.75, 1); } }
+  let acc = 0; o.inizi = items.map(it => { const a = acc; acc += it.d; return a; });
+  if (!scenaInizia('racconto', o)) return false;
+  SC.tin = o.entrata === 'taglio' ? .05 : rnd(.8, 1.3); SC.tout = o.uscita === 'taglio' ? .05 : rnd(.9, 1.4); SC.hold = Math.max(1, acc - SC.tin);
+  for (const it of items) it.s.stato = 'fatto';
+  RC.attivo = o; return true;
+}
+function rcAvvia(it) { for (const m of [it.s.media, it.s.sopra]) if (m && m.k === 'v') { const v = m.el; try { if (it.rev && m === it.s.media) v.pause(); else { v.loop = true; v.playbackRate = Math.min(6, m === it.s.media ? it.vel : 1); v.play().catch(() => {}); } } catch (e) {} } }
+function rcFerma(it) { for (const m of [it.s.media, it.s.sopra]) if (m && m.k === 'v') try { m.el.pause(); } catch (e) {} }
+function rcDisegna(q, it, w, h, t, tl, u, o, dt) {   // un piano: il mondo vero (o il nero), la sua doppia esposizione, il disegno
+  const s = it.s, m = Math.min(w, h), md = s.media;
+  if (md) { const el = md.el, VW = md.k === 'v' ? el.videoWidth : el.naturalWidth, VH = md.k === 'v' ? el.videoHeight : el.naturalHeight;
+    if (md.k === 'v') { if (!it.c) it.c = { v: el, rev: it.rev, vel: it.vel }; filmPasso(it.c, dt); }
+    if (VW && (md.k === 'i' || el.readyState >= 2)) {
+      const K = it.kb, e2 = K.dolce ? ease(u) : u; let z = md.k === 'v' ? 1.03 + .1 * e2 * (K.z1 > K.z0 ? 1 : -.5) + (K.z1 > K.z0 ? 0 : .08) : K.z0 + (K.z1 - K.z0) * e2;
+      if (o.tratt === 'respiro') z *= 1 + (o.amp[0] + (o.amp[1] - o.amp[0]) * u) * (1 + Math.sin(t * 1.25));
+      const fx = md.k === 'v' ? .5 : K.x0 + (K.x1 - K.x0) * e2, fy = md.k === 'v' ? .5 : K.y0 + (K.y1 - K.y0) * e2, k = Math.max(w / VW, h / VH) * z, dw = VW * k, dh = VH * k;
+      q.save(); q.filter = o.tratt === 'colore' ? `saturate(${2.2 + Math.sin(t * .7)}) contrast(1.1) hue-rotate(${(o.hue + t * 14) % 360}deg)` : o.tratt === 'negativo' ? 'invert(1) hue-rotate(180deg) contrast(1.15)' : FILM_FILTRI[o.filtro] || FILM_GRADI[o.grado];
+      if (o.tratt === 'scia' && it.visto) q.globalAlpha *= .22; it.visto = true;
+      q.drawImage(el, clamp(w / 2 - fx * dw, w - dw, 0), clamp(h / 2 - fy * dh, h - dh, 0), dw, dh); q.restore();
+      if (it.c) it.c.attesa = false;
+    } else if (!it.visto) { q.fillStyle = '#000'; q.fillRect(0, 0, w, h); }
+    // la doppia esposizione: un'altra immagine dello stesso piano, sovrapposta
+    const so = s.sopra; if (so) { const e3 = so.el, SW = so.k === 'v' ? e3.videoWidth : e3.naturalWidth, SH = so.k === 'v' ? e3.videoHeight : e3.naturalHeight;
+      if (SW && (so.k === 'i' || e3.readyState >= 2)) { const k2 = Math.max(w / SW, h / SH) * (1.08 + .12 * u), dw = SW * k2, dh = SH * k2; q.save(); q.globalCompositeOperation = o.sopraBlend; q.globalAlpha *= o.sopraAlfa * Math.min(1, tl / 1.2);
+        q.filter = FILM_GRADI[o.grado] || 'none'; q.drawImage(e3, (w - dw) / 2 + (u - .5) * (dw - w) * .6, (h - dh) / 2, dw, dh); q.restore(); } }
+  } else { q.fillStyle = o.pellicola ? '#0c0a07' : '#000'; q.fillRect(0, 0, w, h); }
+  if (o.filtro && (FILM_TINTE[o.filtro] || o.filtro === 'palette')) { const col = o.filtro === 'palette' ? `rgb(${o.P[(Math.floor(t * .5)) % o.P.length].map(Math.round).join(',')})` : FILM_TINTE[o.filtro];
+    q.save(); q.globalCompositeOperation = 'color'; q.globalAlpha *= .85; q.fillStyle = col; q.fillRect(0, 0, w, h); q.restore(); }
+  if (it.fig) { const dur = Math.max(1, it.d), uf = clamp(tl / (dur * (md ? .55 : .6)), 0, 1), sz = m * (md ? .3 : .36), a = md ? Math.min(1, tl / .8) : 1;
+    q.save(); q.globalAlpha *= a; figuraDraw(q, it.fig, w / 2 + it.pos[0] * w * (md ? 1 : .3), h / 2 + it.pos[1] * h, sz, uf, t, it.seme, o.figCol, Math.max(1.6, m * .0055)); q.restore(); }
+}
+SCENE.racconto = (g, w, h, t, dt, o) => {
+  const S0 = SC, m = Math.min(w, h); let i = 0; while (i < o.items.length - 1 && t >= o.inizi[i + 1]) i++;
+  if (i !== o.i) { const prec = o.items[o.i]; o.i = i; o.ti = t; rcAvvia(o.items[i]); if (prec) { if (o.dissolvi) o.prec = prec; else rcFerma(prec); } }
+  const it = o.items[i], tl = t - o.inizi[i], fine = i < o.items.length - 1 ? o.inizi[i + 1] : S0.tin + S0.hold + S0.tout, u = clamp(tl / Math.max(.1, fine - o.inizi[i]), 0, 1);
+  if (!o.fc) { o.fc = document.createElement('canvas'); o.fc.width = w; o.fc.height = h; o.fx = o.fc.getContext('2d'); }
+  const q = o.fx; q.save(); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over';
+  rcDisegna(q, it, w, h, t, tl, u, o, dt);
+  if (o.prec) { const xf = 1 - tl / .8; if (xf > 0) { q.globalAlpha = xf; rcDisegna(q, o.prec, w, h, t, tl + o.prec.d, 1, o, dt); q.globalAlpha = 1; } else { rcFerma(o.prec); o.prec = null; } }   // la dissolvenza incrociata fra due piani
+  q.restore();
+  if (o.tratt === 'specchio') { q.save(); q.translate(w, 0); q.scale(-1, 1); q.drawImage(o.fc, 0, 0, w / 2, h, 0, 0, w / 2, h); q.restore();
+    if (o.spec === 'quattro') { q.save(); q.translate(0, h); q.scale(1, -1); q.drawImage(o.fc, 0, 0, w, h / 2, 0, 0, w, h / 2); q.restore(); } }
+  else if (o.tratt === 'caleido') { if (!o.tmp) { o.tmp = document.createElement('canvas'); o.tmp.width = w; o.tmp.height = h; o.tg = o.tmp.getContext('2d'); }
+    o.tg.clearRect(0, 0, w, h); o.tg.drawImage(o.fc, 0, 0); const n = o.spicchi, R = Math.hypot(w, h), a2 = Math.PI / n, cx = w / 2, cy = h / 2;
+    for (let j = 0; j < 2 * n; j++) { q.save(); q.translate(cx, cy); q.rotate(j * a2 + t * o.giro); if (j % 2) q.scale(1, -1); q.beginPath(); q.moveTo(0, 0); q.lineTo(R, -Math.tan(a2 / 2) * R * 1.02); q.lineTo(R, Math.tan(a2 / 2) * R * 1.02); q.closePath(); q.clip(); q.drawImage(o.tmp, -cx * .6, -cy, w, h); q.restore(); } }
+  else if (o.tratt === 'onda') { if (!o.tmp) { o.tmp = document.createElement('canvas'); o.tmp.width = w; o.tmp.height = h; o.tg = o.tmp.getContext('2d'); }
+    o.tg.clearRect(0, 0, w, h); o.tg.drawImage(o.fc, 0, 0); const st = Math.max(3, Math.round(h / 90)), A = w * .016 * (1 + Math.sin(t * .5)); q.clearRect(0, 0, w, h);
+    for (let y = 0; y < h; y += st) q.drawImage(o.tmp, 0, y, w, st, Math.sin(y * .018 + t * 1.6) * A, y, w, st); }
+  if (o.pellicola) pellicola(q, w, h, t, o.tratt === 'scia' ? .3 : 1, o.tratt === 'scia');
+  filmUscitaDraw(g, w, h, t, o, S0, m);
 };
 
 /* =================== IL VIAGGIO: l'arco della regia è un trip ===================
@@ -4913,34 +5161,36 @@ function vgPartitura() {   // una partitura non suonata di recente; ogni tanto u
 }
 const vgMomento = () => ATT.on && REGIA.on && ATT.arco && ATT.arco.momenti ? ATT.arco.momenti[Math.max(0, ATT.arco.mi)] : null;
 const vgProssimo = () => ATT.on && REGIA.on && ATT.arco && ATT.arco.momenti ? ATT.arco.momenti[ATT.arco.mi + 1] || null : null;
-function vgPesi(w) { const M = vgMomento(); if (!M) return; for (const m in w) w[m] *= pesoDi(M.pesi, m); }
+function vgPesi(w) { const M = vgMomento(); if (!M) return; for (const m in w) w[m] *= pesoDi(M.pesi, m);
+  if (ATT.arco && ATT.arco.rc) { for (const m of ['film', 'foto']) if (w[m] != null) w[m] *= .25; if (w.velo != null) w.velo *= .5; } }   // con il découpage il mondo vero è quello del racconto
 function vgRespiro(dt, amp) {   // le superfici respirano: tutta l'immagine si allarga e si stringe appena
   ATT.resp = (ATT.resp || 0) + ((amp || 0) - (ATT.resp || 0)) * Math.min(1, dt * .25);
   const s = ATT.resp > .0005 ? 'scale(' + (1 + ATT.resp * (1 + Math.sin(ATT.t * 1.47))).toFixed(5) + ')' : ''; if (view.style.transform !== s) view.style.transform = s;
 }
 function vgEntra(M, P0) {   // le soglie fra un momento e l'altro
-  REGIA.tempo = pick(M.tempi); if (MANDALA && REGIA.tempo === 'frenesia') REGIA.tempo = 'veloce'; REGIA.tT = rnd(8, 16); S.tscaleT = rnd(...T().ts); if (!M.respiri) ATT.breath = null;
+  REGIA.tempo = pick(M.tempi); if (MANDALA && (REGIA.tempo === 'frenesia' || REGIA.tempo === 'veloce')) REGIA.tempo = 'medio'; REGIA.tT = rnd(8, 16); S.tscaleT = rnd(...T().ts); if (!M.respiri) ATT.breath = null;
   if (/fasi/.test(location.search)) note('viaggio · ' + M.k + ' · ' + (ATT.arco.part ? ATT.arco.part.id : 'inventato, ' + ATT.assetto));
   const occupato = SC.on || MONO.phase || MO.phase || RIT.phase || TD.phase || FO.kind, A = ATT.arco;
   ATT.racconto = M.k === 'geometria' ? rnd(7, 12) : rnd(1, 3);   // ogni momento si apre presto con i suoi segni
+  const conRc = !!(A && A.rc && A.rc.some(s => s.m === A.mi));   // il momento ha le sue inquadrature: aprono loro
   if (MANDALA) {   // nel mandala il viaggio cambia solo il passo e i pesi: niente bianchi né neri improvvisi, niente sovraccarico
-    if (M.k === 'geometria' && !occupato && (!P0 || P0.k === 'soglia')) fosfeni('chiusi');
+    if (M.k === 'geometria' && !occupato && (!P0 || P0.k === 'soglia')) fosfeni('mackay');   // nel mandala gli occhi non si chiudono (sarebbe buio): arrivano i raggi di MacKay
     return;
   }
   switch (M.k) {
-    case 'soglia': if (!occupato) film(); break;
+    case 'soglia': if (!occupato && !conRc) film(); break;
     case 'geometria': if (!occupato && (!P0 || P0.k === 'soglia')) fosfeni('chiusi'); break;   // si chiudono gli occhi e arrivano i reticoli
     case 'dissoluzione': REGIA.over = performance.now() + rnd(2, 3.5) * 1000; S.tscaleT = 3.8; break;
     case 'oceano': ATT.vuoto = rnd(1.4, 2.6) * (.6 + M.i * .6); ATT.vuotoC = M.v < -.3 ? '#000' : '#fff'; A.dopo = { film: pick(M.film.filter(f => /mare|nuvole|fondale|vuoto|luce|cosmo/.test(f)).concat(['mare'])), alt: 'cielo' }; break;   // il bianco, poi il mare
-    case 'rientro': if (P0 && P0.k === 'dissoluzione') { ATT.vuoto = rnd(1.5, 2.5); ATT.vuotoC = '#000'; A.dopo = { film: M.film[0] || pick(M.filmFase) }; } else if (!occupato) film(); break;   // senza oceano: si cade nel buio, poi il mondo
+    case 'rientro': if (P0 && P0.k === 'dissoluzione') { ATT.vuoto = rnd(1.5, 2.5); ATT.vuotoC = '#000'; A.dopo = { film: M.film[0] || pick(M.filmFase) }; } else if (!occupato && !conRc) film(); break;   // senza oceano: si cade nel buio, poi il mondo
     case 'riverbero': if (!occupato) { FERMO.until = performance.now() + rnd(1.5, 2.5) * 1000; FERMO.colorsStill = false; } break;
   }
 }
 function vgSalta() {   // (tasto) il momento successivo
   const A = ATT.arco; if (!A || !A.momenti) return; const M = A.momenti[A.mi + 1]; if (!M) { attArco(); return; } A.t0 = ATT.t - M.a - .01; }
 
-/* =================== MANDALA PSICHEDELICA: tutto intorno a un centro ===================
-   Variazione di PSICHEDELICO (pagina /mandala-psichedelica/, oppure ?mandala): un film astratto a variazione continua, tutto dentro un cerchio.
+/* =================== MANDALA PSICHEDELICO: tutto intorno a un centro ===================
+   Variazione di PSICHEDELICO (pagina /mandala-psichedelico/, oppure ?mandala): un film astratto a variazione continua, tutto dentro un cerchio.
    Solo astrazione: il flusso stocastico, i motori caotici, le geometrie, i fosfeni (niente spezzoni, figure, lettere, lampi, 3D).
    Quello che il flusso produce passa per un mandala di anelli concentrici: ogni anello ha il suo numero di spicchi specchiati, il suo verso
    di rotazione, la sua FORMA (cerchio, onde che respirano, loto a punte, poligono, stella, il quadrato con le quattro porte dei mandala
@@ -4949,9 +5199,11 @@ function vgSalta() {   // (tasto) il momento successivo
    trasforma punto per punto. A tratti gli anelli FIORISCONO: nascono al centro, si allargano piano e si sciolgono nel bordo, mentre altri
    nascono dietro di loro. Al centro il bindu. Fuori dal cerchio, il nero: niente esce dal mandala. */
 const MANDALA = !!window.MANDALA || /mandala/.test(location.search);
-const MD_NO = new Set(['glitch', 'scossa', 'lampeggio', 'sovraccarico', 'lettera', 'film', 'velo', 'foto', 'microscopio', 'cielo', 'barocco', 'poesia', 'escher', 'bosch', 'tre', 'ambigua', 'volto', 'trasparenza', 'fluido', 'pixel', 'lotta']);
+const MD_NO = new Set(['mandala', 'glitch', 'scossa', 'lampeggio', 'sovraccarico', 'lettera', 'film', 'velo', 'foto', 'microscopio', 'cielo', 'barocco', 'poesia', 'escher', 'bosch', 'tre', 'ambigua', 'volto', 'trasparenza', 'fluido', 'pixel', 'lotta']);
 const MD_MOTORI_NO = new Set(['lettere', 'boetti', 'sagome', 'bestiario', 'volto', 'ambigua', 'illusioni']);
-const MD = { t: 0, prossimo: 3, anelli: null, src: null, out: null, sp: null, lastCut: 0, modo: 'fermo', modoT: rnd(25, 50), bindu: { r: rnd(.015, .03), c: 0, stella: Math.random() < .5 } };
+const MD = { t: 0, prossimo: 3, anelli: null, src: null, out: null, sp: null, pura: null, lastCut: 0, modo: 'fermo', modoT: rnd(25, 50), ultimo: 0, costo: 0, bindu: { r: rnd(.015, .03), rT: .02, c: 0, stella: Math.random() < .5, sa: 1 } };
+// il flusso così com'era prima di diventare mandala: chi fotografa l'immagine (i passaggi, la ripetizione) fotografa questo, non il mandala già fatto con i suoi angoli neri
+function vistaPura() { return MANDALA && MD.pura && MD.pura.width === view.width && MD.pura.height === view.height ? MD.pura : view; }
 const MD_FORME = ['cerchio', 'onde', 'onde', 'loto', 'loto', 'loto', 'poligono', 'stella', 'stella', 'porte'];
 const MD_ORNATI = ['nessuno', 'nessuno', 'perle', 'perle', 'raggi', 'dentelli', 'doppio', 'petali', 'petali'];
 function mdForma(bordo) {
@@ -4961,10 +5213,10 @@ function mdForma(bordo) {
 }
 function mdAnello(i, n) {   // un anello: raggio (0..1), spicchi, forma, ornamento, velocità, punto del flusso da cui attinge
   return { r: 1 - i / n * rnd(.85, 1.05), rT: 0, k: pick([3, 4, 5, 6, 6, 8, 8, 10, 12, 16]), k0: 0, km: 1, forma: mdForma(i === 0), forma0: null, fm: 1, orn: pick(MD_ORNATI), np: pick([12, 16, 24, 24, 32, 48]),
-    vel: rnd(.02, .12) * pick([-1, 1]), ang: rnd(6.28), fx: rnd(6.28), fy: rnd(6.28), wx: rnd(.05, .18), wy: rnd(.04, .16), sc: rnd(.7, 1.3), ph: rnd(6.28),
-    hue: i === n - 1 && Math.random() < .5, piatto: i > 0 && Math.random() < .12, pc: (Math.random() * 5) | 0, cresce: rnd(.035, .06), bordo: i === 0 };
+    vel: 0, velT: rnd(.02, .12) * pick([-1, 1]), ang: rnd(6.28), pa: 0, orn0: null, oa: 1, nasce: i === 0 ? 1 : 0, fx: rnd(6.28), fy: rnd(6.28), wx: rnd(.05, .18), wy: rnd(.04, .16), sc: rnd(.7, 1.3), ph: rnd(6.28),
+    hue: i === n - 1 && Math.random() < .5, piatto: i > 0 && Math.random() < .12, pc: (Math.random() * 5) | 0, cresce: rnd(.035, .06), bordo: i === 0 };   // vel insegue velT, pa insegue piatto, oa fa sfumare l'ornamento nuovo sul vecchio, nasce fa entrare l'anello
 }
-function mdNuovo() { const n = 3 + ((Math.random() * 4) | 0); MD.anelli = Array.from({ length: n }, (_, i) => mdAnello(i, n)); MD.anelli.forEach(a => { a.rT = a.r; }); }
+function mdNuovo() { const n = 3 + ((Math.random() * 4) | 0); MD.anelli = Array.from({ length: n }, (_, i) => mdAnello(i, n)); MD.anelli.forEach(a => { a.rT = a.r; a.vel = a.velT; a.pa = a.piatto ? 1 : 0; a.nasce = 1; }); }
 function mdCambiaK(a, k) { if (k === a.k) return; a.k0 = a.km < .5 ? a.k0 : a.k; a.k = k; a.km = 0; }   // gli spicchi nuovi sfumano sopra i vecchi
 function mdCambiaForma(a) { a.forma0 = { ...a.forma, mix: a.forma0 && a.fm < 1 ? { f0: a.forma0, fm: a.fm } : null }; a.forma = mdForma(a.bordo); a.fm = 0; }
 function mdRidistribuisci() { const A = MD.anelli.slice().sort((x, y) => y.r - x.r), n = A.length; A.forEach((b, i) => { b.rT = i ? clamp((1 - i / n) * rnd(.8, 1.1), .06, .97) : 1; }); }
@@ -4975,9 +5227,9 @@ function mdSvolta() {   // a ogni svolta cambia una cosa sola, e piano: gli spic
   const a = pick(A), y = Math.random();
   if (y < .4) mdCambiaK(a, pick([3, 4, 5, 6, 8, 10, 12, 16, 20].filter(k => k !== a.k)));
   else if (y < .7) mdCambiaForma(a);
-  else if (y < .85) a.orn = pick(MD_ORNATI.filter(o => o !== a.orn));
-  else if (y < .93) a.vel = -a.vel;
-  else if (!a.bordo) a.piatto = !a.piatto;
+  else if (y < .85) { a.orn0 = a.oa < .5 && a.orn0 ? a.orn0 : a.orn; a.orn = pick(MD_ORNATI.filter(o => o !== a.orn)); a.oa = 0; }   // l'ornamento nuovo appare sul vecchio che svanisce
+  else if (y < .93) a.velT = -a.velT;   // il verso si inverte rallentando, mai di colpo
+  else if (!a.bordo) a.piatto = !a.piatto;   // la fascia di colore pieno sfuma dentro o fuori
   if (MD.modo === 'fermo' && Math.random() < .3) mdRidistribuisci();
 }
 // le forme: il raggio del contorno, in frazioni del raggio dell'anello (mai oltre 1), alla direzione th (già nel riferimento dell'anello)
@@ -5032,52 +5284,72 @@ function mdFascia(og, cx, cy, R, a, t, ang, k, al) {   // lo spicchio di flusso 
   for (let j = 0; j < k; j++) { og.save(); og.rotate(2 * j * al2); og.drawImage(sp, 0, 0, Rw, hW, 0, 0, Rw, hW); og.restore(); og.save(); og.rotate((2 * j + 2) * al2); og.scale(1, -1); og.drawImage(sp, 0, 0, Rw, hW, 0, 0, Rw, hW); og.restore(); }   // spicchi specchiati: i bordi combaciano
   og.restore();
 }
-function mandalaDraw(dt) {
+function mandalaDraw(_, riuso) {   // riuso: il fotogramma intermedio, a 60 al secondo, con il flusso dell'ultimo fotogramma
   if (!MANDALA) return;
   if (!MD.anelli) mdNuovo();
+  const t0 = performance.now(), dt = Math.min(.1, (t0 - (MD.ultimo || t0)) / 1000); MD.ultimo = t0;
   MD.t += dt; const t = MD.t, A = MD.anelli;
   if (REGIA.n !== MD.lastCut) { MD.lastCut = REGIA.n; if (Math.random() < .25) mdSvolta(); }
   if ((MD.prossimo -= dt) <= 0) { MD.prossimo = rnd(3, 10) / (REGIA.tempo === 'veloce' ? 1.6 : 1); mdSvolta(); }
   // il modo: fermo (gli anelli restano dove sono) o fiorire (nascono al centro e si allargano fino al bordo)
   if ((MD.modoT -= dt) <= 0) { MD.modo = MD.modo === 'fermo' ? 'fiorire' : 'fermo'; MD.modoT = MD.modo === 'fiorire' ? rnd(35, 80) : rnd(30, 70); if (MD.modo === 'fermo') mdRidistribuisci(); }
-  for (const a of A) { a.km = Math.min(1, a.km + dt / 2.6); a.fm = Math.min(1, a.fm + dt / 3.2); if (a.fm >= 1) a.forma0 = null; }
+  for (const a of A) { a.km = Math.min(1, a.km + dt / 2.6); a.fm = Math.min(1, a.fm + dt / 3.2); if (a.fm >= 1) a.forma0 = null;
+    a.vel += (a.velT - a.vel) * Math.min(1, dt * .4); a.pa += ((a.piatto ? 1 : 0) - a.pa) * Math.min(1, dt * .45); a.oa = Math.min(1, a.oa + dt / 2.5); if (a.oa >= 1) a.orn0 = null; a.nasce = Math.min(1, a.nasce + dt / 2.2); }
   if (MD.modo === 'fiorire') {
     for (const a of A) if (!a.bordo) { a.r += a.r * a.cresce * dt + .002 * dt; a.rT = a.r; }
-    for (let i = A.length - 1; i >= 0; i--) if (!A[i].bordo && A[i].r > .985) A.splice(i, 1);   // l'anello si scioglie nel bordo
+    for (let i = A.length - 1; i >= 0; i--) if (!A[i].bordo && A[i].r > .995) A.splice(i, 1);   // l'anello si scioglie nel bordo (sfuma prima di sparire)
     const minR = Math.min(...A.filter(a => !a.bordo).map(a => a.r), 1);
-    if (A.length < 8 && minR > rnd(.09, .16)) { const a = mdAnello(1, 2); a.bordo = false; a.r = a.rT = .045; a.hue = Math.random() < .2; A.push(a); }   // ne nasce un altro al centro
+    if (A.length < 8 && minR > .12) { const a = mdAnello(1, 2); a.bordo = false; a.r = a.rT = .045; a.hue = Math.random() < .2; a.vel = a.velT; a.pa = a.piatto ? 1 : 0; A.push(a); }   // ne nasce un altro al centro
   } else for (const a of A) a.r += (a.rT - a.r) * Math.min(1, dt * .6);
   for (let i = A.length - 1; i >= 0; i--) if (A[i].muore && A[i].r < .01) A.splice(i, 1);
   if (!A.some(a => a.bordo)) { A.sort((x, y) => y.r - x.r); A[0].bordo = true; A[0].rT = 1; }
   const W = view.width, H = view.height, S = Math.min(Math.round(Math.min(H, W)), [640, 520, 400, 320][QUAL.liv]), half = S / 2;
   if (!MD.out || MD.out.width !== S) { for (const k of ['src', 'out', 'sp', 'src2']) { MD[k] = document.createElement('canvas'); MD[k].width = MD[k].height = S; } MD.sp.width = Math.ceil(S * .6) + 2; MD.src.width = MD.src.height = S / 2; }
-  // il flusso di questo fotogramma, così com'è: la materia del mandala
-  const sg = MD.src.getContext('2d'), Q = Math.min(W, H), s1 = S / 2; sg.drawImage(view, (W - Q) / 2, (H - Q) / 2, Q, Q, 0, 0, s1, s1);
-  const s2 = MD.src2.getContext('2d');   // il flusso specchiato tutto intorno, così lo spicchio non esce mai nel vuoto
-  for (let iy = -1; iy <= 1; iy++) for (let ix = -1; ix <= 1; ix++) { s2.save(); s2.translate(s1 / 2 + ix * s1, s1 / 2 + iy * s1); if (ix) { s2.translate(s1, 0); s2.scale(-1, 1); } if (iy) { s2.translate(0, s1); s2.scale(1, -1); } s2.drawImage(MD.src, 0, 0); s2.restore(); }
+  // il flusso di questo fotogramma, così com'è: la materia del mandala (nel fotogramma intermedio resta quella di prima)
+  const s1 = S / 2, Q = Math.min(W, H);
+  if (!riuso || !MD.pronto) {
+    if (!MD.pura || MD.pura.width !== W || MD.pura.height !== H) { MD.pura = document.createElement('canvas'); MD.pura.width = W; MD.pura.height = H; }
+    MD.pura.getContext('2d').drawImage(view, 0, 0);   // la copia del flusso puro, per chi deve fotografarlo
+    const sg = MD.src.getContext('2d'); sg.globalAlpha = 1; sg.globalCompositeOperation = 'source-over'; sg.drawImage(view, (W - Q) / 2, (H - Q) / 2, Q, Q, 0, 0, s1, s1);
+    // la guardia del buio: se la materia si fa scura (una scena su fondo nero, una forma piena), vi si mescola piano l'ultima materia luminosa,
+    // schiarendo (i dettagli chiari della scena restano): il cerchio non si spegne mai, e il passaggio è continuo
+    if (!MD.lc) { MD.lc = document.createElement('canvas'); MD.lc.width = MD.lc.height = 8; MD.lg = MD.lc.getContext('2d', { willReadFrequently: true }); MD.buio = 0; MD.memT = 0; }
+    MD.lg.drawImage(MD.src, 0, 0, 8, 8); const ld = MD.lg.getImageData(0, 0, 8, 8).data; let lum = 0; for (let i = 0; i < ld.length; i += 4) lum += (.3 * ld[i] + .59 * ld[i + 1] + .11 * ld[i + 2]) / 255; lum /= 64;
+    MD.buio += (clamp((.2 - lum) / .14, 0, 1) - MD.buio) * Math.min(1, dt * 2.5);
+    if (lum > .24 && (MD.memT -= dt) <= 0) { MD.memT = .6; if (!MD.mem || MD.mem.width !== MD.src.width) { MD.mem = document.createElement('canvas'); MD.mem.width = MD.mem.height = MD.src.width; } MD.mem.getContext('2d').drawImage(MD.src, 0, 0); }
+    if (MD.mem && MD.buio > .01) { sg.save(); sg.globalCompositeOperation = 'lighten'; sg.globalAlpha = Math.min(1, MD.buio * 1.1); sg.drawImage(MD.mem, 0, 0); sg.restore(); }
+    const s2 = MD.src2.getContext('2d');   // il flusso specchiato tutto intorno, così lo spicchio non esce mai nel vuoto
+    for (let iy = -1; iy <= 1; iy++) for (let ix = -1; ix <= 1; ix++) { s2.save(); s2.translate(s1 / 2 + ix * s1, s1 / 2 + iy * s1); if (ix) { s2.translate(s1, 0); s2.scale(-1, 1); } if (iy) { s2.translate(0, s1); s2.scale(1, -1); } s2.drawImage(MD.src, 0, 0); s2.restore(); }
+    MD.pronto = true;
+  }
   const og = MD.out.getContext('2d'); og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'source-over'; og.globalAlpha = 1; og.filter = 'none'; og.fillStyle = '#000'; og.fillRect(0, 0, S, S);
   const breath = 1 + .018 * Math.sin(t * .9) + .008 * Math.sin(t * 2.3), Rm = half * .97 * breath, P = palCss();
   const L = A.slice().sort((x, y) => y.r - x.r);   // dal più esterno al più interno: ogni anello copre il precedente dentro il suo bordo
+  const PC = currentPalette().c, colore = x => { const n = PC.length, i = Math.floor(x), f = x - i, e = f * f * (3 - 2 * f), A1 = PC[((i % n) + n) % n], B1 = PC[(((i + 1) % n) + n) % n]; return `rgb(${[0, 1, 2].map(j => Math.round(A1[j] + (B1[j] - A1[j]) * e)).join(',')})`; };   // i colori scivolano l'uno nell'altro
   L.forEach((a, i) => {
     const R = Rm * a.r; a.ang += a.vel * dt; if (R < 2) return;
-    const Rin = L[i + 1] ? Rm * L[i + 1].r : 0;
-    og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.clip();
+    const Rin = L[i + 1] ? Rm * L[i + 1].r : 0, aa = a.bordo ? 1 : a.nasce * clamp((.995 - a.r) / .07, 0, 1);   // l'anello che nasce entra piano; quello che arriva al bordo si scioglie
+    if (aa <= .01) return;
+    og.save(); og.globalAlpha = aa; og.beginPath(); mdPath(og, half, half, R, a, t); og.clip();
     og.fillStyle = '#000'; og.fill();
-    if (a.piatto) { og.fillStyle = P[(a.pc + Math.floor(t / 9)) % P.length]; og.fill(); }   // la fascia di colore pieno
-    else { if (a.km < 1 && a.k0) mdFascia(og, half, half, R, a, t, a.ang, a.k0, 1); mdFascia(og, half, half, R, a, t, a.ang, a.k, a.km < 1 && a.k0 ? ease(a.km) : 1); }
+    if (a.pa < .999) { if (a.km < 1 && a.k0) mdFascia(og, half, half, R, a, t, a.ang, a.k0, aa); mdFascia(og, half, half, R, a, t, a.ang, a.k, aa * (a.km < 1 && a.k0 ? ease(a.km) : 1)); }
+    if (a.pa > .001) { og.globalAlpha = aa * ease(a.pa); og.fillStyle = colore(a.pc + t / 9); og.fill(); }   // la fascia di colore pieno, che sfuma
     og.restore();
-    if (a.hue) { og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.globalCompositeOperation = 'hue'; og.globalAlpha = .5; og.fillStyle = `hsl(${(t * 20) % 360},90%,50%)`; og.fill(); og.restore(); }   // il centro che cambia colore piano
-    if (a.orn !== 'nessuno') mdOrnato(og, half, R, Rin, a, t, S, P);
-    og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.lineWidth = Math.max(1.5, S * .004); og.strokeStyle = '#000'; og.stroke(); og.restore();   // il confine nero fra gli anelli
+    if (a.hue) { og.save(); og.beginPath(); mdPath(og, half, half, R, a, t); og.globalCompositeOperation = 'hue'; og.globalAlpha = .5 * aa; og.fillStyle = `hsl(${(t * 20) % 360},90%,50%)`; og.fill(); og.restore(); }   // il centro che cambia colore piano
+    if (a.orn0 && a.orn0 !== 'nessuno') { og.save(); og.globalAlpha = aa * (1 - ease(a.oa)); mdOrnato(og, half, R, Rin, { ...a, orn: a.orn0 }, t, S, P); og.restore(); }
+    if (a.orn !== 'nessuno') { og.save(); og.globalAlpha = aa * (a.orn0 ? ease(a.oa) : 1); mdOrnato(og, half, R, Rin, a, t, S, P); og.restore(); }
+    og.save(); og.globalAlpha = aa; og.beginPath(); mdPath(og, half, half, R, a, t); og.lineWidth = Math.max(1.5, S * .004); og.strokeStyle = '#000'; og.stroke(); og.restore();   // il confine nero fra gli anelli
   });
   // il bindu: il punto al centro
-  { const B = MD.bindu, rb = S * B.r * (1 + .08 * Math.sin(t * 1.3)); og.save(); og.translate(half, half); og.lineWidth = Math.max(1.5, S * .003); og.strokeStyle = '#000';
-    if (B.stella) { og.rotate(t * .1); og.beginPath(); for (let j = 0; j < 16; j++) { const rr = j % 2 ? rb * .5 : rb * 1.25, th = j * Math.PI / 8; j ? og.lineTo(Math.cos(th) * rr, Math.sin(th) * rr) : og.moveTo(rr, 0); } og.closePath(); og.fillStyle = P[(Math.floor(t / 6) + 1) % P.length]; og.fill(); og.stroke(); }
-    og.beginPath(); og.arc(0, 0, rb * .55, 0, 6.2832); og.fillStyle = P[Math.floor(t / 6) % P.length]; og.fill(); og.stroke(); og.restore();
-    if (Math.random() < dt / 40) { B.stella = !B.stella; B.r = rnd(.012, .03); } }
+  { const B = MD.bindu; B.r += (B.rT - B.r) * Math.min(1, dt * .3); B.sa += ((B.stella ? 1 : 0) - B.sa) * Math.min(1, dt * .5);
+    const rb = S * B.r * (1 + .08 * Math.sin(t * 1.3)); og.save(); og.translate(half, half); og.lineWidth = Math.max(1.5, S * .003); og.strokeStyle = '#000';
+    if (B.sa > .01) { og.save(); og.globalAlpha = B.sa; og.rotate(t * .1); og.beginPath(); for (let j = 0; j < 16; j++) { const rr = j % 2 ? rb * .5 : rb * 1.25, th = j * Math.PI / 8; j ? og.lineTo(Math.cos(th) * rr, Math.sin(th) * rr) : og.moveTo(rr, 0); } og.closePath(); og.fillStyle = colore(t / 6 + 1); og.fill(); og.stroke(); og.restore(); }
+    og.beginPath(); og.arc(0, 0, rb * .55, 0, 6.2832); og.fillStyle = colore(t / 6); og.fill(); og.stroke(); og.restore();
+    if (Math.random() < dt / 40) { B.stella = !B.stella; B.rT = rnd(.012, .03); } }
   // fuori dal cerchio il nero; il mandala al centro dello schermo
   vctx.save(); vctx.setTransform(1, 0, 0, 1, 0, 0); vctx.globalAlpha = 1; vctx.globalCompositeOperation = 'source-over'; vctx.filter = 'none'; vctx.fillStyle = '#000'; vctx.fillRect(0, 0, W, H);
   const D = Math.min(W, H); vctx.imageSmoothingEnabled = true; vctx.imageSmoothingQuality = 'high'; vctx.beginPath(); vctx.arc(W / 2, H / 2, D / 2, 0, 6.2832); vctx.clip(); vctx.drawImage(MD.out, (W - D) / 2, (H - D) / 2, D, D); vctx.restore();
+  MD.costo = .9 * MD.costo + .1 * (performance.now() - t0);
 }
 
 /* =================== REGIA DELL'ATTENZIONE =================== */
@@ -5104,8 +5376,10 @@ function attArco() {   // un nuovo viaggio: una partitura (o un viaggio inventat
   const climaxT = cm.a + (cm.b - cm.a) * rnd(.4, .7), primo = momenti[1] ? Math.min(momenti[1].a, climaxT * .5) : len * .1;
   const filo = MANDALA ? null : vgFilo(momenti); if (filo) ATT.fili.push(filo);
   const n = 3 + ((Math.random() * 3) | 0), capitoli = Array.from({ length: n }, (_, i) => primo + Math.max(0, climaxT - primo - 4) * (i + rnd(.2, .8)) / n).concat([climaxT]);
-  const cart = !MANDALA && CARTELLI && REGIA.on && part ? cartello(part) : false;   // il cartello: il viaggio comincia quando si spegne
-  ATT.arco = { t0: ATT.t + (cart ? CART_T : 0), len, climax: climaxT / len, filo, filoClip: null, capitoli, fatti: 0, n: capitoli.length, momenti, part, mi: -1, dopo: null };
+  const cart = !MANDALA && CARTELLI && REGIA.on && part ? cartello(part) : 0;   // il cartello: il viaggio comincia quando si spegne
+  const vecchio = ATT.arco; if (vecchio && vecchio.rc) for (const s of vecchio.rc) { if (s.stato === 'carica') s.scartato = true; else if (!(RC.attivo && RC.attivo.items.some(it => it.s === s))) rcLibera(s); }   // le inquadrature del viaggio di prima si liberano
+  ATT.arco = { t0: ATT.t + cart, len, climax: climaxT / len, filo, filoClip: null, capitoli, fatti: 0, n: capitoli.length, momenti, part, mi: -1, dopo: null, rcVisti: [] };
+  ATT.arco.rc = rcPrepara(ATT.arco, part);
   ATT.racconto = rnd(1, 3);
 }
 // il lettering di SLOGAN: maiuscolo, Archivo nerissimo e largo, ogni riga ingrandita fino a toccare i due bordi,
@@ -5130,10 +5404,12 @@ function scrittaSlogan(g, testo, w, h, colore) {
 function lampoPrepara() {   // un'immagine forte da far comparire per un attimo: un dettaglio di un'immagine del racconto, un fotogramma vero, Bosch, una lettera
   const w = view.width >> 1, h = view.height >> 1, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), m = Math.min(w, h);
   const M = vgMomento(), fl = FT.archivio.concat(FT.pronti).filter(f => !M || M.foto.includes(f.tema) || (M.segni || []).includes(f.tema)), fv = FI.archivio.filter(x => !x.inUso && x.v.readyState >= 2 && x.v.videoWidth);
-  const scelte = ['lettera']; if (BOSCH.img.length) scelte.push('bosch'); if (fl.length) scelte.push('foto', 'foto', 'foto'); if (fv.length) scelte.push('film', 'film');
+  const rv = (ATT.arco && ATT.arco.rcVisti || []).filter(s => s.media && (s.media.k === 'i' || s.media.el.readyState >= 2));
+  const scelte = ['lettera']; if (BOSCH.img.length) scelte.push('bosch'); if (fl.length) scelte.push('foto', 'foto', 'foto'); if (fv.length) scelte.push('film', 'film'); if (rv.length) scelte.push('racconto', 'racconto', 'racconto', 'racconto');
   const k = pick(scelte); g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
   if (k === 'bosch') { const im = pick(BOSCH.img), z = rnd(3, 7), sw = im.naturalWidth / z, sh = sw * h / w; g.drawImage(im, rnd(0, im.naturalWidth - sw), rnd(0, Math.max(1, im.naturalHeight - sh)), sw, sh, 0, 0, w, h); }
   else if (k === 'foto') { const im = pick(fl).im, z = rnd(1.5, 4), sw = Math.min(im.naturalWidth, im.naturalHeight * w / h) / z, sh = sw * h / w; g.filter = pick(['none', 'none', 'contrast(1.4) grayscale(1)', 'contrast(1.2) saturate(1.6)']); g.drawImage(im, rnd(0, im.naturalWidth - sw), rnd(0, Math.max(1, im.naturalHeight - sh)), sw, sh, 0, 0, w, h); g.filter = 'none'; }
+  else if (k === 'racconto') { const md = pick(rv).media, el = md.el, VW = md.k === 'v' ? el.videoWidth : el.naturalWidth, VH = md.k === 'v' ? el.videoHeight : el.naturalHeight, kk = Math.max(w / VW, h / VH) * rnd(1.2, 2.4); g.filter = pick(['none', 'contrast(1.5) grayscale(1)', 'invert(1)', 'saturate(2.5)']); g.drawImage(el, (w - VW * kk) * rnd(0, 1), (h - VH * kk) * rnd(0, 1), VW * kk, VH * kk); g.filter = 'none'; }   // un dettaglio di un'immagine già vista nel racconto
   else if (k === 'film') { const v = pick(fv).v, kk = Math.max(w / v.videoWidth, h / v.videoHeight) * rnd(1, 1.6); g.filter = pick(['none', 'contrast(1.5) grayscale(1)', 'sepia(.8) contrast(1.2)']); g.drawImage(v, (w - v.videoWidth * kk) / 2, (h - v.videoHeight * kk) / 2, v.videoWidth * kk, v.videoHeight * kk); g.filter = 'none'; }
   else { g.fillStyle = '#f2efe6'; g.fillRect(0, 0, w, h); g.fillStyle = '#000'; g.font = `900 ${m * .8}px ${prossimoFont()}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pick(['A', 'O', 'X', '?', '!', '夢', 'ॐ', '∞', 'Z', 'M']), w / 2, h / 2); }
   if (ATT.epoca === 'antica' && k !== 'lettera') pellicola(g, w, h, ATT.t, 1);
@@ -5142,7 +5418,7 @@ function lampoPrepara() {   // un'immagine forte da far comparire per un attimo:
 function gancio() {
   if (SC.on || MONO.phase || TD.phase || MO.phase || RIT.phase) return;
   const M = vgMomento(); let scelte = M ? M.ganci.slice() : ['lampo', 'lampo', 'fermo', 'fermo', 'vuoto', 'scala', 'film', 'foto'];
-  if (MANDALA) scelte = scelte.filter(x => x === 'fermo' || x === 'scala');   // nel mandala niente lampi né vuoti: la variazione resta continua
+  if (MANDALA) scelte = ['fermo'];   // nel mandala niente lampi, vuoti o salti di scala: la variazione resta continua
   if (!scelte.length) scelte = ['fermo'];
   let k, n = 0; do { k = pick(scelte); } while (k === ATT.ultimoGancio && scelte.length > 1 && n++ < 9); ATT.ultimoGancio = k;
   if (k === 'lampo') { ATT.lampo = lampoPrepara(); ATT.lampoT = rnd(.25, .7); }
@@ -5167,6 +5443,11 @@ function picco() {
 // --- i capitoli del filo: il segno che torna di più nel resoconto riaffiora, ogni volta un po' più a lungo, fino al culmine
 function capitolo(k, n) {
   const A = ATT.arco, ultimo = k === n - 1, x = A.filo;
+  if (A.rc && !MANDALA) {   // con il découpage il filo è il ritorno: le immagini già viste riaffiorano, trasfigurate; al culmine tornano in fila
+    const L = A.rcVisti.filter(s => s.media); if (!L.length) return;
+    if (SC.on && SC.tipo !== 'cartello' && SC.tipo !== 'racconto') SC.on = false; if (SC.on) return; MONO.phase = ''; MONO.a = 0;
+    rcSequenza(L.slice().sort(() => Math.random() - .5).slice(0, ultimo ? Math.min(4, L.length) : 1), 0, true); return;
+  }
   if (!x) { if (BOSCH.img.length && ATT.assetto === 'oscuro' && !MANDALA) { if (SC.on) SC.on = false; MONO.phase = ''; MONO.a = 0; bosch('viaggio'); } return; }
   if (SC.on) SC.on = false; MONO.phase = ''; MONO.a = 0;
   let ok = false;
@@ -5190,21 +5471,22 @@ function attTick(dt) {
   if (ta < 0) { vgRespiro(dt, 0); return; }   // il cartello
   if (ta >= A.len) { attArco(); return; }
   let mi = A.momenti.findIndex(m => ta < m.b); if (mi < 0) mi = A.momenti.length - 1;
-  if (mi !== A.mi) { const da = A.mi; A.mi = mi; vgEntra(A.momenti[mi], da >= 0 ? A.momenti[da] : null); }
+  if (mi !== A.mi) { const da = A.mi; A.mi = mi; vgEntra(A.momenti[mi], da >= 0 ? A.momenti[da] : null); rcPiano(A, A.momenti[mi], mi); }
   const M = A.momenti[mi];
+  if (A.rc && !MANDALA) rcPasso(A, M, ta);   // il racconto: le inquadrature del resoconto, al loro tempo
   // il momento piega l'asse ordine–disordine, con calma
   ATT.bias += (M.bias - ATT.bias) * Math.min(1, dt * .2); vgRespiro(dt, M.respira);
-  if (A.dopo && ATT.vuoto <= 0 && !SC.on && !MONO.phase) { const d = A.dopo; A.dopo = null; if (!film(d.film) && !foto(d.film) && d.alt === 'cielo') cielo(); }
+  if (A.dopo && ATT.vuoto <= 0 && !SC.on && !MONO.phase) { const d = A.dopo; A.dopo = null; if (!(A.rc && A.rc.some(s => s.m === A.mi)) && !film(d.film) && !foto(d.film) && d.alt === 'cielo') cielo(); }
   if (A.fatti < A.n && ta >= A.capitoli[A.fatti]) { capitolo(A.fatti, A.n); A.fatti++; if (A.fatti === A.n && !MANDALA) { REGIA.over = performance.now() + 2500; } return; }
   // il conto alla rovescia corre solo mentre c'è il flusso astratto: fra un frammento di mondo e l'altro l'astrazione ha sempre il suo tempo
-  if (!MANDALA && !SC.on && !MONO.phase && !TD.phase && !RIT.phase && (ATT.racconto -= dt * (RACC[M.k] || 1) * (MOSTRA ? 1.6 : 1)) <= 0) {
+  if (!MANDALA && !A.rc && !SC.on && !MONO.phase && !TD.phase && !RIT.phase && (ATT.racconto -= dt * (RACC[M.k] || 1) * (MOSTRA ? 1.6 : 1)) <= 0) {
     if (ATT.vuoto > 0) ATT.racconto = 1.5;
     else ATT.racconto = racconto(M) ? rnd(14, 26) : 3;   // niente di pronto: si riprova presto
   }
   // il respiro: accumulo, picco, rilascio (non nella soglia, nell'oceano e nel riverbero)
   if (!ATT.breath && M.respiri && (ATT.nextBreath -= dt) <= 0) ATT.breath = { f: 0, t: rnd(10, 15) * (1.2 - M.i * .4) };
-  if (ATT.breath) { const b = ATT.breath, alto = M.k === 'rientro' || M.i < .4 || MANDALA ? 'veloce' : 'frenesia'; b.t -= dt;
-    if (b.f === 0) { if (REGIA.tempo !== 'veloce' && REGIA.tempo !== 'frenesia') { REGIA.tempo = 'veloce'; REGIA.tT = 30; } if (b.t < 4 && REGIA.tempo !== alto) { REGIA.tempo = alto; REGIA.tT = 30; } if (b.t <= 0) { b.f = 1; picco(); b.t = rnd(8, 12); } }
+  if (ATT.breath) { const b = ATT.breath, alto = MANDALA ? 'medio' : M.k === 'rientro' || M.i < .4 ? 'veloce' : 'frenesia'; b.t -= dt;
+    if (b.f === 0) { if (!MANDALA && REGIA.tempo !== 'veloce' && REGIA.tempo !== 'frenesia') { REGIA.tempo = 'veloce'; REGIA.tT = 30; } if (b.t < 4 && REGIA.tempo !== alto) { REGIA.tempo = alto; REGIA.tT = 30; } if (b.t <= 0) { b.f = 1; picco(); b.t = rnd(8, 12); } }
     else if (b.f === 1) { if (!SC.on && !MO.phase && !MONO.phase) { REGIA.tempo = 'lento'; REGIA.tT = b.t + 2; b.f = 2; } }
     else if (b.t <= 0) { ATT.breath = null; ATT.nextBreath = (MOSTRA ? rnd(30, 50) : rnd(55, 95)) * (1.3 - M.i * .5); } }
   if (!ATT.breath && (ATT.nextHook -= dt) <= 0) { ATT.nextHook = MOSTRA ? rnd(9, 15) : rnd(14, 26); gancio(); }
@@ -5303,7 +5585,7 @@ SCENE.fillotassi = (g, w, h, t, dt, o) => {
 const GRUPPI = ['p1', 'p2', 'pm', 'pg', 'cm', 'pmm', 'pmg', 'p4', 'p4m', 'p3', 'p6', 'p6m'];
 function ripetizione() {
   const d = REGIA.dis, k = Math.random() < .25 ? 'specchio' : 'gruppo';
-  const snap = document.createElement('canvas'); snap.width = view.width >> 2; snap.height = view.height >> 2; snap.getContext('2d').drawImage(view, 0, 0, snap.width, snap.height);
+  const snap = document.createElement('canvas'); snap.width = view.width >> 2; snap.height = view.height >> 2; snap.getContext('2d').drawImage(vistaPura(), 0, 0, snap.width, snap.height);
   return scenaInizia('ripetizione', { k, snap, gruppo: pick(d < .4 ? ['p4m', 'p6m', 'pmm', 'p4', 'p6', 'cm'] : GRUPPI), n: 4 + ((Math.random() * 6) | 0), rottura: d * .6 + rnd(.1, .4), sx: rnd(), sy: rnd(), hold: rnd(7, 10) });
 }
 SCENE.ripetizione = (g, w, h, t, dt, o) => {
@@ -5712,16 +5994,16 @@ let last = performance.now(), paused = false, showLines = false;
 function loop(t) {
   requestAnimationFrame(loop);
   if (FLU.on && performance.now() > FLU.until) fluido(false);
-  if (paused || t - last < (FLU.on ? 12 : 33)) return;
+  if (paused || t - last < (FLU.on ? 12 : 33)) { if (MANDALA && !paused && MD.pronto && MD.costo < 9 && t - last > 8) mandalaDraw(0, true); return; }   // nel mandala il fotogramma intermedio: gira sempre fluido
   const dt = Math.min(.1, (t - last) / 1000); last = t;
   if (MONO.phase) {
-    if (MONO.phase === 'in') { MONO.a = Math.min(1, MONO.a + dt / (MONO.fin || (REGIA.on ? .35 : 1.4))); if (MONO.a >= 1) { MONO.phase = 'ferma'; MONO.t = 0; drawMono(1); if (MANDALA) mandalaDraw(0); } }
+    if (MONO.phase === 'in') { MONO.a = Math.min(1, MONO.a + dt / (MONO.fin || (MANDALA ? 1.6 : REGIA.on ? .35 : 1.4))); if (MONO.a >= 1) { MONO.phase = 'ferma'; MONO.t = 0; drawMono(1); if (MANDALA) mandalaDraw(0); } }
     else if (MONO.phase === 'ferma') { MONO.t += dt; if (MONO.t > MONO.hold) { MONO.phase = 'out'; } if (MONO.mode === 'rorschach') { drawInk(); drawMono(1); } if (MANDALA) { if (MONO.mode !== 'rorschach') drawMono(1); mandalaDraw(dt); } return; }   // nel mandala anche la pagina immobile gira   // pagina immobile (la macchia si trasforma piano)
-    else { MONO.a -= dt / (MONO.fout || (REGIA.on ? .5 : 1.8)); if (MONO.a <= 0) { MONO.a = 0; MONO.phase = ''; MONO.fin = MONO.fout = 0; } }
+    else { MONO.a -= dt / (MONO.fout || (MANDALA ? 2 : REGIA.on ? .5 : 1.8)); if (MONO.a <= 0) { MONO.a = 0; MONO.phase = ''; MONO.fin = MONO.fout = 0; } }
   }
   const fermo = performance.now() < FERMO.until, still = rituale(dt) || fermo;   // la sosta breve sull'immagine ambigua
   if (CAM.on && !CAM.auto && !RIT.phase && !active.some(a => a.proc === P.camera && a.target === 1)) camEnter();
-  filmTick(dt); fotoTick(dt); if (!window.__noev) attTick(dt);
+  filmTick(dt); fotoTick(dt); if (!MANDALA) rcTick(dt); if (!window.__noev) attTick(dt);
   if (!window.__noev) { if (REGIA.on) regiaTick(dt); else if (!RIT.phase && !MONO.phase) for (const e of EVENTS) if (Math.random() < e.rate() * dt) e.fn(); }
   // derive lente dei parametri globali
   if (still) {   // sosta: la forma è ferma; il colore resta fermo oppure continua a scorrere
@@ -5833,7 +6115,7 @@ S.palTo = S.palFrom = pick(PALETTES); newBands();
 if (FL.ok) setTimeout(() => note('attenzione: contiene luci lampeggianti — premi 0 per disattivarle'), 400);
 if (REGIA.on) { S.tscale = S.tscaleT = 2; enter(motoreNuovo()); } else enter(); active[0].p = 1; active[0].shape = 'tutto';
 requestAnimationFrame(loop);
-window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, escher, bosch, drago, BOSCH, ATT, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, FT, foto, cartello, VIAGGI, vgMomento, vgSalta, attArco, MD, mdSvolta, mdNuovo }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
+window.__S = S; window.__active = active; window.__enter = enter; window.__P = P; window.__MONO = MONO; window.__tav = tavolaRorschach; window.__INK = INK; window.__PS = { REGIA, S, RIT, MONO, TD, GL, FL, P, flDiv, enter, letteraSecca, apparizione, active, FO, FLF, fosfeni, passaggio, XF, FERMO, MO, LT, lotta, PX, pixela, LN, linee, FLU, fluido, MC, macchia, letteraSecca, formaSecca, astratto, SC, microscopio, cielo, cinema, barocco, TR, trasparenza, QUAL, poesiaVisiva, escher, bosch, drago, BOSCH, ATT, gancio, picco, orbe, fillotassi, ripetizione, sferaAlterata, TD, FI, film, FT, foto, cartello, RC, rcSequenza, FG, VIAGGI, vgMomento, vgSalta, attArco, MD, mdSvolta, mdNuovo }; window.__R = REGIA; window.__TD = TD; window.__e3 = entra3D;
 }
 </script>
 <script>

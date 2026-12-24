@@ -1,5 +1,5 @@
 {
- "nota": "Partiture del film PSICHEDELICO: ogni viaggio è l'andamento di un resoconto vero (pubblico dominio o licenza libera), ridotto a momenti, durate relative (d), intensità (i, 0–1), paura o estasi (v, da -1 a 1) e segni (s). Nessun testo dei resoconti è riportato.",
+ "nota": "Partiture del film PSICHEDELICO: ogni viaggio è l'andamento di un resoconto vero (pubblico dominio o licenza libera), ridotto a momenti, durate relative (d), intensità (i, 0–1), paura o estasi (v, da -1 a 1) e segni (s). Nessun testo dei resoconti è riportato. Il campo «racconto» è il découpage del resoconto: le inquadrature nell'ordine in cui il testo le racconta, scritte con parole nostre; ognuna ha m (l'indice del momento a cui appartiene), f (la descrizione), q (le parole per cercarla su Wikimedia Commons, dalla più precisa alla più generica), t (film se se ne trova facilmente una ripresa, foto se un'immagine ferma), e a volte s (un'immagine da sovrapporre, la doppia esposizione) e g (un disegno minimo a una linea, fra quelli che il film sa tracciare).",
  "momenti": [
   "soglia",
   "geometria",
@@ -81,6 +81,115 @@
      "s": [
       "luce"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Uno studio dell'Ottocento la sera, una lampada accesa",
+     "q": [
+      "19th century study room",
+      "study room lamp",
+      "Victorian study"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 0,
+     "f": "Punti di luce che passano davanti agli occhi chiusi",
+     "q": [
+      "sparks dark",
+      "points of light dark",
+      "glitter dark"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 1,
+     "f": "Stelle e filamenti di colore che fluttuano nel buio",
+     "q": [
+      "starry sky",
+      "night sky stars"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 1,
+     "f": "Veli di colore che si muovono, uno sull'altro",
+     "q": [
+      "colored silk",
+      "silk veil wind",
+      "coloured fabric wind"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 2,
+     "f": "Una torre gotica bianca, fitta di ornamenti, statue nelle nicchie",
+     "q": [
+      "gothic tower",
+      "cathedral tower statues",
+      "gothic spire"
+     ],
+     "t": "foto",
+     "g": "torre"
+    },
+    {
+     "m": 2,
+     "f": "Le pietre della torre diventano gemme",
+     "q": [
+      "precious stones",
+      "gemstones",
+      "jewels"
+     ],
+     "t": "foto",
+     "s": "gothic tower",
+     "g": "gioiello"
+    },
+    {
+     "m": 3,
+     "f": "Grappoli di pietre preziose trasparenti, come frutti",
+     "q": [
+      "gemstones cluster",
+      "crystal cluster",
+      "transparent gems"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 3,
+     "f": "Un rosone di vetro colorato che si apre",
+     "q": [
+      "rose window",
+      "stained glass rose window"
+     ],
+     "t": "foto",
+     "g": "stella"
+    },
+    {
+     "m": 4,
+     "f": "Il buio senza confini, il tempo che non conta più",
+     "q": [
+      "night sky",
+      "dark sky stars",
+      "Milky Way"
+     ],
+     "t": "film",
+     "g": "clessidra"
+    },
+    {
+     "m": 5,
+     "f": "Il mattino: la luce normale sul muro",
+     "q": [
+      "morning light wall",
+      "sunlight on wall"
+     ],
+     "t": "film",
+     "g": "sole"
     }
    ]
   },
@@ -164,6 +273,136 @@
       "volti",
       "colori"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una stanza antica e silenziosa in città, la luce del pomeriggio",
+     "q": [
+      "quiet old room interior",
+      "afternoon light window",
+      "library reading room"
+     ],
+     "t": "foto",
+     "g": "finestra"
+    },
+    {
+     "m": 0,
+     "f": "Un'ombra violetta che scivola su una pagina aperta",
+     "q": [
+      "violet shadow",
+      "open book page",
+      "reading lamp light"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 1,
+     "f": "Luci e ombre che suggeriscono immagini senza definirle",
+     "q": [
+      "light and shadow wall",
+      "dappled light shadows"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 1,
+     "f": "La stanza al buio, il fuoco del camino, i colori che affiorano",
+     "q": [
+      "fireplace fire room",
+      "firelight dark room",
+      "fire flames fireplace"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 2,
+     "f": "Disegni simmetrici come un caleidoscopio di punte e frammenti",
+     "q": [
+      "kaleidoscope pattern",
+      "mandala pattern",
+      "symmetrical ornament"
+     ],
+     "t": "foto",
+     "g": "stella"
+    },
+    {
+     "m": 3,
+     "f": "Un campo immenso di gioielli d'oro, rubini e smeraldi",
+     "q": [
+      "gold jewels",
+      "red green gemstones",
+      "jewelry close up"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 4,
+     "f": "Fiori di gioiello che sbocciano e diventano ali di farfalla",
+     "q": [
+      "butterfly wings iridescent",
+      "butterfly wing macro",
+      "gemstone flower"
+     ],
+     "t": "foto",
+     "g": "farfalla"
+    },
+    {
+     "m": 4,
+     "f": "Legno traforato come un merletto, un'architettura orientale",
+     "q": [
+      "mashrabiya carved screen",
+      "Cairo carved wooden lattice",
+      "carved wood lattice"
+     ],
+     "t": "foto",
+     "g": "arco"
+    },
+    {
+     "m": 5,
+     "f": "La fiamma del gas che palpita e colora le ombre",
+     "q": [
+      "gas flame",
+      "candle flame"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 5,
+     "f": "Il ritorno nell'altra stanza: pareti che tremano, luce elettrica tenue",
+     "q": [
+      "electric lamp light room",
+      "dim electric lamp"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 6,
+     "f": "Figure grottesche di stile orientale che sfilano nel buio",
+     "q": [
+      "Chinese paper lantern",
+      "Chinese ink figures painting",
+      "shadow puppets"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 6,
+     "f": "Pesci colorati sospesi nell'aria dentro una gabbia dorata",
+     "q": [
+      "goldfish bowl",
+      "gold wire cage",
+      "bird cage gold"
+     ],
+     "t": "foto",
+     "g": "pesce"
     }
    ]
   },
@@ -253,6 +492,188 @@
       "creature"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un bollitore smaltato blu accanto a un camino spento",
+     "q": [
+      "blue enamel kettle",
+      "enamel kettle fireplace",
+      "blue enamel"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 0,
+     "f": "Una scatola violetta che brilla come un'ametista",
+     "q": [
+      "amethyst crystal",
+      "violet glass",
+      "amethyst gemstone"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 0,
+     "f": "Lo schienale di una sedia attraversato da una striscia rosso rubino",
+     "q": [
+      "ruby gemstone",
+      "red velvet chair",
+      "red glass light"
+     ],
+     "t": "foto",
+     "g": "sedia"
+    },
+    {
+     "m": 1,
+     "f": "La paura che cresce, il desiderio di fuggire verso la porta",
+     "q": [
+      "open doorway dark",
+      "dark doorway light",
+      "door dark room"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 1,
+     "f": "Il vuoto che si apre sotto i passi",
+     "q": [
+      "dark empty room",
+      "empty dark corridor"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 2,
+     "f": "Acqua verde che invade la vista e ribolle",
+     "q": [
+      "green water bubbles",
+      "sparkling water bubbles"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 2,
+     "f": "Minuscole creature che nuotano dentro una goccia",
+     "q": [
+      "tadpoles water",
+      "pond water microorganisms",
+      "microscopic organisms water drop"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 2,
+     "f": "Fiorellini bianchi allineati come perle, che girano a spirale",
+     "q": [
+      "pearl necklace spiral",
+      "white flowers spiral",
+      "white porcelain flowers"
+     ],
+     "t": "foto",
+     "g": "spirale"
+    },
+    {
+     "m": 3,
+     "f": "La gamba diventata pesante, come pietra scolpita",
+     "q": [
+      "marble statue leg",
+      "stone sculpture figure",
+      "carved stone statue"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 3,
+     "f": "Una luce gialla che si spande nella stanza buia",
+     "q": [
+      "light rays dark room",
+      "sunbeam dust dark",
+      "light beams darkness"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 4,
+     "f": "Una fiamma azzurra che avvolge la gamba come un abito",
+     "q": [
+      "blue flame",
+      "gas flame blue"
+     ],
+     "t": "film",
+     "s": "medieval costume",
+     "g": "candela"
+    },
+    {
+     "m": 4,
+     "f": "Una veste medievale verde con i bordi scuri e una trama rossa",
+     "q": [
+      "medieval embroidered costume",
+      "green brocade fabric",
+      "medieval garment illustration"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 4,
+     "f": "Una lanterna di carta cinese che illumina un volto trasparente",
+     "q": [
+      "Chinese paper lantern glowing",
+      "paper lantern light"
+     ],
+     "t": "film",
+     "g": "lampada"
+    },
+    {
+     "m": 5,
+     "f": "Il ritorno alla realtà, come un orologio che riprende il ritmo",
+     "q": [
+      "antique clock face",
+      "pendulum clock",
+      "clock mechanism"
+     ],
+     "t": "foto",
+     "g": "orologio"
+    },
+    {
+     "m": 5,
+     "f": "Le visioni che si diradano piano, come sabbia nel vetro",
+     "q": [
+      "hourglass sand",
+      "sand falling"
+     ],
+     "t": "foto",
+     "g": "clessidra"
+    },
+    {
+     "m": 6,
+     "f": "Una volta di pietra con i costoloni che si aprono in cupola",
+     "q": [
+      "Gothic rib vault",
+      "cathedral vault ceiling",
+      "stone dome interior"
+     ],
+     "t": "foto",
+     "g": "cupola"
+    },
+    {
+     "m": 6,
+     "f": "Creature marine e pesci su un fondale",
+     "q": [
+      "coral reef fish",
+      "sea floor creatures",
+      "underwater seabed"
+     ],
+     "t": "film",
+     "g": "pesce"
+    }
    ]
   },
   {
@@ -326,6 +747,127 @@
      "v": 0.5,
      "s": []
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Immagini che scorrono da destra a sinistra come in una lanterna magica",
+     "q": [
+      "magic lantern projection",
+      "lantern slide projection",
+      "magic lantern"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 0,
+     "f": "Campi di colore puro, quasi senza forma, uno dopo l'altro",
+     "q": [
+      "colored light streaks",
+      "rainbow light",
+      "colored light"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 1,
+     "f": "Draghi cinesi che soffiano vapore in linee rigide e diritte",
+     "q": [
+      "Chinese dragon painting",
+      "dragon illustration",
+      "dragon statue"
+     ],
+     "t": "foto",
+     "s": "steam vapor",
+     "g": "serpente"
+    },
+    {
+     "m": 1,
+     "f": "Sfere bianche in equilibrio sul respiro dei draghi",
+     "q": [
+      "smoke rings",
+      "steam vapor white",
+      "white smoke"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 2,
+     "f": "Un monumento gotico in una navata, una figura inginocchiata accanto",
+     "q": [
+      "Westminster Abbey monument",
+      "Gothic nave interior",
+      "Gothic cathedral interior"
+     ],
+     "t": "foto",
+     "g": "colonne"
+    },
+    {
+     "m": 2,
+     "f": "Una figura in costume fiorentino, come in un vecchio dipinto",
+     "q": [
+      "Florentine renaissance portrait",
+      "Renaissance portrait",
+      "Italian renaissance portrait"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 3,
+     "f": "Lettere di luce che vanno e vengono sull'altra riva del fiume",
+     "q": [
+      "Thames embankment night lights",
+      "river night lights reflection",
+      "river lights night"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 3,
+     "f": "Figure che ridono sotto un albero, come in un quadro",
+     "q": [
+      "garden party painting",
+      "people under tree painting",
+      "Victorian garden painting"
+     ],
+     "t": "foto",
+     "g": "albero"
+    },
+    {
+     "m": 4,
+     "f": "I tasti di un pianoforte sotto dita invisibili, a occhi chiusi",
+     "q": [
+      "piano keys close up",
+      "grand piano keyboard",
+      "piano keys"
+     ],
+     "t": "foto",
+     "g": "note"
+    },
+    {
+     "m": 4,
+     "f": "Scudi d'oro cesellati e punteggiati di gioielli",
+     "q": [
+      "gold engraved shield",
+      "ornate gold breastplate",
+      "gold jewels pattern"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 5,
+     "f": "Un sonno profondo e tranquillo, senza sogni",
+     "q": [
+      "moonlit bedroom window",
+      "quiet night bedroom"
+     ],
+     "t": "foto",
+     "g": "letto"
+    }
    ]
   },
   {
@@ -392,6 +934,96 @@
      "i": 0.2,
      "v": 0.5,
      "s": []
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un divano basso accanto al pianoforte, in una stanza",
+     "q": [
+      "grand piano interior",
+      "piano room dim light",
+      "sofa near piano"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 0,
+     "f": "Gli occhi chiusi verso una luce tenue",
+     "q": [
+      "soft diffused light",
+      "dim lamp light",
+      "light through curtain"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 1,
+     "f": "Nuvole che passano e sfumano le forme a ogni cambio di tono",
+     "q": [
+      "clouds passing sky",
+      "cloud formation time lapse",
+      "clouds drifting"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 2,
+     "f": "Uccelli dalle piume iridescenti che volano avanti e indietro",
+     "q": [
+      "birds flying",
+      "peacock feathers",
+      "bird feathers iridescent"
+     ],
+     "t": "film",
+     "s": "peacock feathers",
+     "g": "uccelli"
+    },
+    {
+     "m": 3,
+     "f": "Un campo di fiori dipinti che si riempie d'erba alta",
+     "q": [
+      "wildflower meadow",
+      "flower field grass",
+      "tall grass meadow wind"
+     ],
+     "t": "film",
+     "g": "fiore"
+    },
+    {
+     "m": 4,
+     "f": "Una veste bianca che fluttua, cosparsa di scintille e gioielli",
+     "q": [
+      "white silk fabric flowing",
+      "glittering sequin fabric",
+      "jewelled fabric"
+     ],
+     "t": "film",
+     "g": "gioiello"
+    },
+    {
+     "m": 4,
+     "f": "Pietre che luccicano come stelle lontane sulla stoffa",
+     "q": [
+      "glitter close up",
+      "sparkling stars night",
+      "night sky stars"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 5,
+     "f": "Il ritorno lento al silenzio, la musica che si spegne",
+     "q": [
+      "empty concert hall",
+      "closed piano lid",
+      "dusk quiet room"
+     ],
+     "t": "foto",
+     "g": "sole"
     }
    ]
   },
@@ -469,6 +1101,88 @@
      "i": 0.2,
      "v": -0.2,
      "s": []
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un uomo nella sua stanza, la luce calda della sera",
+     "q": [
+      "bedroom evening lamp",
+      "dim room interior"
+     ],
+     "t": "foto",
+     "g": "letto"
+    },
+    {
+     "m": 1,
+     "f": "A occhi chiusi, disegni luminosi che cambiano colore di continuo",
+     "q": [
+      "kaleidoscope colors",
+      "colorful geometric pattern"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 2,
+     "f": "Ornamenti circolari e gemme di luce",
+     "q": [
+      "mandala",
+      "jewels gemstones",
+      "rose window"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 3,
+     "f": "Sciami di insetti e volti deformati che si affollano",
+     "q": [
+      "insect swarm",
+      "carnival mask"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 4,
+     "f": "Disteso a occhi chiusi: il tempo e lo spazio svaniscono",
+     "q": [
+      "starry night sky",
+      "night sky"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 4,
+     "f": "Un panorama infinito di colore e di forma",
+     "q": [
+      "nebula",
+      "galaxy"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 5,
+     "f": "L'alba entra dalla finestra, le visioni si dissolvono",
+     "q": [
+      "dawn light window",
+      "sunrise window"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 6,
+     "f": "Il pomeriggio dopo: bagliori sul muro, il sonno che non arriva",
+     "q": [
+      "light reflection wall",
+      "afternoon light wall"
+     ],
+     "t": "foto",
+     "g": "lampada"
     }
    ]
   },
@@ -557,6 +1271,121 @@
       "tempo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un uomo abbandonato su una poltrona, le palpebre che si abbassano",
+     "q": [
+      "armchair dim room",
+      "reclining chair"
+     ],
+     "t": "foto",
+     "g": "sedia"
+    },
+    {
+     "m": 1,
+     "f": "Il tempo che si allunga, un orologio da tasca",
+     "q": [
+      "pocket watch",
+      "antique pocket watch"
+     ],
+     "t": "foto",
+     "g": "orologio"
+    },
+    {
+     "m": 1,
+     "f": "Un ronzio, un tamburo lontano e ritmico",
+     "q": [
+      "drum",
+      "drum rhythm",
+      "drummer"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 2,
+     "f": "Tubi di luce che si arricciano e girano a spirale",
+     "q": [
+      "spiral light tunnel",
+      "spiral galaxy",
+      "spiral"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 2,
+     "f": "Tappeti ornati e arabeschi di colore abbagliante",
+     "q": [
+      "Persian carpet pattern",
+      "arabesque ornament",
+      "Persian carpet"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 3,
+     "f": "Essere fuori di sé, guardarsi da lontano",
+     "q": [
+      "mirror reflection silhouette",
+      "mirror reflection"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    },
+    {
+     "m": 3,
+     "f": "Il sospetto che gli altri lo prendano in giro: figure nell'ombra",
+     "q": [
+      "shadowy figures silhouettes",
+      "dark doorway shadow"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 4,
+     "f": "Figure geometriche e mandala che tornano a girare piano",
+     "q": [
+      "mandala",
+      "rose window",
+      "geometric ornament"
+     ],
+     "t": "foto",
+     "g": "stella"
+    },
+    {
+     "m": 5,
+     "f": "Il desiderio di restare solo: una porta chiusa nell'ombra",
+     "q": [
+      "closed door shadow",
+      "dark hallway door"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 6,
+     "f": "Il mattino sale, la stanza torna reale",
+     "q": [
+      "morning light room",
+      "sunrise window room"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 7,
+     "f": "La vista ancora disturbata, lo specchio che sdoppia l'immagine",
+     "q": [
+      "mirror double reflection",
+      "mirror light reflection"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    }
    ]
   },
   {
@@ -624,6 +1453,125 @@
      "v": -0.4,
      "s": []
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Il pomeriggio che scende, una poltrona, la quiete",
+     "q": [
+      "dusk armchair window",
+      "evening soft light room"
+     ],
+     "t": "foto",
+     "g": "sedia"
+    },
+    {
+     "m": 1,
+     "f": "Il corpo pesante, la sedia che affonda nell'ombra",
+     "q": [
+      "empty armchair shadow",
+      "dark room chair"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 1,
+     "f": "La vita che scivola via, come grani di sabbia",
+     "q": [
+      "hourglass sand",
+      "sand falling"
+     ],
+     "t": "film",
+     "g": "clessidra"
+    },
+    {
+     "m": 1,
+     "f": "Una mano abbandonata sulla stoffa, senza forza",
+     "q": [
+      "hand resting on fabric",
+      "hand resting"
+     ],
+     "t": "foto",
+     "g": "mano"
+    },
+    {
+     "m": 2,
+     "f": "I banchi di una chiesa, una domenica lontana",
+     "q": [
+      "church pews interior",
+      "wooden church bench"
+     ],
+     "t": "foto",
+     "g": "arco"
+    },
+    {
+     "m": 2,
+     "f": "La pompa e le botti di legno di un villaggio di campagna",
+     "q": [
+      "wooden water pump",
+      "wooden barrels"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 2,
+     "f": "Un volto sfocato in un vecchio ritratto",
+     "q": [
+      "faded old portrait",
+      "old portrait photograph"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 3,
+     "f": "Le cose lontanissime e piccole in una sala vuota",
+     "q": [
+      "empty hall distance",
+      "vast empty room"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 3,
+     "f": "La stanza che si allontana, le pareti distanti",
+     "q": [
+      "corridor perspective",
+      "long hallway"
+     ],
+     "t": "foto",
+     "g": "scala"
+    },
+    {
+     "m": 4,
+     "f": "Acqua che si increspa e poi torna quieta",
+     "q": [
+      "water ripples calm",
+      "calm water surface"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 4,
+     "f": "Un orologio nella luce dell'alba, il tempo che riprende",
+     "q": [
+      "wall clock",
+      "clock face"
+     ],
+     "t": "foto",
+     "g": "orologio"
+    },
+    {
+     "m": 5,
+     "f": "Il mattino in camera, il sonno che non arriva",
+     "q": [
+      "bedroom morning light",
+      "unmade bed morning"
+     ],
+     "t": "foto",
+     "g": "letto"
+    }
    ]
   },
   {
@@ -689,6 +1637,105 @@
      "i": 0.2,
      "v": 0.5,
      "s": []
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Il mattino presto, un banco di laboratorio con i vetri puliti",
+     "q": [
+      "laboratory glassware bench",
+      "laboratory bench"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 1,
+     "f": "Disegni di tappezzeria in bianco e nero che si ripetono",
+     "q": [
+      "damask pattern black white",
+      "black and white tapestry pattern"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 1,
+     "f": "Quadrati e reticoli che si alternano sotto gli occhi chiusi",
+     "q": [
+      "checkerboard pattern",
+      "square grid pattern"
+     ],
+     "t": "foto",
+     "g": "cubo"
+    },
+    {
+     "m": 2,
+     "f": "Una folla di figure colorate che danza a ritmo",
+     "q": [
+      "crowd dancing",
+      "folk dance"
+     ],
+     "t": "film",
+     "g": "folla"
+    },
+    {
+     "m": 2,
+     "f": "Il battito di un tamburo che fa muovere ogni cosa",
+     "q": [
+      "hand drumming",
+      "drum beat"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 2,
+     "f": "Un corteo di costumi vivaci in una festa immaginaria",
+     "q": [
+      "colorful parade costumes",
+      "festival parade"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 3,
+     "f": "Una mano appoggiata al tavolo, la pelle che sembra lontana",
+     "q": [
+      "hand resting on table",
+      "hand on table"
+     ],
+     "t": "foto",
+     "g": "mano"
+    },
+    {
+     "m": 3,
+     "f": "Un lungo corridoio che sfuma lontano",
+     "q": [
+      "long corridor perspective",
+      "vanishing point corridor"
+     ],
+     "t": "foto",
+     "g": "strada"
+    },
+    {
+     "m": 4,
+     "f": "Lanterne colorate e una folla che si muove di notte",
+     "q": [
+      "lantern festival crowd",
+      "colorful lanterns night"
+     ],
+     "t": "film",
+     "g": "lampada"
+    },
+    {
+     "m": 5,
+     "f": "Il cielo dell'alba, colori tenui",
+     "q": [
+      "dawn sky colors",
+      "sunrise sky"
+     ],
+     "t": "film",
+     "g": "sole"
     }
    ]
   },
@@ -825,6 +1872,223 @@
       "tempo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una bottega di farmacista, i vasi allineati sugli scaffali",
+     "q": [
+      "apothecary shop shelves jars",
+      "old pharmacy jars shelves",
+      "apothecary interior"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 0,
+     "f": "Un salotto la sera, una sedia accanto al tavolo, luce calda",
+     "q": [
+      "evening parlor armchair lamp",
+      "19th century parlor interior"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 1,
+     "f": "Il ronzio di una ruota enorme che riempie lo spazio",
+     "q": [
+      "spiral staircase",
+      "spinning wheel machinery"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 1,
+     "f": "Il grande organo di una cattedrale, un tono lento e grave",
+     "q": [
+      "cathedral pipe organ",
+      "church organ interior"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 2,
+     "f": "Una sala immensa, il soffitto e le pareti che salgono piano",
+     "q": [
+      "vast hall interior",
+      "grand hall ceiling"
+     ],
+     "t": "film",
+     "g": "colonne"
+    },
+    {
+     "m": 3,
+     "f": "Una gondola sotto la luna sui canali silenziosi di Venezia",
+     "q": [
+      "Venice gondola moonlight canal",
+      "Venice canal night"
+     ],
+     "t": "film",
+     "g": "barca"
+    },
+    {
+     "m": 3,
+     "f": "Una vetta alpina innevata colpita dal sole",
+     "q": [
+      "Alps snowy peak sunrise",
+      "snow mountain peak alpenglow"
+     ],
+     "t": "film",
+     "g": "montagna"
+    },
+    {
+     "m": 3,
+     "f": "Un fiume in una foresta tropicale, felci giganti",
+     "q": [
+      "tropical rainforest river",
+      "giant fern forest"
+     ],
+     "t": "film",
+     "g": "bosco"
+    },
+    {
+     "m": 4,
+     "f": "Una figura incappucciata esce da un muro, in una strada di notte",
+     "q": [
+      "hooded figure street night",
+      "man walking night street"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 4,
+     "f": "Lapidi di un cimitero sotto un cielo grigio",
+     "q": [
+      "old gravestones fog",
+      "cemetery gravestones"
+     ],
+     "t": "foto",
+     "g": "lapide"
+    },
+    {
+     "m": 5,
+     "f": "Il cuore, la circolazione che batte nei vasi",
+     "q": [
+      "heart anatomy engraving",
+      "anatomical heart illustration"
+     ],
+     "t": "foto",
+     "g": "corpo"
+    },
+    {
+     "m": 5,
+     "f": "Una fontana che getta l'acqua verso l'alto",
+     "q": [
+      "fountain water jet",
+      "fountain water night"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 5,
+     "f": "Una scala buia che scende in un abisso",
+     "q": [
+      "dark stairwell descent",
+      "deep stairs tunnel"
+     ],
+     "t": "film",
+     "g": "tunnel"
+    },
+    {
+     "m": 6,
+     "f": "Le onde del mare aperto sotto un cielo lattiginoso",
+     "q": [
+      "open ocean waves",
+      "stormy sea waves"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 6,
+     "f": "Una lunga scala di pietra che non finisce mai",
+     "q": [
+      "stone staircase long",
+      "old stone stairway"
+     ],
+     "t": "foto",
+     "g": "scala"
+    },
+    {
+     "m": 7,
+     "f": "La cupola di una cattedrale invasa di luce dorata",
+     "q": [
+      "cathedral dome light interior",
+      "Gothic cathedral light"
+     ],
+     "t": "film",
+     "g": "cupola"
+    },
+    {
+     "m": 7,
+     "f": "Una cascata luminosa che cade sulle rocce",
+     "q": [
+      "waterfall sunlight",
+      "Niagara Falls"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 8,
+     "f": "Finestrelle a griglia accanto a una porta, luce fioca",
+     "q": [
+      "window grille lattice",
+      "leaded window panes night"
+     ],
+     "t": "foto",
+     "g": "finestra"
+    },
+    {
+     "m": 8,
+     "f": "Un gargoyle di pietra, creatura fantastica",
+     "q": [
+      "gargoyle stone sculpture",
+      "medieval gargoyle"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 9,
+     "f": "Ninfee e fiori che galleggiano sull'acqua calma",
+     "q": [
+      "water lilies pond",
+      "lotus flowers water"
+     ],
+     "t": "foto",
+     "g": "fiore"
+    },
+    {
+     "m": 9,
+     "f": "Il mare sotto il sole, i riflessi della luce",
+     "q": [
+      "sea sunlight reflections",
+      "sunlit ocean waves"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 10,
+     "f": "Un orologio da tasca aperto, le lancette che girano piano",
+     "q": [
+      "pocket watch close up",
+      "antique pocket watch"
+     ],
+     "t": "foto",
+     "g": "orologio"
+    }
    ]
   },
   {
@@ -943,6 +2207,189 @@
       "cosmo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "La riva di un fiume al crepuscolo, l'acqua che scorre piano",
+     "q": [
+      "river bank dusk",
+      "river sunset calm"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 0,
+     "f": "Un brivido attraversa il corpo, una figura sola",
+     "q": [
+      "silhouette person standing dusk",
+      "lone figure sunset"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 1,
+     "f": "Il tramonto dorato sulle strade, le ombre delle foglie sul selciato",
+     "q": [
+      "sunset golden light street",
+      "leaf shadows pavement"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 1,
+     "f": "Nuvole rosate che si accendono sopra il fiume",
+     "q": [
+      "rosy clouds sunset river",
+      "sunset clouds river"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 2,
+     "f": "Una muraglia lunga e stretta che sale sulla collina",
+     "q": [
+      "Great Wall of China",
+      "Great Wall mountains"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 2,
+     "f": "Pianure d'erba con mandrie di cavalli e tende",
+     "q": [
+      "Mongolian grassland horses",
+      "Tibetan plateau horses grassland"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 3,
+     "f": "Un drago colorato su bandiere gialle sopra una torre",
+     "q": [
+      "Chinese dragon flag",
+      "pagoda flags dragon"
+     ],
+     "t": "foto",
+     "g": "serpente"
+    },
+    {
+     "m": 3,
+     "f": "Grifoni alati scolpiti agli angoli di un tetto",
+     "q": [
+      "griffin statue roof",
+      "winged griffin sculpture"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 4,
+     "f": "Uno stormo di uccelli che vola sopra un mare di nuvole",
+     "q": [
+      "birds flying above clouds",
+      "flock of birds sky"
+     ],
+     "t": "film",
+     "g": "uccelli"
+    },
+    {
+     "m": 4,
+     "f": "Un cielo vuoto e sconfinato sopra campi silenziosi",
+     "q": [
+      "empty sky clouds",
+      "vast empty sky"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 5,
+     "f": "Gong e tamburi suonati in una festa notturna",
+     "q": [
+      "gong musicians",
+      "Asian gong orchestra"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 5,
+     "f": "Due figure che cantano insieme in un prato",
+     "q": [
+      "singing outdoors meadow",
+      "people singing silhouette"
+     ],
+     "t": "film",
+     "g": "corpo"
+    },
+    {
+     "m": 6,
+     "f": "Un vicolo quieto con le pietre e una panchina, un riflesso di luce",
+     "q": [
+      "quiet lane stone bench night",
+      "old lane night"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    },
+    {
+     "m": 7,
+     "f": "L'alone della luna fra le nuvole",
+     "q": [
+      "moon halo clouds night",
+      "lunar halo sky"
+     ],
+     "t": "film",
+     "g": "luna"
+    },
+    {
+     "m": 7,
+     "f": "Uno sciame di luci che nuotano nel cielo notturno",
+     "q": [
+      "stars swarm night sky",
+      "fireflies night"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 8,
+     "f": "Una fontana che getta acqua fresca nella notte",
+     "q": [
+      "fountain water night",
+      "fountain water jet"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 8,
+     "f": "La fiamma di una candela in una stanza buia",
+     "q": [
+      "candle flame dark room",
+      "candle flame close up"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 9,
+     "f": "Il cielo stellato con la Via Lattea sopra le colline",
+     "q": [
+      "Milky Way night sky",
+      "starry night sky"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 9,
+     "f": "Galassie e nebulose nello spazio profondo",
+     "q": [
+      "galaxy nebula space",
+      "Hubble nebula"
+     ],
+     "t": "foto"
+    }
    ]
   },
   {
@@ -1005,6 +2452,104 @@
      "i": 0.3,
      "v": 0.2,
      "s": []
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una stanza buia che si chiude, il respiro corto",
+     "q": [
+      "dark corridor",
+      "closing door",
+      "dim room"
+     ],
+     "t": "film",
+     "g": "porta"
+    },
+    {
+     "m": 0,
+     "f": "Un letto bianco vuoto, le lenzuola ferme come in attesa",
+     "q": [
+      "white bed sheets",
+      "empty bed"
+     ],
+     "t": "foto",
+     "g": "letto"
+    },
+    {
+     "m": 1,
+     "f": "Un giardino geometrico che si apre in profondità di luce",
+     "q": [
+      "Islamic garden pattern",
+      "geometric garden",
+      "mosaic garden"
+     ],
+     "t": "foto",
+     "g": "spirale"
+    },
+    {
+     "m": 1,
+     "f": "Un mandala di luce colorata che gira davanti agli occhi",
+     "q": [
+      "mandala",
+      "colorful kaleidoscope"
+     ],
+     "t": "foto",
+     "g": "stella"
+    },
+    {
+     "m": 2,
+     "f": "Creature luminose che si avvicinano e si stringono come amiche",
+     "q": [
+      "glowing jellyfish",
+      "bioluminescent jellyfish",
+      "underwater light creatures"
+     ],
+     "t": "film",
+     "g": "pesce"
+    },
+    {
+     "m": 2,
+     "f": "Un volto che si scioglie in una distesa di fiori",
+     "q": [
+      "flower field",
+      "blooming flowers",
+      "wildflower meadow"
+     ],
+     "t": "film",
+     "g": "fiore"
+    },
+    {
+     "m": 3,
+     "f": "Una sala di specchi che riflette un vuoto senza fondo",
+     "q": [
+      "hall of mirrors",
+      "infinite mirror corridor",
+      "mirror room"
+     ],
+     "t": "film",
+     "s": "infinity mirror",
+     "g": "specchio"
+    },
+    {
+     "m": 3,
+     "f": "Una finestra appannata che perde piano il colore",
+     "q": [
+      "fogged window",
+      "misted window glass"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 4,
+     "f": "Una tazza di tè tiepido sul tavolo, la stanza torna ferma",
+     "q": [
+      "cup of tea table",
+      "tea cup morning"
+     ],
+     "t": "foto",
+     "g": "tazza"
     }
    ]
   },
@@ -1070,6 +2615,90 @@
       "corpo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un corpo pesante sul materasso, poi la leggerezza di una piuma",
+     "q": [
+      "feather falling",
+      "white feather"
+     ],
+     "t": "film",
+     "g": "letto"
+    },
+    {
+     "m": 1,
+     "f": "Una spirale di colori che gira su un fondo di silenzio",
+     "q": [
+      "color spiral",
+      "spiral light",
+      "spiral galaxy"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 1,
+     "f": "Orologi che si fermano mentre i colori scorrono sul muro",
+     "q": [
+      "clock face",
+      "old clock"
+     ],
+     "t": "film",
+     "g": "orologio"
+    },
+    {
+     "m": 2,
+     "f": "Un album di vecchie fotografie sfogliato piano",
+     "q": [
+      "old photo album",
+      "vintage photographs"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 2,
+     "f": "Una poltrona vuota sotto una lampada calda",
+     "q": [
+      "empty armchair",
+      "warm lamp light"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 3,
+     "f": "Onde di luce dorata su una spiaggia deserta",
+     "q": [
+      "ocean waves sunlight",
+      "golden sea waves",
+      "ocean waves beach"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 3,
+     "f": "Il sole che scende sull'acqua, risa lontane",
+     "q": [
+      "sunset over ocean",
+      "sun reflection sea"
+     ],
+     "t": "film",
+     "g": "sole"
+    },
+    {
+     "m": 4,
+     "f": "Una mano posata sul legno caldo, il calore che torna nelle dita",
+     "q": [
+      "hand on wood table",
+      "wooden table"
+     ],
+     "t": "foto",
+     "g": "mano"
+    }
    ]
   },
   {
@@ -1118,6 +2747,80 @@
      "s": [
       "uccelli"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un temporale che sale dall'orizzonte sopra il campo",
+     "q": [
+      "storm clouds approaching",
+      "thunderstorm clouds",
+      "storm over field"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 0,
+     "f": "La pioggia fitta su un vetro, poi il silenzio",
+     "q": [
+      "rain on window",
+      "rain glass window"
+     ],
+     "t": "film",
+     "g": "pioggia"
+    },
+    {
+     "m": 1,
+     "f": "Un tunnel buio che si allunga verso una luce lontana",
+     "q": [
+      "dark tunnel light",
+      "tunnel light end",
+      "dark tunnel"
+     ],
+     "t": "film",
+     "g": "tunnel"
+    },
+    {
+     "m": 1,
+     "f": "Lo zucchero che si scioglie nell'acqua fino a sparire",
+     "q": [
+      "sugar dissolving water",
+      "sugar dissolving"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 2,
+     "f": "Uno stormo di uccelli che si alza sopra un bosco al tramonto",
+     "q": [
+      "starling murmuration",
+      "birds flying over forest",
+      "bird flock"
+     ],
+     "t": "film",
+     "g": "uccelli"
+    },
+    {
+     "m": 2,
+     "f": "Raggi di luce fra gli alberi di un bosco",
+     "q": [
+      "sunlight through forest",
+      "forest light rays"
+     ],
+     "t": "film",
+     "g": "bosco"
+    },
+    {
+     "m": 3,
+     "f": "Piume che cadono piano nell'aria dopo il volo",
+     "q": [
+      "feathers falling",
+      "bird feather"
+     ],
+     "t": "film",
+     "g": "uccelli"
     }
    ]
   },
@@ -1194,6 +2897,109 @@
       "luce"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una stanza vuota con una sedia, la luce del bosco dalla finestra",
+     "q": [
+      "empty room window light",
+      "empty room"
+     ],
+     "t": "foto",
+     "g": "sedia"
+    },
+    {
+     "m": 0,
+     "f": "Un sentiero nel bosco che sfuma nella nebbia",
+     "q": [
+      "misty forest path",
+      "forest path fog"
+     ],
+     "t": "film",
+     "g": "bosco"
+    },
+    {
+     "m": 1,
+     "f": "Una geometria colorata che si muove e si ripiega su se stessa",
+     "q": [
+      "kaleidoscope",
+      "Islamic geometric pattern"
+     ],
+     "t": "film",
+     "g": "cubo"
+    },
+    {
+     "m": 1,
+     "f": "Un mandala di cristallo che gira lento su fondo nero",
+     "q": [
+      "crystal mandala",
+      "mandala"
+     ],
+     "t": "foto",
+     "g": "stella"
+    },
+    {
+     "m": 2,
+     "f": "Figure luminose che si avvicinano come un coro silenzioso",
+     "q": [
+      "glowing figures",
+      "light silhouettes",
+      "silhouette light"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 2,
+     "f": "Una mano aperta contro la luce del mattino",
+     "q": [
+      "hand against light",
+      "open hand sunlight"
+     ],
+     "t": "foto",
+     "g": "mano"
+    },
+    {
+     "m": 3,
+     "f": "Una porta che si chiude piano su un corridoio vuoto",
+     "q": [
+      "closing door",
+      "empty corridor"
+     ],
+     "t": "film",
+     "g": "porta"
+    },
+    {
+     "m": 3,
+     "f": "Una chiave che cade su un tavolo vuoto: lasciare andare",
+     "q": [
+      "old key",
+      "key on table"
+     ],
+     "t": "foto",
+     "g": "chiave"
+    },
+    {
+     "m": 4,
+     "f": "Onde di mare che brillano sotto il sole, una distesa di luce",
+     "q": [
+      "sea waves sunlight",
+      "ocean light waves"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 5,
+     "f": "Una finestra che lascia entrare la luce calda sul pavimento",
+     "q": [
+      "sunlight floor window",
+      "light through window"
+     ],
+     "t": "foto",
+     "g": "finestra"
+    }
    ]
   },
   {
@@ -1254,6 +3060,99 @@
      "i": 0.3,
      "v": 0.4,
      "s": []
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un pendolo che rallenta, il tempo che si piega",
+     "q": [
+      "pendulum clock",
+      "old pendulum clock",
+      "clock ticking"
+     ],
+     "t": "film",
+     "g": "orologio"
+    },
+    {
+     "m": 0,
+     "f": "Una clessidra sul tavolo, la sabbia dorata",
+     "q": [
+      "hourglass sand",
+      "sand hourglass"
+     ],
+     "t": "film",
+     "g": "clessidra"
+    },
+    {
+     "m": 1,
+     "f": "Un cubo che gira lento, bordi di luce sul nero",
+     "q": [
+      "tesseract",
+      "hypercube",
+      "wireframe cube"
+     ],
+     "t": "foto",
+     "g": "cubo"
+    },
+    {
+     "m": 1,
+     "f": "Linee di luce che vibrano al ritmo di un suono elettrico",
+     "q": [
+      "oscilloscope waveform",
+      "light grid lines"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 2,
+     "f": "Uno specchio che si frantuma e si ricompone",
+     "q": [
+      "broken mirror",
+      "shattered mirror"
+     ],
+     "t": "film",
+     "g": "specchio"
+    },
+    {
+     "m": 2,
+     "f": "Una griglia di vetro che cade a pezzi piano",
+     "q": [
+      "shattered glass",
+      "glass shards falling"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 3,
+     "f": "Un mandala di colori che si apre come un fiore",
+     "q": [
+      "mandala flower",
+      "colorful mandala"
+     ],
+     "t": "foto",
+     "g": "fiore"
+    },
+    {
+     "m": 3,
+     "f": "Una conchiglia a spirale su un fondo scuro",
+     "q": [
+      "nautilus shell spiral",
+      "spiral shell"
+     ],
+     "t": "foto",
+     "g": "spirale"
+    },
+    {
+     "m": 4,
+     "f": "Un bicchiere d'acqua sul davanzale, la luce pulita del mattino",
+     "q": [
+      "glass of water windowsill",
+      "water glass morning"
+     ],
+     "t": "foto"
     }
    ]
   },
@@ -1346,6 +3245,100 @@
       "corpo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un uomo siede nella cassa chiusa, sotto gli occhi di un testimone",
+     "q": [
+      "18th century wooden box",
+      "chemistry laboratory engraving",
+      "pocket watch"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 1,
+     "f": "Il calore che sale alle guance, il termometro che sale",
+     "q": [
+      "antique thermometer",
+      "glowing ember",
+      "candle flame"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 2,
+     "f": "Punti di luce che attraversano la vista, fra le risate",
+     "q": [
+      "light particles dark room",
+      "sparkles night"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 3,
+     "f": "La luce che abbaglia, il corpo che si scioglie in un'onda",
+     "q": [
+      "sunlight dazzling",
+      "light through window"
+     ],
+     "t": "film",
+     "g": "sole"
+    },
+    {
+     "m": 4,
+     "f": "Immagini e parole che si susseguono come una corrente",
+     "q": [
+      "quill writing manuscript",
+      "handwritten manuscript 1800"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 5,
+     "f": "Un uomo esce dalla stanza e cammina in tondo",
+     "q": [
+      "18th century drawing room",
+      "candlelit interior"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 5,
+     "f": "Di notte gli appunti ricopiati su un quaderno",
+     "q": [
+      "man writing notebook 19th century",
+      "open notebook ink"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 6,
+     "f": "L'eccitazione che dura a lungo, come un vino che non passa",
+     "q": [
+      "wine glass candlelight",
+      "dusk sky"
+     ],
+     "t": "film",
+     "g": "tazza"
+    },
+    {
+     "m": 7,
+     "f": "Al risveglio una coscienza leggera e viva",
+     "q": [
+      "morning light bedroom",
+      "sunrise window"
+     ],
+     "t": "film",
+     "g": "finestra"
+    }
    ]
   },
   {
@@ -1423,6 +3416,90 @@
      "s": [
       "corpo"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un apparecchio di vetro sul banco, per i gas",
+     "q": [
+      "glass retort",
+      "pneumatic trough",
+      "chemistry laboratory engraving"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 0,
+     "f": "Vertigini, un formicolio alle mani e ai piedi",
+     "q": [
+      "spinning motion blur light",
+      "vertigo"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 1,
+     "f": "Il pavimento che sembra cedere, il tempo che rallenta",
+     "q": [
+      "hourglass sand",
+      "pocket watch"
+     ],
+     "t": "film",
+     "g": "clessidra"
+    },
+    {
+     "m": 2,
+     "f": "Pensieri che corrono come un torrente che rompe gli argini",
+     "q": [
+      "mountain torrent",
+      "rushing river rapids"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 3,
+     "f": "Le cose velate di nuvole, piccoli punti di luce",
+     "q": [
+      "clouds sunlight",
+      "cloudy sky light"
+     ],
+     "t": "film",
+     "s": "starry night sky",
+     "g": "nuvola"
+    },
+    {
+     "m": 4,
+     "f": "Il cuore che batte forte, un ronzio nelle orecchie",
+     "q": [
+      "stormy sea",
+      "storm waves painting"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 5,
+     "f": "Le parole che non escono, la penna che cerca di fermarle",
+     "q": [
+      "quill writing letter",
+      "handwritten letter"
+     ],
+     "t": "foto",
+     "g": "lettera"
+    },
+    {
+     "m": 6,
+     "f": "Dopo un quarto d'ora la calma torna sul volto",
+     "q": [
+      "folded letter sealed wax",
+      "18th century letter"
+     ],
+     "t": "foto",
+     "g": "volto"
     }
    ]
   },
@@ -1507,6 +3584,95 @@
      "v": 0.6,
      "s": []
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una porta socchiusa in una stanza buia, fra timore e attesa",
+     "q": [
+      "open door dark room",
+      "half open door",
+      "door light"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 1,
+     "f": "Mani appoggiate sulla pelle, il corpo che si fa presente",
+     "q": [
+      "hand on arm",
+      "hand skin",
+      "skin texture close up"
+     ],
+     "t": "foto",
+     "g": "mano"
+    },
+    {
+     "m": 2,
+     "f": "Un fiore che si apre piano, il corpo che si distende",
+     "q": [
+      "flower opening",
+      "blooming flower",
+      "flower bud"
+     ],
+     "t": "film",
+     "g": "fiore"
+    },
+    {
+     "m": 3,
+     "f": "Mille istanti in un solo battito, le lancette che corrono",
+     "q": [
+      "clock hands time lapse",
+      "clock face",
+      "clock"
+     ],
+     "t": "film",
+     "g": "orologio"
+    },
+    {
+     "m": 4,
+     "f": "Un prato sotto il cielo, nuvole che scorrono lente",
+     "q": [
+      "meadow clouds sky",
+      "grass field sky",
+      "meadow"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 5,
+     "f": "Volti sconosciuti in una piazza, un legame improvviso",
+     "q": [
+      "crowd faces",
+      "people crowd square"
+     ],
+     "t": "film",
+     "g": "folla"
+    },
+    {
+     "m": 6,
+     "f": "La luce che si scioglie nell'aria, nessuna fessura fra le cose",
+     "q": [
+      "sunlight dust particles",
+      "light beams dust",
+      "sunbeam dust"
+     ],
+     "t": "film",
+     "g": "sole"
+    },
+    {
+     "m": 7,
+     "f": "Un'eco di luce sull'acqua",
+     "q": [
+      "water ripples reflection",
+      "light reflection water",
+      "water ripples"
+     ],
+     "t": "foto",
+     "g": "onde"
+    }
    ]
   },
   {
@@ -1572,6 +3738,73 @@
      "s": [
       "musica"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Uno specchio che rimanda un volto senza maschere",
+     "q": [
+      "mirror reflection face",
+      "mirror face",
+      "mirror"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    },
+    {
+     "m": 1,
+     "f": "I confini che sfumano: una figura nella nebbia",
+     "q": [
+      "fog silhouette tree",
+      "fog landscape",
+      "silhouette fog"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 2,
+     "f": "I momenti che si accumulano dentro un solo respiro",
+     "q": [
+      "ocean waves timelapse",
+      "sea waves time lapse",
+      "waves"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 3,
+     "f": "Il cielo notturno che si apre come una finestra sul tutto",
+     "q": [
+      "milky way night sky",
+      "night sky stars"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 4,
+     "f": "Persone che parlano senza parole, l'empatia al posto della distanza",
+     "q": [
+      "people conversation",
+      "faces close up",
+      "people talking"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 5,
+     "f": "La luce del mattino dalla finestra, ciò che resta dopo",
+     "q": [
+      "morning light window",
+      "sunlight window",
+      "window light"
+     ],
+     "t": "film",
+     "g": "finestra"
     }
    ]
   },
@@ -1698,6 +3931,212 @@
       "architettura"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una notte di nebbia e di pioggia sul lungofiume dell'Île Saint-Louis",
+     "q": [
+      "Île Saint-Louis quai",
+      "Paris fog night quay",
+      "Seine Paris rain night"
+     ],
+     "t": "film",
+     "g": "pioggia"
+    },
+    {
+     "m": 0,
+     "f": "Il portone di un vecchio palazzo con una targa di marmo consunta",
+     "q": [
+      "Hôtel de Lauzun",
+      "Île Saint-Louis hotel facade",
+      "Paris 17th century hotel courtyard"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 1,
+     "f": "La portinaia dietro un vetro ingiallito, un dito che indica la scala",
+     "q": [
+      "Paris courtyard staircase",
+      "old glass window light"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 1,
+     "f": "Maschere grottesche della commedia dell'arte, ghigni e risate",
+     "q": [
+      "commedia dell'arte masks",
+      "Callot Balli di Sfessania",
+      "carnival masks Venice"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 2,
+     "f": "Uno scalone barocco, una chimera che regge una candela",
+     "q": [
+      "Paris Louis XIV staircase",
+      "baroque staircase Paris",
+      "chimera sculpture"
+     ],
+     "t": "foto",
+     "g": "scala"
+    },
+    {
+     "m": 2,
+     "f": "Un salone illuminato dalle candele, gli invitati che si accalcano",
+     "q": [
+      "Paris salon gilded",
+      "candlelit salon",
+      "Versailles candelabra"
+     ],
+     "t": "foto",
+     "g": "folla"
+    },
+    {
+     "m": 3,
+     "f": "Teste senza corpo che ridono dal soffitto",
+     "q": [
+      "carved stone heads",
+      "grotesque mask sculpture",
+      "baroque ceiling"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 3,
+     "f": "Figure buffe alla Callot, una folla di maschere grottesche",
+     "q": [
+      "Jacques Callot etching",
+      "grotesque etching crowd",
+      "Callot gobbi"
+     ],
+     "t": "foto",
+     "g": "folla"
+    },
+    {
+     "m": 4,
+     "f": "Un pianoforte aperto, accordi che diventano lampi di colore",
+     "q": [
+      "grand piano keyboard",
+      "piano concert performance"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 4,
+     "f": "I piatti di Bernard Palissy con lucertole e rane in rilievo",
+     "q": [
+      "Bernard Palissy dish",
+      "Palissy ceramic lizard",
+      "Palissy platter"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 5,
+     "f": "Una ninfa che diventa canneto, fra le canne del fiume",
+     "q": [
+      "reeds river",
+      "reed marsh",
+      "reeds wind"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 5,
+     "f": "Uno specchio dorato che rimanda un volto deformato",
+     "q": [
+      "antique gilt mirror",
+      "Venetian mirror",
+      "baroque mirror"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    },
+    {
+     "m": 6,
+     "f": "La scala infinita di Piranesi, rampe che si ripiegano",
+     "q": [
+      "Piranesi Carceri",
+      "Piranesi staircase engraving",
+      "Piranesi prison"
+     ],
+     "t": "foto",
+     "g": "scala"
+    },
+    {
+     "m": 6,
+     "f": "Una statua di marmo: le gambe che diventano pietra",
+     "q": [
+      "marble statue Paris",
+      "Tuileries garden statue"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 7,
+     "f": "Un corteo in nero: il funerale del Tempo",
+     "q": [
+      "19th century funeral procession",
+      "black funeral procession"
+     ],
+     "t": "film",
+     "g": "lapide"
+    },
+    {
+     "m": 7,
+     "f": "Una pendola ferma sul quarto d'ora, la lancetta immobile",
+     "q": [
+      "pendulum clock face",
+      "Louis XVI clock",
+      "antique longcase clock"
+     ],
+     "t": "foto",
+     "g": "orologio"
+    },
+    {
+     "m": 8,
+     "f": "La musica che riprende, la lancetta che segna le undici",
+     "q": [
+      "clock hands closeup",
+      "clock striking"
+     ],
+     "t": "film",
+     "g": "orologio"
+    },
+    {
+     "m": 8,
+     "f": "Una carrozza che aspetta davanti al portone all'alba",
+     "q": [
+      "Paris fiacre",
+      "horse carriage Paris",
+      "Paris dawn street"
+     ],
+     "t": "film",
+     "g": "strada"
+    },
+    {
+     "m": 9,
+     "f": "Un ponte sulla Senna all'alba, gli archi riflessi nell'acqua",
+     "q": [
+      "Pont Saint-Louis Paris",
+      "Seine bridge arches",
+      "Paris Seine dawn"
+     ],
+     "t": "foto",
+     "g": "arco"
+    }
    ]
   },
   {
@@ -1789,6 +4228,100 @@
      "s": [
       "parole"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una scrivania illuminata da una lampada a olio",
+     "q": [
+      "oil lamp study desk",
+      "19th century study lamp",
+      "oil lamp"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 1,
+     "f": "Una profondità di luce in cui la verità sembra aperta",
+     "q": [
+      "sunlight underwater",
+      "ocean depth light"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 2,
+     "f": "Parole che cadono come pioggia su una pagina",
+     "q": [
+      "rain window glass",
+      "rain"
+     ],
+     "t": "film",
+     "s": "handwritten manuscript page",
+     "g": "pioggia"
+    },
+    {
+     "m": 2,
+     "f": "Il fuoco che brucia in un flusso di opposti",
+     "q": [
+      "fire flames dark",
+      "burning paper"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 3,
+     "f": "Un ragionamento a spirale che torna sempre su se stesso",
+     "q": [
+      "spiral staircase",
+      "spiral shell"
+     ],
+     "t": "foto",
+     "g": "spirale"
+    },
+    {
+     "m": 4,
+     "f": "Un vuoto scuro che si apre, e il timore del destino",
+     "q": [
+      "dark empty room",
+      "dark void"
+     ],
+     "t": "film",
+     "g": "tunnel"
+    },
+    {
+     "m": 5,
+     "f": "Tornando alla calma restano frammenti di frasi scritte",
+     "q": [
+      "torn handwritten paper",
+      "old handwritten notes"
+     ],
+     "t": "foto",
+     "s": "morning fog",
+     "g": "lettera"
+    },
+    {
+     "m": 6,
+     "f": "Una vetta di neve che perde la luce del tramonto, come una brace",
+     "q": [
+      "snowy mountain peak sunset",
+      "snowy peak"
+     ],
+     "t": "foto",
+     "g": "montagna"
+    },
+    {
+     "m": 7,
+     "f": "Resta un'eco di contrari che si fondono",
+     "q": [
+      "old handwritten manuscript",
+      "ink manuscript"
+     ],
+     "t": "foto",
+     "g": "libro"
     }
    ]
   },
@@ -1882,6 +4415,72 @@
       "bosco"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Passi su un sentiero di terra, i piedi che sentono il suolo",
+     "q": [
+      "dirt path",
+      "dirt path footsteps"
+     ],
+     "t": "foto",
+     "g": "strada"
+    },
+    {
+     "m": 1,
+     "f": "Un albero dalle radici profonde, una nuova nascita fra i rami",
+     "q": [
+      "tree roots",
+      "tree in forest",
+      "forest light"
+     ],
+     "t": "film",
+     "g": "albero"
+    },
+    {
+     "m": 2,
+     "f": "Un biglietto in un corridoio, un ricordo che riaffiora",
+     "q": [
+      "old letter handwriting",
+      "empty corridor",
+      "old letter"
+     ],
+     "t": "foto",
+     "g": "lettera"
+    },
+    {
+     "m": 3,
+     "f": "Scomparire in un buco nero, un vuoto che inghiotte ogni cosa",
+     "q": [
+      "black hole",
+      "dark tunnel",
+      "dark void"
+     ],
+     "t": "film",
+     "g": "tunnel"
+    },
+    {
+     "m": 4,
+     "f": "Foglie che si sciolgono nel suolo del bosco, terra fertile",
+     "q": [
+      "forest floor leaves",
+      "forest floor"
+     ],
+     "t": "foto",
+     "g": "bosco"
+    },
+    {
+     "m": 6,
+     "f": "Il respiro che torna regolare, un sentiero di ritorno nel bosco",
+     "q": [
+      "forest path sunlight",
+      "forest path morning",
+      "forest path"
+     ],
+     "t": "film",
+     "g": "bosco"
+    }
    ]
   },
   {
@@ -1964,6 +4563,60 @@
       "luce"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Dietro le palpebre una luce bianca che si fa più forte",
+     "q": [
+      "bright white light glow",
+      "white light",
+      "light dark room"
+     ],
+     "t": "film",
+     "g": "palpebre"
+    },
+    {
+     "m": 2,
+     "f": "Sentieri che si avvolgono su se stessi, la sensazione di restare chiusi",
+     "q": [
+      "spiral path",
+      "winding path",
+      "labyrinth path"
+     ],
+     "t": "film",
+     "g": "spirale"
+    },
+    {
+     "m": 3,
+     "f": "La presa che si scioglie in una luce",
+     "q": [
+      "light particles dark",
+      "light dissolve"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 5,
+     "f": "Colori che scorrono nella mente al ritmo di una musica",
+     "q": [
+      "kaleidoscope colors",
+      "colors light",
+      "colorful swirl"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 6,
+     "f": "L'attenzione che resta sul corpo, mentre il resto si attenua",
+     "q": [
+      "hand on chest",
+      "person sitting quiet"
+     ],
+     "t": "foto",
+     "g": "mano"
+    }
    ]
   },
   {
@@ -2013,6 +4666,69 @@
      "s": [
       "vuoto"
      ]
+    }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una barca sul Nilo al crepuscolo, l'acqua immobile",
+     "q": [
+      "Nile felucca",
+      "Nile sunset felucca",
+      "Nile river Egypt"
+     ],
+     "t": "film",
+     "g": "barca"
+    },
+    {
+     "m": 0,
+     "f": "Una brezza leggera che increspa il fiume al tramonto",
+     "q": [
+      "Nile felucca sail",
+      "Nile river evening"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 1,
+     "f": "I remi, il turbante del barcaiolo, le brocche: tutto fa ridere a lungo",
+     "q": [
+      "Nile felucca oars",
+      "Egyptian boatmen",
+      "water jars Egypt"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 1,
+     "f": "Il fiume che scorre sotto la barca, il vento e le risate",
+     "q": [
+      "Nile river boat",
+      "Nile felucca river"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 2,
+     "f": "Un sonno profondo, poi il risveglio dolce sulla riva",
+     "q": [
+      "Nile riverbank dawn",
+      "Nile morning"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 3,
+     "f": "Sabbia e acqua vuote, il sole che scivola nel Nilo",
+     "q": [
+      "Nile sunset desert",
+      "Nile dusk"
+     ],
+     "t": "film",
+     "g": "sole"
     }
    ]
   },
@@ -2146,6 +4862,226 @@
       "tempo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un cortile di marmo con la fontana e i limoni, a Damasco",
+     "q": [
+      "Damascus courtyard fountain",
+      "Damascus old city",
+      "Umayyad Mosque courtyard"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 0,
+     "f": "Una stanza-torre isolata sopra i tetti",
+     "q": [
+      "Damascus old city rooftops",
+      "Damascus rooftops night"
+     ],
+     "t": "film",
+     "g": "torre"
+    },
+    {
+     "m": 1,
+     "f": "La luna siriana, nuvole che si rincorrono",
+     "q": [
+      "moon clouds night timelapse",
+      "night sky clouds moon"
+     ],
+     "t": "film",
+     "g": "luna"
+    },
+    {
+     "m": 1,
+     "f": "La luce che pulsa, un cosmo di stelle sopra i tetti",
+     "q": [
+      "starry night sky",
+      "Milky Way desert"
+     ],
+     "t": "film",
+     "g": "stelle"
+    },
+    {
+     "m": 2,
+     "f": "Arcate di luce ricamate in geometrie colorate",
+     "q": [
+      "Islamic geometric pattern",
+      "Umayyad Mosque mosaic",
+      "Islamic mosaic arches"
+     ],
+     "t": "foto",
+     "g": "arco"
+    },
+    {
+     "m": 2,
+     "f": "I colori delle gemme in un ornamento di mosaico",
+     "q": [
+      "Islamic tile pattern",
+      "Damascus mosaic",
+      "Ottoman tiles"
+     ],
+     "t": "foto",
+     "g": "gioiello"
+    },
+    {
+     "m": 3,
+     "f": "La piramide di Giza lontana, la cima dorata",
+     "q": [
+      "Pyramid of Giza",
+      "Giza pyramids sunset",
+      "Great Pyramid Giza"
+     ],
+     "t": "film",
+     "g": "piramide"
+    },
+    {
+     "m": 3,
+     "f": "Una barca di madreperla che scivola sulle dune dorate",
+     "q": [
+      "sand dunes golden",
+      "Sahara dunes sunset",
+      "desert dunes"
+     ],
+     "t": "film",
+     "g": "barca"
+    },
+    {
+     "m": 4,
+     "f": "Un prato fiorito, fontane di marmo fra le erbe",
+     "q": [
+      "Islamic garden fountain",
+      "Damascus gardens",
+      "Alhambra gardens"
+     ],
+     "t": "film",
+     "g": "fiore"
+    },
+    {
+     "m": 4,
+     "f": "Un pozzo di marmo rosa circondato di rose",
+     "q": [
+      "rose garden fountain",
+      "marble well flowers",
+      "Mughal garden fountain"
+     ],
+     "t": "foto",
+     "g": "albero"
+    },
+    {
+     "m": 5,
+     "f": "Il bazar di Damasco, le pagnotte che rotolano dal banco",
+     "q": [
+      "Damascus bazaar",
+      "Damascus souk",
+      "Middle East bakery"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 5,
+     "f": "Nicchie saracene con il mosaico, nella camera",
+     "q": [
+      "Islamic mosaic niche",
+      "Damascus room mosaic"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 6,
+     "f": "Una lama di Damasco, argentea e ondulata",
+     "q": [
+      "Damascus steel pattern",
+      "Damascus steel"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 6,
+     "f": "Una folla di mercanti sotto gli archi, ombra e sole",
+     "q": [
+      "Damascus bazaar crowd",
+      "Damascus street crowd",
+      "old city Damascus"
+     ],
+     "t": "film",
+     "g": "folla"
+    },
+    {
+     "m": 7,
+     "f": "I tetti piatti di Damasco sotto la luna",
+     "q": [
+      "Damascus rooftops night",
+      "Damascus flat roofs"
+     ],
+     "t": "film",
+     "g": "casa"
+    },
+    {
+     "m": 7,
+     "f": "Un volto antico nell'ombra, i tratti sfumati",
+     "q": [
+      "Persian miniature portrait",
+      "Mughal miniature face",
+      "Ottoman portrait"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 8,
+     "f": "Il deserto vuoto, il tempo che si allunga sulla sabbia",
+     "q": [
+      "Syrian desert",
+      "desert sand dunes"
+     ],
+     "t": "film",
+     "g": "clessidra"
+    },
+    {
+     "m": 9,
+     "f": "Un bagno turco di marmo, il vapore, l'acqua tiepida",
+     "q": [
+      "Damascus hammam",
+      "Turkish bath marble",
+      "hammam interior"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 9,
+     "f": "Il fiume Barada che corre fra gli alberi",
+     "q": [
+      "Barada river Damascus",
+      "Barada river"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 10,
+     "f": "Il pavimento a mosaico della camera, i disegni che si ripetono",
+     "q": [
+      "Islamic mosaic pavement",
+      "Damascus mosaic floor",
+      "Umayyad mosaic"
+     ],
+     "t": "foto",
+     "g": "cubo"
+    },
+    {
+     "m": 10,
+     "f": "Il soffitto dipinto e dorato della stanza saracena",
+     "q": [
+      "Islamic painted ceiling",
+      "gilded Islamic ceiling"
+     ],
+     "t": "foto",
+     "g": "arco"
+    }
    ]
   },
   {
@@ -2270,6 +5206,222 @@
       "paura"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una strada di Londra la sera, i lampioni e i passanti",
+     "q": [
+      "Oxford Street London",
+      "London street gas lamps",
+      "Victorian London street"
+     ],
+     "t": "film",
+     "g": "strada"
+    },
+    {
+     "m": 0,
+     "f": "Prati e radure di bosco, il cielo alto sopra le montagne",
+     "q": [
+      "forest glade meadow",
+      "Alpine valley meadows"
+     ],
+     "t": "film",
+     "g": "montagna"
+    },
+    {
+     "m": 1,
+     "f": "Dame in abiti del Seicento che danzano in una sala",
+     "q": [
+      "17th century court dance",
+      "Van Dyck portrait",
+      "Charles I court"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 1,
+     "f": "Un libro di storia romana aperto, le legioni dipinte",
+     "q": [
+      "Livy manuscript",
+      "antique book open",
+      "Roman legion engraving"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 2,
+     "f": "Le scale di Piranesi che salgono in una sala gotica",
+     "q": [
+      "Piranesi Carceri",
+      "Piranesi engraving",
+      "Piranesi prison"
+     ],
+     "t": "foto",
+     "g": "scala"
+    },
+    {
+     "m": 2,
+     "f": "Una città di cupole d'argento e di torri contro il cielo",
+     "q": [
+      "Istanbul domes skyline",
+      "Byzantine city domes",
+      "Venice skyline"
+     ],
+     "t": "film",
+     "g": "cupola"
+    },
+    {
+     "m": 3,
+     "f": "Laghi d'acqua immobile, come specchi fra i monti",
+     "q": [
+      "mountain lake reflection",
+      "calm lake mirror",
+      "Lake District lake"
+     ],
+     "t": "film",
+     "g": "specchio"
+    },
+    {
+     "m": 3,
+     "f": "Un lago calmo che riflette la cresta dei monti",
+     "q": [
+      "alpine lake reflection",
+      "lake mountains reflection"
+     ],
+     "t": "film",
+     "g": "montagna"
+    },
+    {
+     "m": 4,
+     "f": "Il mare aperto, onde da cui affiorano volti",
+     "q": [
+      "ocean waves dusk",
+      "ocean waves",
+      "North Sea waves"
+     ],
+     "t": "film",
+     "g": "onde"
+    },
+    {
+     "m": 4,
+     "f": "Volti antichi nell'acqua, gli occhi chiusi",
+     "q": [
+      "faces engraving",
+      "Gillray caricature",
+      "old engraving faces"
+     ],
+     "t": "foto",
+     "s": "ocean waves",
+     "g": "volto"
+    },
+    {
+     "m": 5,
+     "f": "Un coccodrillo sulla riva del Nilo fra le canne",
+     "q": [
+      "Nile crocodile",
+      "crocodile river reeds"
+     ],
+     "t": "film",
+     "g": "serpente"
+    },
+    {
+     "m": 5,
+     "f": "Una pagoda cinese con i tetti curvi e le campanelle",
+     "q": [
+      "pagoda",
+      "Chinese pagoda",
+      "Chinese temple roof"
+     ],
+     "t": "foto",
+     "g": "torre"
+    },
+    {
+     "m": 6,
+     "f": "La luce di mezzogiorno che entra dalla finestra della stanza",
+     "q": [
+      "noon light bedroom window",
+      "morning light window interior",
+      "Victorian bedroom window"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 6,
+     "f": "Voci gentili accanto al letto, volti che si chinano",
+     "q": [
+      "Victorian bedside",
+      "Victorian portrait photograph"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 7,
+     "f": "Un cimitero di campagna inglese con il prato e le rose bianche",
+     "q": [
+      "English country churchyard",
+      "English churchyard roses",
+      "village churchyard England"
+     ],
+     "t": "foto",
+     "g": "lapide"
+    },
+    {
+     "m": 7,
+     "f": "Mucche al pascolo fra le tombe di un cimitero verde",
+     "q": [
+      "cattle churchyard England",
+      "grazing cattle England",
+      "English meadow cattle"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 8,
+     "f": "Un corteo di cavalieri in marcia, tamburi e fanfare",
+     "q": [
+      "cavalry procession",
+      "coronation procession",
+      "military band march"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 8,
+     "f": "Un cielo di tempesta, folle in fuga",
+     "q": [
+      "storm clouds",
+      "storm clouds dark"
+     ],
+     "t": "film",
+     "g": "nuvola"
+    },
+    {
+     "m": 9,
+     "f": "Il corpo immobile a letto, incapace di alzarsi",
+     "q": [
+      "Victorian bedroom",
+      "19th century bed",
+      "old bedroom interior"
+     ],
+     "t": "foto",
+     "g": "letto"
+    },
+    {
+     "m": 9,
+     "f": "Mani che si stringono nell'addio, una lunga separazione",
+     "q": [
+      "clasped hands",
+      "hands clasped"
+     ],
+     "t": "foto",
+     "g": "mano"
+    }
    ]
   },
   {
@@ -2383,6 +5535,234 @@
       "ricordo"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una stanza d'albergo a Marsiglia, la sera, un libro che non si riesce a leggere",
+     "q": [
+      "hotel room 1920s",
+      "old hotel room",
+      "hotel room window"
+     ],
+     "t": "foto",
+     "g": "finestra"
+    },
+    {
+     "m": 0,
+     "f": "La strada vista dalla finestra, tagliata netta come da un coltello",
+     "q": [
+      "Marseille street from window",
+      "Marseille old street",
+      "street from window"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 1,
+     "f": "Un telegramma sul tavolo",
+     "q": [
+      "telegram",
+      "old telegram",
+      "telegraph form"
+     ],
+     "t": "foto",
+     "g": "lettera"
+    },
+    {
+     "m": 1,
+     "f": "Bussano: la porta d'albergo nella penombra",
+     "q": [
+      "hotel door",
+      "old door dark",
+      "door"
+     ],
+     "t": "film",
+     "g": "porta"
+    },
+    {
+     "m": 2,
+     "f": "La Canebière di notte, i caffè pieni",
+     "q": [
+      "La Canebière",
+      "Marseille Canebière",
+      "cafe terrace night"
+     ],
+     "t": "film",
+     "s": "crowd"
+    },
+    {
+     "m": 2,
+     "f": "Nel caffè la gente sembra aspettarlo con gentilezza",
+     "q": [
+      "cafe interior 1920s",
+      "Paris cafe interior",
+      "cafe crowd"
+     ],
+     "t": "foto",
+     "g": "folla"
+    },
+    {
+     "m": 3,
+     "f": "Il manico enorme di una caffettiera",
+     "q": [
+      "coffee pot",
+      "coffee pot vintage",
+      "coffee pot handle"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 3,
+     "f": "Versailles che non sembra troppo grande, l'eternità che non sembra troppo lunga",
+     "q": [
+      "Palace of Versailles",
+      "Versailles gardens"
+     ],
+     "t": "foto",
+     "g": "colonne"
+    },
+    {
+     "m": 4,
+     "f": "Ostriche su un piatto, in un ristorante sul porto",
+     "q": [
+      "oysters plate",
+      "oysters",
+      "Marseille restaurant"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 4,
+     "f": "Il Vieux-Port visto dall'alto della balconata",
+     "q": [
+      "Vieux-Port Marseille",
+      "Old Port Marseille",
+      "Marseille harbour"
+     ],
+     "t": "film",
+     "g": "barca"
+    },
+    {
+     "m": 5,
+     "f": "Un bar del porto, i volti duri della gente di mare",
+     "q": [
+      "sailors bar",
+      "harbour bar",
+      "dockworkers 1920s"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 5,
+     "f": "Rembrandt: la bellezza nascosta nei volti brutti",
+     "q": [
+      "Rembrandt portrait old man",
+      "Rembrandt self-portrait",
+      "Rembrandt portrait"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 5,
+     "f": "I clacson delle automobili che sembrano una banda di ottoni",
+     "q": [
+      "brass band",
+      "street traffic 1920s",
+      "old cars street"
+     ],
+     "t": "film",
+     "g": "note"
+    },
+    {
+     "m": 6,
+     "f": "La piazza come una tavolozza: l'immaginazione mescola i colori",
+     "q": [
+      "painter palette",
+      "palette paint",
+      "Marseille square"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 6,
+     "f": "Un bicchiere di cassis con il ghiaccio",
+     "q": [
+      "white wine glass ice",
+      "wine glass",
+      "glass ice"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 7,
+     "f": "Le barche ormeggiate, i loro nomi sulla prua",
+     "q": [
+      "moored boats Marseille",
+      "fishing boats harbour",
+      "boat names harbour"
+     ],
+     "t": "film",
+     "g": "barca"
+    },
+    {
+     "m": 7,
+     "f": "Un gomitolo di filo che si srotola",
+     "q": [
+      "ball of yarn",
+      "thread unwinding",
+      "yarn"
+     ],
+     "t": "foto",
+     "g": "spirale"
+    },
+    {
+     "m": 8,
+     "f": "Una piazzetta, la musica che esce da un locale notturno",
+     "q": [
+      "jazz band 1920s",
+      "nightclub 1920s",
+      "dance hall"
+     ],
+     "t": "foto",
+     "g": "note"
+    },
+    {
+     "m": 8,
+     "f": "Un portiere vestito di seta azzurra e rosa",
+     "q": [
+      "hotel doorman",
+      "doorman uniform",
+      "silk costume"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 8,
+     "f": "Le frange di una tenda mosse dal vento",
+     "q": [
+      "curtain fringe wind",
+      "curtain wind",
+      "fringe"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 9,
+     "f": "Il mattino dopo, il porto calmo",
+     "q": [
+      "Marseille harbour morning",
+      "Old Port Marseille morning",
+      "harbour morning"
+     ],
+     "t": "film"
+    }
    ]
   },
   {
@@ -2465,6 +5845,125 @@
       "fiori"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Notte d'inverno, una stanza di Berlino",
+     "q": [
+      "Berlin apartment 1920s",
+      "apartment room night",
+      "room lamp night"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 0,
+     "f": "Figure che sembrano librarsi dietro la spalla",
+     "q": [
+      "shadow on wall",
+      "shadows wall"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 1,
+     "f": "L'appartamento come un lungo spazio orizzontale",
+     "q": [
+      "enfilade rooms",
+      "long corridor apartment",
+      "long corridor"
+     ],
+     "t": "foto",
+     "g": "tunnel"
+    },
+    {
+     "m": 1,
+     "f": "Il corridoio fa paura",
+     "q": [
+      "dark corridor",
+      "dark hallway"
+     ],
+     "t": "film",
+     "g": "porta"
+    },
+    {
+     "m": 2,
+     "f": "Volti che diventano comici, l'aura attorno alle persone",
+     "q": [
+      "Daumier caricature",
+      "caricature faces",
+      "grotesque faces drawing"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 2,
+     "f": "Una risata: il sorriso che mette le ali",
+     "q": [
+      "bird wings",
+      "wings feathers",
+      "angel wings sculpture"
+     ],
+     "t": "foto",
+     "g": "uccelli"
+    },
+    {
+     "m": 3,
+     "f": "Frasi lunghissime, parole che si intrecciano",
+     "q": [
+      "typewriter",
+      "manuscript handwriting",
+      "handwriting"
+     ],
+     "t": "foto",
+     "g": "libro"
+    },
+    {
+     "m": 4,
+     "f": "Ali che si aprono, uccelli in volo",
+     "q": [
+      "birds flying",
+      "flock of birds",
+      "bird flight"
+     ],
+     "t": "film",
+     "g": "uccelli"
+    },
+    {
+     "m": 5,
+     "f": "La catenella della porta, il sospetto di un esperimento",
+     "q": [
+      "door chain",
+      "door chain lock"
+     ],
+     "t": "foto",
+     "g": "chiave"
+    },
+    {
+     "m": 5,
+     "f": "Uscire sembra impossibile: la porta di casa",
+     "q": [
+      "front door night",
+      "apartment door"
+     ],
+     "t": "foto",
+     "g": "porta"
+    },
+    {
+     "m": 6,
+     "f": "Gli stessi sentieri, cosparsi di rose",
+     "q": [
+      "rose petals path",
+      "garden path roses",
+      "rose petals"
+     ],
+     "t": "foto",
+     "g": "fiore"
+    }
    ]
   },
   {
@@ -2546,6 +6045,110 @@
       "luce"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un pomeriggio di gennaio, una stanza",
+     "q": [
+      "winter afternoon window",
+      "room winter light"
+     ],
+     "t": "foto",
+     "g": "finestra"
+    },
+    {
+     "m": 1,
+     "f": "Le pareti rosse: la stanza vellutata, fiammeggiante, più scura",
+     "q": [
+      "red velvet",
+      "red room interior",
+      "red curtains"
+     ],
+     "t": "film",
+     "g": "candela"
+    },
+    {
+     "m": 1,
+     "f": "Un quadro di Delacroix",
+     "q": [
+      "Delacroix Women of Algiers",
+      "Delacroix interior painting"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 2,
+     "f": "Gli oggetti della stanza diventano costumi della storia del mondo",
+     "q": [
+      "historical costumes museum",
+      "theatre costumes",
+      "costume history"
+     ],
+     "t": "foto",
+     "g": "figura"
+    },
+    {
+     "m": 2,
+     "f": "Un museo di epoche",
+     "q": [
+      "cabinet of curiosities",
+      "wunderkammer",
+      "museum hall"
+     ],
+     "t": "foto"
+    },
+    {
+     "m": 3,
+     "f": "Il nirvana che strizza l'occhio",
+     "q": [
+      "Buddha statue",
+      "Buddha"
+     ],
+     "t": "foto",
+     "g": "occhio"
+    },
+    {
+     "m": 4,
+     "f": "Fuori l'aria aperta è insopportabile, la stanza è una ragnatela",
+     "q": [
+      "spider web",
+      "cobweb"
+     ],
+     "t": "film",
+     "g": "finestra"
+    },
+    {
+     "m": 4,
+     "f": "La morte fra lui e la sua ebbrezza",
+     "q": [
+      "memento mori",
+      "vanitas"
+     ],
+     "t": "foto",
+     "g": "lapide"
+    },
+    {
+     "m": 5,
+     "f": "La fame, l'abbattimento",
+     "q": [
+      "bread table",
+      "empty plate"
+     ],
+     "t": "foto",
+     "g": "tazza"
+    },
+    {
+     "m": 6,
+     "f": "La speranza come un cuscino",
+     "q": [
+      "pillow",
+      "pillow light",
+      "bed morning light"
+     ],
+     "t": "foto",
+     "g": "letto"
+    }
    ]
   },
   {
@@ -2617,6 +6220,91 @@
       "specchio"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Un pomeriggio piacevole, la luce in una stanza",
+     "q": [
+      "sunlight room",
+      "afternoon light room"
+     ],
+     "t": "film",
+     "g": "sole"
+    },
+    {
+     "m": 1,
+     "f": "Uno specchio in un bagno, la tentazione di guardarsi",
+     "q": [
+      "bathroom mirror",
+      "antique mirror",
+      "mirror"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    },
+    {
+     "m": 2,
+     "f": "Il proprio volto che diventa quello di una strega",
+     "q": [
+      "witch woodcut",
+      "witch engraving",
+      "witch mask"
+     ],
+     "t": "foto",
+     "g": "volto"
+    },
+    {
+     "m": 2,
+     "f": "Lo specchio che si frantuma",
+     "q": [
+      "broken mirror",
+      "shattered glass"
+     ],
+     "t": "film",
+     "g": "specchio"
+    },
+    {
+     "m": 3,
+     "f": "Niente su cui appoggiarsi: una stanza senza pavimento",
+     "q": [
+      "empty dark room",
+      "dark void",
+      "dark staircase"
+     ],
+     "t": "film",
+     "g": "tunnel"
+    },
+    {
+     "m": 4,
+     "f": "Il corpo seduto, le mani sulle ginocchia",
+     "q": [
+      "hands on knees",
+      "person sitting"
+     ],
+     "t": "foto",
+     "g": "mano"
+    },
+    {
+     "m": 5,
+     "f": "Settimane dopo: la realtà sottile come nebbia",
+     "q": [
+      "fog street",
+      "fog",
+      "window fog"
+     ],
+     "t": "film"
+    },
+    {
+     "m": 5,
+     "f": "Un'immagine che torna: il riflesso in una vetrina",
+     "q": [
+      "shop window reflection",
+      "reflection window"
+     ],
+     "t": "foto",
+     "g": "specchio"
+    }
    ]
   },
   {
@@ -2679,7 +6367,129 @@
       "vuoto"
      ]
     }
+   ],
+   "racconto": [
+    {
+     "m": 0,
+     "f": "Una stanza di laboratorio, la luce che vira al viola",
+     "q": [
+      "violet light",
+      "purple light room",
+      "laboratory room"
+     ],
+     "t": "foto",
+     "g": "lampada"
+    },
+    {
+     "m": 1,
+     "f": "Due forze opposte, il rosso caldo e il bianco freddo",
+     "q": [
+      "red flame",
+      "fire and ice",
+      "ice crystals"
+     ],
+     "t": "film",
+     "s": "ice crystals",
+     "g": "triangolo"
+    },
+    {
+     "m": 1,
+     "f": "Forme geometriche nello spazio viola",
+     "q": [
+      "amethyst",
+      "purple crystals",
+      "geometric crystals"
+     ],
+     "t": "foto",
+     "g": "cubo"
+    },
+    {
+     "m": 2,
+     "f": "Il corpo che si sgrana in raggi di sabbia e di luce",
+     "q": [
+      "sand blowing",
+      "sand falling light",
+      "sun rays"
+     ],
+     "t": "film",
+     "g": "corpo"
+    },
+    {
+     "m": 3,
+     "f": "La sabbia che si ricompone in figure, come un disegno",
+     "q": [
+      "sand patterns",
+      "sand art",
+      "sand drawing"
+     ],
+     "t": "film",
+     "g": "figura"
+    },
+    {
+     "m": 4,
+     "f": "Le immagini svaniscono: una scrollata di spalle, la stanza vuota",
+     "q": [
+      "empty room",
+      "white room"
+     ],
+     "t": "foto"
+    }
    ]
   }
+ ],
+ "figure": [
+  "albero",
+  "arco",
+  "barca",
+  "bosco",
+  "candela",
+  "casa",
+  "chiave",
+  "clessidra",
+  "colonne",
+  "corpo",
+  "cubo",
+  "cupola",
+  "farfalla",
+  "figura",
+  "finestra",
+  "fiore",
+  "folla",
+  "gioiello",
+  "lampada",
+  "lapide",
+  "lettera",
+  "letto",
+  "libro",
+  "luna",
+  "mano",
+  "montagna",
+  "note",
+  "nuvola",
+  "occhio",
+  "onde",
+  "orologio",
+  "palpebre",
+  "pesce",
+  "pioggia",
+  "piramide",
+  "porta",
+  "profilo",
+  "scala",
+  "sedia",
+  "serpente",
+  "sole",
+  "specchio",
+  "spirale",
+  "stella",
+  "stelle",
+  "strada",
+  "tazza",
+  "tempio",
+  "torre",
+  "triangolo",
+  "tunnel",
+  "uccelli",
+  "volto"
  ]
 }
