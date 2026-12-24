@@ -219,26 +219,63 @@ function setup(){
 function noiseSrc(t,dur){const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;n.start(t,rr(0,3.5));n.stop(t+dur+.1);return n}
 function panNode(p){if(ctx.createStereoPanner){const n=ctx.createStereoPanner();n.pan.value=clamp(p,-1,1);return n}return ctx.createGain()}
 function env(g,t,dur,peak,fi,fo){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+fi);g.gain.setValueAtTime(peak,t+Math.max(fi,dur-fo));g.gain.linearRampToValueAtTime(0,t+dur)}
-function tone(f,t,dur,o={}){const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=o.type||'sine';osc.frequency.value=f;if(o.detune)osc.detune.value=o.detune;
-  let n=osc;if(o.cutoff){const fl=filt('lowpass',o.cutoff*TB.bright,o.q||.7);n.connect(fl);n=fl}
-  const a=o.attack??.01,peak=o.gain??.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(0,t+a+(o.hold||0),Math.max(.02,(dur-a-(o.hold||0))/4));
-  n.connect(g);let out=g;if(o.pan!=null){const p=panNode(o.pan);g.connect(p);out=p}out.connect(o.dest||master);osc.start(t);osc.stop(t+dur+.1);return osc}
-/* GRAINS WITHOUT WEIGHT. Rain drops, solar crackles, protons and the clicks of cosmic rays were thousands of little
-   oscillators, all made at once: a heavy rain (sixty drops a second for two minutes) made six thousand notes, twenty-six
+/* THE WEIGHT OF THE MUSIC: the system must hold whatever the sensors send. Three rules.
+   1 JUST IN TIME. A scene used to prepare all the notes of its two minutes at once, and the engine carried them from the
+     start, hundreds or thousands of silent nodes waiting for their turn. Now a note enters the engine only two seconds
+     before it sounds; until then it is a line in a list. The engine holds only the next few seconds.
+   2 HALF THE WEIGHT, THE SAME SOUND. On a pure sine wave a lowpass filter only changes the volume: the filter becomes
+     its exact gain (computed from the same formula the browser uses). The notes do not carry their own panner: they
+     share a few, one for each eighth of the space. A note is two nodes instead of four.
+   3 A CEILING. Only so many notes can sound or wait together: 160 on a computer, 110 in Safari, 70 on a phone, less
+     when the load regulator is up. Near the ceiling the short notes (ornaments, grains, ticks) are left out first; the
+     long ones (chords, drones) hold until half again the ceiling. Nothing a sensor sends can go beyond it. */
+const DEV=(()=>{const ua=navigator.userAgent,mob=/iPhone|iPad|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua)),saf=/^((?!chrome|android|crios|fxios).)*safari/i.test(ua),cores=navigator.hardwareConcurrency||4;
+  return {mob,saf,cap:Math.round((mob?70:saf?110:160)*(cores<=4?.8:1))}})();
+const JIT={h:[],ahead:2,live:0,made:0,skip:0,iv:0,lagT:0,lag:0};
+const capNow=()=>DEV.cap*[1,.8,.6,.45][Math.min(3,LOAD.lvl||0)];
+function jitPush(e){const h=JIT.h;h.push(e);let i=h.length-1;while(i>0){const q=(i-1)>>1;if(h[q][0]<=h[i][0])break;const x=h[q];h[q]=h[i];h[i]=x;i=q}}
+function jitPop(){const h=JIT.h,top=h[0],last=h.pop();if(h.length){h[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<h.length&&h[l][0]<h[m][0])m=l;if(r<h.length&&h[r][0]<h[m][0])m=r;if(m===i)break;const x=h[m];h[m]=h[i];h[i]=x;i=m}}return top}
+function jitPump(){const n=performance.now();if(JIT.lagT&&!document.hidden&&n-JIT.lagT>350)JIT.lag++;JIT.lagT=n;   /* a page that cannot keep up is late on its own timer */
+  if(!ctx)return;const now=ctx.currentTime,lim=now+JIT.ahead;
+  while(JIT.h.length&&JIT.h[0][0]<lim){let [t,f,dur,o]=jitPop();if(t<now){const late=now-t;if(dur<1||late>dur*.5){JIT.skip++;continue}t=now+.01;dur-=late}voice(f,t,dur,o)}}
+function lpMag(f,fc,qdB){const sr=ctx.sampleRate,w0=2*Math.PI*Math.min(fc,sr*.4999)/sr,al=Math.sin(w0)/(2*Math.pow(10,qdB/20)),c=Math.cos(w0),b0=(1-c)/2,b1=1-c,a0=1+al,a1=-2*c,a2=1-al,w=2*Math.PI*f/sr,c1=Math.cos(w),c2=Math.cos(2*w),s1=Math.sin(w),s2=Math.sin(2*w),
+  nr=b0+b1*c1+b0*c2,ni=b1*s1+b0*s2,dr=a0+a1*c1+a2*c2,di=a1*s1+a2*s2;return Math.sqrt((nr*nr+ni*ni)/(dr*dr+di*di))}
+const PANB=new WeakMap();
+function panBus(dest,p){if(!ctx.createStereoPanner)return dest;let m=PANB.get(dest);if(!m){m=new Map();PANB.set(dest,m)}const q=Math.round(clamp(p,-1,1)*8)/8;let n=m.get(q);if(!n){n=ctx.createStereoPanner();n.pan.value=q;n.connect(dest);m.set(q,n)}return n}
+function tone(f,t,dur,o={}){if(!JIT.iv)JIT.iv=setInterval(jitPump,200);if(t-ctx.currentTime>JIT.ahead){jitPush([t,f,dur,o]);return}voice(f,t,dur,o)}
+function voice(f,t,dur,o){const cap=capNow();if(JIT.live>=cap*(dur<4?1:1.5)){JIT.skip++;return}
+  const osc=ctx.createOscillator(),g=ctx.createGain(),ty=o.type||'sine',a=o.attack??.01;osc.type=ty;osc.frequency.value=f;if(o.detune)osc.detune.value=o.detune;
+  let n=osc,k=1;if(o.cutoff){const fc=o.cutoff*TB.bright;if(ty==='sine'&&a>=.01)k=lpMag(f*Math.pow(2,(o.detune||0)/1200),fc,o.q||.7);else{const fl=filt('lowpass',fc,o.q||.7);n.connect(fl);n=fl}}
+  const peak=(o.gain??.1)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(0,t+a+(o.hold||0),Math.max(.02,(dur-a-(o.hold||0))/4));
+  n.connect(g);const d=o.dest||master;g.connect(o.pan!=null?panBus(d,o.pan):d);osc.start(t);osc.stop(t+dur+.1);JIT.live++;JIT.made++;
+  osc.onended=()=>{JIT.live--;try{osc.disconnect();g.disconnect();if(n!==osc)n.disconnect()}catch(e){}}}
+/* GRAINS WITHOUT WEIGHT. Rain drops, solar crackles, protons, the clicks of cosmic rays, the grains of the river, of the
+   fire and of the dust were thousands of little voices, all made at once: a heavy rain (sixty drops a second for two minutes) made six thousand notes, twenty-six
    thousand nodes, and Safari stuttered from the start. Now the grains are written straight into a sound, four seconds at
    a time, a little ahead, and each piece is played as a single node. Every grain is the same as before: a sine with its
    attack and its decay, its pan, its soft filter. */
 function grainStream(dest,t,dur,times,gen,CH=4){times.sort((a,b)=>a-b);(async()=>{const sr=ctx.sampleRate;let i=0;
   for(let c=0;c*CH<dur;c++){const c0=c*CH,c1=Math.min(dur,c0+CH),n=Math.ceil((c1-c0+.35)*sr),b=ctx.createBuffer(2,n,sr),L0=b.getChannelData(0),R0=b.getChannelData(1);
-    while(i<times.length&&times[i]<c1){const q=gen(),st=Math.floor((times[i]-c0)*sr);i++;if(st<0)continue;
+    while(i<times.length&&times[i]<c1){const q=gen(),st=Math.floor((times[i]-c0)*sr);i++;if(st<0)continue;if(q.nz){noiseGrain(q,L0,R0,st,n,sr);continue}
       const len=Math.min(n-st,Math.floor((q.d+.1)*sr)),att=Math.max(1,Math.floor(q.att*sr)),k=Math.exp(-1/(Math.max(.02,(q.d-q.att)/4)*sr)),w=2*Math.PI*q.f/sr,cw=Math.cos(w),sw=Math.sin(w),
         lv=q.g*(q.cut?.83:1),gl=Math.cos((q.pan+1)*Math.PI/4)*lv,gr=Math.sin((q.pan+1)*Math.PI/4)*lv,a=q.cut?1-Math.exp(-2*Math.PI*q.cut/sr):1;   /* .83: the same level as the old two-pole filter */
       let x=0,y=1,e=1,lp=0;for(let j=0;j<len;j++){const s2=x*cw+y*sw;y=y*cw-x*sw;x=s2;const en=j<att?j/att:(e*=k);lp+=a*(x*en-lp);L0[st+j]+=lp*gl;R0[st+j]+=lp*gr}}
     const src=ctx.createBufferSource();src.buffer=b;src.connect(dest);src.start(Math.max(t+c0,ctx.currentTime));src.onended=()=>{try{src.disconnect()}catch(e){}};
     const wait=(t+c1-2.5-ctx.currentTime)*1000;if(wait>0)await sleep(wait)}})()}
+/* a grain of noise: a piece of the same white noise, through the same band-pass (and low-pass) as before, computed with
+   the formulas of the browser's own filters, with its envelope (lin: up and down in straight lines; exp: a quick attack and
+   a fall to nothing) and its place in the space */
+function biq(type,f,Q,sr){const w0=2*Math.PI*Math.min(f,sr*.4999)/sr,c=Math.cos(w0),sn=Math.sin(w0);
+  if(type==='bp'){const al=sn/(2*Q),a0=1+al;return [al/a0,0,-al/a0,-2*c/a0,(1-al)/a0]}const al=sn/(2*Math.pow(10,Q/20)),a0=1+al;return [(1-c)/2/a0,(1-c)/a0,(1-c)/2/a0,-2*c/a0,(1-al)/a0]}
+function noiseGrain(q,L0,R0,st,n,sr){const nb=noiseBuf.getChannelData(0),len=Math.min(n-st,Math.floor((q.d+.02)*sr)),off=Math.floor(R()*3.5*sr),att=Math.max(1,q.att*sr),dn=q.d*sr,
+  A=biq('bp',q.bp[0],q.bp[1],sr),B=q.lp?biq('lp',q.lp,.7,sr):null,gl=Math.cos((q.pan+1)*Math.PI/4)*q.g,gr=Math.sin((q.pan+1)*Math.PI/4)*q.g,ek=Math.log(1e-4)/Math.max(1,dn-att);
+  let x1=0,x2=0,y1=0,y2=0,u1=0,u2=0,v1=0,v2=0;
+  for(let j=0;j<len;j++){const x=nb[(off+j)%nb.length];let y=A[0]*x+A[1]*x1+A[2]*x2-A[3]*y1-A[4]*y2;x2=x1;x1=x;y2=y1;y1=y;
+    if(B){const v=B[0]*y+B[1]*u1+B[2]*u2-B[3]*v1-B[4]*v2;u2=u1;u1=y;v2=v1;v1=v;y=v}
+    const e=j<att?j/att:q.env==='exp'?(j<dn?Math.exp(ek*(j-att)):1e-4):(j<dn?(dn-j)/(dn-att):0);L0[st+j]+=y*e*gl;R0[st+j]+=y*e*gr}}
 const evenTimes=(n,dur)=>Array.from({length:Math.max(0,Math.floor(n))},()=>R()*dur);
 /* the bells: their partials wander between the elements (TB), and the most exact aspect of the sky rings inside them */
-const bell=(f,t,dur,gain,dest,pan)=>{tone(f,t,dur,{gain,dest,pan,attack:.004});tone(f*TB.bp[0],t,dur*.4,{gain:gain*.18,dest,pan,attack:.002});tone(f*TB.bp[1],t,dur*.18,{gain:gain*.06,dest,pan,attack:.002});const a=SKY.asp[0];if(a&&a.ratio>1&&a.exact>.5&&!LOAD.lvl)tone(f*a.ratio,t+.01,dur*.6,{gain:gain*.14*a.exact,dest,pan,attack:.01})};
+const bell=(f,t,dur,gain,dest,pan)=>{tone(f,t,dur,{gain,dest,pan,attack:.004});tone(f*TB.bp[0],t,dur*.4,{gain:gain*.18,dest,pan,attack:.002});if(JIT.live<capNow()*.7)tone(f*TB.bp[1],t,dur*.18,{gain:gain*.06,dest,pan,attack:.002});const a=SKY.asp[0];if(a&&a.ratio>1&&a.exact>.5&&!LOAD.lvl)tone(f*a.ratio,t+.01,dur*.6,{gain:gain*.14*a.exact,dest,pan,attack:.01})};
 
 /* ============ DATA: what the sensors of the world say now ============ */
 const PLACES=[['Reykjavík',64.15,-21.94],['Longyearbyen, Svalbard',78.22,15.65],['Tromsø',69.65,18.96],['Bergen',60.39,5.32],['Edinburgh',55.95,-3.19],['Rome',41.9,12.5],['Palermo',38.12,13.36],['Lisbon',38.72,-9.14],
@@ -928,8 +965,7 @@ async function riverDeck(){
     const lq=Math.log10(Math.max(1,q)),dens=clamp(6+lq*7,6,45),center=clamp(2200-lq*300,500,1800),dur=rr(60,130),t=ctx.currentTime+.1;
     const g=ctx.createGain();env(g,t,dur,5,10,14);g.connect(L.river);
     const rum=noiseSrc(t,dur),rl=filt('lowpass',140+lq*10),rg=ctx.createGain();rg.gain.value=.04+lq*.02;rum.connect(rl);rl.connect(rg);rg.connect(g);
-    const nG=Math.floor(dens*dur);for(let i=0;i<nG;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',center*rr(.6,1.6),rr(6,14)),gg=ctx.createGain(),d=rr(.02,.07);
-      gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.15,.45),tt+d*.3);gg.gain.linearRampToValueAtTime(0,tt+d);const p=panNode(rr(-.7,.7));src.connect(bp);bp.connect(gg);gg.connect(p);p.connect(g);src.start(tt,rr(0,3.5),d+.02)}
+    grainStream(g,t,dur,evenTimes(dens*dur,dur),()=>{const d=rr(.02,.07);return {nz:1,bp:[center*rr(.6,1.6),rr(6,14)],d,att:d*.3,g:rr(.15,.45),env:'lin',pan:rr(-.7,.7)}});
     log('RIVER',`${name} · ${what}${where?placeTag(where[0],where[1]):''}`,dur,where?{lat:where[0],lon:where[1],v:clamp(lq/6,.2,1)}:null);
     await sleep(rr(dur*.6,dur+30)*1000);
   }
@@ -1345,14 +1381,18 @@ function playerStop(P){try{P.a.pause();P.src.disconnect();P.a.removeAttribute('s
 function stallWatch(a){const w={n:0,fn:null},h=()=>{w.n++;if(w.fn)w.fn()};a.addEventListener('waiting',h);a.addEventListener('stalled',h);w.off=()=>{a.removeEventListener('waiting',h);a.removeEventListener('stalled',h)};return w}
 const streamFor=(sec,w)=>new Promise(res=>{const to=setTimeout(()=>{w.fn=null;res(false)},sec*1000);w.fn=()=>{clearTimeout(to);w.fn=null;res(true)}});
 async function fadeOut(g,sec=1.5){const n=ctx.currentTime;try{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+sec)}catch(e){}await sleep(sec*1000+200)}
-/* THE LOAD: if the computer cannot keep up, the clock of the audio falls behind the clock of the wall (the sound goes
-   in jerks). Every five seconds the two are compared; when the audio is late the music gets lighter, a step at a time:
-   1 no loop and no doubling, one layer less, a slower score; 2 half of the far space and of the echo, two layers less,
-   the slowest score; 3 also no live streams. After two minutes without trouble it goes back a step. */
-const LOAD={lvl:0,ok:0,last:null};
-function loadCheck(){if(!ctx||ctx.state!=='running'||document.hidden){LOAD.last=null;return}const n=performance.now(),a=ctx.currentTime;
-  if(LOAD.last){const dw=(n-LOAD.last[0])/1000,da=a-LOAD.last[1];if(dw>2&&dw<30){const r=da/dw;
-    if(r<.985){LOAD.lvl=Math.min(3,LOAD.lvl+1);LOAD.ok=0;loadApply()}else if(++LOAD.ok>=24&&LOAD.lvl>0){LOAD.lvl--;LOAD.ok=0;loadApply()}}}
+/* THE LOAD: three signs of fatigue, read every five seconds. The clock of the audio falls behind the clock of the wall
+   (the sound goes in jerks); the page is late on its own timer (the computer cannot keep up); the browser counts sound
+   it could not deliver (where it says so). At any sign the music gets lighter, a step at a time: 1 no loop and no
+   doubling, one layer less, a slower score, a lower ceiling of notes; 2 half of the far space and of the echo, two layers
+   less, the slowest score; 3 also no live streams. After two minutes without trouble it goes back a step. */
+const LOAD={lvl:0,ok:0,last:null,u:null};
+function loadCheck(){if(!ctx||ctx.state!=='running'||document.hidden){LOAD.last=null;JIT.lag=0;return}const n=performance.now(),a=ctx.currentTime;
+  let why=null;const st=ctx.playbackStats||ctx.playoutStats;if(st){const u=st.underrunEvents??st.fallbackFramesEvents;if(u!=null){if(LOAD.u!=null&&u>LOAD.u)why='the browser could not deliver some sound';LOAD.u=u}}
+  if(JIT.lag>=3)why=why||'the page could not keep up';JIT.lag=0;
+  if(LOAD.last){const dw=(n-LOAD.last[0])/1000,da=a-LOAD.last[1];if(dw>2&&dw<30){if(da/dw<.993)why='the sound fell behind the clock';
+    if(why){if(LOAD.lvl<3){LOAD.lvl++;loadApply();log('MOOD',`lighter · step ${LOAD.lvl} of 3 · ${why} · at most ${Math.round(capNow())} notes together`,8)}LOAD.ok=0}
+    else if(++LOAD.ok>=24&&LOAD.lvl>0){LOAD.lvl--;LOAD.ok=0;loadApply();log('MOOD',`back a step · ${LOAD.lvl} of 3 · two minutes without trouble`,6)}}}
   LOAD.last=[n,a]}
 function loadApply(){try{fxUpdate()}catch(e){}try{const q=LOAD.lvl>=2?2:LOAD.lvl>=1?1:0;if(PACE.q<q){PACE.q=q;SC.rs&&SC.rs()}}catch(e){}}
 async function micDeck(){
@@ -1562,8 +1602,7 @@ async function fireDeck(){await sleep(20000);
     const g=ctx.createGain();env(g,t,dur,1,dur*.25,dur*.35);g.connect(lightNode(f.ll[0],f.ll[1],L.fire,dur));
     /* a warm low breath and a soft crackle */
     const n=noiseSrc(t,dur),lp=filt('lowpass',260,.7),ng=ctx.createGain();ng.gain.value=.18;n.connect(lp);lp.connect(ng);ng.connect(g);
-    const nC=Math.floor(dur*rr(2,5));for(let i=0;i<nC;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',rr(900,2400),rr(3,8)),lp2=filt('lowpass',3000),gg=ctx.createGain(),d=rr(.006,.03);
-      gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.05,.2),tt+.002);gg.gain.exponentialRampToValueAtTime(.0001,tt+d);src.connect(bp);bp.connect(lp2);lp2.connect(gg);const p=panNode(rr(-.6,.6));gg.connect(p);p.connect(g);src.start(tt,rr(0,3.5),d+.02)}
+    grainStream(g,t,dur,evenTimes(dur*rr(2,5),dur),()=>({nz:1,bp:[rr(900,2400),rr(3,8)],lp:3000,d:rr(.006,.03),att:.002,g:rr(.05,.2),env:'exp',pan:rr(-.6,.6)}));
     tone(mtof(deg(4,S.root)),t,dur,{gain:.02,attack:dur*.3,dest:g,cutoff:900});
     log('FIRE',`${f.title.replace(/^Wildfire\s*-?\s*/i,'')} · a fire seen from orbit, NASA EONET · heard only in the dark${placeTag(f.ll[0],f.ll[1])}`,dur,{lat:f.ll[0],lon:f.ll[1],v:.5});
     await sleep(rr(dur*.8,dur+60)*1000)}}
@@ -1616,7 +1655,7 @@ async function dustDeck(){await sleep(18000);
       let best=null;arr.forEach((x,i)=>{const d=x.current&&x.current.dust;if(d!=null&&(!best||d>best.d))best={d,p:ps[i],c:x.current}});if(!best)throw 0;const p=best.p,dv=best.d;
       dur=rr(70,130);const g=ctx.createGain();env(g,t,dur,1,dur*.3,dur*.3);g.connect(lightNode(p[1],p[2],L.dust,dur));
       /* a cloud of tiny grains, as dense as the micrograms in a cubic metre: the earth carried by the wind */
-      const x=clamp(Math.log10(dv+1)/3,0,1),nG=Math.floor(dur*(3+x*40));for(let i=0;i<nG;i++){const tt=t+R()*dur,src=ctx.createBufferSource();src.buffer=noiseBuf;const bp=filt('bandpass',rr(2200,4400),rr(8,18)),gg=ctx.createGain(),d=rr(.004,.015);gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(rr(.04,.11),tt+d*.3);gg.gain.linearRampToValueAtTime(0,tt+d);src.connect(bp);bp.connect(gg);const pn=panNode(rr(-.9,.9));gg.connect(pn);pn.connect(g);src.start(tt,rr(0,3.5),d+.02)}
+      const x=clamp(Math.log10(dv+1)/3,0,1),nG=dur*(3+x*40);grainStream(g,t,dur,evenTimes(nG,dur),()=>{const d=rr(.004,.015);return {nz:1,bp:[rr(2200,4400),rr(8,18)],d,att:d*.3,g:rr(.04,.11),env:'lin',pan:rr(-.9,.9)}});
       const h=noiseSrc(t,dur),hb=filt('bandpass',1600,.6),hl=filt('lowpass',4000),hg=ctx.createGain();hg.gain.value=.012+x*.028;h.connect(hb);hb.connect(hl);hl.connect(hg);hg.connect(g);
       log('DUST',`${p[0]} · ${fmt(dv)} µg of dust in a cubic metre of air${best.c.aerosol_optical_depth!=null?' · the sky veiled '+fmt(best.c.aerosol_optical_depth,2):''} · Copernicus CAMS${placeTag(p[1],p[2])}`,dur,{lat:p[1],lon:p[2],v:x})}
     else{const s=await loadSensX(),c=s&&s.co2;if(!c)throw 0;dur=rr(80,150);const g=ctx.createGain();env(g,t,dur,1,dur*.4,dur*.4);g.connect(L.dust);
