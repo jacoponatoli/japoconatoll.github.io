@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-23",
+  "aggiornato": "2026-12-24",
   "parole": {
     "good": [
       "sanità:fs",
@@ -224,7 +224,13 @@
       "spiaggia:fs",
       "porosità:fs",
       "stonature:fp",
-      "ondate:fp"
+      "ondate:fp",
+      "orizzonte:ms",
+      "idromassaggio:ms",
+      "siepe:fs",
+      "ruscello:ms",
+      "cura:fs",
+      "bonaccia:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -516,7 +522,12 @@
       "spot:mp",
       "controlli:mp",
       "verdetti:mp",
-      "inerzie:fp"
+      "inerzie:fp",
+      "plusvalenze:fp",
+      "marchette:fp",
+      "ferocia:fs",
+      "panico:ms",
+      "sopravvivenza:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -622,7 +633,8 @@
       "performer:mp",
       "disertrici:fp",
       "sfrattate:fp",
-      "coriste:fp"
+      "coriste:fp",
+      "schiavi fuggiaschi:mp"
     ],
     "place": [
       "licei:mp",
@@ -712,7 +724,9 @@
       "pasticcerie:fp",
       "pinete:fp",
       "verande:fp",
-      "sagrati:mp"
+      "sagrati:mp",
+      "aule semideserte:fp",
+      "boschi:mp"
     ]
   },
   "slogan": [
@@ -3659,6 +3673,66 @@
         "La bellezza inutile non passa al Senato",
         "Errore 404: lavoro non trovato, piacere trovato"
       ]
+    },
+    {
+      "d": "2026-12-24",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "condono, plusvalenze, aula semideserta, vita cara, spot di Natale, workslop, ozio, festa, vuoto",
+      "t": [
+        "Il condono riapre le ostilità, il vuoto riapre i pomeriggi",
+        "Condono fiscale? Condono del tempo perso a lavorare",
+        "La rivolta dell'idroelettrico, la rivolta dell'idromassaggio",
+        "La Manovra cambia ancora: noi cambiamo ritmo",
+        "183 milioni per le marchette, zero per le carezze",
+        "Nessuno ferma le plusvalenze? Fermiamoci noi",
+        "Plusvalenza di gioia, minusvalenza di fatica",
+        "Affitti in stand-by, desideri in play",
+        "Cedolare ridotta, giornata ridotta, goduria intera",
+        "Quota 64? Quota sessantaquattro pomeriggi liberi",
+        "Nodo scivolo: scivoliamo nell'ozio",
+        "La falsa partenza della Manovra, la vera partenza della festa",
+        "Aula semideserta: finalmente uno spazio vuoto",
+        "Speranza e metodo? Allegria e disordine",
+        "Ricomincia da 3: tre amici, un prato, nessun padrone",
+        "Loro comprano subito, noi non compriamo niente",
+        "Le Noël du peuple: la fête sans patron",
+        "La situation a été maîtrisée, le désir non",
+        "Sous contrôle? Sous la couette",
+        "Vigilance renforcée, tendresse renforcée",
+        "Spot a tema per loro, vita senza tema per noi",
+        "Spesa pubblicitaria? Spreco poetico",
+        "Black Friday, Cyber Monday, domenica vuota",
+        "Linear o streaming? Noi scegliamo il ruscello",
+        "Workslop per loro, dolce far niente per noi",
+        "Dalla SEO alla GEO: noi ottimizziamo la noia",
+        "Lo spot di Natale lo fa l'IA, la festa la facciamo noi",
+        "L'intesa nel campo largo, l'intreccio nel bosco",
+        "Vigilia di Natale, vigilia di niente: finalmente",
+        "Dalla A alla Z? Noi restiamo alla O di ozio",
+        "Contro il carovita, il caro vuoto",
+        "Sette norme corrette, settanta versi scorretti",
+        "Pronta la fiducia sul testo, pronta la poesia sul muro",
+        "Ciclone sul mercato, bonaccia nei corpi"
+      ]
+    },
+    {
+      "d": "2026-12-24",
+      "tipo": "lessico di una newsletter",
+      "fonte": "IL DISERTORE, newsletter di Franco Berardi (Bifo): Horizon of the Century / Orizzonte del secolo",
+      "t": [
+        "Troppo occupati a sopravvivere? Disertiamo e guardiamo l'orizzonte",
+        "Schiavi in fuga, amici in festa",
+        "La sopravvivenza è l'ultima preoccupazione, il piacere la prima",
+        "Feedback positivo di tenerezza",
+        "Contro il panico, la lentezza; contro la ferocia, la carezza",
+        "L'automa è implacabile, noi placabili e placati",
+        "Il corpo sensibile non è un residuo",
+        "Più parole dalla voce che dalla macchina",
+        "L'ultimo orizzonte il guardo esclude: noi apriamo la siepe",
+        "Il fascismo si cura con la tenerezza",
+        "Runaway slaves, open horizons",
+        "L'empatia non è debolezza: è mutuo appoggio"
+      ]
     }
   ],
   "letti": [
@@ -5930,6 +6004,37 @@
         "contratos indefinidos",
         "expropiación de viviendas en manos de determinados fondos",
         "IL DISERTORE: nessun post nuovo negli ultimi 3 giorni (Gmail vuoto, ricerca web senza post recenti)"
+      ]
+    },
+    {
+      "d": "2026-12-24",
+      "t": [
+        "Il condono riapre le ostilità",
+        "La rivolta dell'idroelettrico",
+        "sette correzioni in extremis alla legge di Bilancio",
+        "Oggi la fiducia, scontro sul condono",
+        "Quota 64, nodo scivolo",
+        "L'identità di Roma, speranza e metodo",
+        "La Manovra cambia ancora, 183 milioni per le marchette",
+        "Nessuno ferma le plusvalenze",
+        "Affitti in stand-by, da gennaio arriva la cedolare ridotta",
+        "La falsa partenza della Manovra nell'aula semideserta",
+        "Tutte le ... dalla A alla Z",
+        "Il Milan compra subito",
+        "Ricomincia da 3",
+        "Ciclone",
+        "l'intesa nel Campo largo",
+        "Corrette sette norme, pronta la fiducia sul testo",
+        "Le Noël du peuple",
+        "La situation a été maîtrisée, elle a été sous contrôle",
+        "vigilance renforcée",
+        "73 000 manifestants contre la vie chère",
+        "spot a tema; spesa pubblicitaria; Black Friday o Cyber Monday; Linear / streaming",
+        "Coca-Cola e lo spot di Natale che normalizza definitivamente l'AI",
+        "From slop to GEO: AI buzzwords you'll see everywhere in 2026",
+        "workslop",
+        "2026 the year of Action?",
+        "IL DISERTORE: Horizon of the Century / Orizzonte del secolo (23 dicembre): 'Humans don't see the horizon. They are too busy surviving'; 'runaway slaves, deserters'; 'positive feedback'; 'The Cognitive Automaton'; 'implacable'; 'The sensitive body is turning residual'; 'more words from a digital machine than from the voice of the mother'; 'empathy is perceived as weakness'; Leopardi 'dell'ultimo orizzonte il guardo esclude'; How to Cure the Fascist: 'tenderness, pleasure, and collective care', 'slowing down the rhythms of panic'"
       ]
     }
   ]
