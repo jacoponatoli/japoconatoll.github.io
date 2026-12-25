@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-24",
+  "aggiornato": "2026-12-25",
   "parole": {
     "good": [
       "sanità:fs",
@@ -230,7 +230,10 @@
       "siepe:fs",
       "ruscello:ms",
       "cura:fs",
-      "bonaccia:fs"
+      "bonaccia:fs",
+      "tombole:fp",
+      "panettoni:mp",
+      "zampogne:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -527,7 +530,11 @@
       "marchette:fp",
       "ferocia:fs",
       "panico:ms",
-      "sopravvivenza:fs"
+      "sopravvivenza:fs",
+      "supercondono:ms",
+      "impunità:fs",
+      "rottamazioni:fp",
+      "bavagli:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -726,7 +733,8 @@
       "verande:fp",
       "sagrati:mp",
       "aule semideserte:fp",
-      "boschi:mp"
+      "boschi:mp",
+      "autostrade:fp"
     ]
   },
   "slogan": [
@@ -3733,6 +3741,53 @@
         "Runaway slaves, open horizons",
         "L'empatia non è debolezza: è mutuo appoggio"
       ]
+    },
+    {
+      "d": "2026-12-25",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "supercondono, manif sage, pancartes vierges, agenti e token, Grausamkeit, canti e proverbi di Natale, tenerezza, ozio, vuoto",
+      "t": [
+        "La manif qui se tient sage? La fête qui ne se tient pas",
+        "Approuvé par la préfecture? Approuvé par le désir",
+        "Pancartes vierges, désirs pleins",
+        "Bâillon sur la bouche, poésie dans les mains",
+        "Noël pour tous et toutes, le vide pour chacun",
+        "Supercondono per loro, superpiacere per noi",
+        "Per il resto c'è solo il condono, per noi c'è il vuoto",
+        "Una manovra senza futuro, un pomeriggio senza orario",
+        "Altro che certezza del diritto: certezza dell'ozio",
+        "La destra litiga sugli spicci, noi giochiamo coi sassi",
+        "Non sono soldi nuovi, sono desideri antichi",
+        "Zero incentivi per assumere, mille ragioni per disertare",
+        "L'agente ha girato tutto l'anno senza vendere niente: compagno!",
+        "Presenti ovunque per pivotare? Assenti ovunque per godere",
+        "Gli agenti lavorano senza sosta, noi sostiamo senza agenti",
+        "Quanti token vale un abbraccio? Nessuno, è gratis",
+        "Ricerca senza clic, carezza senza app",
+        "Diritto all'oblio, diritto all'ozio",
+        "Pubblicità agentica? Allegria anarchica",
+        "Visibilità nella ricerca? Invisibilità nel bosco",
+        "Grausamkeit als Modernisierung? Zärtlichkeit als Revolution",
+        "Das machen wir nicht mit: wir machen Pause",
+        "Die Reichen werden geschont? Schonen wir uns gegenseitig",
+        "Modernizzazione? Mutuo appoggio 2.0",
+        "19/12, 25/12, 365/365: festa permanente",
+        "Natale con i tuoi, simpoiesi con chi vuoi",
+        "Pace in terra agli uomini di buona noia",
+        "Tu scendi dalle stelle, noi scendiamo dal cartellino",
+        "A Natale puoi... non fare niente",
+        "Panettone sì, padrone no",
+        "Tutti più buoni? Tutti più liberi",
+        "Esercizio provvisorio della felicità",
+        "Milleproroghe del desiderio",
+        "Rottamazione delle cartelle? Rottamazione delle sveglie",
+        "Tombola: ambo, terno, ozio",
+        "Il cenone dei corpi, non dei consumi",
+        "Il regalo più bello è un giorno vuoto",
+        "Dopo il pranzo la siesta è un diritto",
+        "Pigiama party contro il gerontofascismo",
+        "Né servi né agenti"
+      ]
     }
   ],
   "letti": [
@@ -6035,6 +6090,41 @@
         "workslop",
         "2026 the year of Action?",
         "IL DISERTORE: Horizon of the Century / Orizzonte del secolo (23 dicembre): 'Humans don't see the horizon. They are too busy surviving'; 'runaway slaves, deserters'; 'positive feedback'; 'The Cognitive Automaton'; 'implacable'; 'The sensitive body is turning residual'; 'more words from a digital machine than from the voice of the mother'; 'empathy is perceived as weakness'; Leopardi 'dell'ultimo orizzonte il guardo esclude'; How to Cure the Fascist: 'tenderness, pleasure, and collective care', 'slowing down the rhythms of panic'"
+      ]
+    },
+    {
+      "d": "2026-12-25",
+      "t": [
+        "La manif qui se tient sage",
+        "approuvée par la préfecture",
+        "Des pancartes vierges de toute inscription, des bouches bâillonnées",
+        "Noël pour tous et toutes",
+        "19/12",
+        "Passa il supercondono, la destra litiga sugli spicci. Una manovra senza futuro",
+        "Per il resto c'è solo il condono",
+        "Altro che certezza del diritto, è certezza dell'impunità",
+        "Alle imprese zero incentivi per assumere gli under 30",
+        "molte delle risorse annunciate non sono soldi nuovi",
+        "esercizio provvisorio",
+        "Milleproroghe",
+        "Cambia la rottamazione",
+        "AI topped the charts. Agentic toured all year and sold almost nothing",
+        "a presence on all those to be able to pivot",
+        "no mental model of how many tokens map to what outcome",
+        "The two weeks is now two days with the agents working nonstop",
+        "Zero-Click Searches",
+        "AI Chatbots Often Fail to Honor Requests to Forget",
+        "Agentic advertising is moving from experimentation to commercial implementation",
+        "AI search visibility",
+        "Soziale Grausamkeiten als Modernisierung verkauft",
+        "Das machen wir nicht mit",
+        "während die Reichen und Superreichen geschont werden",
+        "Natale con i tuoi, Pasqua con chi vuoi",
+        "Pace in terra agli uomini di buona volontà",
+        "Tu scendi dalle stelle",
+        "A Natale puoi",
+        "A Natale siamo tutti più buoni",
+        "IL DISERTORE: nessun post nuovo (ultimo: Horizon of the Century, 23 dicembre, già letto)"
       ]
     }
   ]
