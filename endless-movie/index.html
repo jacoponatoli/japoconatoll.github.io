@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENDLESS MOVIE — Jacopo Natoli</title>
+<meta name="description" content="Un film di found footage senza fine: ogni scena porta a termine quella prima. Esiste solo quando qualcuno lo guarda. Jacopo Natoli, 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jacoponatoli.net/endless-movie/">
+<meta property="og:title" content="ENDLESS MOVIE">
+<meta property="og:description" content="Un film senza fine. Esiste solo quando qualcuno lo guarda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --display: "Archivo", "Arial Black", Arial, sans-serif; --sotto: calc(38px + env(safe-area-inset-bottom, 0px)); color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; font-family: var(--mono); }
+#film { position: fixed; inset: 0 0 var(--sotto) 0; background: #000; overflow: hidden; }
+#film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+#vuoto { position: absolute; inset: 0; display: none; z-index: 9; }
+#sotto { position: fixed; left: 0; right: 0; bottom: 0; height: var(--sotto); box-sizing: border-box; padding: 0 max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#sotto button { font: inherit; color: #8a8a8a; background: none; border: 0; padding: 8px 0 8px 14px; cursor: pointer; }
+#sotto button:hover, #sotto button:focus-visible { color: var(--hc, #ff1a1a); }
+#sotto button:focus-visible, #su button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#tasti { transition: opacity .5s; } body.quieto #tasti { opacity: 0; } body.quieto { cursor: none; }
+@media (hover: none) { body.quieto #tasti { opacity: 1; } }
+#modo { position: fixed; left: 14px; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 12; font-size: 12px; background: #000; padding: 4px 7px; display: none; }
+#su { position: fixed; inset: 0; z-index: 20; background: #000; overflow-y: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 40px; font-size: 14px; line-height: 1.55; }
+#su[hidden] { display: none; }
+#su > div { max-width: 44rem; } #su h1 { font: 800 clamp(26px, 6vw, 60px)/.9 var(--display); font-stretch: 125%; margin: 0 2.5rem 20px 0; text-transform: uppercase; }
+#su dl { margin: 18px 0; display: grid; grid-template-columns: 8.6rem 1fr; gap: 7px 14px; } #su dt { color: #ff1a1a; } #su dd { margin: 0; }
+#su .x { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 16px; font: 800 34px/1 var(--display); color: #fff; background: #000; border: 0; cursor: pointer; }
+#su .fonti { color: #8a8a8a; font-size: 12px; }
+@media (max-width: 520px) { #su dl { grid-template-columns: 1fr; gap: 1px; } #su dd { margin-bottom: 9px; } #sotto { font-size: 11px; } }
+</style>
+</head>
+<body>
+<div id="film" aria-label="Endless Movie"><div id="vuoto"></div></div>
+<div id="modo"></div>
+<div id="sotto"><span id="timer">iniziato il 26.12.2026 · <span id="ore">00:00:00</span></span><span id="tasti"><button type="button" id="suono" aria-pressed="false">suono</button><button type="button" id="info">about</button></span></div>
+<section id="su" hidden aria-label="about">
+<button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
+<div>
+<h1>Endless Movie</h1>
+<p>Un film di found footage senza fine. Ogni inquadratura porta a termine quella prima: a ogni stacco la domanda è «e quindi?».</p>
+<p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti. Quando non guarda nessuno il film si ferma, e riprende da lì al prossimo sguardo.</p>
+<p>La catena è attraversata da undici montaggi. Ogni dieci minuti cambia il peso di ciascuno.</p>
+<dl>
+<dt>conseguenza</dt><dd>Pudovkin. Il montaggio come concatenazione: l'azione finisce nell'inquadratura dopo.</dd>
+<dt>alternato</dt><dd>Griffith. Due azioni lontane si alternano sempre più in fretta, finché si incontrano.</dd>
+<dt>metrico</dt><dd>Ejzenštejn. Conta la lunghezza dei pezzi, che si accorciano secondo una formula.</dd>
+<dt>ritmico</dt><dd>Ejzenštejn. La durata la decide il movimento dentro l'inquadratura.</dd>
+<dt>tonale</dt><dd>Ejzenštejn. A legare sono la luce e il sentimento dominante.</dd>
+<dt>intellettuale</dt><dd>Ejzenštejn. Due immagini si scontrano, il senso sta in mezzo.</dd>
+<dt>emotivo</dt><dd>Kulešov. Lo stesso volto, dopo tre cose diverse, non è più lo stesso volto.</dd>
+<dt>quantitativo</dt><dd>Gance e la scuola francese. Il massimo di movimento: accelerazione, sovrimpressione.</dd>
+<dt>intensivo</dt><dd>L'espressionismo tedesco. La lotta della luce con il buio.</dd>
+<dt>intervallo</dt><dd>Vertov. Punti lontanissimi, tenuti insieme solo dal movimento.</dd>
+<dt>irrazionale</dt><dd>Deleuze, <i>L'immagine-tempo</i>. Uno schermo nero o bianco che non appartiene né a prima né a dopo.</dd>
+</dl>
+<p>Tasto I: quale montaggio è in corso. S: suono. F: schermo intero.</p>
+<p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto): <span id="fonti"></span></p>
+<p class="fonti">Jacopo Natoli, 2026</p>
+</div>
+</section>
+<script src="montaggio.js?v=1"></script>
+<script>
+(async function () {
+'use strict';
+const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
+const dati = await (await fetch('clip.json?v=1')).json(), F = Film(dati);
+$('fonti').textContent = dati.film.map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
+
+/* ---------- IL TEMPO: uno solo per tutti ----------
+   Un contatore condiviso (Abacus) conta i passi da 10 secondi di film guardato. Chi guarda legge il conto; se nessun altro l'ha già
+   portato avanti, lo porta avanti lui. Due persone insieme non fanno correre il film al doppio: guardano lo stesso film. */
+const PASSO = 10, BASE = 'https://abacus.jasoncameron.dev/', CHIAVE = 'jacoponatoli-net/endless-movie';
+const noto = () => { try { return +localStorage.getItem('em_T') || 0; } catch (e) { return 0; } }, segna = T => { try { localStorage.setItem('em_T', String(Math.floor(T))); } catch (e) {} };
+const PROVA = Q.has('t');   // ?t=secondi: per guardare un punto preciso senza toccare il conto comune
+const chiedi = (cosa, ms = 4000) => { const a = new AbortController(), z = setTimeout(() => a.abort(), ms); return fetch(BASE + cosa + '/' + CHIAVE, { cache: 'no-store', signal: a.signal }).then(r => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()).then(j => +j.value || 0).finally(() => clearTimeout(z)); };
+let T = 0, salto = 0, contato = 0, inVolo = false;
+if (PROVA) T = +Q.get('t') || 0; else { try { T = (await chiedi('get')) * PASSO; } catch (e) { T = noto(); } }
+contato = T;
+async function conta() {
+  if (PROVA || inVolo) return; inVolo = true;
+  try {
+    let v = await chiedi('get');
+    if (v * PASSO > T + 2) salto = v * PASSO; else for (let k = 0; k < 6 && (v + 1) * PASSO <= T + .5; k++) v = await chiedi('hit');
+  } catch (e) {}
+  segna(T); inVolo = false;
+}
+const due = n => String(n).padStart(2, '0');
+let scritto = ''; function scrivi() { const s = Math.floor(T), x = due(Math.floor(s / 3600)) + ':' + due(Math.floor(s / 60) % 60) + ':' + due(s % 60); if (x !== scritto) $('ore').textContent = scritto = x; }
+
+/* ---------- LA PROIEZIONE ---------- */
+const TESTE = 7, teste = Array.from({ length: TESTE }, () => { const v = document.createElement('video'); v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.disablePictureInPicture = true; box.appendChild(v); return { v, k: '', g: null }; });
+const chiave = p => p.n + '.' + p.q; let conSuono = false, pos = F.trova(T), z = 1, su = null, prec = null, tPrec = 0, fermo = 0;
+function prepara(p, g) {
+  let h = teste.find(x => x.k === chiave(p)); if (h || g.i < 0) return h;
+  const vicini = new Set(); let q = p0(); for (let k = 0; k < 6; k++) { vicini.add(chiave(q)); q = F.avanti(q); }
+  h = teste.find(x => x !== su && x !== prec && !vicini.has(x.k)) || null; if (!h) return null;
+  h.k = chiave(p); h.g = g; h.v.style.opacity = 0; h.v.muted = true; h.v.src = 'c/' + F.C[g.i].id + '.mp4'; h.pronto = false;
+  h.v.onloadedmetadata = () => { try { if (g.ing > .04) h.v.currentTime = g.ing; } catch (e) {} };
+  h.v.load(); return h;
+}
+const p0 = () => pos;
+function precarica() { let q = pos; for (let k = 0; k < 5; k++) { prepara(q, F.pezzo(q)); q = F.avanti(q); } }
+function entra(p, dentro) {
+  const g = F.pezzo(p); pos = p; $('modo').textContent = g.modo + (g.da ? ' · ' + g.da.replace(/_/g, ' ') + ' → ' + g.a.replace(/_/g, ' ') : '');
+  if (g.i < 0) { $('vuoto').style.background = g.col; $('vuoto').style.display = 'block'; if (su) su.v.pause(); prec = null; su = null; precarica(); return; }
+  const h = prepara(p, g); $('vuoto').style.display = 'none';
+  if (prec && prec !== h) { prec.v.pause(); prec.v.style.opacity = 0; }
+  prec = su; su = h; if (!h) { precarica(); return; }
+  h.v.style.zIndex = ++z % 1e6; h.v.muted = !conSuono; if (dentro > .3) try { h.v.currentTime = g.ing + dentro; } catch (e) {}
+  const pl = h.v.play(); if (pl) pl.catch(() => { if (conSuono) { suono(false); h.v.play().catch(() => {}); } });
+  if (g.tr === 'taglio' || !prec) { h.v.style.opacity = 1; if (prec) { prec.v.pause(); prec.v.style.opacity = 0; prec = null; } } else { h.v.style.opacity = 0; }
+  precarica();
+}
+const pronta = p => { const g = F.pezzo(p); if (g.i < 0) return true; const h = prepara(p, g); return !!h && h.v.readyState >= 2 && !h.v.seeking || (h && h.v.error); };
+let avviato = false, prossimoConto = PASSO, attesa = 0;
+function giro(ora) {
+  const dt = Math.min(.25, (ora - (tPrec || ora)) / 1000); tPrec = ora; requestAnimationFrame(giro);
+  if (document.hidden) return;
+  if (!avviato) { if (!pronta(pos)) { attesa += dt; precarica(); if (attesa > 12) { attesa = 0; pos = F.avanti(pos); T = F.pezzo(pos).T; } return; } avviato = true; attesa = 0; entra(pos, T - F.pezzo(pos).T); }
+  const g = F.pezzo(pos), fine = g.T + g.d;
+  if (T + dt >= fine) {
+    let q = F.avanti(pos); if (salto > T) { T = salto; q = F.trova(T); } salto = 0;
+    if (!pronta(q)) { attesa += dt; if (attesa < 8) { precarica(); if (su && su.v.ended) { try { su.v.currentTime = Math.max(0, F.C[g.i].dur - .5); su.v.play().catch(() => {}); } catch (e) {} } return; } }   // il film aspetta: finché non si vede, il tempo non passa
+    attesa = 0; const gq = F.pezzo(q); T = Math.max(T + dt, gq.T); entra(q, T - gq.T);
+  } else T += dt;
+  const a = F.pezzo(pos), x = T - a.T;
+  if (su && a.tr !== 'taglio' && prec) { const l = a.tr === 'sovra' ? a.d * .85 : Math.min(1.1, a.d * .4), k = Math.min(1, x / l); su.v.style.opacity = a.tr === 'sovra' ? .25 + .75 * k : k; if (k >= 1) { prec.v.pause(); prec.v.style.opacity = 0; prec = null; } }
+  scrivi(); if (T - contato >= PASSO) { contato = T; conta(); }
+}
+document.addEventListener('visibilitychange', () => { tPrec = 0; if (document.hidden) { for (const h of teste) h.v.pause(); segna(T); } else if (su) su.v.play().catch(() => {}); });
+function suono(x) { conSuono = x; $('suono').setAttribute('aria-pressed', x); $('suono').textContent = x ? 'muto' : 'suono'; for (const h of teste) h.v.muted = !(x && h === su); }
+$('suono').onclick = () => suono(!conSuono);
+const apri = x => { $('su').hidden = !x; (x ? $('chiudi') : $('info')).focus({ preventScroll: true }); };
+$('info').onclick = () => apri(true); $('chiudi').onclick = () => apri(false);
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'escape') apri(false); if (k === 's') suono(!conSuono); if (k === 'i') $('modo').style.display = $('modo').style.display === 'block' ? 'none' : 'block'; if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); });
+let zz; const sveglia = () => { document.body.classList.remove('quieto'); clearTimeout(zz); zz = setTimeout(() => document.body.classList.add('quieto'), 2600); }; ['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, sveglia, { passive: true })); sveglia();
+let blocco; const veglia = () => { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(w => blocco = w).catch(() => {}); }; document.addEventListener('visibilitychange', veglia); veglia();
+scrivi(); precarica(); requestAnimationFrame(giro);
+window.EM = { F, get T() { return T; }, get pos() { return pos; }, get su() { return su; } };
+})();
+</script>
+<script src="../hover.js?v=1792493945"></script>
+</body>
+</html>
