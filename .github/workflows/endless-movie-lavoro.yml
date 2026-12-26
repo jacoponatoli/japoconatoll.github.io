@@ -9,7 +9,7 @@ jobs:
   guarda:
     runs-on: ubuntu-latest
     timeout-minutes: 110
-    strategy: {fail-fast: false, matrix: {k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+    strategy: {fail-fast: false, matrix: {k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: em-lavoro}
@@ -18,7 +18,7 @@ jobs:
       - run: |
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q open_clip_torch opencv-python-headless pillow
-      - run: MINUTI=22 python em-lavoro/analizza.py ${{ matrix.k }} 16
+      - run: MINUTI=26 python em-lavoro/analizza.py ${{ matrix.k }} 20
       - uses: actions/upload-artifact@v4
         with: {name: "p${{ matrix.k }}", path: out}
   fogli:
@@ -32,7 +32,7 @@ jobs:
         with: {path: parti}
       - run: |
           pip install -q pillow
-          python em-lavoro/fogli.py
-          cd fogli && git init -q -b endless-movie-fogli && git config user.name endless-movie-bot && git config user.email endless-movie-bot@users.noreply.github.com
+          PER=8 python em-lavoro/fogli.py
+          cd fogli && git init -q -b endless-movie-fogli2 && git config user.name endless-movie-bot && git config user.email endless-movie-bot@users.noreply.github.com
           git add -A && git commit -qm "ENDLESS MOVIE: fogli da guardare"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" endless-movie-fogli
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" endless-movie-fogli2
