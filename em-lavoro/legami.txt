@@ -1,0 +1,166 @@
+# nodo: conseguenze materiali | e: emotive | s: salti di scala | m: scontri (montaggio intellettuale)
+vite: tavolo ruota ingranaggi guidare lampadina
+mani_lavoro: vite martello cucire impasto stretta | m: ingranaggi
+fabbrica: ingranaggi scatole fumo camminare | e: triste rabbia | m: mucca gallina
+ingranaggi: ruota turbina stampa scatole bottiglia tessuto treno orologio | m: folla ufficio
+martello: casa tavolo porta
+sega: martello casa tavolo fiamma
+albero: sega fiamma uccelli frutta
+casa: porta finestra letto cucinare
+saldatura: nave ruota ingranaggi | s: sole
+metallo: saldatura martello vite ingranaggi | s: sole fiume
+fiamma: fumo cucinare macerie allarme | e: paura | s: sole
+fiammifero: sigaretta fiamma cucinare
+sigaretta: fumo spazzatura | s: nuvole
+fumo: nuvole treno allarme
+porta: camminare abbraccio saluto scale letto | e: paura sorriso
+porta_chiusa: maniglia chiave finestra | e: paura triste rabbia
+maniglia: porta
+campanello: porta corsa
+chiave: porta guidare
+finestra: sguardo camminare folla pioggia notte vento | e: triste
+scale: porta camminare ascensore | e: paura
+ascensore: ufficio porta
+letto: sonno sveglia notte | e: triste
+sonno: sveglia luna | s: onde nuvole
+sveglia: lavarsi vestirsi corsa caffe
+orologio: corsa sveglia treno scuola fabbrica | e: triste
+lavarsi: specchio vestirsi scarico
+denti: specchio letto
+specchio: vestirsi porta bacio | e: triste sorriso
+vestirsi: scarpe porta specchio
+scarpe: camminare ballo scale
+camminare: porta traffico negozio scale fabbrica scuola
+folla: treno discorso corteo applauso traffico stazione | e: paura | m: insetti mucca onde
+traffico: incidente guidare fumo treno | m: insetti
+treno: stazione finestra fumo saluto | s: fiume
+stazione: treno saluto abbraccio valigia
+guidare: ruota traffico incidente pioggia casa | e: sorriso
+ruota: guidare treno camion | s: mulino luna
+incidente: medico ospedale allarme telefono | e: pianto paura
+nave: porto onde | e: saluto
+barca: pesca onde fiume
+porto: scatole camion nave
+aereo: nuvole valigia
+lettera: posta leggere
+leggere: finestra lettera lampadina | e: pianto sorriso triste
+posta: leggere porta lettera
+telefono: telefonare
+telefonare: corsa porta telefono lettera | e: sorriso pianto rabbia
+radio: ascolto musica ballo | e: paura
+ascolto: ballo musica | e: triste
+musica: ballo applauso
+ballo: bacio scarpe | e: risata
+bacio: abbraccio matrimonio | e: sorriso | s: luna onde
+abbraccio: bacio saluto | e: pianto sorriso
+sorriso: denti bacio stretta
+risata: applauso | e: pianto
+pianto: abbraccio | s: pioggia onde rubinetto
+neonato_piange: latte abbraccio
+neonato: latte letto abbraccio | s: germoglio uova
+paura: corsa porta_chiusa allarme
+rabbia: soldati porta corteo | s: fiamma onde
+triste: bere letto finestra telefonare abbraccio | s: pioggia
+occhi: sguardo cinepresa microscopio | e: pianto paura | s: luna
+sguardo: occhi | e: sorriso triste paura
+tavolo: apparecchiare mangiare soldi
+apparecchiare: mangiare
+mangiare: bocca piatti bere | e: risata sorriso
+bocca: denti piatti bere | s: raccolto
+cucinare: mangiare apparecchiare fumo
+coltello: cucinare mangiare
+impasto: pane cucinare
+pane: mangiare bocca coltello
+frigo: latte versare uova
+versare: bere bottiglia
+bere: bocca rubinetto caduta | e: sorriso
+caffe: ufficio bere giornale
+uova: cucinare gallina
+piatti: rubinetto scarico spazzatura
+rubinetto: lavarsi piatti versare scarico
+scarico: fiume | s: onde cascata
+bucato: stirare vento vestirsi
+stirare: vestirsi letto
+spazzatura: camion fiamma gallina
+pioggia: scarico fiume germoglio finestra traffico | e: triste
+nuvole: pioggia fulmine aereo sole
+fulmine: pioggia fiamma tralicci | e: paura
+fiume: diga cascata onde pesca barca
+cascata: diga fiume
+diga: turbina cascata
+onde: barca nave pesca | e: paura | s: luna
+turbina: tralicci lampadina
+tralicci: lampadina telefono notte uccelli
+lampadina: leggere notte fabbrica letto
+interruttore: lampadina radio turbina notte
+notte: luna letto lampadina cane | e: paura
+sole: sveglia gallina aratro germoglio uccelli
+alluvione: barca macerie casa
+aratro: semi terra
+semi: germoglio pioggia
+germoglio: grano frutta sole albero | s: neonato
+grano: raccolto vento mulino
+raccolto: mulino camion mangiare
+mulino: impasto pane
+mucca: latte
+latte: neonato bere bottiglia
+gallina: uova
+pesca: cucinare porto
+frutta: bocca coltello negozio bere
+cane: corsa porta | e: sorriso paura
+uccelli: nuvole albero insetti
+insetti: germoglio uccelli
+soldi: negozio stretta cassa | e: rabbia | m: terra pane
+cassa: soldi scatole
+negozio: cassa scatole soldi cucinare
+scatole: camion negozio magazzino
+camion: negozio magazzino traffico spazzatura
+magazzino: camion negozio
+tessuto: cucire vestirsi
+cucire: vestirsi matrimonio
+giornale: leggere spazzatura camminare | e: paura rabbia
+stampa: giornale
+macchina_scrivere: lettera ufficio giornale
+ufficio: telefono macchina_scrivere computer orologio | m: ingranaggi gallina
+computer: ufficio telefono razzo | m: occhi
+schermo: pubblico | e: risata paura
+cinepresa: proiettore schermo fotografia
+proiettore: schermo pubblico
+fotografia: matrimonio | e: triste sorriso
+pubblico: applauso | e: risata pianto
+applauso: discorso stretta | s: pioggia
+scuola: lavagna giochi leggere
+lavagna: scuola lettera
+giochi: palla corsa caduta | e: risata
+palla: corsa applauso caduta | s: luna
+corsa: caduta porta treno scale
+caduta: medico ospedale | e: pianto risata
+medico: ascolto siringa ospedale
+ospedale: medico letto neonato cimitero | e: pianto
+siringa: sonno | e: pianto
+anziano: riposo stretta | e: triste
+cimitero: vento terra | e: pianto | s: germoglio
+matrimonio: bacio ballo fotografia
+esplosione: crollo fumo macerie | e: paura | s: sole
+crollo: macerie fumo | e: paura
+macerie: camion casa vento | e: triste pianto
+soldati: corsa esplosione | m: ingranaggi
+corteo: discorso soldati | e: rabbia
+discorso: applauso folla ascolto | m: cane gallina
+microscopio: cellule
+cellule: neonato laboratorio | s: folla nuvole
+laboratorio: microscopio siringa bottiglia
+razzo: luna nuvole
+luna: notte onde sonno
+terra: semi | s: luna
+vento: uccelli onde nuvole mulino
+neve: caduta acqua casa
+bottiglia: versare bere scatole
+valigia: treno saluto | e: pianto
+saluto: treno porta | e: pianto triste
+riposo: sonno giornale radio
+allarme: corsa
+attesa: pane treno | e: triste
+chiesa: matrimonio campanello cimitero | e: pianto
+ghiaccio: fiume bere
+cassa: soldi scatole

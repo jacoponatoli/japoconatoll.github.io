@@ -1,0 +1,442 @@
+6 saldatura>ingranaggi,ruota
+10 folla>corteo !r
+14 mani_lavoro>computer
+17 maniglia>porta
+18 fabbrica>ingranaggi
+19 fabbrica>tessuto,cucire
+21 fabbrica,scatole>scatole
+22 tessuto>vestirsi,cucire
+27 ingranaggi>ingranaggi,ruota
+28 ingranaggi>ruota,turbina
+29 ingranaggi>vite,bottiglia
+30 ingranaggi,vite>vite
+31 ruota,ingranaggi>turbina,treno
+33 vite,mani_lavoro>ingranaggi
+34 vite,mani_lavoro>ingranaggi
+35 ingranaggi>ruota
+36 martello>casa
+38 sega,mani_lavoro>martello,tavolo
+43 terra>soldi
+52 mulino,grano>impasto
+53 raccolto,grano>mulino
+57 cascata>fiume,diga
+61 albero>guidare,sega
+63 nave>porto,saldatura
+69 casa>porta
+72 metallo>saldatura,martello
+73 metallo>martello,ingranaggi
+75 metallo>ingranaggi
+77 saldatura>ingranaggi
+80 vento>nuvole
+81 metallo>vite,martello
+83 macerie>fumo
+90 fiamma>macerie,crollo
+91 fumo>nave,nuvole
+94 fiamma>paura !p
+95 esplosione,fiamma>macerie,corsa !p
+98 fiamma>fumo !p
+99 interruttore>cucinare,fiamma
+100 fiammifero>fiamma
+104 uova>cucinare,mangiare
+106 pane>pane
+108 sigaretta>fumo
+110 sigaretta>fumo
+111 sigaretta>fumo
+113 bocca>frutta
+115 bocca>mangiare
+116 bere>bocca
+117 fumo>treno
+118 fumo>nuvole
+119 fumo>fabbrica
+120 fumo>fabbrica
+121 fumo>nuvole
+122 esplosione>nuvole !p
+127 ascensore>ufficio,porta
+131 porta>maniglia
+137 porta_chiusa>maniglia,porta_chiusa
+138 porta>casa,tavolo
+139 porta,nave>porta
+144 campanello>porta
+146 bucato>rubinetto
+152 allarme>corsa !a
+153 occhi>porta_chiusa !a
+155 finestra>folla
+157 finestra>notte
+158 finestra>letto
+161 finestra,treno>sguardo v
+162 porta>scale
+163 scale>porta
+164 scale,corsa>caduta !p
+166 scale>porta
+170 scale>stretta
+171 letto>sveglia
+173 letto>sveglia
+174 sveglia>vestirsi,lavarsi
+175 letto>lavarsi,vestirsi
+179 letto>vestirsi
+180 notte>sveglia,letto
+182 orologio>orologio,vestirsi
+183 porta>letto
+184 telefono>telefonare
+185 orologio>sveglia
+186 orologio>letto
+187 orologio>corsa !a
+191 turbina>ingranaggi
+193 vite>turbina
+198 lavarsi>denti,specchio
+199 lavarsi>rubinetto
+202 rubinetto,lavarsi>scarico
+204 lavarsi>vestirsi
+207 fotografia>triste,sorriso !t
+208 specchio>vestirsi
+210 specchio>porta
+215 sorriso>bacio !g
+217 vestirsi>scarpe
+219 vestirsi>scarpe,porta !g
+226 scarpe>camminare
+230 soldati,scale>corsa,caduta !p
+234 camminare>porta
+236 camminare>casa
+238 camminare>traffico
+240 camminare>negozio
+241 guidare>guidare,traffico
+242 negozio>folla,soldi
+244 folla,pubblico>applauso
+245 folla>corteo,discorso
+247 folla>giochi
+249 folla>stazione,camminare
+251 folla>pubblico
+252 traffico>guidare,ufficio
+254 treno>stazione
+256 traffico>negozio,folla
+258 traffico>stazione
+260 guidare>traffico
+261 treno>fumo,stazione
+264 guidare,notte>notte
+271 folla,corteo>cimitero !t
+275 ballo>risata !g
+276 treno>finestra
+277 fabbrica>camminare,folla
+278 attesa>pane !t
+279 guidare>traffico
+282 guidare>traffico
+283 guidare>incidente !a
+286 guidare>camminare
+291 bottiglia>scatole,bere
+292 mulino,vento>impasto
+296 frutta>camion,nave
+297 vite>ruota,guidare
+301 incidente>ospedale,medico !p
+304 guidare>vento
+307 nave>porto
+308 aereo>fiamma
+313 barca>onde
+315 porto>scatole,camion
+325 aereo>caduta !a
+327 aereo>nuvole
+329 nuvole>aereo,pioggia
+333 lettera>ufficio
+334 leggere,lettera>triste,sorriso
+336 lettera>posta
+339 scuola,leggere>sguardo
+341 scuola,lettera>lavagna
+343 lettera,leggere>sorriso
+348 leggere>sorriso !g
+350 leggere>letto
+352 camion>scatole,negozio
+354 spazzatura>fiamma
+360 telefono>telefonare
+361 telefonare>telefonare
+362 telefono>telefonare
+363 telefonare>medico
+367 telefonare>soldati
+368 telefonare>sorriso
+369 telefonare>sorriso
+372 telefonare>risata !g
+373 telefonare>rabbia,soldi
+376 telefonare>triste !t
+378 radio>ascolto,musica
+381 telefonare>risata !g
+388 musica>ballo
+391 musica>ballo,ascolto
+394 musica>soldati,corsa
+397 ballo,musica>ballo
+398 ballo>musica,risata !g
+401 folla>corsa !p
+402 ballo>bacio !g
+406 bacio>guidare
+408 bacio>notte !g
+414 abbraccio>pianto,bacio
+415 pianto>triste !t
+417 abbraccio>pianto,sorriso
+421 saluto>porta
+429 giochi>risata,caduta !g
+431 lampadina>notte
+432 risata>risata,folla !g
+435 occhi,sguardo>porta v !a
+439 sorriso>stretta !g
+441 pubblico,risata>applauso !g
+447 musica>risata !g
+449 sorriso>abbraccio !g
+450 risata>corsa !g
+451 triste>finestra,telefono v !t
+453 triste>pianto !t
+454 pianto>abbraccio !t
+455 pianto>cimitero !t
+456 letto,triste>notte v !t
+459 neonato_piange>latte,abbraccio !t
+460 neonato>sonno,notte
+462 neonato,latte>letto
+463 neonato_piange>abbraccio !t
+464 neonato>sorriso
+466 letto,abbraccio>notte
+469 pianto>triste !t
+470 rabbia,paura>paura !p
+472 rabbia>rabbia,mani_lavoro !r
+474 paura>porta,corsa !p
+475 rabbia>paura,cane !r
+477 rabbia,discorso>folla !r
+478 rabbia,folla>corteo !r
+486 triste>finestra,barca v !t
+491 triste>scale,porta !t
+495 occhi>sonno,notte
+496 occhi>cinepresa
+499 sguardo>finestra v
+501 microscopio>cellule
+503 esplosione>macerie !p
+504 sguardo>giochi v
+507 sguardo>mani_lavoro v
+508 sguardo>porta v
+512 microscopio>laboratorio
+513 mangiare>piatti
+514 apparecchiare>tavolo,mangiare
+516 tavolo>apparecchiare
+519 mangiare>risata,piatti
+521 mangiare>piatti
+524 apparecchiare>mangiare
+526 mangiare>bocca
+534 mangiare>bocca,piatti
+539 mangiare>piatti
+540 cucinare>mangiare
+541 bocca>mangiare
+543 bocca,occhi>sguardo v
+545 impasto>impasto
+547 tavolo,mangiare>bocca
+548 bocca>specchio
+551 bere>scuola
+552 bere>bocca
+557 lavarsi>specchio
+559 cucinare>apparecchiare
+560 cucinare>mangiare
+563 impasto>pane,cucinare
+564 cucinare>mangiare
+567 coltello>cucinare
+570 apparecchiare>tavolo
+571 mangiare>risata
+573 mangiare,cucinare>bocca
+574 pane>bocca
+576 coltello,pane>bocca
+578 impasto>pane
+586 pane>mangiare
+589 pane,coltello>bocca
+594 laboratorio>laboratorio
+596 latte>bere
+597 bere>sorriso
+598 frutta>scatole
+600 frigo>latte,versare
+601 laboratorio>microscopio
+604 bere,latte>scuola,sorriso
+605 bere>sorriso
+607 microscopio>cellule
+608 versare,latte>bere
+609 bere>caduta,risata
+611 caffe,bere>ufficio,camminare
+615 caffe>versare,bere
+622 scatole,fabbrica>camion
+623 negozio>cucinare,scatole
+624 piatti>rubinetto,scarico
+626 piatti>piatti,spazzatura
+631 cascata>diga,fiume
+632 pane,orologio>corsa,mangiare
+634 onde>barca
+635 frutta>bere
+637 frutta>bere
+640 ingranaggi>vite
+659 spazzatura>pioggia,scarico
+665 spazzatura>camion,spazzatura
+668 nuvole>pioggia
+670 pioggia>guidare,scarico
+673 pioggia,notte>traffico
+675 nuvole>pioggia,aereo
+678 pioggia>fiume
+680 grano>raccolto,vento
+686 onde>paura,nave !p
+687 sole>notte
+693 fiume>onde
+694 fiume>diga,cascata
+698 guidare,fiume>onde
+700 fiume,onde>cascata
+704 metallo>saldatura,martello
+719 fabbrica>fumo,guidare
+722 onde>paura,pesca !p
+725 onde>sguardo,nave
+730 notte>lampadina,letto
+742 finestra>traffico
+743 tralicci>telefono,lampadina
+758 radio>musica,ascolto
+759 telefono>telefonare
+764 folla>applauso !g
+766 notte>traffico
+767 notte>camminare
+772 luna,notte>letto,onde
+773 nave,notte>sole
+774 sole,porto>nave
+788 crollo>macerie !p
+790 fiume>uccelli
+792 aratro>semi
+793 raccolto,grano>mulino
+799 raccolto,grano>mucca
+800 mucca>aratro,latte
+802 semi>germoglio
+803 germoglio>grano,raccolto
+808 aratro>semi
+809 rubinetto>bere
+811 germoglio>insetti
+819 mucca>latte,grano
+820 aratro>terra
+825 frutta>negozio,frutta
+838 cucinare,mangiare>bocca
+856 laboratorio>microscopio
+864 gallina>uova
+866 frutta>camion,treno
+867 uova>mangiare
+870 tavolo,mangiare>bocca
+873 pesca>cucinare
+878 barca>triste,onde
+882 frutta>bocca,coltello
+891 cane>porta,corsa !r
+894 cane>risata,porta
+896 cane,abbraccio>sorriso !g
+900 uccelli>nuvole,vento
+903 aereo>caduta !a
+915 frutta>coltello,cucinare
+920 soldi>rabbia,negozio
+926 lettera,soldi>ufficio
+930 telefono>telefonare
+936 negozio>scatole,cassa
+939 negozio,folla>soldi
+940 scatole>camion
+943 negozio>bere,soldi
+945 scatole>camion,negozio
+948 soldati>corsa !p
+956 guidare>camion,traffico
+963 macerie>spazzatura
+966 crollo>macerie !p
+975 stampa>giornale
+976 musica>ballo
+982 cucire>vestirsi
+983 cucire,tessuto>vestirsi
+984 leggere,lettera>triste
+989 medico,siringa>ospedale
+990 giornale>leggere,spazzatura
+991 giornale>paura,camminare
+1002 stampa>giornale
+1013 stampa>stampa
+1014 telefonare>lettera,corsa
+1018 ufficio>telefono,telefonare
+1027 computer>computer,telefono
+1029 computer>ufficio
+1030 finestra>notte,letto
+1031 notte>ufficio,letto
+1036 schermo>pubblico
+1043 riposo,ascolto>porta v
+1045 cinepresa>schermo
+1046 cinepresa>fotografia,sguardo
+1058 pubblico>applauso
+1062 pubblico,folla>applauso,risata !g
+1066 pubblico>schermo,porta
+1067 pubblico>schermo
+1071 corteo,rabbia>soldati !r
+1072 applauso>stretta,discorso
+1075 applauso>musica,discorso
+1074 risata>abbraccio !g
+1078 giochi>acqua,frutta
+1080 scuola>lavagna,giochi
+1086 scuola>lavagna
+1087 lavagna,scuola>sguardo
+1089 lavagna>scuola
+1096 lettera>orologio
+1098 giochi>corsa,risata
+1102 palla,giochi>corsa
+1107 palla>palla
+1109 palla>caduta,applauso
+1111 palla>palla
+1115 applauso>vento,nuvole !g
+1116 corsa>caduta !p
+1117 corsa>caduta !p
+1122 giochi>palla
+1125 caduta>pianto !p
+1128 allarme,caduta>esplosione !p
+1132 triste>stretta !t
+1134 medico>sorriso
+1135 medico>ascolto,vestirsi
+1139 medico,siringa>sorriso
+1146 letto>finestra,vestirsi
+1147 ospedale>medico,pianto !t
+1151 ospedale>porta,medico
+1154 laboratorio>cellule
+1161 neonato>sonno,latte
+1163 neonato>vestirsi
+1165 neonato>neonato_piange,sonno
+1170 anziano>triste,pianto !t
+1171 anziano,sguardo>mani_lavoro v
+1176 anziano,sorriso>stretta !g
+1179 cimitero>vento,germoglio !t
+1188 matrimonio>bacio,abbraccio !g
+1190 folla>rabbia !r
+1197 abbraccio>saluto,bacio !g
+1198 matrimonio,fotografia>casa
+1206 esplosione>nuvole,paura !p
+1207 fiamma>macerie,fumo !p
+1210 fiamma>onde !p
+1215 esplosione>crollo !p
+1216 crollo>macerie !p
+1220 macerie>casa,triste
+1227 macerie,fiamma>fumo
+1234 soldati>corsa,folla !p
+1235 soldati>caduta,corsa !p
+1238 corteo,musica>folla,applauso
+1239 germoglio>frutta
+1240 terra>semi
+1254 discorso>folla,rabbia
+1261 laboratorio>microscopio
+1263 laboratorio>laboratorio
+1266 microscopio>cellule
+1269 cellule>neonato,germoglio
+1277 tavolo,mangiare>bocca
+1283 porta>abbraccio,riposo !g
+1286 telefonare>porta,telefonare
+1287 razzo>nuvole,luna
+1291 aereo>nuvole
+1293 raccolto>camion,mulino
+1296 luna>notte,cane
+1297 onde,notte>luna
+1305 frutta>coltello
+1306 terra>vento
+1317 treno>finestra,stazione
+1323 neve>caduta,risata !g
+1328 neve>casa,sguardo
+1332 onde>fumo
+1340 mangiare>bocca,sorriso
+1345 lavarsi>rubinetto,mangiare
+1354 paura>porta,allarme !p
+1360 diga>turbina,onde
+1363 porta>camminare,scale
+1368 porta>corsa,folla
+1370 porta>camminare,traffico
+1377 risata>riposo,soldi !g
+1379 vestirsi>vestirsi,ufficio
+1381 riposo,anziano>sonno,fiamma
+1384 riposo>sonno,telefono
+1398 paura>pianto,corsa !p
+1400 scale,sorriso>porta !g
