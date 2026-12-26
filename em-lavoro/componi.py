@@ -25,5 +25,6 @@ for l in open(f'{Q}/legami.txt'):
         if q: t,b=b.split(':',1)
         leg[k]+=[[AL.get(v,v),t.strip()] for v in b.split()]
 json.dump(taglio,open(f'{Q}/da_tagliare.json','w'))
-json.dump({'film':list(film.values()),'legami':leg,'clip':clip},open(f'{Q}/../endless-movie/clip.json','w'),ensure_ascii=False,separators=(',',':'))
+INC='a34 b458 b456 b476 b460 a541 b500 b561 b558 b1186 b616 b638 b655 b664 a18 a33'.split()   # l'inizio del film: la vite, il tavolo, la cena, la bocca, l'acqua, la luce, la fabbrica, la vite
+json.dump({'incipit':INC,'film':list(film.values()),'legami':leg,'clip':clip},open(f'{Q}/../endless-movie/clip.json','w'),ensure_ascii=False,separators=(',',':'))
 ent={k for c in clip for k in c['i']}; print(len(clip),'inquadrature',len(film),'film; uscite senza entrata:',sorted({k for c in clip for k in c['o']}-ent),'; voci dei legami senza inquadrature:',sorted(set(leg)-ent),'; entrate senza legami:',sorted(ent-set(leg)))

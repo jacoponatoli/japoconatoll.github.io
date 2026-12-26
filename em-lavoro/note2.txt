@@ -282,7 +282,6 @@
 561 piatti,rubinetto>scarico
 562 fiume>cascata,onde
 563 rubinetto>bere
-565 scarico>fiume,onde
 567 diga>fiume,turbina
 569 bucato,vento>stirare,pioggia
 570 bucato>stirare
