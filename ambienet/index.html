@@ -40,7 +40,7 @@ body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);tr
 @keyframes in{from{opacity:0}to{opacity:1}}
 #foot{position:fixed;bottom:14px;left:18px;right:18px;z-index:7;font-size:11px}
 /* the bar, after the HFBK Hamburg site: one rounded bar, three (here six) words; each family opens its own page, in its own type and colour */
-#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s}#lsn{position:fixed;inset:0;pointer-events:none;transition:opacity 1.5s;overflow:hidden}#lsn span{position:absolute;font:800 15px Archivo,"Arial Black",Arial,sans-serif;font-stretch:expanded;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;will-change:transform,opacity}body.words #lsn{opacity:0}
+#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s}#lslead{position:fixed;font:8px ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.9;pointer-events:none;letter-spacing:.04em;transition:top .8s;z-index:2}body.words #lslead,body:not(.scoring) #lslead{display:none}#lsn{position:fixed;inset:0;pointer-events:none;transition:opacity 1.5s;overflow:hidden}#lsn span{position:absolute;font:800 15px Archivo,"Arial Black",Arial,sans-serif;font-stretch:expanded;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;will-change:transform,opacity}body.words #lsn{opacity:0}
 #lsq{position:fixed;left:150px;right:8vw;pointer-events:none;font:italic 400 clamp(22px,2.6vw,40px)/1.18 Georgia,'Times New Roman',serif;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s;text-shadow:0 0 6px #000,0 0 14px #000;z-index:1;overflow:hidden;filter:brightness(1.45)}
 #lsq.on{opacity:1;transform:none}#lsq small{display:block;margin-top:.5em;font:400 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
 body.words #lsq{display:none}
@@ -200,6 +200,7 @@ const CATS=[['gen','#ff2a1a',/^(ORGAN|CHOIR|GLASS|SUB SWELL|BOWED METAL|TAPE LOO
   ['organ','#4cc0f0',/^PIPE ORGAN$/],['winds','#71c7f4',/^WINDS$/],['guitar','#4ca1f0',/^GUITARS$/],['jazz','#71aff4',/^(JAZZ|JAZZ, NEXT ROOM)$/],['soundtrack','#a6dcff',/^SOUNDTRACK$/],['ghost','#f471e2',/^GHOST$/],['forecast','#82f471',/^FORECAST$/],['common','#f04cbf',/^COMMON$/],['illusion','#f4c171',/^ILLUSION$/],['room','#71f4b3',/^ROOM$/],['gong','#f0834c',/^(GONG|GONGS)$/],['accord','#f4db2a',/^ACCORD$/],['melos','#f6dc5a',/^(MELOS|PIANO)$/],['body','#71f48a',/^BODY/],['breaks','#d2f0ff',/^BREAKING/],['kids','#8fbff6',/^CHILDREN/],['hiphop','#7196f4',/^(HIP HOP|POP),/],['kick','#f4a471',/^(FOUR ON THE FLOOR|KICK)$/],['emerge','#f6ea5a',/^EMERGENCE$/],['minimal','#f47971',/^MINIMAL$/],['arps','#ff7a5c',/^ARPEGGIATOR$/],['millennium','#f471b7',/^MILLENNIUM$/],['hardware','#6ecfb8',/^HARDWARE TUNING$/],['lang','#8cd9cc',/^MACHINE LANGUAGE$/],['first','#6ecfc5',/^FIRST MACHINES$/],['servers','#8cd9d6',/^SERVER ROOM$/],['taste','#6ecbcf',/^TASTE$/],['without','#f04c88',/^WITHOUT YOU$/],['violins','#71bbf4',/^(VIOLINS|VIOLINS, TREATED)$/],['form','#f6ce5a',/^FORM$/],['themes','#f05e4c',/^THEME$/],['dub','#f4b271',/^DUB$/],['techno','#f0954c',/^(TECHNO, FAR AWAY)$/],['haunt','#eb4cf0',/^(HAUNTED PAD|MEMORY)$/],['animals','#4cf050',/^(ANIMALS|ANIMALS, MANY|ANIMALS, SLOWED)$/],['fauna','#9cf04c',/^(BIRDS, NOW|FROGS, NOW|INSECTS, NOW|MAMMALS, NOW|WHALES, NOW|WILD MICROPHONE)$/],['ambs','#e0a458',/^AMBIENT S$/],['change','#f4b72a',/^(TUNING|ZAPPING)$/],['windsclean','#4cb0f0',/^WINDS, CLEAN$/],['sacred','#4c82f0',/^SACRED$/],['mix','#71d3f4',/^(GRAINS|LOOP|PIANO REMNANT)$/],['spoken','#bb4cf0',/^(SPOKEN|FILM|EMOTION)$/],['poem','#b171f4',/^POESIA$/],['question','#7d4cf0',/^(DOMANDA|PARADOSSO)$/],['live','#4cf084',/^LIVE$/],['cosmos','#7bf04c',/^COSMOS$/],['mantra','#71a2f4',/^MANTRA$/],['song','#4c91f0',/^SONG$/],['game','#f0a74c',/^GAME$/],['error','#8cd1d9',/^ERROR$/],['static','#6ebecf',/^STATIC$/],['net','#aff04c',/^(NOTIFICATION|PHONE|WIKIPEDIA|BITCOIN|NETWORK)$/],['sensor','#abf471',/^(EARTH|WIND)$/],['word','#e271f4',/^SLOGAN$/]];
 const catOf=k=>{for(const [c,col,re] of CATS)if(re.test(k))return{c,col,big:c==='gen'||c==='mix'||c==='organ'||c==='winds'||c==='guitar'};return{c:'arch',col:'#3b7bff',big:false}};
 function log(k,t,liveSec){
+  try{gfxNote(k,t,liveSec)}catch(e){}
   const text=String(k+' · '+t).replace(/\s+/g,' ').trim(),it={text,...catOf(k)};
   try{lsEvent(k,it.c,liveSec,it.text)}catch(e){}
   if(liveSec===0){msgEl.textContent=text;return null}
@@ -837,7 +838,9 @@ function erode(span){
   loops.forEach(v=>v.wear=true);
   T.drone=BASE.drone*.32;L.drone.gain.setTargetAtTime(T.drone,ctx.currentTime,span/3);
   setTimeout(()=>{if(still&&id===erodeId){fromVoid=true;live.clear();flash=null;render();nowEl.textContent=''}},span*1000)}
+let SCENE_T0=Date.now()/1000;
 function newScene(first){
+  SCENE_T0=Date.now()/1000;
   clearTimeout(sceneT);clearTimeout(erodeT);erodeId++;
   const wasVoid=fromVoid;still=false;fromVoid=false;
   S.scene++;CHORD.deg=0;CHORD.next=Date.now()+rr(60,150)*1000;const prev=S.color,hb=!first&&HAND.recall?HAND.recall:null,back=hb||((!first&&MEM.length>=4&&R()<AX(.4,.28,.12)*(HAND.on?.4:1))?pick(MEM.slice(0,-2)):null);HAND.recall=null; /* the eternal return; and what the hand remembers */
@@ -5723,6 +5726,7 @@ function lsDraw(ts){if(!ctx||document.hidden){lsLast=ts;return}
   LSO.texts.length=0;
   /* the notes, written as they reach the line */
   if(n>0)try{lsStaffSliver(x0,x1)}catch(e){}
+  if(n>0)try{gfxSliver(x0,x1,nx)}catch(e){}
   /* all together: one white line */
   if(masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;LEVEL.__m=e;
     const y=LS.dens-8+Math.sin(lsT*2.2)*e*9;if(n>0&&LST.my!=null){cx.strokeStyle='#fff';cx.globalAlpha=.9;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x0,LST.my);cx.lineTo(x1,y);cx.stroke()}LST.my=y}
@@ -5732,10 +5736,32 @@ function lsDraw(ts){if(!ctx||document.hidden){lsLast=ts;return}
   {const ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-19);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-26);cx.lineTo(nx+5,LS.top-26);cx.lineTo(nx+.5,LS.top-20);cx.closePath();cx.fill();
     cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.globalAlpha=.95;cx.fillText('NOW',nx+8,LS.top-22);
+    let ld=null,l1=0,l2=0,na=0;for(const k in LSO.v){if(LS_FAM_OF[k]==='pass')continue;const e=LEVEL[k]||0;if(e<.05)continue;na++;if(e>l1){l2=l1;l1=e;ld=k}else if(e>l2)l2=e}
+    if(LST.ld&&LSO.v[LST.ld]&&(LEVEL[LST.ld]||0)>l1-.06)ld=LST.ld;else if(!(ld&&(na===1||l1-l2>.08)))ld=null;LS.lead=ld;if(ld){const V=LSO.v[ld],r=7+(LEVEL[ld]||0)*3;cx.strokeStyle='#fff';cx.lineWidth=1;cx.globalAlpha=.9;cx.strokeRect(nx+.5-r,V.y-r,r*2,r*2)}
+    if(LS.lead!==LST.ld||(LS.lead&&lsEvery('ldpos',1))){LST.ld=LS.lead;const el=document.getElementById('lslead')||(()=>{const e=document.createElement('div');e.id='lslead';document.body.appendChild(e);return e})();el.textContent=LS.lead?(LEGEND[LS.lead]?LEGEND[LS.lead][1]:LS.lead).toUpperCase():'';if(LS.lead){el.style.top=Math.round(LSO.v[LS.lead].y-19)+'px';el.style.left=(nx+12)+'px'}}
     for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);cx.beginPath();cx.arc(nx+.5,V.y,2+e*3,0,7);cx.fill()}
     cx.restore()}
   /* once a second, the strips at the top and the clefs */
-  if(lsT-LST.top>=1){LST.top=lsT;cx.clearRect(0,0,LS.W,top);cx.clearRect(0,top,LM,bot-top);try{lsClockDraw()}catch(e){}try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}try{lsHandDraw()}catch(e){}try{lsClefs()}catch(e){}}
+  if(lsT-LST.top>=1){LST.top=lsT;cx.clearRect(0,0,LS.W,top);cx.clearRect(0,top,LM,bot-top);try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}try{lsHandDraw()}catch(e){}try{lsClefs()}catch(e){}}
+  cx.globalAlpha=1}
+
+/* WHAT HAPPENS TO THE WHOLE SOUND (one body, the drone filter, the total arpeggiator, the old tape, the breaking, the
+   timbre of an era): on the tape, just above the staves, a thin band while it lasts, its name written once where it
+   begins. One rectangle a frame for each, nothing more. */
+const GFX={},GFX_K={'ONE BODY':['#f4ed2a','one body'],'DRONE FILTER':['#e9d36a','drone filter'],'TOTAL ARPEGGIATOR':['#f4c43a','total arpeggiator'],'MEMORY':['#eb4cf0','old tape'],'BREAKING':['#d2f0ff','pam'],'TIMBRE':['#e8c45a','timbre']};
+function gfxNote(k,t,sec){const K=GFX_K[k];if(!K)return;const now=Date.now()/1000,g=GFX[k];let lab=K[1];
+  if(k==='ONE BODY'){const m=/·\s*([^·]+?)\s*(·|$)/.exec(String(t));if(/^lo-fi|^vaporwave/.test(t))lab=String(t).split(' ·')[0];else if(m&&!/leaving/.test(t))lab='one body · '+m[1]}
+  if(k==='DRONE FILTER'&&!/leaving/.test(t)){const m=/·\s*([^·]+?)\s*·/.exec(String(t));if(m)lab='drone · '+m[1]}
+  if(k==='TIMBRE'){const m=/: (.*)$/.exec(String(t));lab='timbre · '+(m?m[1].split(',')[0]:'');sec=4}
+  const until=now+Math.max(2,Math.min(900,sec||8));
+  if(g&&g.until>now-2){g.until=Math.max(g.until,until);return}
+  GFX[k]={until,col:K[0],lab,new:true}}
+function gfxSliver(x0,x1,nx){const cx=LS.cx,now=Date.now()/1000;
+  for(const k in GFX){const g=GFX[k];if(g.until<now){delete GFX[k];continue}
+    if(g.slot==null){const used=new Set(Object.values(GFX).map(o=>o.slot));g.slot=[0,1,2].find(i=>!used.has(i))??2}
+    const y=LS.top-12+g.slot*5;cx.globalAlpha=.8;cx.fillStyle=g.col;cx.fillRect(x0,y,x1-x0+.5,2);
+    if(g.new){g.new=false;cx.font='8px ui-monospace,Menlo,Consolas,monospace';const L=g.lab.toUpperCase(),w=cx.measureText(L).width;
+      cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(nx-w-8,y-4,w+6,10);cx.fillStyle=g.col;cx.globalAlpha=.95;cx.textAlign='right';cx.textBaseline='middle';cx.fillText(L,nx-5,y+1);cx.fillRect(nx-1.5,y-3,1,8)}}
   cx.globalAlpha=1}
 /* the names are not on the tape: they arrive, stay long enough to be read and go, moving with it; the browser's
    compositor moves and fades them, the page does nothing for them after writing them */
@@ -5935,7 +5961,7 @@ const glbHit=k=>fetch(`${GLB.url}/hit/${GLB.ns}/${k}`).then(r=>r.ok?r.json():nul
 const glbGet=k=>fetch(`${GLB.url}/get/${GLB.ns}/${k}`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.value!=null)GLB[k==='listens'?'n':'min']=j.value}).catch(()=>{});
 setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return;if(!CLK.counted){CLK.counted=true;CLK.n++;glbHit('listens');glbGet('minutes')}if(CLK.sess>0&&CLK.sess%60===0)glbHit('minutes');else if(CLK.sess%300===150){glbGet('listens');glbGet('minutes')}CLK.sess++;CLK.tot++;if(CLK.sess%10===0||CLK.sess===1)try{localStorage.setItem('ambienet_clock',JSON.stringify({tot:CLK.tot,n:CLK.n}))}catch(e){}},1000);
 const clkEl=(()=>{const e=document.createElement('div');e.id='clk';document.body.appendChild(e);return e})();
-setInterval(()=>{if(!document.body.classList.contains('scoring'))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null),w0=sc?sc.w0:CLK.t0;
+setInterval(()=>{if(!document.body.classList.contains('scoring'))return;const w0=SCENE_T0;
   clkEl.innerHTML=`<span><b>scene ${S.scene||1}</b> ${hms(Date.now()/1000-w0)}</span>`+`<span>this listening ${hms(CLK.sess)}</span><span>all your listening ${hms(CLK.tot)} · ${CLK.n} ${CLK.n===1?'time':'times'}</span>`+(GLB.min!=null||GLB.n!=null?`<span>all listeners ${GLB.min!=null?hms(GLB.min*60):'—'}${GLB.n!=null?' · '+GLB.n+' listenings':''}</span>`:'')},1000);
 function lsClockDraw(){const cx=LS.cx,y=LS.ocY-7,x1=LS.nowX,F='ui-monospace,Menlo,Consolas,monospace';if(!(y>0))return;const sc=[...LSO.vlines].reverse().find(o=>o.w0&&o.dur==null);
   const parts=[];if(sc)parts.push(['SCENE '+S.scene+' · '+hms(Date.now()/1000-sc.w0),'#fff']);parts.push(['THIS LISTENING '+hms(CLK.sess),'#bbb']);parts.push(['ALL YOUR LISTENING '+hms(CLK.tot)+' · '+CLK.n+(CLK.n===1?' TIME':' TIMES'),'#888']);if(GLB.min!=null||GLB.n!=null)parts.push(['ALL LISTENERS '+(GLB.min!=null?hms(GLB.min*60):'—')+(GLB.n!=null?' · '+GLB.n+' LISTENINGS':''),'#777']);
