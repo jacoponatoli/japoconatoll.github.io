@@ -40,7 +40,7 @@ body.zap #stage,body.zap #now{filter:brightness(1.8) contrast(1.6) blur(.6px);tr
 @keyframes in{from{opacity:0}to{opacity:1}}
 #foot{position:fixed;bottom:14px;left:18px;right:18px;z-index:7;font-size:11px}
 /* the bar, after the HFBK Hamburg site: one rounded bar, three (here six) words; each family opens its own page, in its own type and colour */
-#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px);mask-image:linear-gradient(90deg,transparent 0,transparent 96px,#000 150px)}
+#ls{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.5s}#lsn{position:fixed;inset:0;pointer-events:none;transition:opacity 1.5s;overflow:hidden}#lsn span{position:absolute;font:800 15px Archivo,"Arial Black",Arial,sans-serif;font-stretch:expanded;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;will-change:transform,opacity}body.words #lsn{opacity:0}
 #lsq{position:fixed;left:150px;right:8vw;pointer-events:none;font:italic 400 clamp(22px,2.6vw,40px)/1.18 Georgia,'Times New Roman',serif;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s;text-shadow:0 0 6px #000,0 0 14px #000;z-index:1;overflow:hidden;filter:brightness(1.45)}
 #lsq.on{opacity:1;transform:none}#lsq small{display:block;margin-top:.5em;font:400 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
 body.words #lsq{display:none}
@@ -2904,7 +2904,7 @@ function droneOn(now,att,mode){
   if(P.mid){const pk=filt('peaking',1200,1);pk.gain.value=4;cs.connect(pk);post=pk;nodes.push(pk)}
   let pk=null;if(mode==='radigue'){pk=filt('peaking',f0*5,10);pk.gain.value=9;post.connect(pk);post=pk;nodes.push(pk)}
   const cg=ctx.createGain();cg.gain.value=P.cg;post.connect(cg);cg.connect(out);
-  const rv=ctx.createConvolver();rv.buffer=impulse(P.long&&!LITE&&!PHONE?18:10,P.long?1.15:1.35);const rg=ctx.createGain();rg.gain.value=P.rev;src.connect(rg);cs.connect(rg);rg.connect(rv);
+  const rv=ctx.createConvolver();rv.buffer=impulse(P.long&&!LITE&&!PHONE?13:9,P.long?1.15:1.35);const rg=ctx.createGain();rg.gain.value=P.rev;src.connect(rg);cs.connect(rg);rg.connect(rv);
   if(pk){const rpk=filt('peaking',f0*5,10);rpk.gain.value=9;rv.connect(rpk);rpk.connect(out);nodes.push(rpk);pk.twin=rpk}else rv.connect(out);nodes.push(rv,rg,cg);
   const lev=ctx.createGain();lev.gain.value=.5;out.connect(lev);nodes.push(lev);U.pk2.connect(vin);lev.connect(U.out);const al=autoLevel(U.pk2,lev,-1.5);
   vin.gain.setTargetAtTime(1,now,att);U.dry.gain.setTargetAtTime(P.dry,now,att);U.lp.frequency.setTargetAtTime(P.lp,now,att);
@@ -5269,14 +5269,14 @@ function lsInit(){
   LS.cv=cv;LS.cx=cv.getContext('2d');LS.labEl=lab;cv.style.opacity=0;lab.style.opacity=0;
   lab.innerHTML=LS_FAMS.map(f=>'<span style="color:'+FAM_COL[f[0]]+'">'+f[1]+'</span>').join('')+'<span style="color:#fff;line-height:1.6">notes<br><span style="position:static;opacity:.8;letter-spacing:.05em;text-transform:none">● written<br>○ heard</span></span><span style="color:#fff">all together</span><div id="lsoc"><span data-z="disorder" style="color:#ff2a1a">disorder</span><span data-z="complexity" style="color:#f4c92a">complexity</span><span data-z="order" style="color:#3fa6e0">order</span><span data-z="note" style="color:#fff;opacity:.35">last 20 min</span><span data-g="guide" style="color:#ffe2b0">guide</span><span data-h="hand" style="color:#ffc9a8">hand</span></div>';
   lsLayout();addEventListener('resize',lsLayout);requestAnimationFrame(lsFrame)}
-function lsLayout(){if(!LS.cv)return;const d=Math.min(devicePixelRatio||1,PACE_DPR[PACE.q]),W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
+function lsLayout(){if(!LS.cv)return;const d=1,W=innerWidth,H=innerHeight,ft=document.getElementById('foot');
   LS.d=d;LS.W=W;LS.H=H;LSP.cv=null;LSP.cx=null;LS.nowX=Math.round(W-Math.max(44,W*.045));LS.cv.width=Math.round(W*d);LS.cv.height=Math.round(H*d);LS.cx.setTransform(d,0,0,d,0,0);LS.py={};LS.lane={};
   {const ne=document.getElementById('now'),nb=ne&&ne.textContent?ne.getBoundingClientRect().bottom:34;LS.nowB=Math.round(nb);LS.ocH=40;LS.ocY=Math.max(Math.max(108,H*.08+52)-72,nb+14);LS.top=LS.ocY+96}   /* room above the staves for the strip of order and chaos, below the line of the scene however many lines it takes */   /* room above the staves for the strip of order and chaos */
 LS.dens=H-(ft?ft.offsetHeight:60)-14-36;LS.atTop=LS.dens-34;LS.g=Math.max(3.5,Math.min(5.5,H/160));LS.stH=Math.round(LS.g*17);LS.stTop=LS.atTop-LS.stH-4;LS.stMid=LS.stTop+LS.stH/2;LS.bot=LS.stTop-8;LS.sh=(LS.bot-LS.top)/LS_FAMS.length;LS.y={};LS.sp={};
   const sp=[...LS.labEl.querySelectorAll(':scope>span')];
   {const oc=LS.labEl.querySelectorAll('#lsoc span'),yOf=d=>LS.ocY+(1-d)*LS.ocH;[.85,.5,.15].forEach((d,i)=>{oc[i].style.top=(yOf(d)-4)+'px'});oc[3].style.top=(LS.ocY+LS.ocH+6)+'px';if(oc[4])oc[4].style.top=(LS.ocY+LS.ocH+16)+'px';if(oc[5])oc[5].style.top=(LS.ocY+LS.ocH+30)+'px';oc[3].style.display='none';LS.ocCur=null}
   LS_FAMS.forEach((f,i)=>{const t=LS.top+i*LS.sh;f[2].forEach((k,j)=>{LS.y[k]=t+LS.sh*(j+.5)/f[2].length;LS.sp[k]=LS.sh/f[2].length});sp[i].style.top=(t+3)+'px'});
-  sp[sp.length-2].style.top=(LS.stTop+2)+'px';sp[sp.length-1].style.top=(LS.atTop+8)+'px'}
+  sp[sp.length-2].style.top=(LS.stTop+2)+'px';sp[sp.length-1].style.top=(LS.atTop+8)+'px';try{lsLiteReset()}catch(e){}}
 let lsLast=0,lsAcc=0,lsT=0;
 function lsEvery(k,s){if(lsT-(LS.ev[k]||-99)<s)return false;LS.ev[k]=lsT;return true}
 function lsText(text,x,y,col,font){const cx=LS.cx;cx.save();cx.font=font||'800 11px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textAlign='right';cx.textBaseline='middle';
@@ -5590,63 +5590,123 @@ function lsPost(dt){const cv=LS.cv,cx=LS.cx,W=cv.width,H=cv.height,st=LS.st||{},
   cx.restore();
   /* the kick: the page beats */
   if(typeof KICK_ON!=='undefined'&&KICK_ON&&!f)cv.style.transform=`scale(${(1+(LEVEL.kick||0)*.012).toFixed(4)})`;else if(!f&&cv.style.transform)cv.style.transform=''}
-function lsFrame(ts){requestAnimationFrame(lsFrame);const t0=performance.now();LS.drew=false;lsDraw(ts);if(LS.drew)paceCost(performance.now()-t0,()=>lsLayout())}
+function lsFrame(ts){requestAnimationFrame(lsFrame);const t0=performance.now();LS.drew=false;lsDraw(ts);if(LS.drew)paceCost(performance.now()-t0,()=>{})}
+/* ============ THE LIGHT SCORE ============
+   The score that scrolls is a tape. What happens is written once, at the moment it happens, on the line of NOW, and
+   then the tape moves to the left by itself: nothing already written is drawn again. Every frame draws only the
+   newest sliver (a pixel or two), the line of NOW with its notches, and once a second the strips at the top. The same
+   lanes, the same line for each sound, the same shapes, names, passages and notes; but they stand still once written
+   (they no longer breathe, turn or fade) and the effects on the whole page are gone. Twenty frames a second at most,
+   one canvas pixel for one screen pixel, the listening for pitches four times a second. So the page weighs almost
+   nothing, however much music there is, and the music never has to wait for it. */
+const LST={acc:0,top:0,lv:0,hr:0,txt:{}};
+function lsLiteReset(){LST.acc=0;LST.top=0;LST.txt={};if(!LS.cx)return;LS.cx.setTransform(1,0,0,1,0,0);LS.cx.clearRect(0,0,LS.cv.width,LS.cv.height);for(const k in LSO.v){LSO.v[k].pv={};LSO.v[k].sq=null}
+  for(const N of WNOTES)N.dr=1;LSO.shapes.length=0;LSO.vlines.length=0;LSO.texts.length=0}
 function lsDraw(ts){if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
-  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;document.body.classList.remove('scoring');render()}lsLast=ts;return}
-  {const mn=Math.max(PACE_MS[PACE.q],lvl>=1?49:0)-3,gp=ts-lsLast;if(gp<mn)return;if(gp>mn*2.4+3&&gp<2000)PACE.late++}LS.drew=true;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
-  if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';document.body.classList.add('scoring');if(!LS.edges)lsBands();render()}
-  const cx=LS.cx;cx.setTransform(LS.d,0,0,LS.d,0,0);cx.clearRect(0,0,LS.W,LS.H);lsLevels();try{lsPhFrame(dt)}catch(e){}try{lsHear()}catch(e){}try{lsFxFrame(dt)}catch(e){}
-  cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(0,Math.round(LS.top+i*LS.sh),LS.W,.6);
+  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;const nb=document.getElementById('lsn');if(nb)nb.style.opacity='0';document.body.classList.remove('scoring');render()}lsLast=ts;return}
+  {const mn=Math.max(50,PACE_MS[PACE.q],lvl>=1?66:0)-3,gp=ts-lsLast;if(gp<mn)return;if(gp>mn*2.4+3&&gp<2000)PACE.late++}LS.drew=true;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
+  if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';const nb=document.getElementById('lsn');if(nb)nb.style.opacity='';document.body.classList.add('scoring');lsLiteReset();render()}
+  const cx=LS.cx,nx=LS.nowX,top=LS.top-16,bot=LS.dens+12,LM=150;cx.setTransform(1,0,0,1,0,0);
+  /* the levels ten times a second, the pitches four times */
+  if(lsT-LST.lv>=.1){LST.lv=lsT;lsLevels()}if(lsT-LST.hr>=.25){LST.hr=lsT;try{lsHear()}catch(e){}}
+  /* the tape moves */
+  LST.acc+=LS_SPEED*dt;const n=Math.floor(LST.acc);LST.acc-=n;
+  if(n>0){cx.save();cx.beginPath();cx.rect(LM,top,nx-LM,bot-top);cx.clip();cx.globalCompositeOperation='copy';cx.drawImage(LS.cv,LM+n,top,nx-LM-n,bot-top,LM,top,nx-LM-n,bot-top);cx.restore()}
+  const x0=nx-n,x1=nx;cx.save();cx.beginPath();cx.rect(LM,top,nx-LM,bot-top);cx.clip();
+  /* the staves, a sliver of each line */
+  if(n>0){cx.globalAlpha=.1;cx.fillStyle='#fff';for(let i=0;i<=LS_FAMS.length;i++)cx.fillRect(x0,Math.round(LS.top+i*LS.sh),n,.6)}
   /* the lanes: the sounds playing in a family share its stave */
   const ease=1-Math.exp(-dt*1.5);
-  for(let fi=0;fi<LS_FAMS.length;fi++){const f=LS_FAMS[fi],top=LS.top+fi*LS.sh+4,Hs=LS.sh-8;for(const k of f[2])if((LEVEL[k]||0)>.05)LS.seen[k]=lsT;
-    const act=f[2].filter(k=>lsT-(LS.seen[k]??-99)<2),n=act.length;
-    for(const k of f[2]){const i=act.indexOf(k);let V=LSO.v[k];if(i<0){continue}
-      if(!V)V=LSO.v[k]={p:[],y:top+(i+.5)*Hs/n,h:Hs/n,col:LEGEND[k]?LEGEND[k][0]:FAM_COL[f[0]],f:rr(.25,.9),last:-9};
-      V.y+=(top+(i+.5)*Hs/n-V.y)*ease;V.h+=(Hs/n-V.h)*ease;LS.y[k]=V.y;LS.sp[k]=V.h;
-      const e=LEVEL[k]||0,an=LA[LS.src[k]];if(e<.05||!an)continue;
-      V.es=(V.es??e)*.88+e*.12;if(lsT-V.last>=1/15){V.last=lsT;V.p.push({t:lsT,y:V.y,e:Math.min(1,V.es*1.1),r:R()})}
-      if(lsT-(V.sh??lsT-2)>(V.gap??(V.gap=rr(2,6)))&&V.es>.15&&R()<.6+V.es*.4){V.sh=lsT;V.gap=rr(2,6);LS_STYLE[k]==='notes'?LSO.shapes.push({t:lsT,y:V.y+(R()-.5)*V.h*.6,k,m:'note',z:6+e*6,col:V.col,life:rr(5,10),rot:0}):lsAddShape(k,V.y,V.es,R()<.25)}
-      /* attacks: a shape appears on the line, and goes */
-      const bands=LS.fx[k]||(LS.fx[k]=new Float32Array(LS.edges.length-1)),prev=LS.prev[k]||(LS.prev[k]=new Float32Array(bands.length).fill(-120));lsSpec(an,bands);let flux=0;for(let b=0;b<bands.length;b++){flux+=Math.max(0,bands[b]-prev[b]);prev[b]=bands[b]}
-      const fa=LS.n['f'+k]??flux;LS.n['f'+k]=fa*.92+flux*.08;
-      if(flux>fa*2.6+8&&e>.18&&lsEvery('g_'+k,LS_STYLE[k]==='stripe'?.25:1.1)){if(LS_STYLE[k]==='stripe')LSO.vlines.push({t:lsT,col:V.col,a:1,z:'tick',y:V.y,h:V.h});else if(LS_STYLE[k]==='notes')LSO.shapes.push({t:lsT,y:V.y+(R()-.5)*V.h*.6,k,m:'note',z:6+e*6,col:V.col,life:rr(5,10),rot:0});else lsAddShape(k,V.y,e,false)}}}
-  /* draw: the voices, the vertical lines, the shapes, the names */
-  for(const k in LSO.v){const V=LSO.v[k];if(!V.p.length){if(lsT-(LS.seen[k]??-99)>3)delete LSO.v[k];continue}lsDrawVoice(k,V)}
-  LSO.vlines=LSO.vlines.filter(o=>{const x=lsX(o.t);if(x<-20)return false;cx.save();cx.strokeStyle=cx.fillStyle=o.col;cx.globalAlpha=o.a;cx.lineWidth=o.z==='tick'?2.2:1.3;cx.beginPath();
+  for(let fi=0;fi<LS_FAMS.length;fi++){const f=LS_FAMS[fi],tp=LS.top+fi*LS.sh+4,Hs=LS.sh-8;for(const k of f[2])if((LEVEL[k]||0)>.05)LS.seen[k]=lsT;
+    const act=f[2].filter(k=>lsT-(LS.seen[k]??-99)<2),na=act.length;
+    for(const k of f[2]){const ii=act.indexOf(k);let V=LSO.v[k];if(ii<0){if(V&&lsT-(LS.seen[k]??-99)>3)delete LSO.v[k];continue}
+      if(!V)V=LSO.v[k]={y:tp+(ii+.5)*Hs/na,h:Hs/na,col:LEGEND[k]?LEGEND[k][0]:FAM_COL[f[0]],f:rr(.25,.9),pv:{},ev:{}};
+      V.y+=(tp+(ii+.5)*Hs/na-V.y)*ease;V.h+=(Hs/na-V.h)*ease;LS.y[k]=V.y;LS.sp[k]=V.h;
+      const e=LEVEL[k]||0;if(e<.05){V.pv={};V.sq=null;continue}
+      V.es=(V.es??e)*.88+e*.12;const ee=Math.min(1,V.es*1.1);V.slow=(V.slow??e)*.97+e*.03;
+      if(n>0)lsVoiceSliver(k,V,ee,x0,x1);
+      if(lsT-(V.sh??lsT-2)>(V.gap??(V.gap=rr(2,6)))&&V.es>.15&&R()<.6+V.es*.4){V.sh=lsT;V.gap=rr(2,6);LS_STYLE[k]==='notes'?LSO.shapes.push({t:lsT,y:V.y+(R()-.5)*V.h*.6,k,m:'note',z:6+e*6,col:V.col,life:9,rot:0}):lsAddShape(k,V.y,V.es,R()<.25)}
+      /* attacks: when a sound jumps up, a shape */
+      if(e-V.slow>.22&&e>.18&&lsEvery('g_'+k,LS_STYLE[k]==='stripe'?.25:1.1)){if(LS_STYLE[k]==='stripe')LSO.vlines.push({t:lsT,col:V.col,a:1,z:'tick',y:V.y,h:V.h});else lsAddShape(k,V.y,e,false)}}}
+  /* written once: the passages, the shapes, the names */
+  for(const o of LSO.vlines){cx.save();cx.strokeStyle=cx.fillStyle=o.col;cx.globalAlpha=o.a;cx.lineWidth=o.z==='tick'?2.2:1.3;const x=nx-1.5;cx.beginPath();
     if(o.z==='tick'){cx.moveTo(x,o.y-o.h*.42);cx.lineTo(x,o.y+o.h*.42)}else if(o.z==='zig'){for(let y=LS.top;y<=LS.bot;y+=8)cx.lineTo(x-((y/8|0)%2?5:0),y)}else{cx.moveTo(x,LS.top-6);cx.lineTo(x,LS.bot)}cx.stroke();
-    if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.globalAlpha=.7;const d=o.w0?(o.dur!=null?o.dur:Date.now()/1000-o.w0):null;cx.fillText(o.text+(d!=null?' · '+hms(d):''),x+4,LS.top-8)}cx.restore();return true});
-
-  LSO.shapes=LSO.shapes.filter(o=>{if(o.m==='note'){const age=lsT-o.t,a=lsFade(age,o.life);if(a<=0)return false;const x=lsX(o.t);cx.save();cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();return true}return lsDrawShape(o)});
-  try{lsStaffDraw()}catch(e){}
-  try{lsFxMarks()}catch(e){}
-  try{lsRelDraw()}catch(e){}
-  /* the names: they arrive large, stay large long enough to be read, then shrink little by little until they go */
-  /* in the same lane the names make room for each other: while they overlap the older ones rise above the newer, then glide back down to their line */
-  {const byK={};for(const o of LSO.texts)(byK[o.k]||(byK[o.k]=[])).push(o);
-    for(const k in byK){let off=0,left=1e9,prev=null;for(const o of byK[k].sort((p,q)=>q.t-p.t||(q.n||0)-(p.n||0))){const ox=lsX(o.t);
-      if(prev&&ox>left-8){off-=(prev.sz||22)*1.1;left=Math.min(left,ox-(o.w||0))}else{off=0;left=ox-(o.w||0)}o.dyT=off;prev=o}}}
-  LSO.texts=LSO.texts.filter(o=>{const age=lsT-o.t,x=lsX(o.t),hold=o.hold||(o.hold=Math.min(10,4+o.text.length*.13));if(x<-700)return false;
-    const size=20,a=Math.min(1,age/.4)*(1-Math.max(0,Math.min(1,(age-hold)/1.2)));if(age>hold+1.2)return false;
-    cx.save();cx.font='800 '+size.toFixed(1)+'px Archivo,"Arial Black",Arial,sans-serif';try{cx.fontStretch='expanded'}catch(e){}cx.textBaseline='bottom';
-    o.sz=size;o.dy=(o.dy||0)+((o.dyT||0)-(o.dy||0))*Math.min(1,dt*5);const y=o.y+o.dy-4-size*.25;cx.globalAlpha=a;cx.lineWidth=Math.max(3,size*.3);cx.lineJoin='round';cx.strokeStyle='#000';cx.fillStyle=o.col;
-    {cx.textAlign='right';if(!o.wt||lsT-o.wt>.25){o.w=cx.measureText(o.text).width;o.wt=lsT}cx.strokeText(o.text,x,y);cx.fillText(o.text,x,y);cx.restore();return true}});
-  try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}try{lsHandDraw()}catch(e){}
-  /* NOW: a line where we are; on it a notch for every sound that is playing, in its colour, as long as it is loud */
-  {const nx=LS.nowX,ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-19);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
+    if(o.text){cx.font='9px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';cx.globalAlpha=.7;cx.fillText(o.text,x-3,LS.top-8)}cx.restore()}
+  LSO.vlines.length=0;
+  for(const o of LSO.shapes){if(o.m==='note'){cx.save();const x=nx-o.z;cx.fillStyle=cx.strokeStyle=o.col;cx.beginPath();cx.ellipse(x,o.y,o.z*.5,o.z*.36,-.4,0,7);cx.fill();cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x+o.z*.46,o.y);cx.lineTo(x+o.z*.46,o.y-o.z*1.9);cx.stroke();cx.restore();continue}
+    o.t=lsNow-Math.max(.7,o.z*.9/LS_SPEED);o.halo=false;o.life=99;try{lsDrawShape(o)}catch(e){}}
+  LSO.shapes.length=0;
+  for(const o of LSO.texts)try{lsName(o)}catch(e){}
+  LSO.texts.length=0;
+  /* the notes, written as they reach the line */
+  if(n>0)try{lsStaffSliver(x0,x1)}catch(e){}
+  /* all together: one white line */
+  if(masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;LEVEL.__m=e;
+    const y=LS.dens-8+Math.sin(lsT*2.2)*e*9;if(n>0&&LST.my!=null){cx.strokeStyle='#fff';cx.globalAlpha=.9;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x0,LST.my);cx.lineTo(x1,y);cx.stroke()}LST.my=y}
+  cx.restore();
+  /* the line of NOW and its notches, on the part that does not move */
+  cx.clearRect(nx,top-14,LS.W-nx,bot-top+14);
+  {const ma=(LEVEL.__m||0);cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.5+ma*.4;cx.lineWidth=1;cx.beginPath();cx.moveTo(nx+.5,LS.top-19);cx.lineTo(nx+.5,LS.dens+4);cx.stroke();
     cx.globalAlpha=.85;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(nx-4,LS.top-26);cx.lineTo(nx+5,LS.top-26);cx.lineTo(nx+.5,LS.top-20);cx.closePath();cx.fill();
     cx.font='700 9px ui-monospace,Menlo,Consolas,monospace';cx.textBaseline='middle';cx.textAlign='left';cx.globalAlpha=.95;cx.fillText('NOW',nx+8,LS.top-22);
-    for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);
-      cx.beginPath();cx.arc(nx+.5,V.y,2+e*3+Math.sin(lsT*6+V.f*9)*e*1.2,0,7);cx.fill();
-      if(LS.lead===k){const r=7+e*3;cx.strokeStyle='#fff';cx.lineWidth=1;cx.globalAlpha=.9;cx.strokeRect(nx+.5-r,V.y-r,r*2,r*2);cx.font='8px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='left';cx.textBaseline='bottom';cx.fillStyle='#fff';cx.fillText((LEGEND[k]?LEGEND[k][1]:k).toUpperCase(),nx+r+3,V.y-r+2)}}
+    for(const k in LSO.v){const V=LSO.v[k],e=LEVEL[k]||0;if(e<.05)continue;const w=3+e*(LS.W-nx-14),h=Math.max(1.5,Math.min(5,V.h*.12));cx.globalAlpha=.9;cx.fillStyle=V.col;cx.fillRect(nx+2,V.y-h/2,w,h);cx.beginPath();cx.arc(nx+.5,V.y,2+e*3,0,7);cx.fill()}
     cx.restore()}
-  /* all together: one white line */
-  if(typeof masterAn!=='undefined'&&masterAn){masterAn.getFloatTimeDomainData(LS_BUF);let s2=0;for(let i=0;i<512;i+=2)s2+=LS_BUF[i]*LS_BUF[i];const r=Math.sqrt(s2/256),e=r>1e-5?Math.min(1,Math.max(0,(20*Math.log10(r)+52)/34)):0;LEVEL.__m=e;
-    const M=LSO.m||(LSO.m=[]);if(!M.length||lsT-M[M.length-1].t>=1/15)M.push({t:lsT,e});while(M.length&&lsX(M[0].t)<-20)M.shift();
-    cx.strokeStyle='#fff';cx.globalAlpha=.9;cx.lineWidth=1.4;cx.beginPath();M.forEach((q,i)=>{const x=lsX(q.t),y=LS.dens-8+Math.sin(q.t*2.2)*q.e*9;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}
-  if(LSO.stampQ&&LSO.stampQ.length){for(const r of LSO.stampQ)lsStamp(...r);LSO.stampQ.length=0}
-  cx.globalAlpha=1;try{lsPost(dt)}catch(e){}}
+  /* once a second, the strips at the top and the clefs */
+  if(lsT-LST.top>=1){LST.top=lsT;cx.clearRect(0,0,LS.W,top);cx.clearRect(0,top,LM,bot-top);try{lsClockDraw()}catch(e){}try{lsOcDraw()}catch(e){}try{lsGuideDraw()}catch(e){}try{lsHandDraw()}catch(e){}try{lsClefs()}catch(e){}}
+  cx.globalAlpha=1}
+/* the names are not on the tape: they arrive, stay long enough to be read and go, moving with it; the browser's
+   compositor moves and fades them, the page does nothing for them after writing them */
+function lsName(o){let box=document.getElementById('lsn');if(!box){box=document.createElement('div');box.id='lsn';document.body.appendChild(box)}box.style.opacity=LS.on?'':'0';
+  while(box.children.length>14)box.firstChild.remove();
+  const st=LST.txt[o.k]||(LST.txt[o.k]={t:-9,n:0});st.n=lsT-st.t<4?Math.min(3,st.n+1):0;st.t=lsT;const y=o.y-4-st.n*17;
+  const el=document.createElement('span');el.textContent=o.text;el.style.color=o.col;el.style.right=(LS.W-LS.nowX+4)+'px';el.style.top=Math.round(y-17)+'px';box.appendChild(el);
+  const hold=Math.min(10,4+o.text.length*.13),life=hold+1.2,ms=life*1000;
+  try{el.animate([{transform:'translateX(0)'},{transform:'translateX('+(-life*LS_SPEED).toFixed(1)+'px)'}],{duration:ms,easing:'linear',fill:'forwards'});
+    el.animate([{opacity:0},{opacity:1,offset:.4/life},{opacity:1,offset:hold/life},{opacity:0}],{duration:ms,fill:'forwards'})}catch(e){}
+  setTimeout(()=>el.remove(),ms+150)}
+/* a sliver of one sound's own line: its last bit, from where it was a frame ago to where it is now */
+function lsVoiceSliver(k,V,ee,x0,x1){const cx=LS.cx,H=Math.max(8,V.h),sty=LS_STYLE[k]||'thread',rt=V.rate||1,y=V.y,t=lsT;cx.strokeStyle=cx.fillStyle=V.col;cx.globalAlpha=1;
+  const line=(id,yy,w,a)=>{const p=V.pv[id];cx.globalAlpha=a??1;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,p??yy);cx.lineTo(x1,yy);cx.stroke();V.pv[id]=yy;cx.globalAlpha=1};
+  const every=(id,sec)=>{if(t-(V.ev[id]??-99)>=sec){V.ev[id]=t;return true}return false};
+  switch(sty){
+    case 'band':{const h=1+ee*H*.2;cx.globalAlpha=.9;cx.fillRect(x0,y-h,x1-x0+.5,h*2);break}
+    case 'sine':line('a',y+Math.sin(t*rt*V.f*6.283)*ee*H*.34,2);break;
+    case 'wave':line('a',y+Math.sin(t*rt*V.f*6.283+Math.sin(t*rt*.7)*2)*ee*H*.32,2.4);break;
+    case 'double':line('a',y-2-ee*H*.18,1.6);line('b',y+2+ee*H*.18,1.6);break;
+    case 'thread':line('a',y,1);if(every('x',3/rt)){cx.fillRect(x1-8,y-.7,8,1.4);cx.fillRect(x1-4.7,y-4,1.4,8)}break;
+    case 'squig':{const w=6.5+V.f*4,r=1.5+ee*H*.28,n=x1-x0;if(V.sq){V.sq.x-=n}cx.lineWidth=1.4;cx.lineJoin='round';cx.beginPath();let first=true;
+      for(let s2=1;s2<=3;s2++){const tt=t-(3-s2)/3*(n/LS_SPEED),ph=tt*w*rt,dy=-Math.cos(ph)*r,px=x1-(t-tt)*LS_SPEED-Math.sin(ph)*r*.55-dy*.55-r,py=y+dy;
+        if(first){cx.moveTo(V.sq?V.sq.x:px,V.sq?V.sq.y:py);first=false}cx.lineTo(px,py);V.sq={x:px,y:py}}cx.stroke();break}
+    case 'seis':line('a',y+(R()*2-1)*ee*H*.5,1.1);break;
+    case 'zig':line('a',y+((t*rt*2.5|0)%2?1:-1)*ee*H*.35,1.6);break;
+    case 'blocks':if(every('b',.85/rt)){const h=3+ee*H*.8,w=.85/rt*LS_SPEED*.7;cx.fillRect(x1-w,y-h/2,w,h)}break;
+    case 'dots':if(R()<.45){cx.beginPath();cx.arc(x1-2,y+(R()-.75)*H*.9,1.2+ee*3,0,7);cx.fill()}break;
+    case 'beads':line('a',y,.8,.8);if(every('b',.75/rt)){const r=1.8+ee*4.5;cx.beginPath();cx.arc(x1-r,y,r,0,7);cx.fill()}break;
+    case 'circles':if(every('c',2.2/rt)){const r=3+ee*H*.4;cx.lineWidth=1.4;cx.beginPath();cx.arc(x1-r-1,y,r,0,7);cx.stroke()}break;
+    case 'steps':if(every('s',1/rt)){const o=[-1,0,1,0][(t*rt|0)%4]*H*.18,z=4+ee*8;cx.lineWidth=1.4;cx.strokeRect(x1-z-1,y+o-z/2,z,z)}break;
+    case 'dash':if(((t*rt*1.7+V.f)%1)<.55){cx.lineWidth=2.6;cx.beginPath();cx.moveTo(x0,y);cx.lineTo(x1,y);cx.stroke()}break;
+    case 'tris':line('a',y,.8,.7);if(every('t',1.3/rt)){const z=4+ee*10;cx.beginPath();cx.moveTo(x1-z*1.2,y+z*.4);cx.lineTo(x1-z*.6,y-z*.6);cx.lineTo(x1,y+z*.4);cx.closePath();((t*rt|0)%2?cx.fill():cx.stroke())}break;
+    case 'arcs':if(every('r',.9/rt)){const o=((t*rt/.9|0)%5-2)*H*.12,r=3+ee*6;cx.lineWidth=1.4;cx.beginPath();cx.arc(x1-r,y-o,r,Math.PI,0);cx.stroke()}break;
+    case 'film':line('a',y-3-ee*H*.16,1.2);line('b',y+3+ee*H*.16,1.2);if(every('f',.42/rt)){const h=4+ee*H*.3;cx.lineWidth=1;cx.strokeRect(x1-7,y-h/2,6,h)}break;
+    default:line('a',y,.8,.6)}}
+/* the staff on the tape: a sliver of its ten lines, the heads of the notes that reach the line, the lines of those that last */
+function lsStaffSliver(x0,x1){const cx=LS.cx,g=LS.g,y0=LS.stMid;if(!g)return;const ys=s2=>s2>=28?y0-g*.9-(s2-28)*g/2:y0+g*.9-(s2-28)*g/2;
+  cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.32;cx.lineWidth=1;cx.beginPath();for(const s2 of [18,20,22,24,26,30,32,34,36,38]){const y=Math.round(ys(s2))+.5;cx.moveTo(x0,y);cx.lineTo(x1,y)}cx.stroke();
+  let i0=0;while(i0<WNOTES.length&&WNOTES[i0].dr===2)i0++;if(i0)WNOTES.splice(0,i0);
+  for(const N of WNOTES){if(N.dr===2||N.t>lsNow)continue;let mi=Math.round(N.m);const cents=(N.m-mi)*100;let oct=0;const nn=NOTE_NAMES[((mi%12)+12)%12];let s2=Math.floor(mi/12-1)*7+nn[0];while(s2>46){s2-=7;oct++}while(s2<10){s2+=7;oct--}
+    const y=ys(s2),rx=g*.68,ry=g*.5,a=.6+.4*Math.min(1,(N.g||.03)/.03),xh=x1-(lsNow-N.t)*LS_SPEED;
+    if(!N.dr){N.dr=1;cx.globalAlpha=a*.6;cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();const led=tt=>{const yy=Math.round(ys(tt))+.5;cx.moveTo(xh-rx*1.7,yy);cx.lineTo(xh+rx*1.7,yy)};
+      if(s2>=40)for(let tt=40;tt<=s2;tt+=2)led(tt);if(s2<=16)for(let tt=16;tt>=s2;tt-=2)led(tt);cx.stroke();
+      cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=N.col;cx.beginPath();cx.ellipse(xh,y,rx,ry,-.35,0,7);if(N.heard){cx.lineWidth=1.3;cx.stroke()}else cx.fill();
+      cx.font=(g*2.1).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='right';cx.textBaseline='middle';if(nn[1])cx.fillText('\u266F',xh-rx-1,y);if(Math.abs(cents)>25)cx.fillText(cents>0?'\u2191':'\u2193',xh-rx-(nn[1]?g*1.6:1),y-g*1.1);
+      if(oct){cx.font=(g*1.7).toFixed(0)+'px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';cx.fillText(oct>0?'8va':'8vb',xh,oct>0?y-g*2:y+g*2)}}
+    if(lsNow<N.t+N.d){const xs=Math.max(x0,xh+rx);if(x1>xs){cx.globalAlpha=a*.55;cx.strokeStyle=N.col;cx.lineWidth=1.2;if(N.heard)cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(xs,y);cx.lineTo(x1,y);cx.stroke();cx.setLineDash([])}}
+    else if(N.dr===1)N.dr=2}
+  cx.restore()}
+function lsClefs(){const cx=LS.cx,g=LS.g,y0=LS.stMid,x0=112;if(!g)return;const ys=s2=>s2>=28?y0-g*.9-(s2-28)*g/2:y0+g*.9-(s2-28)*g/2;cx.save();cx.strokeStyle='#fff';cx.globalAlpha=.32;cx.lineWidth=1;cx.beginPath();for(const s2 of [18,20,22,24,26,30,32,34,36,38]){const y=Math.round(ys(s2))+.5;cx.moveTo(x0,y);cx.lineTo(150,y)}cx.stroke();
+  cx.globalAlpha=.55;cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='alphabetic';cx.font=(g*8.2).toFixed(0)+'px "Noto Music","Bravura","Apple Symbols","Segoe UI Symbol",serif';cx.fillText('\u{1D11E}',x0+2,ys(30)+g*1.5);
+  cx.font=(g*4.4).toFixed(0)+'px "Noto Music","Bravura","Apple Symbols","Segoe UI Symbol",serif';cx.fillText('\u{1D122}',x0+3,ys(24)+g*1.3);cx.restore()}
 /* the switch: SCORE or WORDS */
 function setView(v){VIEW=v;try{localStorage.setItem('ambienet.view',v)}catch(e){}document.body.classList.toggle('words',v==='words');
   document.querySelectorAll('#viewbtn i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));
