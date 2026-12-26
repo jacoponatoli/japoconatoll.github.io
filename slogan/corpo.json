@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-25",
+  "aggiornato": "2026-12-26",
   "parole": {
     "good": [
       "sanità:fs",
@@ -233,7 +233,13 @@
       "bonaccia:fs",
       "tombole:fp",
       "panettoni:mp",
-      "zampogne:fp"
+      "zampogne:fp",
+      "meticciato:ms",
+      "avanzi:mp",
+      "scatole vuote:fp",
+      "poetry slam:ms",
+      "nichtstun:ms",
+      "menschenfreundlichkeit:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -534,7 +540,9 @@
       "supercondono:ms",
       "impunità:fs",
       "rottamazioni:fp",
-      "bavagli:mp"
+      "bavagli:mp",
+      "infrastrutture:fp",
+      "KPI:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -641,7 +649,9 @@
       "disertrici:fp",
       "sfrattate:fp",
       "coriste:fp",
-      "schiavi fuggiaschi:mp"
+      "schiavi fuggiaschi:mp",
+      "meticce:fp",
+      "assaggiatrici:fp"
     ],
     "place": [
       "licei:mp",
@@ -734,7 +744,8 @@
       "sagrati:mp",
       "aule semideserte:fp",
       "boschi:mp",
-      "autostrade:fp"
+      "autostrade:fp",
+      "vie meticce:fp"
     ]
   },
   "slogan": [
@@ -3788,6 +3799,51 @@
         "Pigiama party contro il gerontofascismo",
         "Né servi né agenti"
       ]
+    },
+    {
+      "d": "2026-12-26",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "We want life (Tunisi), vie chère e Père Noël, shopping AI e Boxing Day, Zuversicht e Menschenfreundlichkeit, Milano meticcia, No Kings, Santo Stefano, avanzi, vuoto, simpoiesi",
+      "t": [
+        "We want life, and a lot of leisure",
+        "Vogliamo la vita, non la produttività",
+        "Niente patria senza libertà, niente piacere senza vuoto",
+        "Lavoro, libertà, dignità? Gioco, goduria, poesia",
+        "Nessun motivo per festeggiare? Festeggiamo senza motivo",
+        "Cher Père Noël, apporte-nous du vide",
+        "Caro Babbo Natale, vorrei poter disertare",
+        "La répression a parfaitement fonctionné, la poésie aussi",
+        "Contre la vie chère, pour la vie tendre",
+        "Absolument intraitables sur le plaisir",
+        "Lo shopping AI è infrastruttura, il desiderio no",
+        "Dall'esperimento all'infrastruttura? Dall'infrastruttura al gioco",
+        "Il prezzo ti fa considerare, il vuoto ti fa godere",
+        "Marketing per umani e macchine, poesia per api e funghi",
+        "Il sentiment dice una cosa, la spesa un'altra, il desiderio scappa",
+        "Boxing Day: apriamo la scatola vuota",
+        "3,6 miliardi di saldi: ridateci la noia",
+        "Acquisti consapevoli? Ozio consapevole",
+        "Nichts Gutes ist zu klein: auch eine Stunde Nichtstun",
+        "Kraft der Zuversicht? Kraft der Zärtlichkeit",
+        "Menschenfreundlichkeit statt Marktfreundlichkeit",
+        "Gemeinschaft in vielen Formen, Simpoiesis in allen",
+        "Santo Stefano tutto l'anno",
+        "Gli avanzi del cenone sono un bene comune",
+        "Riciclate i regali, liberate i giorni",
+        "Milano è meticcia, il desiderio pure",
+        "Nessuno è illegale, nessun ozio è abusivo",
+        "Ora e sempre Resistenza, e ogni tanto una siesta",
+        "Bella ciao, cartellino ciao",
+        "No Kings, no KPI",
+        "Un mondo senza re e senza sveglie",
+        "Il mondo cambia cominciando dal vuoto",
+        "La pace non come la dà il mercato",
+        "Meno workslop, più poetry slam",
+        "L'era degli agenti? Disertiamo da agenti",
+        "Il pisolino dopo il pandoro è mutuo appoggio",
+        "Nessuna cosa bella è troppo piccola per essere inutile",
+        "Il silenzio è il nostro saldo di fine anno"
+      ]
     }
   ],
   "letti": [
@@ -6124,6 +6180,40 @@
         "Tu scendi dalle stelle",
         "A Natale puoi",
         "A Natale siamo tutti più buoni",
+        "IL DISERTORE: nessun post nuovo (ultimo: Horizon of the Century, 23 dicembre, già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-26",
+      "t": [
+        "We want life",
+        "No homeland without freedom, no dignity with poverty",
+        "Work, freedom, national dignity",
+        "No reason to celebrate",
+        "No electricity, no water, only poverty and high prices",
+        "Cher Père Noël, je voudrais pouvoir manifester",
+        "Mobilisation contre la vie chère",
+        "a parfaitement fonctionné",
+        "On sera absolument intraitables",
+        "malgré les interdictions de manifester",
+        "AI shopping has moved from experiment to infrastructure",
+        "Price gets a product into consideration, but value closes the sale",
+        "Consumer sentiment and actual spending are telling two different stories",
+        "Market to Both Human Shoppers and AI Platforms",
+        "shoppers set to spend £3.6 billion in the Boxing Day sales",
+        "increasingly mindful purchasing",
+        "Nichts Gutes ist zu klein",
+        "Weihnachten bringt die Kraft der Zuversicht",
+        "Viele Menschen sehnen sich nach Menschenfreundlichkeit",
+        "Gemeinschaft in vielen Formen",
+        "Il mondo cambia cominciando da noi",
+        "La pace non come la dà il mondo",
+        "Milano è meticcia",
+        "nessuno è illegale",
+        "Ora e sempre Resistenza",
+        "Bella ciao",
+        "No Kings: per un mondo senza re e senza armi",
+        "Santo Stefano, 26 dicembre",
         "IL DISERTORE: nessun post nuovo (ultimo: Horizon of the Century, 23 dicembre, già letto)"
       ]
     }
