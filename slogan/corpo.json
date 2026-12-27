@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-26",
+  "aggiornato": "2026-12-27",
   "parole": {
     "good": [
       "sanità:fs",
@@ -239,7 +239,13 @@
       "scatole vuote:fp",
       "poetry slam:ms",
       "nichtstun:ms",
-      "menschenfreundlichkeit:fs"
+      "menschenfreundlichkeit:fs",
+      "scivoli:mp",
+      "girasoli:mp",
+      "lievito:ms",
+      "pancarte:fp",
+      "gentilezza:fs",
+      "bolle:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -542,7 +548,11 @@
       "rottamazioni:fp",
       "bavagli:mp",
       "infrastrutture:fp",
-      "KPI:mp"
+      "KPI:mp",
+      "leva:fs",
+      "resa:fs",
+      "stipendi:mp",
+      "borse:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -651,7 +661,9 @@
       "coriste:fp",
       "schiavi fuggiaschi:mp",
       "meticce:fp",
-      "assaggiatrici:fp"
+      "assaggiatrici:fp",
+      "caregiver:mp",
+      "cartellisti:mp"
     ],
     "place": [
       "licei:mp",
@@ -3844,6 +3856,55 @@
         "Nessuna cosa bella è troppo piccola per essere inutile",
         "Il silenzio è il nostro saldo di fine anno"
       ]
+    },
+    {
+      "d": "2026-12-27",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "pancartes del movimento studentesco francese, lessico IA 2027 (resa cognitiva, neuralese, slop), Gen Z regelt contro la leva, stipendi d'oro e corsa ai contanti, tregua di Natale, Borse, calcio; piacere, vuoto, simpoiesi, gioco, poesia",
+      "t": [
+        "Be young and shut up? Be young and waste time",
+        "Ils peuvent couper toutes les fleurs, pas le vide entre elles",
+        "Je suis d'accord avec tous les vides",
+        "Pancarte en carton, désir en béton",
+        "D'accord avec toutes les pancartes, sauf celle du patron",
+        "Ogni cartello scritto a mano è un vuoto liberato",
+        "Auto-miglioramento ricorsivo? Auto-godimento ricorsivo",
+        "Vibe hacking? Vibe ozio",
+        "Pacing per le macchine, lentezza per tutti",
+        "Resa cognitiva? Resa al piacere",
+        "Il neuralese non lo leggiamo, la poesia sì",
+        "Contro il neuralese, il dialetto dei corpi",
+        "Workslop per loro, goduria per noi",
+        "Meno slide, più scivoli",
+        "Loro fanno AI washing, noi ci sporchiamo di terra",
+        "Context engineering? Ingegneria della tenerezza",
+        "Physical AI? Abbracci fisici",
+        "La bolla dell'IA si sgonfia, quella di sapone vola",
+        "Superintelligenza? Supergentilezza",
+        "Friend-powered nothing",
+        "Ottimizzazione dei motori? Ottimismo dei corpi",
+        "Promptslop: ozio top",
+        "Né prompt né padroni",
+        "Nessuno si migliora da solo: simpoiesi ricorsiva",
+        "Keine Wehrpflicht, nur Lustprinzip",
+        "Gen Z regelt, il desiderio sregola",
+        "Leva obbligatoria? Leva del desiderio",
+        "Stipendi d'oro? Pomeriggi d'oro per tutti",
+        "Corsa ai contanti? Corsa nei prati",
+        "Paura degli hacker? Hackeriamo il tempo libero",
+        "Basta con le guerre, avanti con le feste",
+        "Tregua di Natale, diserzione di Capodanno",
+        "Il bello dell'America? Il bello dell'inutile",
+        "Senza avvenire? Con un presente pieno",
+        "Effetto Nasdaq? Effetto girasole",
+        "Scambi boom: scambiamoci versi, non titoli",
+        "Non hai fame? Abbiamo fame di vuoto",
+        "La pausa è infinita. Tornerà a vincere",
+        "Briciole ai caregiver? Mutuo appoggio a tutti",
+        "Data center sotto attacco, giardini di amici in fiore",
+        "Il sonno della ragione genera prompt",
+        "Le printemps revient, et la sieste avec lui"
+      ]
     }
   ],
   "letti": [
@@ -6215,6 +6276,43 @@
         "No Kings: per un mondo senza re e senza armi",
         "Santo Stefano, 26 dicembre",
         "IL DISERTORE: nessun post nuovo (ultimo: Horizon of the Century, 23 dicembre, già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-27",
+      "t": [
+        "Be young and shut up",
+        "Ils peuvent couper toutes les fleurs, mais ils ne pourront jamais empêcher le printemps de revenir",
+        "Bismillah c'est les ténèbres",
+        "Je suis d'accord avec toutes les pancartes",
+        "Gen Z regelt: contro la Wehrpflicht e il Sozialabbau",
+        "Recursive self-improvement",
+        "Vibe hacking",
+        "Pacing",
+        "Cognitive surrender",
+        "Neuralese",
+        "workslop, promptslop, deckslop",
+        "AI washing",
+        "Context engineering",
+        "Physical AI",
+        "AI-powered everything",
+        "Generative Engine Optimization",
+        "the A.I. bubble would begin to deflate",
+        "S.I. has become distressingly commonplace",
+        "Data center cyberattacks",
+        "Stipendi d'oro al Quirinale",
+        "Corsa ai contanti per paura di attacchi hacker",
+        "Basta con le guerre",
+        "Tregua di Natale",
+        "Il bello dell'America",
+        "Cristiani senza avvenire",
+        "Effetto Nasdaq sulle Borse. Scambi boom",
+        "Marchette sestuplicate e briciole per i caregiver",
+        "Inter non hai fame",
+        "La Juve è infinita. Tornerà a vincere",
+        "Il sonno della ragione genera mostri",
+        "Né Dio né padroni",
+        "IL DISERTORE: nessun post nuovo (Gmail vuoto; in rete 'Dissonanza cognitiva e orizzonte secolare', versione italiana di Horizon of the Century, già letto)"
       ]
     }
   ]
