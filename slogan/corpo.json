@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-27",
+  "aggiornato": "2026-12-28",
   "parole": {
     "good": [
       "sanità:fs",
@@ -245,7 +245,11 @@
       "lievito:ms",
       "pancarte:fp",
       "gentilezza:fs",
-      "bolle:fp"
+      "bolle:fp",
+      "epifania:fs",
+      "humus:ms",
+      "dondolio:ms",
+      "jomo:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -552,7 +556,12 @@
       "leva:fs",
       "resa:fs",
       "stipendi:mp",
-      "borse:fp"
+      "borse:fp",
+      "slopaganda:fs",
+      "algoritmocene:ms",
+      "nassa:fs",
+      "epistemia:fs",
+      "beigeificazione:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -663,7 +672,8 @@
       "meticce:fp",
       "assaggiatrici:fp",
       "caregiver:mp",
-      "cartellisti:mp"
+      "cartellisti:mp",
+      "curacari:mp"
     ],
     "place": [
       "licei:mp",
@@ -757,7 +767,8 @@
       "aule semideserte:fp",
       "boschi:mp",
       "autostrade:fp",
-      "vie meticce:fp"
+      "vie meticce:fp",
+      "radure:fp"
     ]
   },
   "slogan": [
@@ -3905,6 +3916,54 @@
         "Il sonno della ragione genera prompt",
         "Le printemps revient, et la sieste avec lui"
       ]
+    },
+    {
+      "d": "2026-12-28",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "parole dell'anno 2026 (slopaganda, doomscrolling, human, algoritmocene, epistemia, curacari, aura), cartelli francesi, manovra al Senato, tregua commerciale, anno più caldo, GPS hackerati; goduria, vuoto, amicizia, mutuo appoggio, gioco, poesia",
+      "t": [
+        "Slopaganda per loro, poesia scritta a mano per noi",
+        "Meno doomscrolling, più dolce far niente",
+        "La parola dell'anno è human? La nostra è humus",
+        "Is this AI? No, è desiderio",
+        "Beigeificazione del mondo? Coloriamo il vuoto",
+        "Trentotto versioni del disco, una sola vita da godere",
+        "Tatageddon? Regaliamoci il vuoto",
+        "Dalla FOMO alla JOMO: gioia di mancare al lavoro",
+        "Algoritmocene? Amicocene",
+        "Epistemia per loro, epifania per noi",
+        "Deskilling del lavoro, reskilling del gioco",
+        "Never-skilling: mai imparare a obbedire",
+        "Curacari di tutto il mondo, unitevi",
+        "Punti aura? Punti ozio",
+        "Aura farming? Giardini di amici",
+        "Smetti di flexare, comincia a oziare",
+        "Il capitale è un malessere: lasciamolo",
+        "Non cucinare i KPI, cucina per gli amici",
+        "Contro il doomerism, l'allegria disarmata",
+        "Microdramma sullo smartphone, macrofesta in piazza",
+        "Post-literate? Post-lavoro, e versi ovunque",
+        "Dopo la resa dei conti tech, la resa al piacere",
+        "Trop jeunes pour être écoutés, assez vieux pour désirer",
+        "Mission accomplie: on a perdu une journée de travail",
+        "Ci chiudono nella nassa, apriamo un vuoto",
+        "Prezzi in fiamme, desiderio in fiore",
+        "Manovra al rush finale? Noi al rallentatore",
+        "Condono per loro, dono per tutti",
+        "Voto di fiducia? Voto di tenerezza",
+        "Nodo banche e affitti: scioglierlo in mutuo appoggio",
+        "Il ministro brinda, noi festeggiamo il nulla",
+        "Tregua di sei mesi? Vacanza di dodici",
+        "Segretario ad interim, desiderio a tempo pieno",
+        "L'anno più caldo di sempre: rallentiamo le macchine",
+        "Hanno hackerato i GPS: perdiamoci insieme",
+        "Il padrino dell'IA vede un futuro cupo, noi un presente allegro",
+        "Non andiamo da nessuna parte: stiamo bene qui",
+        "Coraggio, parola dell'anno: il coraggio di non fare niente",
+        "Mogging? Hugging",
+        "Lavoro, libertà, dignità 2.0: gioco, vuoto, amicizia",
+        "La siesta è la parola di tutti gli anni"
+      ]
     }
   ],
   "letti": [
@@ -6313,6 +6372,50 @@
         "Il sonno della ragione genera mostri",
         "Né Dio né padroni",
         "IL DISERTORE: nessun post nuovo (Gmail vuoto; in rete 'Dissonanza cognitiva e orizzonte secolare', versione italiana di Horizon of the Century, già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-28",
+      "t": [
+        "Slopaganda (Oxford Word of the Year 2026)",
+        "Doomscrolling (Merriam-Webster)",
+        "Human (Cambridge)",
+        "Mogging (Collins)",
+        "Doomerism",
+        "Microdrama",
+        "Post-literate",
+        "The Techening",
+        "Is this AI?",
+        "Beigeification",
+        "Versioning",
+        "Tatageddon",
+        "Fomo e fofo",
+        "Algoritmocene",
+        "Epistemia",
+        "Deskilling e never-skilling",
+        "Curacari",
+        "Coraggio (parola dell'anno Treccani)",
+        "Aura, punti aura, aura farming",
+        "Flexare",
+        "Malessere",
+        "Cucinare",
+        "Too young to be listened to? Old enough to be gassed!!",
+        "Mission accomplished",
+        "nasse",
+        "Prices on fire",
+        "Work, freedom, national dignity",
+        "Manovra al rush finale",
+        "Dalla scuola al condono",
+        "Voto di fiducia",
+        "Nodo banche e affitti",
+        "Giorgetti brinda",
+        "US and China agree to extend their trade truce for 6 months",
+        "UN approves caretaker secretary-general",
+        "2026 was the hottest year on record. 2027 may top it",
+        "Russia hacked GPS of 2,000 British flights",
+        "'Godfather of AI' warns of a 'very bleak future'",
+        "Your present circumstances don't determine where you can go",
+        "IL DISERTORE: nessun post nuovo (Gmail vuoto; ultimo in rete: Horizon of the Century, già letto)"
       ]
     }
   ]
