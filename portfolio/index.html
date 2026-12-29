@@ -53,6 +53,12 @@ a:hover, a:focus-visible, button:hover, button:focus-visible { color: var(--hc, 
 .cat-head { font-size: clamp(22px, 5.4vw, 72px); margin: 0 0 clamp(28px, 6vw, 72px); padding-right: 1.4em; }
 .cat-head a { text-decoration: none; }
 .cat-head .crumb { display: block; font-size: 0.42em; color: var(--muted); margin-bottom: 0.25em; }
+.cat-head .crumb2 { display: block; font-size: 0.42em; color: var(--muted); }
+.w-index { list-style: none; margin: calc(-1 * clamp(14px, 3vw, 40px)) 0 clamp(36px, 7vw, 84px); padding: 0; columns: 2 16em; column-gap: 2em; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.9; }
+.w-index a { color: var(--muted); text-decoration: none; }
+.w-index a:hover, .w-index a:focus-visible { color: var(--hc, var(--red)); outline: none; }
+.w-title a { color: inherit; text-decoration: none; }
+.w-title a:hover, .w-title a:focus-visible { color: var(--hc, var(--red)); outline: none; }
 .work { border-top: 1px solid var(--line); padding-block: clamp(22px, 4vw, 44px); }
 .work-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 @media (min-width: 900px) { .work-top { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; } }
@@ -130,8 +136,19 @@ dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 
   function slug(c) { return c.toLowerCase().replace(/\s+/g, "-"); }
   function catFrom(hash) {
-    var h = decodeURIComponent((hash || "").replace(/^#/, ""));
+    var h = decodeURIComponent((hash || "").replace(/^#/, "")).split("/")[0];
     for (var i = 0; i < CATS.length; i++) if (slug(CATS[i]) === h) return CATS[i];
+    return null;
+  }
+  // indirizzo di ogni lavoro: #categoria/titolo (es. #exhibitions/ambigua)
+  function wslug(w) {
+    return (w.title || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function workFrom(hash, cat) {
+    var parts = decodeURIComponent((hash || "").replace(/^#/, "")).split("/");
+    if (parts.length < 2 || !parts[1]) return null;
+    for (var i = 0; i < works.length; i++) if (works[i].cat === cat && wslug(works[i]) === parts[1]) return works[i];
     return null;
   }
   function esc(s) {
@@ -155,20 +172,27 @@ dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
     CATS.forEach(function (c) {
       h += '<li><a class="disp" href="#' + slug(c) + '">' + c + '</a></li>';
     });
-    h += '</ul><p class="pdf"><a href="../portfolio.html">Portfolio completo in PDF</a></p>';
+    h += '</ul>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
   }
 
   var current = [];
-  function renderCat(cat) {
-    document.title = "Jacopo Natoli · " + cat.charAt(0) + cat.slice(1).toLowerCase();
-    closeBtn.href = "#"; closeBtn.setAttribute("aria-label", "Torna alle categorie");
-    current = works.filter(function (w) { return w.cat === cat; });
-    var h = '<h1 class="cat-head disp"><a class="crumb" href="#">Portfolio</a>' + cat + '</h1>';
+  function renderCat(cat, only) {
+    var cs = slug(cat);
+    document.title = "Jacopo Natoli · " + (only ? only.title : cat.charAt(0) + cat.slice(1).toLowerCase());
+    closeBtn.href = only ? "#" + cs : "#"; closeBtn.setAttribute("aria-label", only ? "Torna alla categoria" : "Torna alle categorie");
+    current = only ? [only] : works.filter(function (w) { return w.cat === cat; });
+    var h = only
+      ? '<p class="cat-head disp"><a class="crumb" href="#">Portfolio</a><a class="crumb2" href="#' + cs + '">' + cat + '</a></p>'
+      : '<h1 class="cat-head disp"><a class="crumb" href="#">Portfolio</a>' + cat + '</h1>';
+    if (!only) {
+      h += '<ul class="w-index">' + current.map(function (w) { return '<li><a href="#' + cs + '/' + wslug(w) + '">' + esc(w.title) + '</a></li>'; }).join("") + '</ul>';
+    }
     current.forEach(function (w, wi) {
       h += '<article class="work"><div class="work-top"><div>';
-      h += '<h2 class="w-title disp">' + esc(w.title) + '</h2>';
+      h += only ? '<h1 class="w-title disp">' + esc(w.title) + '</h1>'
+                : '<h2 class="w-title disp"><a href="#' + cs + '/' + wslug(w) + '">' + esc(w.title) + '</a></h2>';
       if (w.subtitle) h += '<p class="w-sub">' + esc(w.subtitle) + '</p>';
       if (w.credit) h += '<div class="w-credit">Foto ' + esc(w.credit) + '</div>';
       h += '</div><div><dl>';
@@ -208,14 +232,14 @@ dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
       }
       h += '</article>';
     });
-    h += '<a class="top" href="#">← Tutte le categorie</a>';
+    h += only ? '<a class="top" href="#' + cs + '">← ' + cat.charAt(0) + cat.slice(1).toLowerCase() + '</a>' : '<a class="top" href="#">← Tutte le categorie</a>';
     app.innerHTML = h;
     window.scrollTo(0, 0);
   }
 
   function route() {
     var c = catFrom(location.hash);
-    if (c) renderCat(c); else renderList();
+    if (c) renderCat(c, workFrom(location.hash, c)); else renderList();
   }
   addEventListener("hashchange", route);
   route();
