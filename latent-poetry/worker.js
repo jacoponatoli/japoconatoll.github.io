@@ -32,7 +32,7 @@ async function load() {
   // restano fuori cifre, codice e alfabeti che il modello spezza in frammenti illeggibili
   ok = words.map((w, i) => i > 16 && (w === "Ċ" || /^Ġ?[A-Za-zÃ©¨¬²¹¡³ºª]+$/.test(w) && !/^Ġ?[ÃÂ]$/.test(w) && !/[a-z][A-Z]/.test(w) && !/^Ġ?[A-Z]{2,}$/.test(w) || /^(Ġ?['’]?(s|t|re|ve|m|ll|d)|[,.;:?!]|Ġ—|')$/.test(w)) && !BAD.test(w.replace("Ġ", "")));
 }
-const BAD = /^(nig+(er|a)?s?|fag+(ot)?s?|kikes?|chinks?|spics?|trann(y|ies)|retards?|cunts?|rap(e|es|ed|ist|ists|ing)|http|https|www|href|div|px|html|css|json|github)$/i;
+const BAD = /^(http|https|www|href|div|px|html|css|json|github)$/i;
 
 // parole ⇄ numeri
 const b2u = (() => { const o = []; let n = 0; for (let b = 0; b < 256; b++) o[b] = String.fromCharCode(b > 32 && b < 127 || b > 160 && b < 173 || b > 173 ? b : 256 + n++); return o; })();
