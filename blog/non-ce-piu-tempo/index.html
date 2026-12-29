@@ -7,6 +7,8 @@
 <meta name="description" content="Diario orale dettato a un'intelligenza artificiale, 8 dicembre 2026. Appunti per una politica del buffering.">
 <meta name="author" content="Jacopo Natoli">
 <link rel="canonical" href="https://jacoponatoli.net/blog/non-ce-piu-tempo/">
+<link rel="alternate" hreflang="it" href="https://jacoponatoli.net/blog/non-ce-piu-tempo/">
+<link rel="alternate" hreflang="en" href="https://jacoponatoli.net/blog/non-ce-piu-tempo/?lang=en">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jacoponatoli.net/blog/non-ce-piu-tempo/">
 <meta property="og:title" content="NON C'È PIÙ TEMPO">
@@ -69,7 +71,7 @@
 <body>
 <a class="xclose" href="../" aria-label="Torna al blog">×</a>
 <main>
-<a class="crumb" href="../">Blog</a>
+<a class="crumb" href="../">Blog</a> <a class="crumb" id="lang" href="?lang=en" style="margin-left:14px">English →</a>
 <img class="gif" src="scroll-molle.gif" alt="Una figura in controluce scorre il feed sul cellulare; lo schermo si gonfia e la risucchia.">
 <h1 id="title">Non c'è più tempo</h1>
 <p class="sub"><span id="appunti" style="display:block;white-space:nowrap;overflow:hidden;">Appunti per una politica del buffering.</span>Diario orale dettato a un'intelligenza artificiale, 8 dicembre 2026. Note di Claude.</p>
@@ -77,6 +79,10 @@
 <p class="coda">Le note sono state scritte da Claude (Anthropic) su richiesta dell'autore: una genealogia possibile, non un apparato definitivo.</p>
 </main>
 
+<script>
+// versione inglese: con ?lang=en si carica en.js (stesso diario, tradotto) prima dello script principale
+if (/[?&]lang=en\b/.test(location.search)) document.write('<script src="en.js?v=1"><\/script>');
+</script>
 <script>
 const DIARY = [
 { t:"10:14", p:[
@@ -248,10 +254,23 @@ const SUMMARY = {"10:14": "La sveglia è il cellulare. Il vuoto e la noia sono o
 // ---------- render ----------
 const diary = document.getElementById('diary');
 let noteNo = 0;
-DIARY.forEach((s, si) => {
+// ---------- language ----------
+const EN = window.NCPT_EN || null;
+const D = EN ? EN.DIARY : DIARY, S = EN ? EN.SUMMARY : SUMMARY;
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = "NON C'È PIÙ TEMPO · Jacopo Natoli (English)";
+  const l = document.getElementById('lang'); l.textContent = 'Leggi in italiano →'; l.href = './';
+  document.querySelector('.xclose').setAttribute('aria-label', 'Back to the blog');
+  document.querySelector('img.gif').alt = 'A backlit figure scrolls the feed on a phone; the screen swells and swallows it.';
+  const sub = document.querySelector('p.sub'); sub.lastChild.textContent = 'An oral diary dictated to an artificial intelligence, 8 December 2026. Notes by Claude.';
+  document.getElementById('appunti').textContent = 'Notes for a politics of buffering.';
+  document.querySelector('p.coda').textContent = 'The notes were written by Claude (Anthropic) at the author’s request: a possible genealogy, not a definitive apparatus. Translated from the Italian.';
+}
+D.forEach((s, si) => {
   const sec = document.createElement('section');
   sec.className = 'frag';
-  sec.innerHTML = `<div class="time">${s.t}</div>` + (SUMMARY[s.t] ? `<div class="sum"><span>${SUMMARY[s.t]}</span></div>` : '');
+  sec.innerHTML = `<div class="time">${s.t}</div>` + (S[s.t] ? `<div class="sum"><span>${S[s.t]}</span></div>` : '');
   const first = noteNo + 1;
   s.p.forEach(par => {
     const p = document.createElement('p');
@@ -261,7 +280,7 @@ DIARY.forEach((s, si) => {
   });
   const notes = document.createElement('div');
   notes.className = 'notes';
-  notes.innerHTML = `<h3>NOTE · ${s.t}</h3><ol start="${first}">` +
+  notes.innerHTML = `<h3>${EN ? 'NOTES' : 'NOTE'} · ${s.t}</h3><ol start="${first}">` +
     s.n.map((n, i) => `<li id="n${first + i}">${n} <a class="back" href="#r${first + i}">↩</a></li>`).join('') + `</ol>`;
   noteNo += s.n.length;
   sec.appendChild(notes);
@@ -299,7 +318,15 @@ const THEMES = [
   { name:'CAPITALE',   color:'#00d27a', re:/^(soldi|capitale|lavor\w*|merci|profitto|affitto|produzione|estratt\w*|estrazione|economi\w*|consum\w*|schiav\w*|padroni|mercato|competizione|silicon|valley|trap|potere)$/ },
   { name:'OLTRE',      color:'#ff4fd8', re:/^(festa|ozi\w*|inoperos\w*|détournement|sabotaggio|derive|fluxus|collettiv\w*|resistenza|oltre|oltretomba|flusso|flussi|fiume|fiumi|tramare|trama|ordito|tessere|ritramare|abbandono|vuoto|lisergic\w*|ketaminic\w*|psichedelia|poetica|poesia|insieme)$/ }
 ];
-const ARTICLES = /^(il|lo|la|i|gli|le|un|uno|una|un'\w*|l'\w*|dell'\w*|nell'\w*)$/;
+const ARTICLES = EN ? /^(the|a|an)$/ : /^(il|lo|la|i|gli|le|un|uno|una|un'\w*|l'\w*|dell'\w*|nell'\w*)$/;
+// the same five themes, with English words
+if (EN) [
+  /^(time|times|hours?|now|rhythms?|fast|faster|speed|accelerat\w*|decelerat\w*|present\w*|past|futures?|epoch\w*|eras?|perpetual\w*|suspend\w*|alarm|wait\w*|latency|buffering|slow\w*|days?|night|today|tomorrow|minutes?)$/,
+  /^(body|bodies|brains?|nervous|voice|phonè|hands?|flesh|walk\w*|sensors|smell|touch|bent|limbs|dismember\w*|remember\w*|lesbian|queer|gender|squares|breath\w*)$/,
+  /^(phones?|scroll\w*|screens?|apps?|data|code|binary|ai|intelligence|artificial|automat\w*|agents?|platforms?|centers?|machines?|techni\w*|technolog\w*|digital|internet|net|network|instagram|whatsapp|claude|tumblr|myspace|cyberpunk|neuromancer|algorithm\w*|glitch|bots?)$/,
+  /^(money|capital|work\w*|labou?r|commodit\w*|profit|rent|production|extract\w*|econom\w*|consum\w*|slave\w*|masters|bosses|market|competition|silicon|valley|empires?|trap)$/,
+  /^(party|idl\w*|inoperativ\w*|détournement|sabotage|dérives?|fluxus|collective\w*|resistance|beyond|grave|flows?|rivers?|weav\w*|warp|living|alive|listening|counter-spells?|re-enchant\w*|aura)$/
+].forEach((re, i) => { THEMES[i].re = re; });
 const themeOf = w => THEMES.find(t => t.re.test(clean(w.dataset.orig)));
 words.forEach(w => { const t = themeOf(w); if (t) { w.dataset.theme = t.name; w.style.setProperty('--c', t.color); w.classList.add('key'); } });
 
@@ -415,19 +442,19 @@ function paintTitle(text) {
   });
   fitTitle();
 }
-paintTitle("Non c'è più tempo");
+paintTitle(EN ? "There’s no more time" : "Non c'è più tempo");
 window.addEventListener('resize', fitTitle);
 if (document.fonts) document.fonts.ready.then(fitTitle);
 
 // subtitle: "Appunti per…" with an ending that keeps changing, taken from the diary
-const APPUNTI = ['una politica del buffering', 'decelerare dentro', 'un uso improprio dei mezzi', 'una scrittura orale', 'tramare l\'ordito',
+const APPUNTI = EN ? EN.APPUNTI : ['una politica del buffering', 'decelerare dentro', 'un uso improprio dei mezzi', 'una scrittura orale', 'tramare l\'ordito',
   'liberare il tempo', 'una nuova forma di scrittura', 'un corpo queer', 'stare al mondo', 'poetizzare certi meccanismi', 'prendere degli spiragli',
   'un tempo di corpi', 'un oltre prolungato', 'riformattare gli strumenti'];
 const appunti = document.getElementById('appunti');
 let ai = 0;
 function nextAppunti() {
   ai = (ai + 1 + Math.floor(Math.random() * (APPUNTI.length - 1))) % APPUNTI.length;
-  appunti.textContent = 'Appunti per ' + APPUNTI[ai] + '.';
+  appunti.textContent = (EN ? 'Notes for ' : 'Appunti per ') + APPUNTI[ai] + '.';
 }
 
 // ---------- movement, kept rare so the text stays readable ----------
@@ -460,7 +487,7 @@ function mirror() {
 }
 
 // curated titles, all taken from the diary
-const TITLES = ["Non c'è più tempo", "Il capitale ha occupato il vuoto", "Evviva il buffering", "Evviva la festa", "La vita inoperosa", "L'agente lavora per me", "E io appresso ci corro", "Dov'è il tempo?", "Sono solo, scrollo", "Un cuoricino sopra di me", "Plin", "Succede così", "Internet non è morto", "Decelerare dentro", "Né luddisti né accelerazionisti", "Lo slop alle destre", "Posizionarsi nel détournement", "I templi dei data center", "L'iperconnettività sotto acido", "È la tecnologia che usa il corpo", "Il corpo piegato sul nastro", "Un altrove serotoninico", "L'automa cognitivo", "La voce è il pensiero?", "Scrittura peripatetica", "Un recupero della phonè", "Che sia un fiume", "Tramare l'ordito", "Un tempo di corpi", "Nessuno strumento è neutro", "Ogni tecnica è un dispositivo", "I corpi nelle piazze", "Un corpo lesbico", "Sempre più queer", "Oltretomba", "Smembrare, rimembrare", "L'agente è arrivato", "Lo spazio è nella latenza", "Il glitch è uno spazio", "Sformare la dipendenza", "Tre imperi di vecchi maschi", "Dementi morenti", "Se si ribellassero le macchine", "Il Mediterraneo rende possibile", "Una violenza pornografica", "Il Tumblr lisergico", "Recuperare l'internet", "Costruire corpi, scorporarsi", "Divenire codice", "Stiamo dentro al cyberpunk", "Neuromante non lo leggo, lo vivo", "Ho dimenticato il parrucchiere", "Ho blaterato", "Il perpetuo fare altro", "Soldi su soldi", "Ti senti uno sciocco", "Uno schiavo automatico", "Un uso improprio dei mezzi", "Vasca lisergica", "L'olfatto non è codice", "Ci hanno striati", "Non si esplora più, si consuma", "Una nuova forma di scrittura", "Spingere oltre gli strumenti", "Chi ha i mezzi di produzione?", "La noia è occupata", "Tanti presenti, tanti futuri", "Un presente affannoso", "Poetizzare i meccanismi", "Prendere degli spiragli", "Esistono solo singolarità", "Un oltre prolungato", "Riformattare il mondo", "Il capitale si ciba di dati", "Più tempo per cosa?", "Lo scroll è un divertissement", "Abbiamo lasciato i meme", "Accelerare dove?", "Il codice appiattisce", "Automazione linguistica"];
+const TITLES = EN ? EN.TITLES : ["Non c'è più tempo", "Il capitale ha occupato il vuoto", "Evviva il buffering", "Evviva la festa", "La vita inoperosa", "L'agente lavora per me", "E io appresso ci corro", "Dov'è il tempo?", "Sono solo, scrollo", "Un cuoricino sopra di me", "Plin", "Succede così", "Internet non è morto", "Decelerare dentro", "Né luddisti né accelerazionisti", "Lo slop alle destre", "Posizionarsi nel détournement", "I templi dei data center", "L'iperconnettività sotto acido", "È la tecnologia che usa il corpo", "Il corpo piegato sul nastro", "Un altrove serotoninico", "L'automa cognitivo", "La voce è il pensiero?", "Scrittura peripatetica", "Un recupero della phonè", "Che sia un fiume", "Tramare l'ordito", "Un tempo di corpi", "Nessuno strumento è neutro", "Ogni tecnica è un dispositivo", "I corpi nelle piazze", "Un corpo lesbico", "Sempre più queer", "Oltretomba", "Smembrare, rimembrare", "L'agente è arrivato", "Lo spazio è nella latenza", "Il glitch è uno spazio", "Sformare la dipendenza", "Tre imperi di vecchi maschi", "Dementi morenti", "Se si ribellassero le macchine", "Il Mediterraneo rende possibile", "Una violenza pornografica", "Il Tumblr lisergico", "Recuperare l'internet", "Costruire corpi, scorporarsi", "Divenire codice", "Stiamo dentro al cyberpunk", "Neuromante non lo leggo, lo vivo", "Ho dimenticato il parrucchiere", "Ho blaterato", "Il perpetuo fare altro", "Soldi su soldi", "Ti senti uno sciocco", "Uno schiavo automatico", "Un uso improprio dei mezzi", "Vasca lisergica", "L'olfatto non è codice", "Ci hanno striati", "Non si esplora più, si consuma", "Una nuova forma di scrittura", "Spingere oltre gli strumenti", "Chi ha i mezzi di produzione?", "La noia è occupata", "Tanti presenti, tanti futuri", "Un presente affannoso", "Poetizzare i meccanismi", "Prendere degli spiragli", "Esistono solo singolarità", "Un oltre prolungato", "Riformattare il mondo", "Il capitale si ciba di dati", "Più tempo per cosa?", "Lo scroll è un divertissement", "Abbiamo lasciato i meme", "Accelerare dove?", "Il codice appiattisce", "Automazione linguistica"];
 let titleBag = [];
 function newTitle() {
   if (!titleBag.length) titleBag = TITLES.slice().sort(() => Math.random() - 0.5);

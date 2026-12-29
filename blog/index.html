@@ -58,12 +58,18 @@ li a:focus-visible { outline: none; }
 .sub a:hover, .sub a:focus-visible { color: var(--hc, var(--red)); outline: none; }
 .name.gira { white-space: nowrap; overflow: hidden; text-wrap: nowrap; display: block; height: 1em; }
 .ex { grid-column: 1 / -1; color: var(--muted); max-width: 70ch; }
+.bh { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-right: 1.6em; margin: 0 0 clamp(28px, 6vw, 72px); }
+.bh h1 { margin: 0; padding-right: 0; }
+.lang { display: inline-flex; border: 1px solid var(--line, #2a2a2a); }
+.lang button { font: inherit; font-size: 12px; letter-spacing: 0.12em; background: none; border: 0; color: var(--muted, #9a9a9a); padding: 6px 10px; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: var(--fg, #fff); background: #1a1a1a; }
+.lang button:hover, .lang button:focus-visible { color: var(--hc, var(--red, #ff1a1a)); outline: none; }
 </style>
 </head>
 <body>
 <a class="close disp" href="../" aria-label="Back to home">×</a>
 <main class="wrap">
-  <h1 class="disp">Blog</h1>
+  <div class="bh"><h1 class="disp">Blog</h1><span class="lang" role="group" aria-label="Language / Lingua"><button type="button" data-l="it">IT</button><button type="button" data-l="en">EN</button></span></div>
   <section aria-label="Posts">
     <ul id="posts"></ul>
   </section>
@@ -74,8 +80,25 @@ li a:focus-visible { outline: none; }
 (function () {
   var sc = document.createElement("script");
   sc.src = "posts.js?v=" + Date.now();
-  sc.onload = sc.onerror = function () {
-    var ul = document.getElementById("posts"), P = window.POSTS || [];
+  var se = document.createElement("script"); se.src = "posts-en.js?v=" + Date.now();
+  // lingua: italiano o inglese (?lang=en, oppure l'ultima scelta); in inglese titoli, estratti e link agli articoli tradotti
+  var LK = "jn-blog-lingua", lang = "it";
+  try { lang = localStorage.getItem(LK) || "it"; } catch (e) {}
+  var q = location.search.match(/[?&]lang=(it|en)/); if (q) lang = q[1];
+  var timers = [];
+  function render() {
+    timers.forEach(clearInterval); timers = [];
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === lang)); });
+    var E = lang === "en" ? (window.POSTS_EN || {}) : {};
+    var ul = document.getElementById("posts"), P = (window.POSTS || []).map(function (p) {
+      var e = E[p.url]; if (!e) return p;
+      var c = {}; for (var k in p) c[k] = p[k];
+      c.title = e.title || p.title; c.excerpt = e.excerpt || p.excerpt; if (p.titles) c.titles = e.titles || p.titles;
+      if (!/^https?:/.test(p.url || "")) c.url = p.url + "?lang=en";
+      return c;
+    });
+    if (!ul) return;
     function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     if (!P.length) { ul.outerHTML = '<p class="empty">First post coming soon</p>'; return; }
     ul.innerHTML = P.map(function (p) {
@@ -99,11 +122,16 @@ li a:focus-visible { outline: none; }
         el.textContent = bag.pop(); fit();
       }
       fit();
-      setInterval(next, 1700);
+      timers.push(setInterval(next, 1700));
       window.addEventListener("resize", fit);
     });
-  };
-  document.head.appendChild(sc);
+  }
+  sc.onload = sc.onerror = render;
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) {
+    b.addEventListener("click", function () { lang = b.dataset.l; try { localStorage.setItem(LK, lang); } catch (e) {} render(); });
+  });
+  se.onload = se.onerror = function () { document.head.appendChild(sc); };
+  document.head.appendChild(se);
 })();
 </script>
 <script src="../hover.js?v=1792493945"></script>
