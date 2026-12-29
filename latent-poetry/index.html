@@ -70,7 +70,7 @@ nav span{flex:1}
 <section id="info" hidden></section>
 <script>{
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W=new Worker('worker.js'),NAMES=['discard','levels','map','infiltrate','cut','drift'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W=new Worker('engine-3.js'),NAMES=['discard','levels','map','infiltrate','cut','drift'];
 const T={
 en:{discard:['write with the words the machine throws away','At every word the machine votes and picks a favourite. Here the favourite is thrown away and the line goes on with a discarded word. Touch a word to change it.'],
 levels:['stop it at each level and make it speak','The machine has 30 levels. Each row is the machine stopped at that level and made to go on from there: babble at the bottom, sentences at the top. Touch a row.'],
@@ -90,7 +90,7 @@ drift:['ogni parola scivola su quella più vicina','Per la macchina ogni parola 
 hint:'Scrivi un verso qui sopra, meglio in inglese, poi scegli un’operazione.',arrive:(a,b)=>`la macchina sta arrivando, ${a} di ${b} MB`,threw:'la macchina voleva:',brk:'(a capo)',depth:'scarto',from:n=>'dal n. '+n,again:'ancora',copy:'copia',copied:'copiato',word:'parola',dose:'dose',all:'tutti accesi',ran:'a caso',level:n=>'livello '+n,kept:n=>`576 dimensioni schiacciate in 2: resta il ${n}% delle differenze`,play:'muovi',stop:'ferma',about:'about',back:'indietro',pick:'Barrata, la parola che la macchina voleva. Le altre sono state buttate. Prendine una: la poesia riparte da lì.',
 mem:'Questo dispositivo non ha abbastanza memoria per la macchina.',err:'La macchina non si è caricata. Ricarica la pagina per riprovare.',no:'In questo verso non c’è una parola che la macchina sappia spostare. Prova con un verso in inglese.',
 info:['Un modello linguistico tiene le parole come numeri, in uno spazio di 576 dimensioni che nessuno vede. A noi arriva solo quello che esce. Questi sono sei modi di lavorare dentro quello spazio con un verso.','Il campo di pixel è quello che l’operazione cambia. Ogni pixel è uno dei 576 numeri: nero se non si è mosso niente, chiaro se si è mosso molto. Si ridisegna a ogni parola, livello dopo livello. Il posto dei pixel segue l’ordine dei numeri e non ha significato. In Discard è la distanza fra la parola che la macchina voleva e quella usata. In Infiltrate e Cut è la distanza fra la macchina intera e quella alterata.','La macchina è SmolLM2-135M-Instruct di Hugging Face (licenza Apache 2.0), un piccolo modello aperto che sa quasi solo l’inglese. Nelle altre lingue inventa. Gira tutta in questa pagina: quello che scrivi non esce dal tuo dispositivo. Dalle parole restano fuori solo numeri e codice, il resto può uscire tutto.','I livelli di mezzo non sono fatti per parlare. In Levels passano da una lente addestrata su libri inglesi e sui verbali italiani del Parlamento europeo: in basso quindi si sente anche la lente.','Jacopo Natoli, 2026']}};
-let lang=/^it/i.test(navigator.language)?'it':'en',t=T[lang],ready=0,lit=0,room='',run=0,poem=[],wait=0,held=0,timer=0,force,depth=4,dose=1.1,word='police',off=new Set([6,11,16,21]),level=30,lev=0,rows=[],mapD=null,moving=!calm,drift=[],failed='';
+let lang=/^it/i.test(navigator.language)?'it':'en',t=T[lang],ready=0,lit=0,room='',run=0,poem=[],wait=0,held=0,timer=0,force,depth=4,dose=1.1,word='police',off=new Set([6,11,16,21]),level=30,lev=0,rows=[],mapD=null,moving=!calm,drift=[],failed='',why='';
 const line=()=>$('line').value.trim()||$('line').defaultValue,utf=a=>new TextDecoder().decode(new Uint8Array(a));
 
 /* campo di pixel e mappa, sulla stessa tela */
@@ -130,7 +130,7 @@ function start(){clearTimeout(timer);run++;poem=[];wait=0;force=undefined;G=null
  $('poem').replaceChildren();$('dr').replaceChildren();rows.forEach(r=>r.b=[]);if(room==='levels'){level=0;drawRows()}if(room==='map')mapD=null;if(ready)msg('');
  if(ready)W.postMessage({open:room,t:run,line:line(),word,dose,skip:[...off]})}
 W.onmessage=({data:m})=>{
- if(m.error){ready=0;lit=0;failed=/memory/i.test(m.error)?'mem':'err';msg(t[failed]);console.error(m.error);return}
+ if(m.error){ready=0;lit=0;failed=/memory/i.test(m.error)?'mem':'err';why=m.error;msg(t[failed]+' ('+why.split('\n')[0].slice(0,120)+')');console.error(m.error);return}
  if(m.load!==undefined){lit=m.load;msg(t.arrive(Math.round(m.load*m.mb),Math.round(m.mb)))}
  if(m.ready){ready=1;msg('');start()}
  if(m.t!==run)return;
@@ -142,7 +142,7 @@ W.onmessage=({data:m})=>{
  else if(room==='drift'){drift.push(m.words);if(drift.length>60)drift.shift();drawDrift(m.at);timer=setTimeout(ask,1300)}
  else{G=m.gap;t0=performance.now();poem.push(m);drawPoem();if(m.chosen!==undefined)msg(t.threw,m.chosen.trim()||t.brk);timer=setTimeout(ask,STEP)}
 };
-W.onerror=()=>{failed='err';msg(t.err)};
+W.onerror=e=>{failed='err';why=e.message||'engine';msg(t.err+' ('+why+')')};
 
 /* comandi */
 const lab=(txt,id,min,max,step,val,out,on)=>{const l=el('label',txt+' ');l.htmlFor=id;const i=el('input');Object.assign(i,{type:'range',id,min,max,step});i.value=val;const o=el('span');o.style.minWidth='11ch';const u=()=>{o.textContent=out(+i.value)};i.oninput=()=>{on(+i.value);u()};u();l.append(i,o);return l};
@@ -159,7 +159,7 @@ function controls(){const c=$('ctl');c.replaceChildren();if(!room)return;
  c.append(btn('again',t.again,start),btn('copy',t.copy,()=>{navigator.clipboard.writeText(copyText()).then(()=>{$('copy').textContent=t.copied;setTimeout(()=>{if($('copy'))$('copy').textContent=t.copy},1500)},()=>{})}))}
 let cutT=0;
 function enter(r){room=NAMES.includes(r)?r:'';clearTimeout(cutT);held=0;$('home').hidden=!!room;$('poem').hidden=!PIX.has(room);$('rows').hidden=room!=='levels';$('dr').hidden=room!=='drift';texts();start()}
-function texts(){document.documentElement.lang=lang;$('say').textContent=room?t[room][1]:t.hint;if(failed)msg(t[failed]);
+function texts(){document.documentElement.lang=lang;$('say').textContent=room?t[room][1]:t.hint;if(failed)msg(t[failed]+' ('+why.split('\n')[0].slice(0,120)+')');
  $('home').replaceChildren(...NAMES.map(n=>{const b=el('button',n.toUpperCase());b.append(el('small',t[n][0]));b.onclick=()=>{location.hash=n};return b}));
  const nav=$('nav');nav.replaceChildren();if(room){const h=btn('','LATENT POETRY',()=>{location.hash=''});h.className='r';nav.append(h);for(const n of NAMES){const b=el('button',n.toUpperCase(),'r');if(n===room)b.setAttribute('aria-current','page');b.onclick=()=>{location.hash=n};nav.append(b)}}
  else{const h=el('button','LATENT POETRY','r');h.setAttribute('aria-current','page');nav.append(h)}
