@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-28",
+  "aggiornato": "2026-12-29",
   "parole": {
     "good": [
       "sanità:fs",
@@ -249,7 +249,12 @@
       "epifania:fs",
       "humus:ms",
       "dondolio:ms",
-      "jomo:fs"
+      "jomo:fs",
+      "marmo:ms",
+      "folklore:ms",
+      "legami:mp",
+      "domeniche:fp",
+      "tenerezze:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -561,7 +566,10 @@
       "algoritmocene:ms",
       "nassa:fs",
       "epistemia:fs",
-      "beigeificazione:fs"
+      "beigeificazione:fs",
+      "coercizione:fs",
+      "pretesti:mp",
+      "sfere d'influenza:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -673,7 +681,9 @@
       "assaggiatrici:fp",
       "caregiver:mp",
       "cartellisti:mp",
-      "curacari:mp"
+      "curacari:mp",
+      "pirati:mp",
+      "educatori:mp"
     ],
     "place": [
       "licei:mp",
@@ -768,7 +778,8 @@
       "boschi:mp",
       "autostrade:fp",
       "vie meticce:fp",
-      "radure:fp"
+      "radure:fp",
+      "isole:fp"
     ]
   },
   "slogan": [
@@ -3964,6 +3975,67 @@
         "Lavoro, libertà, dignità 2.0: gioco, vuoto, amicizia",
         "La siesta è la parola di tutti gli anni"
       ]
+    },
+    {
+      "d": "2026-12-29",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "attacco USA a Cuba e piazze 'Giù le mani da Cuba' (senza toccare le vittime), manovra e fiducia al Senato, voucher sanità, studenti serbi, Michelangelo operaio, Six Kings Slam, Gen Z regelt a Silvester, trend pubblicitari 2027; vuoto, festa, amicizia, mutuo appoggio, anarchia, gioco, poesia",
+      "t": [
+        "Giù le mani dalla noia",
+        "Il tempo libero non è tuo!",
+        "Il mondo non è il tuo parco giochi: è il nostro",
+        "Non siamo i tuoi dipendenti: siamo amici",
+        "La vita non è la tua azienda",
+        "Ultimatum di sette giorni? Settimana di sette domeniche",
+        "Ogni opzione è aperta: scegliamo la festa",
+        "L'epoca delle sfere d'influenza è finita, viva le bolle di sapone",
+        "La vera minaccia è il blocco del desiderio",
+        "Né sfere d'influenza né padroni",
+        "Rischio imminente di allegria",
+        "Difficile restare pacifisti, facilissimo restare golosi",
+        "Disapproviamo il lavoro e non ci scusiamo",
+        "Un paese più povero, tassato e armato? Corpi più ricchi, liberi e disarmati",
+        "Nessuna fiducia sulla manovra, piena fiducia negli amici",
+        "Un voucher non salverà nessuno, il mutuo appoggio sì",
+        "Commissione senza educatori? Assemblea senza capi",
+        "Gli studenti vincono la presidenza, noi la presenza",
+        "Michelangelo operaio? Allora l'arte è sciopero",
+        "Pirati del tempo libero per immaginare mondi nuovi",
+        "Il gioco non è un'industria",
+        "1.252 emendamenti al bilancio, uno solo alla vita: più vuoto",
+        "Premio di maggioranza? Premio di tenerezza",
+        "Affitti brevi, pomeriggi lunghi",
+        "Costo dell'energia alle stelle, l'allegria resta gratis",
+        "Voli cancellati: atterriamo nel vuoto",
+        "Six Kings Slam? No Kings Siesta",
+        "Interrompere subito ogni coercizione, anche quella della sveglia",
+        "Lustprinzip statt Wehrpflicht",
+        "Silvester ohne Pflicht, Neujahr ohne Chef",
+        "Ya no regalamos atención: regalamos vacío",
+        "Vínculo sem eficiência, desejo sem patrão",
+        "Non serve partire per rallentare",
+        "Fan folklore? Folklore dei disertori",
+        "Sound reasoning: il silenzio ha ragione",
+        "Commercio equo, ozio solidale",
+        "Insorge mezzo mondo: l'altro mezzo impari la poesia"
+      ]
+    },
+    {
+      "d": "2026-12-29",
+      "tipo": "lessico di una newsletter",
+      "fonte": "IL DISERTORE, newsletter di Franco Berardi (Bifo): Giù le mani da Cuba",
+      "t": [
+        "Giù le mani dai nostri pomeriggi",
+        "Il desiderio non è la tua azienda",
+        "Non baratteremo la nostra goduria con la tua approvazione",
+        "Presidente del consiglio d'amministrazione, non del mondo",
+        "La sovranità del pisolino non si negozia",
+        "Medici da lontano: il mutuo appoggio non ha confini",
+        "Puoi urlare più forte: noi oziamo più piano",
+        "Il nostro futuro non sarà deciso in ufficio",
+        "Resistere sessant'anni e continuare a ballare",
+        "Nessun impero ha il diritto di dettare i nostri vuoti"
+      ]
     }
   ],
   "letti": [
@@ -6416,6 +6488,45 @@
         "'Godfather of AI' warns of a 'very bleak future'",
         "Your present circumstances don't determine where you can go",
         "IL DISERTORE: nessun post nuovo (Gmail vuoto; ultimo in rete: Horizon of the Century, già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-29",
+      "t": [
+        "Giù le mani da Cuba (piazze in tutta Italia)",
+        "Il mondo non è tuo!",
+        "Io non sono il suo dipendente. Cuba non è la sua azienda",
+        "Tieniti il tuo ultimatum di sette giorni",
+        "Non baratteremo la nostra dignità con la tua approvazione",
+        "Tu sei il presidente degli Stati Uniti, non il presidente del mondo",
+        "Il mondo non è il suo parco giochi personale",
+        "Ogni opzione è aperta",
+        "Rischio imminente",
+        "L'epoca delle sfere d'influenza deve finire",
+        "Interrompere subito le operazioni militari, il blocco e ogni coercizione",
+        "La vera minaccia è il bloqueo",
+        "La difficoltà di restare pacifisti",
+        "Disapprova ma non condanna",
+        "Resta un paese più povero, tassato e armato",
+        "Un voucher non salverà la sanità",
+        "Nessuna fiducia sulla manovra",
+        "1.252 emendamenti",
+        "Premio di maggioranza al Senato",
+        "Giovani e disagio: la commissione senza educatori",
+        "Gli studenti serbi vincono la presidenza",
+        "Michelangelo, un bravo operaio del marmo",
+        "Pirata ante litteram per immaginare mondi nuovi",
+        "L'industria dei videogiochi sotto pressione per l'IA",
+        "Nucleare e costo dell'energia per le imprese",
+        "Affitti brevi",
+        "Voli cancellati, riprenotazioni, attese",
+        "Six Kings Slam",
+        "Gen Z regelt: Silvester-Demo in Leipzig gegen Wehrpflicht",
+        "El consumidor ya no regalará su atención ni su confianza",
+        "Fair Trade, Sound Reasoning, Fan Folklore (Cannes Lions)",
+        "Em 2027, a conveniência sem confiança não converte, e a eficiência sem vínculo não fideliza",
+        "Viagens para desacelerar",
+        "IL DISERTORE: Giù le mani da Cuba (28 dicembre)"
       ]
     }
   ]
