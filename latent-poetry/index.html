@@ -4,101 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LATENT POETRY</title>
-<meta name="description" content="LATENT POETRY — poems made with the words a language model throws away. Un lavoro di Jacopo Natoli.">
+<meta name="description" content="LATENT POETRY — six poetic operations inside a language model. Un lavoro di Jacopo Natoli.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#000;color:#fff;color-scheme:dark;overflow:hidden}
 body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;font:14px/1.4 "IBM Plex Mono",ui-monospace,monospace}
-.big,input[type=text],#poem,#alts s{font-family:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:800;font-stretch:125%}
-input[type=text]{display:block;width:100%;background:#000;color:#fff;border:0;border-radius:0;outline:0;padding:12px 16px;font-size:clamp(17px,2.5vw,34px);line-height:1.1}
-input[type=text]:focus{box-shadow:inset 0 0 0 2px #fff}input::placeholder{color:#8a8a8a}
+.big,#line,#poem,#home button,#alts div,#rows,#dr,nav button.r{font-family:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:800;font-stretch:125%}
+button{all:unset;cursor:pointer;box-sizing:border-box}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#line{display:block;width:100%;background:#000;color:#fff;border:0;border-radius:0;outline:0;padding:12px 16px;font-size:clamp(17px,2.5vw,34px);line-height:1.1}
+#line:focus{box-shadow:inset 0 0 0 2px #fff}
 main{position:relative;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 #poem{position:absolute;inset:0;margin:0;padding:clamp(12px,3vw,40px);overflow:hidden;line-height:1.16;align-content:center}
-#poem button{all:unset;cursor:pointer;background:#000;color:#fff;padding:0 .16em;white-space:pre}
-#poem button:hover,#poem button:focus-visible,#poem button.on{background:#fff;color:#000}
+#poem span,#poem button{background:#000;color:#fff;padding:0 .16em;white-space:pre}
+#poem button:hover,#poem button:focus-visible{background:#fff;color:#000}
 #msg{position:absolute;left:0;bottom:0;background:#000;padding:8px 16px;margin:0;max-width:100%}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:0 16px 6px}
-nav button,#close,#x{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
-nav button:hover,#close:hover,#x:hover{text-decoration:underline}:focus-visible{outline:2px solid #fff;outline-offset:2px}
-nav label{display:flex;align-items:center;gap:12px;flex:1 1 260px;max-width:520px;white-space:nowrap}
+/* ingresso */
+#home{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));padding:0 0 34px}
+#home button{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:center;padding:0 16px;font-size:clamp(24px,min(6.4vw,9.5vh),92px);line-height:.95;overflow:hidden}
+#home button small{font:400 clamp(13px,1.35vw,17px)/1.35 "IBM Plex Mono",ui-monospace,monospace}
+#home button:hover,#home button:focus-visible{background:#fff;color:#000}
+/* livelli */
+#rows{position:absolute;inset:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse}
+#rows li{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:12px;padding:0 16px;overflow:hidden;white-space:nowrap;cursor:pointer;font-size:clamp(11px,min(2vh,2.4vw),20px);line-height:1}
+#rows li b{font:400 13px "IBM Plex Mono",monospace;flex:0 0 2ch;text-align:right;color:#a6a6a6}
+#rows li.on{flex:0 0 auto;min-height:76px;background:#fff;color:#000;white-space:normal;font-size:clamp(20px,3.6vw,48px)}#rows li.on b{color:#000}
+/* deriva */
+#dr{position:absolute;inset:0;padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;line-height:1.08}
+#dr p{margin:0;flex:none}#dr i{font-style:normal;background:#fff;color:#000}
+/* piede */
+footer{border-top:1px solid #4a4a4a}
+#say{margin:0;padding:9px 16px 0;max-width:110ch;min-height:2.9em}
+#ctl{display:flex;flex-wrap:wrap;gap:0 24px;padding:0 16px;align-items:center}
+#ctl label{display:flex;align-items:center;gap:12px;flex:1 1 240px;max-width:520px;white-space:nowrap}
+#ctl button{min-height:44px;display:inline-flex;align-items:center}#ctl button:hover,nav button:hover{text-decoration:underline}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;margin:0;cursor:pointer}
 input::-webkit-slider-runnable-track{height:2px;background:#fff}input::-moz-range-track{height:2px;background:#fff}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:28px;background:#fff;margin-top:-13px}input::-moz-range-thumb{width:18px;height:28px;border:0;border-radius:0;background:#fff}
-#d{min-width:13ch}
+#word{flex:1;background:#000;color:#fff;border:0;border-bottom:2px solid #fff;border-radius:0;font:16px "IBM Plex Mono",monospace;height:36px;outline-offset:4px}
+#cuts{display:flex;flex:1 1 420px;max-width:900px;touch-action:none;height:44px;align-items:center}
+#ctl #cuts button{flex:1 1 0;min-height:44px;padding:0 1px}#cuts button::before{content:"";width:100%;height:28px;background:#fff}#cuts button.off::before{height:2px}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,2vw,26px);padding:0 16px 4px;align-items:center}
+nav button{min-height:40px;display:inline-flex;align-items:center}nav button.r{font-size:clamp(13px,1.5vw,18px);color:#a6a6a6}nav button[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+nav span{flex:1}
 #alts,#info{position:fixed;inset:0;background:#000;overflow:auto;padding:16px;z-index:2}
-#alts[hidden],#info[hidden]{display:none}
-#alts div{font-family:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:800;font-stretch:125%;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;font-size:clamp(26px,5vw,64px);line-height:1.15}
-#alts div button{all:unset;cursor:pointer;font:inherit}#alts div button:hover,#alts div button:focus-visible{background:#fff;color:#000}
-#alts s{color:#8a8a8a;text-decoration-thickness:3px}
-#info p{max-width:64ch;font-size:15px;line-height:1.55;margin:0 0 14px}#info a{color:#fff}#info .big{font-size:clamp(26px,5vw,56px);line-height:1;margin:10px 0 22px}
+#alts>button,#info>button{min-height:44px;display:inline-flex;align-items:center}
+#alts div{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;font-size:clamp(26px,5vw,64px);line-height:1.15}
+#alts div button:hover,#alts div button:focus-visible{background:#fff;color:#000}#alts s{color:#8a8a8a;text-decoration-thickness:3px}
+#info p{max-width:66ch;font-size:15px;line-height:1.55;margin:0 0 14px}#info .big{font-size:clamp(26px,5vw,56px);line-height:1;margin:10px 0 22px}
 </style>
 </head>
 <body>
-<input type="text" id="a" maxlength="200" autocomplete="off" spellcheck="false" aria-label="First sentence" placeholder="write a sentence" value="I am a human">
-<main><canvas id="im" aria-hidden="true"></canvas><p id="poem" aria-live="off"></p><p id="msg"></p></main>
-<footer>
-<input type="text" id="b" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Second sentence" placeholder="write another one" value="I am a machine">
-<nav><label for="k">discard <input type="range" id="k" min="0" max="100" value="22"><span id="d"></span></label>
-<button id="again">again</button><button id="copy">copy</button><button id="about">about</button></nav>
-</footer>
-<section id="alts" hidden><button id="close">back to the poem</button><p>Struck through, what the machine chose. The others were thrown away. Take one: the poem starts again from there.</p><div></div></section>
-<section id="info" hidden><button id="x">close</button><p class="big">LATENT POETRY</p>
-<p>At every word a language model gives a vote to 49,152 pieces of words. It keeps one and throws the others away. This poem is written with what is thrown away.</p>
-<p>Write two sentences, above and below. Two copies of the same machine each read one of them. Their first choices are discarded, and a word is taken from what is left. The slider says how deep in the discards to go. Touch a word to see what else was there.</p>
-<p>The image is the space between the two sentences. Inside the machine each sentence is 576 numbers, on 31 levels. Every pixel is the difference between one number and the other: black where the two coincide. At each word the image goes through all the levels. As the poem grows the two sentences have more words in common, and the image gets darker: the poem uses up the distance it comes from. The place of each pixel follows the order of the numbers, which has no meaning.</p>
-<p lang="it">A ogni parola un modello linguistico dà un voto a 49.152 pezzi di parola. Ne tiene uno e butta gli altri. Questa poesia è scritta con quello che viene buttato. L’immagine è lo spazio fra le due frasi: 576 pixel, uno per ogni numero con cui la macchina le pensa, neri dove le due coincidono. Più la poesia cresce, più l’immagine si spegne: la poesia consuma la distanza da cui nasce.</p>
-<p>The machine is SmolLM2-135M-Instruct by Hugging Face (Apache 2.0 licence), a small open model that knows almost only English. In Italian it invents the language. It runs entirely in this page, and what you write never leaves your device. Only numbers and code are kept out of the discards. Everything else can come out.</p>
-<p>Jacopo Natoli, 2026</p></section>
+<input type="text" id="line" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Your line" value="the image is the space between the two worlds">
+<main>
+<canvas id="im" aria-hidden="true"></canvas><p id="poem" hidden></p>
+<ol id="rows" hidden></ol><div id="dr" hidden></div>
+<div id="home"></div><p id="msg"></p>
+</main>
+<footer><p id="say"></p><div id="ctl"></div><nav id="nav"></nav></footer>
+<section id="alts" hidden><button id="close"></button><p></p><div></div></section>
+<section id="info" hidden></section>
 <script>{
-const $=i=>document.getElementById(i),W=new Worker('worker.js'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PAIRS=[['I am a human','I am a machine'],['what was chosen','what was thrown away'],["the image is the space between the two worlds","l'immagine è lo spazio fra i due mondi"],['my mother is singing','the server is humming'],['I remember everything','I remember nothing'],['the sea at night','a screen at night']];
-let ready=0,run=0,poem=[],wait=0,held=0,mine=0,pair=0,force,timer=0,last=0;
-const depth=()=>Math.round(10**(+$('k').value/100*3.3)),show=()=>$('d').textContent='from no. '+depth();show();
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W=new Worker('worker.js'),NAMES=['discard','levels','map','infiltrate','cut','drift'];
+const T={
+en:{discard:['write with the words the machine throws away','At every word the machine votes and picks a favourite. Here the favourite is thrown away and the line goes on with a discarded word. Touch a word to change it.'],
+levels:['stop it at each level and make it speak','The machine has 30 levels. Each row is the machine stopped at that level and made to go on from there: babble at the bottom, sentences at the top. Touch a row.'],
+map:['the words move from one level to the next','Inside, words have positions. Those with something in common come close, and at every level they change place.'],
+infiltrate:['add a word it does not know it has','A foreign word goes in halfway through, as numbers and not as text. The machine never reads it, but starts writing as if it had it inside.'],
+cut:['switch off some of its levels','Each bar is a level. Touch a bar to switch it off: the machine goes on writing without that piece.'],
+drift:['every word slides onto its nearest neighbour','For the machine each word has neighbours. Here, one at a time, words are replaced by one of the nearest, and the line moves away from itself.'],
+hint:'Write a line above, then choose an operation.',arrive:(a,b)=>`the machine is arriving, ${a} of ${b} MB`,threw:'the machine wanted:',brk:'(line break)',depth:'discard',from:n=>'from no. '+n,again:'again',copy:'copy',copied:'copied',word:'word',dose:'dose',all:'all on',ran:'at random',level:n=>'level '+n,kept:n=>`576 dimensions flattened to 2: ${n}% of the differences is left`,play:'move',stop:'stop',about:'about',back:'back',pick:'Struck through, what the machine wanted. The others were thrown away. Take one: the poem starts again from there.',
+mem:'This device does not have enough memory for the machine.',err:'The machine did not load. Reload the page to try again.',no:'This line has no word the machine can move. Try a line in English.',
+info:['A language model keeps words as numbers, in a space of 576 dimensions that nobody sees. We only get what comes out. These are six ways of working inside that space with one line of poetry.','The field of pixels is what the operation changes. Each pixel is one of the 576 numbers: black if nothing has moved, bright if much has. It is redrawn at every word, level after level. The place of the pixels follows the order of the numbers and has no meaning. In Discard it is the distance between the word the machine wanted and the one used. In Infiltrate and Cut it is the distance between the whole machine and the altered one.','The machine is SmolLM2-135M-Instruct by Hugging Face (Apache 2.0 licence), a small open model that knows almost only English. In other languages it invents. It runs entirely in this page: what you write never leaves your device. Only numbers and code are kept out of the words, everything else can come out.','The middle levels are not made to speak. In Levels they go through a lens trained on English books and on the Italian minutes of the European Parliament, so at the bottom you also hear the lens.','Jacopo Natoli, 2026']},
+it:{discard:['scrivere con le parole che la macchina butta','A ogni parola la macchina vota e ha una preferita. Qui la preferita si butta, e il verso continua con una parola scartata. Tocca una parola per cambiarla.'],
+levels:['fermarla a ogni livello e farla parlare','La macchina ha 30 livelli. Ogni riga è la macchina fermata a quel livello e costretta a continuare da lì: in basso balbetta, in alto fa frasi. Tocca una riga.'],
+map:['le parole si muovono da un livello all’altro','Dentro la macchina le parole hanno una posizione. Quelle che hanno qualcosa in comune si avvicinano, e a ogni livello cambiano posto.'],
+infiltrate:['aggiungere una parola che non sa di avere','A metà strada entra una parola estranea, come numeri e non come testo. La macchina non la legge mai, ma comincia a scrivere come se ce l’avesse dentro. Meglio se è una parola inglese.'],
+cut:['spegnere alcuni dei suoi livelli','Ogni barra è un livello. Tocca una barra per spegnerla: la macchina continua a scrivere senza quel pezzo.'],
+drift:['ogni parola scivola su quella più vicina','Per la macchina ogni parola ha delle vicine. Qui, una alla volta, le parole vengono sostituite da una delle più vicine, e il verso si allontana da sé.'],
+hint:'Scrivi un verso qui sopra, meglio in inglese, poi scegli un’operazione.',arrive:(a,b)=>`la macchina sta arrivando, ${a} di ${b} MB`,threw:'la macchina voleva:',brk:'(a capo)',depth:'scarto',from:n=>'dal n. '+n,again:'ancora',copy:'copia',copied:'copiato',word:'parola',dose:'dose',all:'tutti accesi',ran:'a caso',level:n=>'livello '+n,kept:n=>`576 dimensioni schiacciate in 2: resta il ${n}% delle differenze`,play:'muovi',stop:'ferma',about:'about',back:'indietro',pick:'Barrata, la parola che la macchina voleva. Le altre sono state buttate. Prendine una: la poesia riparte da lì.',
+mem:'Questo dispositivo non ha abbastanza memoria per la macchina.',err:'La macchina non si è caricata. Ricarica la pagina per riprovare.',no:'In questo verso non c’è una parola che la macchina sappia spostare. Prova con un verso in inglese.',
+info:['Un modello linguistico tiene le parole come numeri, in uno spazio di 576 dimensioni che nessuno vede. A noi arriva solo quello che esce. Questi sono sei modi di lavorare dentro quello spazio con un verso.','Il campo di pixel è quello che l’operazione cambia. Ogni pixel è uno dei 576 numeri: nero se non si è mosso niente, chiaro se si è mosso molto. Si ridisegna a ogni parola, livello dopo livello. Il posto dei pixel segue l’ordine dei numeri e non ha significato. In Discard è la distanza fra la parola che la macchina voleva e quella usata. In Infiltrate e Cut è la distanza fra la macchina intera e quella alterata.','La macchina è SmolLM2-135M-Instruct di Hugging Face (licenza Apache 2.0), un piccolo modello aperto che sa quasi solo l’inglese. Nelle altre lingue inventa. Gira tutta in questa pagina: quello che scrivi non esce dal tuo dispositivo. Dalle parole restano fuori solo numeri e codice, il resto può uscire tutto.','I livelli di mezzo non sono fatti per parlare. In Levels passano da una lente addestrata su libri inglesi e sui verbali italiani del Parlamento europeo: in basso quindi si sente anche la lente.','Jacopo Natoli, 2026']}};
+let lang=/^it/i.test(navigator.language)?'it':'en',t=T[lang],ready=0,lit=0,room='',run=0,poem=[],wait=0,held=0,timer=0,force,depth=4,dose=1.1,word='police',off=new Set([6,11,16,21]),level=30,lev=0,rows=[],mapD=null,moving=!calm,drift=[],failed='';
+const line=()=>$('line').value.trim()||$('line').defaultValue,utf=a=>new TextDecoder().decode(new Uint8Array(a));
 
-/* immagine: 576 numeri, 31 piani */
-const cv=$('im'),cx=cv.getContext('2d'),cell=new Float32Array(576),goal=new Float32Array(576);let G=null,t0=0,cols=32,rows=18,lit=0;const STEP=850;
-function size(){const r=cv.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);cv.width=r.width*q;cv.height=r.height*q;let best=1e9;for(const c of [12,16,18,24,32,36,48]){const e=Math.abs(Math.log(r.width/r.height/(c/(576/c))));if(e<best){best=e;cols=c;rows=576/c}}fit()}
-function frame(now){
- if(!ready)for(let i=0;i<576;i++)goal[i]=i<lit*576?.3+.7*((i*7919%97)/97):0;
- else if(G){const l=calm?30:Math.max(0,Math.min(30,Math.floor((now-t0)/STEP*31)));for(let i=0;i<576;i++)goal[i]=Math.min(1,(Math.abs(G[l*576+i])/.9)**.6)}
- const w=cv.width/cols,h=cv.height/rows;for(let i=0;i<576;i++){cell[i]+=(goal[i]-cell[i])*(calm?1:.22);const v=Math.round(255*cell[i]);cx.fillStyle=`rgb(${v},${v},${v})`;const x=i%cols,y=i/cols|0;cx.fillRect(Math.floor(x*w),Math.floor(y*h),Math.ceil(w)+1,Math.ceil(h)+1)}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+/* campo di pixel e mappa, sulla stessa tela */
+const cv=$('im'),cx=cv.getContext('2d'),cell=new Float32Array(576),goal=new Float32Array(576),STEP=850;let G=null,t0=0,cols=32,nrows=18,q=1;
+function size(){const r=cv.getBoundingClientRect();q=Math.min(2,devicePixelRatio||1);cv.width=r.width*q;cv.height=r.height*q;let best=1e9;for(const c of [12,16,18,24,32,36,48]){const e=Math.abs(Math.log(r.width/r.height/(c*c/576)));if(e<best){best=e;cols=c;nrows=576/c}}fit();fitDrift()}
+function field(now){
+ for(let i=0;i<576;i++)goal[i]=!ready?(i<lit*576?.12+.3*((i*7919%97)/97):0):0;
+ if(ready&&G&&PIX.has(room)){const l=calm?30:Math.max(0,Math.min(30,Math.floor((now-t0)/STEP*31)));for(let i=0;i<576;i++)goal[i]=Math.min(1,(Math.abs(G[l*576+i])/(room==='discard'?2.4:.9))**.6)}
+ const w=cv.width/cols,h=cv.height/nrows;for(let i=0;i<576;i++){cell[i]+=(goal[i]-cell[i])*(calm?1:.22);const v=Math.round(255*cell[i]);cx.fillStyle=`rgb(${v},${v},${v})`;cx.fillRect(Math.floor(i%cols*w),Math.floor((i/cols|0)*h),Math.ceil(w)+1,Math.ceil(h)+1)}}
+const PIX=new Set(['discard','infiltrate','cut']);let mt=0,mlast=0,mfield=null;
+function map(now){const w=cv.width,h=cv.height;cx.fillStyle='#000';cx.fillRect(0,0,w,h);if(!mapD)return;
+ const dt=Math.min(.05,(now-mlast)/1000||0);mlast=now;if(moving&&!held){mt=(mt+dt*2.2)%60;const s=$('lv');if(s)s.value=mt<=30?mt:60-mt;tick()}
+ const L=mt<=30?mt:60-mt,a=Math.min(29,Math.floor(L)),f=L-a,e=f*f*(3-2*f),b=mapD.box,fs=Math.max(18*q,Math.min(58*q,w*.042));cx.font=`800 ${fs}px Archivo,"Arial Black",Arial,sans-serif`;cx.textBaseline='middle';cx.textAlign='center';
+ const mx=Math.max(...mapD.words.map(o=>cx.measureText(o.s).width))/2+8*q,X=x=>mx+(x-b[0])/(b[1]-b[0]||1)*(w-2*mx),Y=y=>fs+(y-b[2])/(b[3]-b[2]||1)*(h-2*fs-34*q);
+ cx.lineWidth=q;for(const o of mapD.words){cx.strokeStyle='#5a5a5a';cx.beginPath();o.p.forEach((p,i)=>i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1])));cx.stroke()}
+ for(const o of mapD.words){const x=X(o.p[a][0]+(o.p[a+1][0]-o.p[a][0])*e),y=Y(o.p[a][1]+(o.p[a+1][1]-o.p[a][1])*e),m=cx.measureText(o.s).width;cx.fillStyle='#000';cx.fillRect(x-m/2-5*q,y-fs*.52,m+10*q,fs*1.02);cx.fillStyle='#fff';cx.fillText(o.s,x,y+fs*.03)}}
+function frame(now){room==='map'?map(now):field(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
 
 /* poesia */
-const utf=a=>new TextDecoder().decode(new Uint8Array(a));
 function groups(){const g=[];poem.forEach((p,i)=>{const s=p.bytes[0];if(s===10)g.push({nl:1});else if(!g.length||g.at(-1).nl||s===32)g.push({i,b:[...p.bytes]});else g.at(-1).b.push(...p.bytes)});return g}
-const text=()=>groups().map(g=>g.nl?'\n':utf(g.b).trim()+' ').join('').replace(/ +\n/g,'\n').trim();
-function draw(){const f=document.createDocumentFragment();for(const g of groups()){if(g.nl){f.append(document.createElement('br'));continue}const b=document.createElement('button');b.textContent=utf(g.b).trim();b.dataset.i=g.i;f.append(b,' ')}$('poem').replaceChildren(f);fit()}
-function fit(){const p=$('poem');let s=Math.min(76,Math.max(24,innerWidth*.062));do p.style.fontSize=s+'px';while((p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1)&&(s*=.94)>13)}
-const say=(t,s)=>{const m=$('msg');m.textContent=t;if(s){m.append(' ');const e=document.createElement('s');e.textContent=s;m.append(e)}};
-const LONG=()=>innerWidth<700?22:30;
-function ask(){clearTimeout(timer);if(!ready||held||wait)return;if(poem.length>=LONG()&&force===undefined){timer=setTimeout(()=>{if(!mine){pair=(pair+1)%PAIRS.length;[$('a').value,$('b').value]=PAIRS[pair]}start()},9000);return}
- wait=1;W.postMessage({next:1,t:run,depth:depth(),force});force=undefined}
-function start(){clearTimeout(timer);run++;poem=[];wait=0;force=undefined;draw();say('');if(!ready)return;W.postMessage({open:1,t:run,a:$('a').value,b:$('b').value});ask()}
+function drawPoem(){const f=document.createDocumentFragment(),k=room==='discard'?'button':'span';for(const g of groups()){if(g.nl){f.append(el('br'));continue}const b=el(k,utf(g.b).trim());b.dataset.i=g.i;f.append(b,' ')}$('poem').replaceChildren(f);fit()}
+function fit(){const p=$('poem');if(p.hidden)return;let s=Math.min(76,Math.max(24,innerWidth*.062));do p.style.fontSize=s+'px';while((p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1)&&(s*=.94)>13)}
+const msg=(a,s)=>{const m=$('msg');m.textContent=a||'';m.hidden=!a;if(s){m.append(' ');m.append(el('s',s))}};
+const LONG=()=>innerWidth<700?24:34;
+
+/* livelli e deriva */
+for(let l=0;l<=30;l++){const li=el('li'),b=el('b',l),s=el('span');li.append(b,s);li.onclick=()=>{level=l;drawRows()};rows.push({li,s,b:[]});$('rows').append(li)}
+function drawRows(){rows.forEach((r,l)=>{r.s.textContent=utf(r.b).replace(/\s+/g,' ').trim();r.li.className=l===level?'on':''})}
+function drawDrift(at){const d=$('dr'),p=el('p');drift.at(-1).forEach((w,i)=>{p.append(i===at?el('i',w):w,' ')});d.append(p);while(d.children.length>40)d.firstChild.remove();fitDrift()}
+function fitDrift(){const d=$('dr');if(d.hidden||!drift.length)return;d.style.fontSize=Math.max(17,Math.min(54,innerWidth*1.45/Math.max(18,drift.at(-1).join(' ').length)))+'px'}
+
+/* una parola alla volta */
+function ask(){clearTimeout(timer);if(!ready||!room||held||wait||room==='map')return;
+ if(PIX.has(room)&&poem.length>=LONG()&&force===undefined){timer=setTimeout(start,10000);return}
+ wait=1;W.postMessage({next:1,t:run,depth,dose,len:innerWidth<700?7:11,force});force=undefined}
+function start(){clearTimeout(timer);run++;poem=[];wait=0;force=undefined;G=null;drift=[];lev=0;if(!room)return;
+ $('poem').replaceChildren();$('dr').replaceChildren();rows.forEach(r=>r.b=[]);if(room==='levels'){level=0;drawRows()}if(room==='map')mapD=null;if(ready)msg('');
+ if(ready)W.postMessage({open:room,t:run,line:line(),word,dose,skip:[...off]})}
 W.onmessage=({data:m})=>{
- if(m.error){ready=0;lit=0;say(/memory/.test(m.error)?'This device does not have enough memory for the machine.':'The machine did not load. Reload the page to try again.');console.error(m.error);return}
- if(m.load!==undefined){lit=m.load;say('the machine is arriving, '+Math.round(m.load*m.mb)+' of '+Math.round(m.mb)+' MB')}
- if(m.ready){ready=1;start()}
- if(m.gap&&(m.t??m.opened)===run){const go=()=>{if(m.id===undefined){G=m.gap;t0=performance.now();return}if(m.t!==run)return;last=performance.now();G=m.gap;t0=last;wait=0;poem.push(m);draw();say('chosen, thrown away:',m.chosen.map(s=>s.trim()||'(line break)').join(' / '));timer=setTimeout(ask,STEP)};
-  go()}
- if(m.full===run){wait=0;timer=setTimeout(start,9000)}
+ if(m.error){ready=0;lit=0;failed=/memory/i.test(m.error)?'mem':'err';msg(t[failed]);console.error(m.error);return}
+ if(m.load!==undefined){lit=m.load;msg(t.arrive(Math.round(m.load*m.mb),Math.round(m.mb)))}
+ if(m.ready){ready=1;msg('');start()}
+ if(m.t!==run)return;
+ if(m.opened){if(room==='map'){const w=m.words.map(o=>({s:utf(o.b).trim(),p:o.p})),x=w.flatMap(o=>o.p.map(p=>p[0])),y=w.flatMap(o=>o.p.map(p=>p[1]));mapD={words:w,box:[Math.min(...x),Math.max(...x),Math.min(...y),Math.max(...y)]};msg(w.length>2?t.kept(Math.round(m.kept*100)):'')}
+  if(room==='drift'){drift=[line().split(/\s+/)];drawDrift(-1)}ask();return}
+ if(m.done){wait=0;if(room==='drift')msg(t.no);else timer=setTimeout(start,14000);return}
+ if(!m.word)return;wait=0;
+ if(room==='levels'){const r=rows[m.l];if(m.first){r.b=[];level=m.l}r.b.push(...m.bytes);drawRows();timer=setTimeout(ask,30)}
+ else if(room==='drift'){drift.push(m.words);if(drift.length>60)drift.shift();drawDrift(m.at);timer=setTimeout(ask,1300)}
+ else{G=m.gap;t0=performance.now();poem.push(m);drawPoem();if(m.chosen!==undefined)msg(t.threw,m.chosen.trim()||t.brk);timer=setTimeout(ask,STEP)}
 };
-W.onerror=()=>say('The machine cannot run in this browser.');
-for(const i of ['a','b']){$(i).onchange=()=>{mine=1;start()};$(i).onkeydown=e=>{if(e.key==='Enter'){e.target.blur()}};$(i).onfocus=()=>{mine=1;clearTimeout(timer)};$(i).onblur=()=>{if(ready&&!held&&!wait)timer=setTimeout(ask,600)}}
-$('k').oninput=show;$('k').onchange=start;$('again').onclick=()=>{mine=1;start()};
-$('copy').onclick=()=>{const t=$('a').value+'\n\n'+text()+'\n\n'+$('b').value;navigator.clipboard.writeText(t).then(()=>{$('copy').textContent='copied'},()=>{$('copy').textContent='not copied'});setTimeout(()=>$('copy').textContent='copy',1500)};
+W.onerror=()=>{failed='err';msg(t.err)};
+
+/* comandi */
+const lab=(txt,id,min,max,step,val,out,on)=>{const l=el('label',txt+' ');l.htmlFor=id;const i=el('input');Object.assign(i,{type:'range',id,min,max,step});i.value=val;const o=el('span');o.style.minWidth='11ch';const u=()=>{o.textContent=out(+i.value)};i.oninput=()=>{on(+i.value);u()};u();l.append(i,o);return l};
+const btn=(id,x,f)=>{const b=el('button',x);b.id=id;b.onclick=f;return b};
+const toDepth=v=>Math.round(10**(v/100*3.3));
+function tick(){const o=$('lv')?.nextSibling;if(o)o.textContent=t.level(Math.round(mt<=30?mt:60-mt))}
+function copyText(){const a=PIX.has(room)?groups().map(g=>g.nl?'\n':utf(g.b).trim()+' ').join('').replace(/ +\n/g,'\n').trim():room==='levels'?rows.map(r=>r.s.textContent).reverse().join('\n'):room==='drift'?drift.slice(1).map(w=>w.join(' ')).join('\n'):'';return line()+'\n\n'+a}
+function controls(){const c=$('ctl');c.replaceChildren();if(!room)return;
+ if(room==='discard')c.append(lab(t.depth,'depth',0,100,1,Math.round(Math.log10(depth)/3.3*100),v=>t.from(toDepth(v)),v=>{depth=toDepth(v)}));
+ if(room==='infiltrate'){const l=el('label',t.word+' '),i=el('input');l.htmlFor=i.id='word';i.type='text';i.maxLength=60;i.autocomplete='off';i.spellcheck=false;i.value=word;i.onchange=()=>{word=i.value.trim()||'nothing';start()};i.onkeydown=e=>{if(e.key==='Enter')i.blur()};l.append(i);c.append(l,lab(t.dose,'dose',0,2.5,.1,dose,v=>v.toLocaleString(lang,{minimumFractionDigits:1}),v=>{dose=v}))}
+ if(room==='cut'){const d=el('div');d.id='cuts';for(let l=1;l<=30;l++){const b=el('button');b.type='button';b.setAttribute('aria-label',t.level(l));b.setAttribute('aria-pressed',!off.has(l));b.title=t.level(l);b.className=off.has(l)?'off':'';b.onclick=()=>{off.has(l)?off.delete(l):off.add(l);b.className=off.has(l)?'off':'';b.setAttribute('aria-pressed',!off.has(l));clearTimeout(cutT);cutT=setTimeout(start,500)};d.append(b)}
+  c.append(d,btn('all',t.all,()=>{off.clear();controls();start()}),btn('ran',t.ran,()=>{off.clear();const n=2+Math.floor(Math.random()*5);while(off.size<n)off.add(3+Math.floor(Math.random()*24));controls();start()}))}
+ if(room==='map'){c.append(lab('','lv',0,30,.05,mt<=30?mt:60-mt,v=>t.level(Math.round(v)),v=>{moving=false;mt=v;$('go').textContent=t.play}),btn('go',moving?t.stop:t.play,()=>{moving=!moving;$('go').textContent=moving?t.stop:t.play}));return}
+ c.append(btn('again',t.again,start),btn('copy',t.copy,()=>{navigator.clipboard.writeText(copyText()).then(()=>{$('copy').textContent=t.copied;setTimeout(()=>{if($('copy'))$('copy').textContent=t.copy},1500)},()=>{})}))}
+let cutT=0;
+function enter(r){room=NAMES.includes(r)?r:'';clearTimeout(cutT);held=0;$('home').hidden=!!room;$('poem').hidden=!PIX.has(room);$('rows').hidden=room!=='levels';$('dr').hidden=room!=='drift';texts();start()}
+function texts(){document.documentElement.lang=lang;$('say').textContent=room?t[room][1]:t.hint;if(failed)msg(t[failed]);
+ $('home').replaceChildren(...NAMES.map(n=>{const b=el('button',n.toUpperCase());b.append(el('small',t[n][0]));b.onclick=()=>{location.hash=n};return b}));
+ const nav=$('nav');nav.replaceChildren();if(room){const h=btn('','LATENT POETRY',()=>{location.hash=''});h.className='r';nav.append(h);for(const n of NAMES){const b=el('button',n.toUpperCase(),'r');if(n===room)b.setAttribute('aria-current','page');b.onclick=()=>{location.hash=n};nav.append(b)}}
+ else{const h=el('button','LATENT POETRY','r');h.setAttribute('aria-current','page');nav.append(h)}
+ nav.append(el('span'),btn('about',t.about,()=>{hold();$('info').hidden=false;$('x').focus()}),btn('lang',lang==='it'?'english':'italiano',()=>{lang=lang==='it'?'en':'it';t=T[lang];texts()}));
+ const inf=$('info');inf.replaceChildren(btn('x',t.back,()=>{inf.hidden=true;free()}),el('p','LATENT POETRY','big'),...t.info.map(p=>el('p',p)));$('close').textContent=t.back;$('alts').querySelector('p').textContent=t.pick;controls()}
 const hold=()=>{held=1;clearTimeout(timer)},free=()=>{held=0;ask()};
-$('about').onclick=()=>{hold();$('info').hidden=false;$('x').focus()};$('x').onclick=()=>{$('info').hidden=true;free()};
-let at=0;$('poem').onclick=e=>{const b=e.target.closest('button');if(!b)return;hold();mine=1;at=+b.dataset.i;const p=poem[at],box=$('alts').querySelector('div');box.replaceChildren(...p.chosen.map(s=>{const x=document.createElement('s');x.textContent=s.trim()||'(line break)';return x}),...p.alts.filter(([i],n,l)=>i!==p.id&&l.findIndex(q=>q[0]===i)===n).map(([i,s])=>{const x=document.createElement('button');x.textContent=s.trim();x.onclick=()=>take(i);return x}));$('alts').hidden=false;$('close').focus()};
-function take(id){$('alts').hidden=true;held=0;run++;wait=0;poem.length=at;draw();W.postMessage({cut:at,a:$('a').value,b:$('b').value});force=id;ask()}
+let at=0;$('poem').onclick=e=>{const b=e.target.closest('button');if(!b)return;hold();at=+b.dataset.i;const p=poem[at];$('alts').querySelector('div').replaceChildren(el('s',p.chosen.trim()||t.brk),...p.alts.filter(([i],n,l)=>i!==p.id&&l.findIndex(k=>k[0]===i)===n).map(([i,s])=>{const x=el('button',s.trim());x.onclick=()=>{$('alts').hidden=true;held=0;run++;wait=0;poem.length=at;drawPoem();W.postMessage({cut:at,t:run});force=i;ask()};return x}));$('alts').hidden=false;$('close').focus()};
 $('close').onclick=()=>{$('alts').hidden=true;free()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('alts').hidden)$('close').click();if(!$('info').hidden)$('x').click()}});
-const ro=new ResizeObserver(size);ro.observe(cv);document.fonts?.ready.then(fit);
+$('line').onchange=start;$('line').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('alts').hidden)$('close').click();else if(!$('info').hidden)$('x').click()}});
+addEventListener('hashchange',()=>enter(location.hash.slice(1)));
+const ro=new ResizeObserver(size);ro.observe(cv);document.fonts?.ready.then(()=>{fit();fitDrift()});
+enter(location.hash.slice(1));
 }</script>
 </body></html>
