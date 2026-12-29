@@ -1,0 +1,3 @@
+SmolLM2-135M-Instruct, by Hugging Face (HuggingFaceTB), Apache License 2.0.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+Weights quantised to Q4_1 (GGUF by QuantFactory, taken from the Python package llm-smollm2), here only repacked into 0-4.bin; the values are unchanged.
