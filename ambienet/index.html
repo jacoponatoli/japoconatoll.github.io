@@ -60,6 +60,9 @@ body.deck #ls,body.deck #lsl{opacity:.45}
 #bar .fw::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--fc);margin-right:.38em;vertical-align:.12em;transition:transform .3s}
 #bar .fw.on::before{transform:scale(1.5)}#bar.hot .fw.on::before{background:#fff}
 #bar.hot .fw{opacity:.55}#bar.hot .fw.on{opacity:1}
+/* what sounds now is written stronger, what is silent fades: in the bar the families, in the panels each word */
+#bar .fw.live{-webkit-text-stroke:.035em currentColor}#bar:not(.hot) .fw.idle{opacity:.5}
+.pn .it{transition:opacity .5s}.pn .it:not(.on){opacity:.58}.pn .it.on{opacity:1;-webkit-text-stroke:.035em currentColor}
 #bar .fw sup{display:inline-block;min-width:.7em;font:400 10px/1 ui-monospace,Menlo,monospace;margin-left:.2em;vertical-align:.9em;opacity:.75}
 #stage,#msg{transition:opacity .6s}body.scoring #msg{opacity:0!important}#clk{position:fixed;bottom:58px;left:24px;right:24px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}body.scoring #clk{opacity:.5}#clk b{font-weight:700;opacity:1}#clk span{margin-right:2.2em}body.deck #stage{opacity:.22}body.deck #msg{opacity:0}
 #bar .vw{flex:none;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;cursor:pointer;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;-webkit-user-select:none;user-select:none}
@@ -5399,7 +5402,7 @@ const LEGEND={
  setInterval(()=>{if(!ctx)return;const n={};
    if(!LS.on)lsLevels();const liveC=new Set([...live.values()].map(x=>x.c));
    for(const el of ITEMS){const k=el.dataset.k,on=(LEVEL[k]||0)>.08||liveC.has(k);el.classList.toggle('on',on);if(on){const f=el.closest('.pn').dataset.f;n[f]=(n[f]||0)+1}}
-   for(const b of FW){const sp=b.querySelector('sup')||b.appendChild(document.createElement('sup'));sp.textContent=n[b.dataset.f]||''}
+   for(const b of FW){const sp=b.querySelector('sup')||b.appendChild(document.createElement('sup'));sp.textContent=n[b.dataset.f]||'';b.classList.toggle('live',!!n[b.dataset.f]);b.classList.toggle('idle',!n[b.dataset.f])}
    if(!foot.classList.contains('tight')&&fams.scrollWidth>fams.clientWidth+2)fit();
  },700);
  document.querySelectorAll('#foot .lg').forEach(el=>{
