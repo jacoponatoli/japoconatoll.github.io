@@ -1391,6 +1391,20 @@ setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running')return
   if(s&&!DIR.was)DIR.t=Date.now();
   if(DIR.was&&!s){const b=rr(30,75)*AX(1.3,1,.7);DIR.rest=Date.now()+b*1000;if(Date.now()-DIR.t>25000)log('CONDUCTOR',`after ${DIR_N[DIR.was]}, a breath · ${Math.round(b)} s before the next solo`,8)}
   DIR.was=s},1000);
+
+/* THE CONDUCTOR THINS THE ORCHESTRA: when too many voices sound together the device can't hold them (the sound
+   trembles) and the ear can't either. Every four seconds he counts the sections that really sound; above the
+   number the axis allows (about 6 in order, 8 in complexity, 10 in disorder; fewer if the device is struggling or
+   in Safari) he quiets the faintest ones until the next scene. The drones, the hand, the theme, the live voice and
+   the earth are never quieted. */
+const SAFARI=/^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const THIN_KEEP=['drone','bigdrone','leit','hand','live','earth','breaks','slogan','sloganbase'];
+setInterval(()=>{if(typeof ctx==='undefined'||!ctx||ctx.state!=='running'||!running)return;const act=[];
+  for(const k in L){if(!LA[k]||!(T[k]>.05)||THIN_KEEP.includes(k))continue;const d=rmsDb(LA[k]);if(d>-58)act.push([k,d])}
+  const max=Math.max(4,Math.round(AX(6,8,10))-(GOV.level>=1?2:0)-(SAFARI?1:0)-(PHONE?2:0));
+  if(act.length<=max)return;act.sort((a,b)=>a[1]-b[1]);const cut=act.slice(0,act.length-max);
+  for(const [k] of cut){T[k]=0;L[k].gain.setTargetAtTime(0,ctx.currentTime,3)}
+  log('CONDUCTOR',`${act.length} voices at once, too many: the conductor quiets ${cut.map(x=>x[0]).join(', ')}`,8)},4000);
 /* a sleep that another section can cut short: the answers */
 function nap(ms,key){return new Promise(res=>{const S_=DIR.naps[key]||(DIR.naps[key]=new Set());let done=false;const f=()=>{if(done)return;done=true;clearTimeout(to);S_.delete(f);res()};const to=setTimeout(f,ms);S_.add(f)})}
 function wake(key,sec,why){setTimeout(()=>{const z=DIR.naps[key];if(!z||!z.size||ABSENT)return;if(why)log('CONDUCTOR',why,7);pick([...z])()},sec*1000)}
@@ -2983,8 +2997,11 @@ function djfBuild(from,to){
   iso.connect(hole);hole.connect(lpA);lpA.connect(lpB);lpB.connect(hpA);hpA.connect(hpB);
   /* the chord: the open sound and three narrow resonances beside it */
   const dry=ctx.createGain(),bps=[0,1,2].map(()=>{const b=filt('bandpass',440,14),g=ctx.createGain();g.gain.value=0;hpB.connect(b);b.connect(g);g.connect(mk);return{b,g}});
-  hpB.connect(dry);dry.connect(mk);mk.connect(out);from.connect(inp);out.connect(to);
-  DJF={inp,out,mk,gL,gM,gH,hole,lpA,lpB,hpA,hpB,dry,bps,on:false,mode:'',lev:null}}
+  hpB.connect(dry);dry.connect(mk);mk.connect(out);const by=ctx.createGain();from.connect(by);by.connect(to);out.connect(to);out.gain.value=0;
+  DJF={from,inp,out,by,mk,gL,gM,gH,hole,lpA,lpB,hpA,hpB,dry,bps,on:false,mode:'',lev:null,wired:false}}
+/* when no DJ plays, the filters are out of the circuit and cost nothing; they are put in only for the gesture */
+function djfWire(on){const D=DJF,t=ctx.currentTime;if(on){if(!D.wired){D.from.connect(D.inp);D.wired=true}D.out.gain.setTargetAtTime(1,t,.1);D.by.gain.setTargetAtTime(0,t,.1)}
+  else{D.by.gain.setTargetAtTime(1,t,.1);D.out.gain.setTargetAtTime(0,t,.1);setTimeout(()=>{if(!D.on&&D.wired){try{D.from.disconnect(D.inp)}catch(e){}D.wired=false}},1500)}}
 function djfBeat(){return 60/(KICK_ON&&KGRID?KGRID.bpm:HOUSE.bpm)}
 function djfBar(t){const b=djfBeat()*4;if(KICK_ON&&KGRID&&KGRID.t0<t)return KGRID.t0+Math.ceil((t-KGRID.t0)/b)*b;return t}
 /* the level: kept by ear, but raised at most by up (dB), and never above what it was */
@@ -3000,7 +3017,7 @@ async function djfDeck(){
     while(!DJF||LITE||soloNow()||dirRest()||ABSENT||GOV.level>=2||ctx.state!=='running')await sleep(3000);
     const kick=KICK_ON?1.6:1,w=AX({lowpass:1.3,window:1,chord:1.1,hole:.5,wah:.5,isolator:.5,highpass:.6},{lowpass:1,window:1,chord:.8,hole:1,wah:1,isolator:1,highpass:.9},{lowpass:.7,window:.8,chord:.4,hole:1.1,wah:1,isolator:1.3,highpass:1.3});
     w.wah*=kick;w.highpass*=kick;w.isolator*=kick;const C=COLORS[S.color];if(C&&C.raga)w.chord*=.3;if(MELOS)w.highpass=w.isolator=w.wah=0;
-    const mode=wpick(w),D=DJF,b=djfBeat(),bar=b*4,now=ctx.currentTime;let t=djfBar(now+.2),hold=rr(40,120)*AX(1.2,1,.8);UNI_BUSY=true;D.on=true;D.mode=mode;
+    const mode=wpick(w),D=DJF,b=djfBeat(),bar=b*4,now=ctx.currentTime;djfWire(true);let t=djfBar(now+.6),hold=rr(40,120)*AX(1.2,1,.8);UNI_BUSY=true;D.on=true;D.mode=mode;
     D.lev=djfLevel({lowpass:6,highpass:2,window:5,isolator:1,hole:2,wah:4,chord:8}[mode]);
     let iv=null,rel=rr(25,50),fast=false;
     if(mode==='lowpass'){const f=rr(280,700),inB=pick([8,16,16,32]);djfSweep(D.lpA.frequency,f,t,inB*bar);djfSweep(D.lpB.frequency,f,t,inB*bar);D.lpA.Q.setTargetAtTime(rr(0,3),t,2);hold+=inB*bar;
@@ -3026,7 +3043,7 @@ async function djfDeck(){
     [D.lpA,D.lpB].forEach(f=>djfSet(f.frequency,22000,t2,fast?tc*2:tc));[D.hpA,D.hpB].forEach(f=>djfSet(f.frequency,10,t2,tc));djfSet(D.lpA.Q,BWQ,t2,tc);djfSet(D.hpA.Q,BWQ,t2,tc);
     [D.gL,D.gM,D.gH].forEach(g=>djfSet(g.gain,1,t2,tc));djfSet(D.hole.gain,0,t2,tc);D.bps.forEach(o=>djfSet(o.g.gain,0,t2,tc));djfSet(D.dry.gain,1,t2,tc);
     log('DJ FILTER',fast?'the filter opens on the one':`the filter opens slowly · ${Math.round(rel)} s`,fast?4:rel);
-    await sleep((fast?3:rel)*1000);if(!fast)D.lev.stop();djfSet(D.mk.gain,1,ctx.currentTime,.8);await sleep(2500);D.on=false;UNI_BUSY=false;
+    await sleep((fast?3:rel)*1000);if(!fast)D.lev.stop();djfSet(D.mk.gain,1,ctx.currentTime,.8);await sleep(2500);D.on=false;djfWire(false);UNI_BUSY=false;
     await sleep(rr(420,960)*AX(1.3,1,.75)*1000);
   }
 }
@@ -5772,7 +5789,7 @@ function lsLiteReset(){LST.acc=0;LST.top=0;LST.txt={};if(!LS.cx)return;LS.cx.set
   for(const N of WNOTES)N.dr=1;LSO.shapes.length=0;LSO.vlines.length=0;LSO.texts.length=0}
 function lsDraw(ts){if(!ctx||document.hidden){lsLast=ts;return}
   const lvl=GOV.level;
-  if(VIEW!=='score'||lvl>=2){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;const nb=document.getElementById('lsn');if(nb)nb.style.opacity='0';document.body.classList.remove('scoring');render()}lsLast=ts;return}
+  if(VIEW!=='score'||lvl>=3){if(LS.on){LS.on=false;LS.cv.style.opacity=0;LS.labEl.style.opacity=0;const nb=document.getElementById('lsn');if(nb)nb.style.opacity='0';document.body.classList.remove('scoring');render()}lsLast=ts;return}
   {const mn=Math.max(50,PACE_MS[PACE.q],lvl>=1?66:0)-3,gp=ts-lsLast;if(gp<mn)return;if(gp>mn*2.4+3&&gp<2000)PACE.late++}LS.drew=true;const dt=Math.min(.25,(ts-lsLast)/1000);lsLast=ts;lsT+=dt;lsNow=lsT;
   if(!LS.on){LS.on=true;LS.cv.style.opacity='';LS.labEl.style.opacity='';const nb=document.getElementById('lsn');if(nb)nb.style.opacity='';document.body.classList.add('scoring');lsLiteReset();render()}
   const cx=LS.cx,nx=LS.nowX,top=LS.top-16,bot=LS.dens+12,LM=150;cx.setTransform(1,0,0,1,0,0);
