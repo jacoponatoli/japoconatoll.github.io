@@ -25,19 +25,20 @@ body {
   padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 .disp { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; line-height: 0.9; }
-header { display: flex; align-items: baseline; gap: 14px; padding-right: 2.2em; margin-bottom: 10px; }
+header { display: flex; align-items: baseline; gap: 14px; padding-right: clamp(44px, min(7.5vw, 9.5vh), 100px); margin-bottom: 10px; }
 h1 { font-size: clamp(22px, min(5.4vw, 7vh), 72px); margin: 0; }
-header span { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+header span, .arch { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+header { flex-wrap: wrap; }
+.arch { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-left: auto; }
+.arch b { font-weight: 500; color: var(--fg); }
+.arch a { color: var(--muted); text-decoration: none; }
+.arch a[aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.arch a:hover, .arch a:focus-visible { color: var(--hc, var(--red)); outline: none; }
 .close { position: fixed; z-index: 5; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px;
   font-size: clamp(22px, min(5.4vw, 7vh), 72px); text-decoration: none; color: var(--fg); }
 .close:hover, .close:focus-visible { color: var(--hc, var(--red)); outline: none; }
 #grid {
   flex: 1; min-height: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
-  grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr));
-  grid-template-areas:
-    "phd  phd  phd  end  end  quo"
-    "phd  phd  phd  end  end  quo"
-    "ncp  ncp  lat  sgu  psi  quo"
     "sit  tes  lat  amb  psi  pen";
 }
 .t { background: var(--bg); color: var(--fg); text-decoration: none; overflow: hidden; min-width: 0; min-height: 0;
@@ -48,56 +49,70 @@ a.t:focus-visible { outline: none; }
 .ti { font-size: 1em; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .x { font-size: max(10px, min(0.3em, 15px)); line-height: 1.4; color: var(--muted); font-family: var(--mono); }
 .q .ti { font-family: var(--mono); font-weight: 400; text-transform: none; font-stretch: 100%; line-height: 1.35; font-size: max(11px, min(0.5em, 22px)); }
-@media (max-width: 700px), (orientation: portrait) {
-  #grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr));
-    grid-template-areas: "phd phd" "end end" "ncp lat" "quo quo" "sgu psi" "amb sit" "tes pen";
-  }
-}
 </style>
 </head>
 <body>
 <a class="close disp" href="../" aria-label="Torna alla home">×</a>
-<header><h1 class="disp">News</h1><span>Dicembre 2026</span></header>
+<header><h1 class="disp">News</h1><span id="mese"></span><nav class="arch" id="arch" aria-label="Archivio delle news"></nav></header>
 <main id="grid"></main>
 <script>
-// Solo l'ultimo mese. Ogni voce: a = posto nella griglia, d = data, t = titolo, x = riga breve, u = link, q = citazione
-var NEWS = [
-  { a: "phd", d: "11 dicembre", t: "Dottorato all’Accademia di Belle Arti di Bologna", x: "Con il progetto Generative Post Internet Poetry. Rete, codice, ambiente." },
-  { a: "end", d: "26 dicembre", t: "Endless Movie", x: "Film found footage infinito: ogni scena conclude la precedente. Esiste solo se qualcuno lo guarda.", u: "../endless-movie/" },
-  { a: "quo", q: 1, d: "Dalla tesi", t: "«L’IA può fare da ponte tra il pensiero-lavoro umano e l’archivio-foresta dell’internet: macchina, umano e altri viventi partecipano alla stessa scrittura e l’autore è un dispositivo diffuso tra più agenti.»" },
-  { a: "ncp", d: "8 dicembre · blog", t: "Non c’è più tempo", x: "Diario orale dettato a un’IA. Appunti per una politica del buffering.", u: "../blog/non-ce-piu-tempo/" },
-  { a: "lat", d: "Dicembre", t: "Latent Poetry", x: "Poesia negli scarti dello spazio latente di un’IA.", u: "../latent-poetry/" },
-  { a: "sgu", d: "Dicembre", t: "Sguardo genitale · Sguardo sguardo", u: "../sguardo/" },
-  { a: "psi", d: "Dicembre", t: "Psichedelico · Mandala · Flickering", x: "Dalla Pittura Stocastica di Sergio Lombardo.", u: "../psichedelico/" },
-  { a: "amb", d: "Dicembre", t: "Ambienet\u00a0S", u: "../ambient-s/" },
-  { a: "sit", d: "29 dicembre", t: "Sito in due lingue", x: "CV e blog anche in inglese.", u: "../cv/" },
-  { a: "tes", d: "19 dicembre", t: "Comincio la tesi" },
-  { a: "pen", q: 1, d: "Ultimo pensiero", t: "Decelerare dentro, non fuori.", u: "../blog/non-ce-piu-tempo/" }
-];
+// Le news stanno in news/mesi/: un file per mese (es. 2026-12.js) ed elenco.js con tutti i mesi.
+// Si vede l'ultimo mese; ?m=2026-12 apre un mese dell'archivio.
+window.NEWS_MESI = {};
 (function () {
+  function load(src, cb) { var s = document.createElement("script"); s.src = src + "?v=" + Date.now(); s.onload = cb; s.onerror = cb; document.head.appendChild(s); }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var g = document.getElementById("grid");
-  g.innerHTML = NEWS.map(function (n) {
-    var tag = n.u ? 'a href="' + esc(n.u) + '"' : 'div';
-    return '<' + tag + ' class="t' + (n.q ? ' q' : '') + '" style="grid-area:' + n.a + '">' +
-      '<span class="d">' + esc(n.d) + '</span><span class="ti disp">' + esc(n.t) + '</span>' +
-      (n.x ? '<span class="x">' + esc(n.x) + '</span>' : '') + '</' + (n.u ? 'a' : 'div') + '>';
-  }).join("");
-  // ogni riquadro: il testo più grande possibile che ci stia senza uscire
-  function fit() {
-    Array.prototype.forEach.call(g.children, function (t) {
-      var lo = 8, hi = 160;
-      while (hi - lo > 1) {
-        var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px";
-        if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) hi = mid; else lo = mid;
-      }
-      t.style.fontSize = lo + "px";
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  load("mesi/elenco.js", function () {
+    var L = window.NEWS_ELENCO || [];
+    var q = (location.search.match(/[?&]m=(\d{4}-\d{2})/) || [])[1];
+    var cur = q && L.indexOf(q) >= 0 ? q : L[L.length - 1];
+    // archivio: anni e mesi, il mese aperto sottolineato
+    var anni = {}, h = "";
+    L.forEach(function (m) { (anni[m.slice(0, 4)] = anni[m.slice(0, 4)] || []).push(m); });
+    Object.keys(anni).sort().reverse().forEach(function (y) {
+      h += "<span><b>" + y + "</b> " + anni[y].slice().reverse().map(function (m) {
+        var last = m === L[L.length - 1];
+        return '<a href="' + (last ? "./" : "?m=" + m) + '"' + (m === cur ? ' aria-current="page"' : "") + ">" + MESI[+m.slice(5) - 1].slice(0, 3) + "</a>";
+      }).join(" ") + "</span>";
     });
+    document.getElementById("arch").innerHTML = L.length > 1 ? h : "";
+    load("mesi/" + cur + ".js", function () { render(window.NEWS_MESI[cur]); });
+  });
+  var g = document.getElementById("grid");
+  function render(M) {
+    if (!M) { g.innerHTML = '<div class="t"><span class="ti disp">Nessuna news</span></div>'; return; }
+    document.getElementById("mese").textContent = M.titolo;
+    function areas(rows) { return rows.map(function (r) { return '"' + r.trim().split(/\s+/).join(" ") + '"'; }).join(" "); }
+    function apply() {
+      var tel = matchMedia("(max-width: 700px), (orientation: portrait)").matches;
+      var rows = tel && M.griglia_telefono ? M.griglia_telefono : M.griglia;
+      g.style.gridTemplateAreas = areas(rows);
+      g.style.gridTemplateColumns = "repeat(" + rows[0].trim().split(/\s+/).length + ", minmax(0, 1fr))";
+      g.style.gridTemplateRows = "repeat(" + rows.length + ", minmax(0, 1fr))";
+    }
+    apply();
+    g.innerHTML = M.voci.map(function (n) {
+      var tag = n.u ? 'a href="' + esc(n.u) + '"' + (/^https?:/.test(n.u) ? ' target="_blank" rel="noopener"' : "") : "div";
+      return "<" + tag + ' class="t' + (n.q ? " q" : "") + '" style="grid-area:' + n.a + '">' +
+        '<span class="d">' + esc(n.d) + '</span><span class="ti disp">' + esc(n.t) + "</span>" +
+        (n.x ? '<span class="x">' + esc(n.x) + "</span>" : "") + "</" + (n.u ? "a" : "div") + ">";
+    }).join("");
+    // ogni riquadro: il testo più grande possibile che ci stia senza uscire
+    function fit() {
+      Array.prototype.forEach.call(g.children, function (t) {
+        var lo = 8, hi = 160;
+        while (hi - lo > 1) {
+          var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px";
+          if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) hi = mid; else lo = mid;
+        }
+        t.style.fontSize = lo + "px";
+      });
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { apply(); fit(); }, 80); });
   }
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 80); });
 })();
 </script>
 <script src="../hover.js?v=1792493945"></script>
