@@ -5,8 +5,12 @@ window.CV = {
   "email": "jacoponatoli@gmail.com",
   "website": "jacoponatoli.net"
  },
- "bio": "Jacopo Natoli’s practice intersects visual poetry, performance and radical pedagogy.\nRooted in a relational and iconoclastic stance, he creates works in dialogue with the post-internet horizon.\nThrough a transdisciplinary approach and the logic of montage, he plays with the limits of systems of power, forces open fields that extend the possible, and pursues the suspension of meaning.\nHe writes essays, interviews and poems, and curates exhibition projects in non-designated spaces. He teaches Art and Image at a lower secondary school.\nIn 2026 he founded the publishing house Tempo Perso. Since 2021 he has been part of the independent space Post Ex, and he has been its president since 2026. With Indicibili he experiments with non-ordinary states of consciousness. He was a co-founder of Numero Cromatico and Nodes Journal (2011–2018).",
+ "bio": "Jacopo Natoli’s practice intersects visual poetry, performance and radical pedagogy.\nRooted in a relational and iconoclastic stance, he creates works in dialogue with the post-internet horizon.\nThrough a transdisciplinary approach and the logic of montage, he plays with the limits of systems of power, forces open fields that extend the possible, and pursues the suspension of meaning.\nHe writes essays, interviews and poems, and curates exhibition projects in non-designated spaces. He teaches Art and Image at a lower secondary school. Since 2026 he has been developing ONLIFE, a body of generative online works. In 2026 he won a PhD position at the Accademia di Belle Arti di Bologna with the research project Generative Post Internet Poetry.\nIn 2026 he founded the publishing house Tempo Perso. Since 2021 he has been part of the independent space Post Ex, and he has been its president since 2026. With Indicibili he experiments with non-ordinary states of consciousness. He was a co-founder of Numero Cromatico and Nodes Journal (2011–2018).",
  "education": [
+  [
+   "2026–present",
+   "PhD in “Linguaggi, materiali, processi e sostenibilità nella produzione artistica contemporanea” (42nd cycle), Accademia di Belle Arti di Bologna. Research project: Generative Post Internet Poetry. Network, code, environment."
+  ],
   [
    "2021–2022",
    "Master’s in the Montessori Method for Secondary School, Milan."
@@ -49,8 +53,8 @@ window.CV = {
      "v": "*Lady Buffer* (performance), Cafe Twin, Rome, for the event Meccaniche IV: Cattura, part of the project Meccaniche, curated by Gemma Gulisano and Jacopo Natoli, 16 May."
     },
     {
-      "t": "item",
-      "v": "*Concerto per 7 speakers* (sound installation), with John Cascone, Post Ex, Rome, for the event Giardini, part of Unaroma Off, MACRO, 28 March."
+     "t": "item",
+     "v": "*Concerto per 7 speakers* (sound installation), with John Cascone, Post Ex, Rome, for the event Giardini, part of Unaroma Off, MACRO, 28 March."
     },
     {
      "t": "item",
@@ -435,6 +439,87 @@ window.CV = {
     {
      "t": "item",
      "v": "*Ritratti atipici* (performance), ContestaRockHair, Rome, 18 December."
+    }
+   ]
+  },
+  {
+   "title": "Onlife works",
+   "blocks": [
+    {
+     "t": "sub",
+     "v": "Generative online works, jacoponatoli.net"
+    },
+    {
+     "t": "year",
+     "v": "2026"
+    },
+    {
+     "t": "item",
+     "v": "*PLAYPLAYPLAYPLAY*, endless random montage of video, image, text and sound fragments from open archives, https://jacoponatoli.github.io/PLAYPLAYPLAYPLAY/"
+    },
+    {
+     "t": "item",
+     "v": "*Poesia la notizia*, the day’s Italian newspaper headlines montaged into classic poetic forms, https://jacoponatoli.github.io/poesia_la_notizia/"
+    },
+    {
+     "t": "item",
+     "v": "*Image of the Day*, one photograph a day chosen from newspaper front pages, https://jacoponatoli.github.io/imageoftheday/"
+    },
+    {
+     "t": "item",
+     "v": "*BRAIN RIOT*, self-updating montage of riot images from all over the world and from history, https://jacoponatoli.github.io/BRAIN-RIOT/"
+    },
+    {
+     "t": "item",
+     "v": "*DEEP*, endless fluid montage of AI-generated sea videos that slowly disintegrate, https://jacoponatoli.net/deep/"
+    },
+    {
+     "t": "item",
+     "v": "*PERSONA*, faces of people who do not exist, mixed live with the visitor’s face, https://jacoponatoli.net/persona/"
+    },
+    {
+     "t": "item",
+     "v": "*MOSTRAI*, a single invented monster face, always changing, https://jacoponatoli.github.io/MOSTRAI/"
+    },
+    {
+     "t": "item",
+     "v": "*SLOGAN*, generator of invented protest slogans, https://jacoponatoli.net/slogan/"
+    },
+    {
+     "t": "item",
+     "v": "*AMBIENET*, endless ambient and minimal music generated from sounds found online, https://jacoponatoli.net/ambienet/"
+    },
+    {
+     "t": "item",
+     "v": "*AMBIENET S*, variation of AMBIENET, https://jacoponatoli.net/ambient-s/"
+    },
+    {
+     "t": "item",
+     "v": "*PSICHEDELICO*, endless psychedelic animation after Sergio Lombardo’s Pittura Stocastica, https://jacoponatoli.net/psichedelico/"
+    },
+    {
+     "t": "item",
+     "v": "*MANDALA PSICHEDELICO*, generative psychedelic mandala, https://jacoponatoli.net/mandala-psichedelico/"
+    },
+    {
+     "t": "item",
+     "v": "*FLICKERING PSICHEDELICO*, generative psychedelic flicker, https://jacoponatoli.net/flickering-psichedelico/"
+    },
+    {
+     "t": "item",
+     "v": "*SGUARDO GENITALE*, an eye travelling across nude paintings of every era, https://jacoponatoli.net/sguardo/"
+    },
+    {
+     "t": "item",
+     "v": "*SGUARDO SGUARDO*, an eye searching artworks for the gaze that looks back at the viewer, https://jacoponatoli.net/sguardo-2/"
+    },
+    {
+     "t": "item",
+     "v": "*ENDLESS MOVIE*, endless found footage film, https://jacoponatoli.net/endless-movie/"
+    },
+    {
+     "t": "item",
+     "v": "*LATENT POETRY*, poetic operations in the latent space of an artificial intelligence, https://jacoponatoli.net/latent-poetry/"
     }
    ]
   },
@@ -1193,6 +1278,34 @@ window.CV = {
     {
      "t": "item",
      "v": "*The Median 0*, A5, 22 copies, December 2018."
+    },
+    {
+     "t": "sub",
+     "v": "Blog"
+    },
+    {
+     "t": "year",
+     "v": "2026"
+    },
+    {
+     "t": "item",
+     "v": "*NON C’È PIÙ TEMPO*, jacoponatoli.net/blog, 8 December, https://jacoponatoli.net/blog/non-ce-piu-tempo/"
+    },
+    {
+     "t": "item",
+     "v": "*CUI PRODEST*, jacoponatoli.net/blog, 17 November, https://jacoponatoli.net/blog/cui-prodest/"
+    },
+    {
+     "t": "item",
+     "v": "*LA PIAZZA DEL 30*, jacoponatoli.net/blog, 31 October, https://jacoponatoli.net/blog/la-piazza-del-30/"
+    },
+    {
+     "t": "item",
+     "v": "*KETAMINA*, jacoponatoli.net/blog, 31 October, https://jacoponatoli.net/blog/ketamina/"
+    },
+    {
+     "t": "item",
+     "v": "*AURA*, jacoponatoli.net/blog, 19 October, https://jacoponatoli.net/blog/aura/"
     },
     {
      "t": "sub",

@@ -53,6 +53,10 @@ h1 { font-size: clamp(22px, 5.4vw, 72px); margin: 0; }
 .copy { font: inherit; color: var(--muted); background: none; border: 1px solid var(--line); padding: 1px 8px; cursor: pointer; margin-left: 6px; }
 .copy:hover, .copy:focus-visible { color: var(--hc, var(--red)); border-color: var(--hc, var(--red)); }
 .dl { display: inline-block; align-self: center; color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 6px 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.lang { display: inline-flex; align-self: center; border: 1px solid var(--line); }
+.lang button { font: inherit; font-size: 12px; letter-spacing: 0.12em; background: none; border: 0; color: var(--muted); padding: 6px 10px; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: var(--fg); background: #1a1a1a; }
+.lang button:hover, .lang button:focus-visible { color: var(--hc, var(--red)); outline: none; }
 .dl:hover, .dl:focus-visible { color: var(--hc, var(--red)); border-color: var(--hc, var(--red)); }
 
 
@@ -93,14 +97,25 @@ details > .rows { padding-bottom: clamp(24px, 4vw, 40px); }
 <main class="wrap" id="cv"></main>
 
 <script>
-// carica sempre la versione più recente dei dati (niente copie vecchie in memoria)
+// carica sempre la versione più recente dei dati (niente copie vecchie in memoria): CV inglese e italiano
 (function (start) {
-  var sc = document.createElement("script");
-  sc.src = "cv.js?v=" + Date.now();
-  sc.onload = start;
-  document.head.appendChild(sc);
+  var n = 0, t = Date.now();
+  ["cv.js", "cv-it.js"].forEach(function (f) {
+    var sc = document.createElement("script");
+    sc.src = f + "?v=" + t;
+    sc.onload = function () { if (++n === 2) start(); };
+    document.head.appendChild(sc);
+  });
 })(function () {
-  var d = window.CV, root = document.getElementById("cv");
+  var root = document.getElementById("cv");
+  // lingua: inglese o italiano (?lang=it nel link, altrimenti l'ultima scelta fatta)
+  var LK = "jn-cv-lingua", lang = "en";
+  try { lang = localStorage.getItem(LK) || "en"; } catch (e) {}
+  var q = location.search.match(/[?&]lang=(it|en)/); if (q) lang = q[1];
+  var L = {
+    en: { dl: "↓ Download CV (PDF)", pdf: "Jacopo_Natoli_CV.pdf", edu: "Education", copy: "copy", copied: "copied", home: "Back to home", other: "Italiano" },
+    it: { dl: "↓ Scarica CV (PDF)", pdf: "Jacopo_Natoli_CV_IT.pdf", edu: "Formazione", copy: "copia", copied: "copiato", home: "Torna alla home", other: "English" }
+  };
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   // i link nel testo diventano cliccabili, mostrati con il solo nome del sito
@@ -123,43 +138,59 @@ details > .rows { padding-bottom: clamp(24px, 4vw, 40px); }
     close();
     return h + "</div>";
   }
-
-  var h = '<div class="head"><h1 class="disp">CV</h1><span class="info">' + esc(d.info) + '</span>' +
-          '<a class="dl" href="Jacopo_Natoli_CV.pdf?v=' + Date.now() + '" download="Jacopo_Natoli_CV.pdf">↓ Download CV (PDF)</a></div>';
-  h += '<div class="bio">' + d.bio.split("\n").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
-  h += '<div class="meta">' +
-       '<span><b>email</b> <span id="mail">' + esc(d.contacts.email) + '</span><button class="copy" type="button" id="copy">copy</button></span>' +
-       "</div>";
-
-
   function sec(id, title, body) { return '<details id="' + id + '"><summary><h2 class="disp">' + esc(title) + '</h2></summary>' + body + '</details>'; }
-  h += sec("education", "Education", '<div class="rows">' +
-       d.education.map(function (e) { return '<div class="yr">' + esc(e[0]) + '</div><ul class="items"><li>' + esc(e[1]) + "</li></ul>"; }).join("") + '</div>');
-  d.sections.forEach(function (s) { h += sec(slug(s.title), s.title, rows(s.blocks)); });
-  root.innerHTML = h;
-  root.id = "cv";
 
-  // le sezioni aperte restano aperte tornando sulla pagina (finché si resta sul sito)
+  // le sezioni aperte restano aperte tornando sulla pagina (finché si resta sul sito), in tutte e due le lingue
   var OK = "jn-cv-aperte", aperte = {};
   if (window.jnNuovaVisita) jnNuovaVisita();
   try { aperte = JSON.parse(localStorage.getItem(OK) || "{}") || {}; } catch (e) {}
-  if (location.hash && document.getElementById(location.hash.slice(1))) aperte[location.hash.slice(1)] = 1;
-  Array.prototype.forEach.call(root.querySelectorAll("details"), function (el) {
-    if (aperte[el.id]) el.open = true;
-    el.addEventListener("toggle", function () {
-      if (el.open) aperte[el.id] = 1; else delete aperte[el.id];
-      try { localStorage.setItem(OK, JSON.stringify(aperte)); } catch (e) {}
-    });
-  });
+  if (location.hash && location.hash.length > 1) aperte[location.hash.slice(1)] = 1;
 
-  var btn = document.getElementById("copy");
-  btn.addEventListener("click", function () {
-    var t = document.getElementById("mail").textContent;
-    function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { btn.textContent = "copied"; }, function () { sel(); });
-    else sel();
-    setTimeout(function () { btn.textContent = "copy"; }, 1600);
-  });
+  function render() {
+    var d = lang === "it" ? window.CV_IT : window.CV, l = L[lang];
+    document.documentElement.lang = lang;
+    document.querySelector(".close").setAttribute("aria-label", l.home);
+    var h = '<div class="head"><h1 class="disp">CV</h1><span class="info">' + esc(d.info) + '</span>' +
+            '<a class="dl" href="' + l.pdf + '?v=' + Date.now() + '" download="' + l.pdf + '">' + l.dl + '</a>' +
+            '<span class="lang" role="group" aria-label="Language / Lingua">' +
+            '<button type="button" data-l="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
+            '<button type="button" data-l="it" aria-pressed="' + (lang === "it") + '">IT</button></span></div>';
+    h += '<div class="bio">' + d.bio.split("\n").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+    h += '<div class="meta">' +
+         '<span><b>email</b> <span id="mail">' + esc(d.contacts.email) + '</span><button class="copy" type="button" id="copy">' + l.copy + '</button></span>' +
+         "</div>";
+    h += sec("education", l.edu, '<div class="rows">' +
+         d.education.map(function (e) { return '<div class="yr">' + esc(e[0]) + '</div><ul class="items"><li>' + esc(e[1]) + "</li></ul>"; }).join("") + '</div>');
+    d.sections.forEach(function (s) { h += sec(slug(s.id || s.title), s.title, rows(s.blocks)); });
+    root.innerHTML = h;
+
+    Array.prototype.forEach.call(root.querySelectorAll("details"), function (el) {
+      if (aperte[el.id]) el.open = true;
+      el.addEventListener("toggle", function () {
+        if (el.open) aperte[el.id] = 1; else delete aperte[el.id];
+        try { localStorage.setItem(OK, JSON.stringify(aperte)); } catch (e) {}
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".lang button"), function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.l === lang) return;
+        lang = b.dataset.l;
+        try { localStorage.setItem(LK, lang); } catch (e) {}
+        var y = scrollY; render(); scrollTo(0, y);
+        root.querySelector('.lang button[data-l="' + lang + '"]').focus();
+      });
+    });
+    var btn = document.getElementById("copy");
+    btn.addEventListener("click", function () {
+      var t = document.getElementById("mail").textContent;
+      function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { btn.textContent = l.copied; }, function () { sel(); });
+      else sel();
+      setTimeout(function () { btn.textContent = l.copy; }, 1600);
+    });
+  }
+  render();
+  if (location.hash) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) tgt.scrollIntoView(); }
 });
 </script>
 <script src="../hover.js?v=1792493945"></script>

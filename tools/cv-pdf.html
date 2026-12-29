@@ -34,9 +34,12 @@ b.t { font-weight: 600; font-style: italic; }
 <body>
 <main id="cv"></main>
 <script src="../cv/cv.js"></script>
+<script src="../cv/cv-it.js"></script>
 <script>
 (function () {
-  var d = window.CV, root = document.getElementById("cv");
+  var IT = /lang=it/.test(location.search);
+  if (IT) document.documentElement.lang = "it";
+  var d = IT ? window.CV_IT : window.CV, root = document.getElementById("cv");
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(t) {
     return esc(t).replace(/https?:\/\/[^\s;,]+/g, function (u) {
@@ -59,11 +62,11 @@ b.t { font-weight: 600; font-style: italic; }
   }
   var site = d.contacts.website || "jacoponatoli.net";
   var h = '<header><h1>Jacopo Natoli</h1><div class="contacts">' +
-          '<span>Rome, 1985</span>' +
+          '<span>' + (IT ? 'Roma, 1985' : 'Rome, 1985') + '</span>' +
           '<span><a href="mailto:' + esc(d.contacts.email) + '">' + esc(d.contacts.email) + '</a></span>' +
           '<span><a href="https://' + esc(site) + '">' + esc(site) + '</a></span></div>' +
           '<div class="bio">' + d.bio.split("\n").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div></header>';
-  h += '<section><h2>Education</h2><div class="rows">' +
+  h += '<section><h2>' + (IT ? 'Formazione' : 'Education') + '</h2><div class="rows">' +
        d.education.map(function (e) { return '<div class="yr">' + esc(e[0]) + '</div><ul><li>' + fmt(e[1]) + "</li></ul>"; }).join("") +
        '</div></section>';
   d.sections.forEach(function (s) { h += '<section><h2>' + esc(s.title) + '</h2>' + rows(s.blocks) + '</section>'; });
