@@ -4,150 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jacopo Natoli · News</title>
-<meta name="description" content="Jacopo Natoli: novità sul lavoro, ultimi lavori online, scritti, dottorato, citazioni dalla tesi.">
+<meta name="description" content="Jacopo Natoli: le novità dell'ultimo mese in una pagina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* News: le novità sul lavoro in una pagina sola. Stesso mondo del sito; le voci sono in NEWS qui sotto, la più recente in alto */
+/* News: solo l'ultimo mese, tutto in una schermata, riquadri che si incastrano. Niente scroll:
+   ogni riquadro rimpicciolisce il testo finché ci sta. Le voci sono in NEWS qui sotto. */
 :root {
-  --bg: #000000;
-  --fg: #ffffff;
-  --red: #ff1a1a;
-  --muted: #9a9a9a;
-  --line: #2a2a2a;
+  --bg: #000; --fg: #fff; --red: #ff1a1a; --muted: #9a9a9a; --line: #2a2a2a;
   --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--mono); font-size: 14px; line-height: 1.55;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(56px + env(safe-area-inset-bottom, 0px));
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--mono); overflow: hidden;
+  height: 100dvh; display: flex; flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
 }
-a { color: var(--fg); }
 .disp { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; line-height: 0.9; }
-.close {
-  position: fixed; z-index: 5; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px;
-  font-size: clamp(22px, 5.4vw, 72px); background: var(--bg); padding-left: 8px; text-decoration: none;
-}
+header { display: flex; align-items: baseline; gap: 14px; padding-right: 2.2em; margin-bottom: 10px; }
+h1 { font-size: clamp(22px, min(5.4vw, 7vh), 72px); margin: 0; }
+header span { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.close { position: fixed; z-index: 5; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px;
+  font-size: clamp(22px, min(5.4vw, 7vh), 72px); text-decoration: none; color: var(--fg); }
 .close:hover, .close:focus-visible { color: var(--hc, var(--red)); outline: none; }
-.wrap { max-width: 1100px; }
-h1 { font-size: clamp(22px, 5.4vw, 72px); margin: 0 0 clamp(28px, 6vw, 72px); padding-right: 1.6em; }
-h2 { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-section + section { margin-top: clamp(36px, 6vw, 64px); }
-ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-li a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px;
-  border-top: 1px solid var(--line); padding: 16px 0; text-decoration: none;
+#grid {
+  flex: 1; min-height: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
+  grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "phd  phd  phd  end  end  quo"
+    "phd  phd  phd  end  end  quo"
+    "ncp  ncp  lat  sgu  psi  quo"
+    "sit  tes  lat  amb  psi  pen";
 }
-.name { font-size: clamp(20px, 3.6vw, 44px); line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
-.meta { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; white-space: nowrap; }
-.meta .k { text-transform: uppercase; letter-spacing: 0.12em; }
-li a:hover .name, li a:focus-visible .name, li a:hover .meta, li a:focus-visible .meta { color: var(--hc, var(--red)); }
-li a:focus-visible { outline: none; }
-@media (max-width: 640px) {
-  li a { grid-template-columns: minmax(0, 1fr); }
-  .meta { white-space: normal; }
+.t { background: var(--bg); color: var(--fg); text-decoration: none; overflow: hidden; min-width: 0; min-height: 0;
+  padding: clamp(8px, 1.4vmin, 18px); display: flex; flex-direction: column; justify-content: space-between; gap: 0.4em; }
+a.t:hover .ti, a.t:focus-visible .ti { color: var(--hc, var(--red)); }
+a.t:focus-visible { outline: none; }
+.d { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--mono); }
+.ti { font-size: 1em; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+.x { font-size: max(10px, min(0.3em, 15px)); line-height: 1.4; color: var(--muted); font-family: var(--mono); }
+.q .ti { font-family: var(--mono); font-weight: 400; text-transform: none; font-stretch: 100%; line-height: 1.35; font-size: max(11px, min(0.5em, 22px)); }
+@media (max-width: 700px), (orientation: portrait) {
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr));
+    grid-template-areas: "phd phd" "end end" "ncp lat" "quo quo" "sgu psi" "amb sit" "tes pen";
+  }
 }
-.intro { color: var(--muted); max-width: 60ch; margin: calc(-1 * clamp(14px, 3vw, 44px)) 0 clamp(32px, 5vw, 56px); }
-.n-date { display: block; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
-.n-txt { display: block; color: var(--muted); font-size: 14px; max-width: 64ch; margin-top: 8px; grid-column: 1 / -1; }
-li.plain { border-top: 1px solid var(--line); padding: 16px 0; }
-blockquote { margin: 0; border-top: 1px solid var(--line); padding: 22px 0; }
-blockquote p { font-size: clamp(17px, 2vw, 22px); line-height: 1.5; max-width: 56ch; margin: 0; padding-left: 16px; border-left: 3px solid #555; }
-blockquote cite { display: block; font-style: normal; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; margin: 10px 0 0 19px; }
-.quotes { border-bottom: 1px solid var(--line); }
-.updated { margin-top: 36px; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 </style>
 </head>
 <body>
 <a class="close disp" href="../" aria-label="Torna alla home">×</a>
-<main class="wrap">
-  <h1 class="disp">News</h1>
-  <p class="intro">Cosa sto facendo adesso: lavori nuovi, scritti, ricerca, link. In ordine, dal più recente.</p>
-  <section aria-labelledby="h-ora">
-    <h2 id="h-ora">Novità</h2>
-    <ul id="news"></ul>
-  </section>
-  <section aria-labelledby="h-tesi">
-    <h2 id="h-tesi">Dalla tesi (in corso)</h2>
-    <div class="quotes" id="tesi"></div>
-  </section>
-  <section aria-labelledby="h-pensieri">
-    <h2 id="h-pensieri">Ultimi pensieri</h2>
-    <ul id="pensieri"></ul>
-  </section>
-  <section aria-labelledby="h-giro">
-    <h2 id="h-giro">In giro</h2>
-    <ul id="giro"></ul>
-  </section>
-  <p class="updated">Aggiornato al 29 dicembre 2026</p>
-</main>
+<header><h1 class="disp">News</h1><span>Dicembre 2026</span></header>
+<main id="grid"></main>
 <script>
-// Le voci della pagina. Per aggiungere una novità: una riga in cima a NEWS (data, titolo, testo, link)
+// Solo l'ultimo mese. Ogni voce: a = posto nella griglia, d = data, t = titolo, x = riga breve, u = link, q = citazione
 var NEWS = [
-  { d: "29 dicembre 2026", t: "Sito in due lingue", x: "Il CV ora è anche in italiano (switch IT/EN, PDF in tutte e due le lingue). Gli articoli del blog si leggono anche in inglese. Nel portfolio ogni lavoro ha il suo link.", u: "../cv/" },
-  { d: "26 dicembre 2026", t: "ENDLESS MOVIE", x: "Un film found footage infinito: ogni scena conclude l’azione della precedente. Il film esiste solo quando qualcuno lo guarda, il timer avanza per tutti insieme. Nato da Gli algoritmi del capitale di Matteo Pasquinelli.", u: "../endless-movie/" },
-  { d: "Dicembre 2026", t: "LATENT POETRY", x: "Operazioni poetiche nello spazio latente di un’intelligenza artificiale: gli scarti, le parole che la macchina non sceglie.", u: "../latent-poetry/" },
-  { d: "Dicembre 2026", t: "SGUARDO GENITALE · SGUARDO SGUARDO", x: "Un occhio attraversa i nudi dipinti di ogni epoca; un altro cerca nelle opere lo sguardo che ci guarda.", u: "../sguardo/" },
-  { d: "Dicembre 2026", t: "AMBIENET S", x: "Variazione di AMBIENET: musica ambient e minimale infinita, con sensori sparsi nel mondo.", u: "../ambient-s/" },
-  { d: "19 dicembre 2026", t: "Comincio a scrivere la tesi", x: "Generative Post Internet Poetry. Rete, codice, ambiente nell’orizzonte dell’automa cognitivo. Dettata a voce, in collaborazione con l’IA. Qualche passo qui sotto." },
-  { d: "11 dicembre 2026", t: "Dottorato all’Accademia di Belle Arti di Bologna", x: "Ho vinto il dottorato in Linguaggi, materiali, processi e sostenibilità nella produzione artistica contemporanea (XLII ciclo), con il progetto Generative Post Internet Poetry." },
-  { d: "8 dicembre 2026", t: "NON C’È PIÙ TEMPO", x: "Diario orale dettato a un’intelligenza artificiale, dalla colazione a notte. Appunti per una politica del buffering.", u: "../blog/non-ce-piu-tempo/" },
-  { d: "Dicembre 2026", t: "PSICHEDELICO · MANDALA · FLICKERING", x: "Tre lavori psichedelici: animazione infinita dalla Pittura Stocastica di Sergio Lombardo, un mandala generativo, un flicker.", u: "../psichedelico/" },
-  { d: "17 novembre 2026", t: "CUI PRODEST", x: "La mail del “Misoginistan” in 6.300 scuole e gli sgomberi delle occupazioni. A chi giova?", u: "../blog/cui-prodest/" },
-  { d: "Novembre 2026", t: "AMBIENET", x: "Generatore infinito di musica ambient fatto con suoni presi da internet.", u: "../ambienet/" },
-  { d: "Novembre 2026", t: "MOSTRAI · SLOGAN · PERSONA · DEEP", x: "Un volto mostruoso sempre diverso; un generatore di slogan di protesta; volti che non esistono mescolati al tuo; un mare fatto dall’IA che si disgrega.", u: "https://jacoponatoli.github.io/MOSTRAI/" },
-  { d: "31 ottobre 2026", t: "KETAMINA · LA PIAZZA DEL 30", x: "Un ipertesto con un link diverso per ogni parola. Il corteo del 30 ottobre a Roma, con 17 registrazioni dalla piazza.", u: "../blog/" },
-  { d: "19 ottobre 2026", t: "AURA", x: "Il primo articolo del blog: le battaglie d’aura, Benjamin, i meme e la piazza.", u: "../blog/aura/" },
-  { d: "Ottobre 2026", t: "BRAIN RIOT · Poesia la notizia · Image of the Day · PLAYPLAYPLAYPLAY", x: "I primi lavori onlife: rivolte da tutto il mondo, i titoli dei giornali montati in poesia, una foto al giorno dalle prime pagine, un flusso di frammenti da archivi aperti.", u: "../#online" },
-  { d: "15 giugno 2026", t: "Surfing the Scrolling", x: "Performance con John Cascone a Supernova, Roma, a cura di Niccolò Giacomazzi.", u: "../portfolio/#performances" },
-  { d: "2026", t: "Tempo Perso e Post Ex", x: "Fondo la casa editrice Tempo Perso. Divento presidente di Post Ex, lo spazio indipendente di cui faccio parte dal 2021." },
-  { d: "24 gennaio – 5 aprile 2026", t: "Ambigua", x: "Personale al CAOS – Centro Arti Opificio Siri di Terni, a cura di Chiara Ronchini e Post Ex.", u: "../portfolio/#exhibitions/ambigua" }
-];
-var TESI = [
-  { q: "L’IA può fare da ponte tra il pensiero-lavoro umano e l’archivio-foresta dell’internet per la creazione di componimenti di poesia generativa dove macchina, umano e altri viventi partecipano alla stessa scrittura e l’autore è un dispositivo diffuso tra più agenti." },
-  { q: "Considero qui Internet (ancora) come un archivio vivente della memoria collettiva, general intellect, intelligenza sociale (intelligenza aliena?), mutevole-mutante, abitata da umani e da bot, una foresta sintetica con cui accendere nuove connessioni di senso." },
-  { q: "La poesia fa parlare il linguaggio stesso, qualunque esso sia. Nel parlarlo ne esplora i limiti festosi: i suoi tratti ambigui, le sue contraddizioni, le sue potenzialità, i suoi eccessi." },
-  { q: "È possibile immaginare un’architettura open source e cooperativa, in cui comando e controllo siano distribuiti, peer-to-peer, peer-reviewed?" }
-];
-var PENSIERI = [
-  { t: "Decelerare dentro, non fuori", u: "../blog/non-ce-piu-tempo/" },
-  { t: "Evviva il buffering", u: "../blog/non-ce-piu-tempo/" },
-  { t: "Nessuno strumento è neutro", u: "../blog/non-ce-piu-tempo/" },
-  { t: "Riprendiamoci le battaglie d’aura: rincantiamoci", u: "../blog/non-ce-piu-tempo/" },
-  { t: "Voi, con la ketamina, fate le prove generali", u: "../blog/ketamina/" }
-];
-var GIRO = [
-  { t: "Quando le immagini non dicono tutto", m: "Umbria7, su Ambigua", u: "https://umbria7.it/2026/01/quando-le-immagini-non-dicono-tutto-jacopo-natoli-accende-il-dubbio-al-caos/" },
-  { t: "Substack", m: "il blog anche lì", u: "https://jacoponatoli.substack.com" },
-  { t: "Post Ex su Frieze", m: "gli spazi gestiti da artisti a Roma", u: "https://www.frieze.com/article/whats-behind-boom-romes-artist-run-spaces" },
-  { t: "Comunità divergenti", m: "Arianna Desideri, Roots§Routes", u: "https://www.roots-routes.org/comunita-divergenti-e-pratiche-artistiche-di-cura-tre-esempi-di-arianna-desideri/" },
-  { t: "L’indicibile. Volume I", m: "Kunstverein", u: "https://kunstverein.it/pubblicazioni/l-indicibile-volume-i" }
+  { a: "phd", d: "11 dicembre", t: "Dottorato all’Accademia di Belle Arti di Bologna", x: "Con il progetto Generative Post Internet Poetry. Rete, codice, ambiente." },
+  { a: "end", d: "26 dicembre", t: "Endless Movie", x: "Film found footage infinito: ogni scena conclude la precedente. Esiste solo se qualcuno lo guarda.", u: "../endless-movie/" },
+  { a: "quo", q: 1, d: "Dalla tesi", t: "«L’IA può fare da ponte tra il pensiero-lavoro umano e l’archivio-foresta dell’internet: macchina, umano e altri viventi partecipano alla stessa scrittura e l’autore è un dispositivo diffuso tra più agenti.»" },
+  { a: "ncp", d: "8 dicembre · blog", t: "Non c’è più tempo", x: "Diario orale dettato a un’IA. Appunti per una politica del buffering.", u: "../blog/non-ce-piu-tempo/" },
+  { a: "lat", d: "Dicembre", t: "Latent Poetry", x: "Poesia negli scarti dello spazio latente di un’IA.", u: "../latent-poetry/" },
+  { a: "sgu", d: "Dicembre", t: "Sguardo genitale · Sguardo sguardo", u: "../sguardo/" },
+  { a: "psi", d: "Dicembre", t: "Psichedelico · Mandala · Flickering", x: "Dalla Pittura Stocastica di Sergio Lombardo.", u: "../psichedelico/" },
+  { a: "amb", d: "Dicembre", t: "Ambienet\u00a0S", u: "../ambient-s/" },
+  { a: "sit", d: "29 dicembre", t: "Sito in due lingue", x: "CV e blog anche in inglese.", u: "../cv/" },
+  { a: "tes", d: "19 dicembre", t: "Comincio la tesi" },
+  { a: "pen", q: 1, d: "Ultimo pensiero", t: "Decelerare dentro, non fuori.", u: "../blog/non-ce-piu-tempo/" }
 ];
 (function () {
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function ext(u) { return /^https?:/.test(u); }
-  function host(u) { return u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; }
-  document.getElementById("news").innerHTML = NEWS.map(function (n) {
-    var inner = '<span><span class="n-date">' + esc(n.d) + '</span><span class="name disp">' + esc(n.t) + '</span></span>' +
-      (n.u ? '<span class="meta">' + (ext(n.u) ? host(n.u) + " ↗" : "→") + '</span>' : '<span></span>') +
-      '<span class="n-txt">' + esc(n.x) + '</span>';
-    return n.u ? '<li><a href="' + esc(n.u) + '"' + (ext(n.u) ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a></li>'
-               : '<li class="plain" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px">' + inner + '</li>';
+  var g = document.getElementById("grid");
+  g.innerHTML = NEWS.map(function (n) {
+    var tag = n.u ? 'a href="' + esc(n.u) + '"' : 'div';
+    return '<' + tag + ' class="t' + (n.q ? ' q' : '') + '" style="grid-area:' + n.a + '">' +
+      '<span class="d">' + esc(n.d) + '</span><span class="ti disp">' + esc(n.t) + '</span>' +
+      (n.x ? '<span class="x">' + esc(n.x) + '</span>' : '') + '</' + (n.u ? 'a' : 'div') + '>';
   }).join("");
-  document.getElementById("tesi").innerHTML = TESI.map(function (t) {
-    return '<blockquote><p>' + esc(t.q) + '</p><cite>Jacopo Natoli, Generative Post Internet Poetry, tesi di dottorato in corso, dicembre 2026</cite></blockquote>';
-  }).join("");
-  document.getElementById("pensieri").innerHTML = PENSIERI.map(function (p) {
-    return '<li><a href="' + esc(p.u) + '"><span class="name disp">' + esc(p.t) + '</span><span class="meta">blog →</span></a></li>';
-  }).join("");
-  document.getElementById("giro").innerHTML = GIRO.map(function (g) {
-    return '<li><a href="' + esc(g.u) + '" target="_blank" rel="noopener"><span class="name disp">' + esc(g.t) + '</span><span class="meta">' + esc(g.m) + ' · ' + host(g.u) + ' ↗</span></a></li>';
-  }).join("");
+  // ogni riquadro: il testo più grande possibile che ci stia senza uscire
+  function fit() {
+    Array.prototype.forEach.call(g.children, function (t) {
+      var lo = 8, hi = 160;
+      while (hi - lo > 1) {
+        var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px";
+        if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) hi = mid; else lo = mid;
+      }
+      t.style.fontSize = lo + "px";
+    });
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 80); });
 })();
 </script>
 <script src="../hover.js?v=1792493945"></script>
