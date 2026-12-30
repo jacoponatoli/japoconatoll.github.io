@@ -146,7 +146,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   var items = Array.prototype.map.call(document.querySelectorAll(".float"), function (el) {
     // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
     var href = el.getAttribute("href") || "";
-    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^portfolio\//.test(href) ? "zigzag" : /^links\//.test(href) ? "links" : "";
+    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "spirale" : /^portfolio\//.test(href) ? "zigzag" : /^links\//.test(href) ? "links" : "";
     // Blog va piano e ogni tanto si ferma, come chi legge
     var lento = /^blog\//.test(href);
     // CV (la più piccola) si muove libera, ma quando tocca un bordo fa un giro su se stessa
@@ -209,7 +209,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     if (it.x <= 0) { it.x = 0; it.zx = it.dir; } if (it.x >= mw) { it.x = mw; it.zx = -it.dir; }
     if (it.y <= 0) { it.y = 0; it.zy = it.dir; } if (it.y >= mh) { it.y = mh; it.zy = -it.dir; }
   }
-  // spirale che parte dal centro (ora non usata), si allarga fino ai bordi e poi rientra verso il centro, di continuo
+  // (la diagonale ora non la usa nessuna parola), si allarga fino ai bordi e poi rientra verso il centro, di continuo
   function aSpirale(it, dist) {
     var cx = (W - it.w) / 2, cy = (H - it.h) / 2, R = Math.max(10, Math.min(cx, cy));
     var giri = 4;                                   // giri per andare dal centro al bordo
