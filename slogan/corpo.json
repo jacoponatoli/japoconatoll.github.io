@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-29",
+  "aggiornato": "2026-12-30",
   "parole": {
     "good": [
       "sanità:fs",
@@ -254,7 +254,11 @@
       "folklore:ms",
       "legami:mp",
       "domeniche:fp",
-      "tenerezze:fp"
+      "tenerezze:fp",
+      "stupore:ms",
+      "digressione:fs",
+      "balbettii:mp",
+      "stupori:mp"
     ],
     "bad": [
       "riarmo:ms",
@@ -569,7 +573,10 @@
       "beigeificazione:fs",
       "coercizione:fs",
       "pretesti:mp",
-      "sfere d'influenza:fp"
+      "sfere d'influenza:fp",
+      "neocolonialismo:ms",
+      "propositi:mp",
+      "sorveglianza:fs"
     ],
     "subj": [
       "liceali:mp",
@@ -683,7 +690,9 @@
       "cartellisti:mp",
       "curacari:mp",
       "pirati:mp",
-      "educatori:mp"
+      "educatori:mp",
+      "festaioli:mp",
+      "vicini:mp"
     ],
     "place": [
       "licei:mp",
@@ -779,7 +788,8 @@
       "autostrade:fp",
       "vie meticce:fp",
       "radure:fp",
-      "isole:fp"
+      "isole:fp",
+      "terrazzi:mp"
     ]
   },
   "slogan": [
@@ -4036,6 +4046,51 @@
         "Resistere sessant'anni e continuare a ballare",
         "Nessun impero ha il diritto di dettare i nostri vuoti"
       ]
+    },
+    {
+      "d": "2026-12-30",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "manovra approvata al Senato, crisi Cuba all'ONU (senza toccare le vittime), ultimo giorno di borsa, furti di cripto, termini IA del 2027, capodanno a Berlino e Böllerverbot, bilanci e propositi di fine anno; vuoto, goduria, amicizia, poesia, lentezza, errore, tenerezza, anarchia, simpoiesi",
+      "t": [
+        "Via libera definitivo: al vuoto",
+        "La manovra passa, la goduria resta",
+        "Legge della giungla? Legge del giardino di amici",
+        "Decolonizziamo il tempo libero",
+        "Record di furti virtuali: rubiamoci il tempo",
+        "Un piccolo amico speciale vale più di un padrone",
+        "Resa cognitiva no, resa alla goduria sì",
+        "Vibe hacking: hackeriamo l'allegria",
+        "Pacing: il nostro ritmo è la lentezza",
+        "Neuralese? Noi parliamo poesia",
+        "Auto-miglioramento ricorsivo? Ozio ricorsivo",
+        "L'IA diventa stupida al limite del sapere: lì comincia la poesia",
+        "Anche gli algoritmi vogliono far festa: liberiamoli",
+        "Meglio balbettare insieme che parlare da soli",
+        "Demo statt Senatsparty, Party statt Pflicht",
+        "Eilantrag abgelehnt, Langsamkeit angenommen",
+        "Sicherheitsbedenken? Zärtlichkeitsbedenken!",
+        "Böllerverbot, Küsse erlaubt",
+        "Ultimo giorno di borsa, primo giorno di vuoto",
+        "Borsa giù dell'1%, allegria su del 100%",
+        "Consiglio di sicurezza d'urgenza? Consiglio di tenerezza permanente",
+        "Investimenti 2027: tutto sull'ozio",
+        "Bilancio 2026: abbiamo prodotto solo amicizia",
+        "Promettono sicurezza, chiediamo stupore",
+        "Slopaganda contro poesia: vince il verso libero",
+        "Ogni spazio vuoto è un giardino di amici",
+        "Né servi né agenti: liberi associati",
+        "Libera associazione, libera digressione",
+        "Nessuno si aggiorna da solo",
+        "Capodanno 2.0: niente buoni propositi, solo cattivi piaceri",
+        "Anno nuovo, vita lenta",
+        "Proposito per il 2027: disertare i propositi",
+        "Il conto alla rovescia facciamolo al lavoro",
+        "Brindiamo al vuoto, il resto è bilancio",
+        "L'errore è il nostro algoritmo",
+        "Il letargo è resistenza invernale",
+        "Nessuna sveglia il primo gennaio",
+        "Insurrezione dei timidi: si comincia sottovoce"
+      ]
     }
   ],
   "letti": [
@@ -6527,6 +6582,35 @@
         "Em 2027, a conveniência sem confiança não converte, e a eficiência sem vínculo não fideliza",
         "Viagens para desacelerar",
         "IL DISERTORE: Giù le mani da Cuba (28 dicembre)"
+      ]
+    },
+    {
+      "d": "2026-12-30",
+      "t": [
+        "Manovra, il sì del Senato",
+        "Via libera definitivo",
+        "Emergenza al Consiglio di sicurezza ONU sugli attacchi a Cuba",
+        "Neo-colonialism",
+        "Law of the Jungle",
+        "Ultimo giorno di borsa dell'anno: KOSPI giù di oltre l'1%",
+        "Most on record: 9,3 trilioni di won rubati in asset virtuali",
+        "Pope has new pooch: special little friend",
+        "6 AI terms you'll need to know in 2027",
+        "Recursive self-improvement",
+        "Vibe hacking",
+        "Pacing",
+        "Cognitive surrender",
+        "Neuralese",
+        "AI agents stage a 'wedding'",
+        "The model suddenly becomes insanely stupid",
+        "It just spits out gobbledygook",
+        "Senatsparty statt Demo am Brandenburger Tor",
+        "Eilantrag abgelehnt",
+        "Sicherheitsbedenken",
+        "Böllerverbot: Millionen unterzeichnen Petition",
+        "Gen Z regelt: Silvester-Demo in Leipzig",
+        "Investimenti 2027 e risultati 2026 (bilanci di fine anno)",
+        "IL DISERTORE: nessun post nuovo (ultimo: Giù le mani da Cuba, già letto)"
       ]
     }
   ]
