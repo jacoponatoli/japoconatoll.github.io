@@ -145,8 +145,9 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
 
   var items = Array.prototype.map.call(document.querySelectorAll(".float"), function (el) {
     // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
-    var mode = /news\/$/.test(el.getAttribute("href") || "") ? "bordo" : el.id === "online-btn" ? "diagonale" : "";
-    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0 };
+    var href = el.getAttribute("href") || "";
+    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^cv\//.test(href) ? "spirale" : "";
+    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1 };
   });
   // percorsi fissi: chi ha un percorso non viene spinto dagli altri (sono gli altri a rimbalzarci contro)
   function fixed(it) { return it.hold || !!it.mode; }
@@ -158,6 +159,19 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     else if (d < mw + mh) { it.x = mw; it.y = d - mw; }
     else if (d < 2 * mw + mh) { it.x = mw - (d - mw - mh); it.y = mh; }
     else { it.x = 0; it.y = mh - (d - 2 * mw - mh); }
+  }
+  // CV: spirale che parte dal centro, si allarga fino ai bordi e poi rientra verso il centro, di continuo
+  function aSpirale(it, dist) {
+    var cx = (W - it.w) / 2, cy = (H - it.h) / 2, R = Math.max(10, Math.min(cx, cy));
+    var giri = 4;                                   // giri per andare dal centro al bordo
+    var da = dist / Math.max(it.r, R * 0.12);       // velocità quasi costante anche vicino al centro
+    it.a += da;
+    it.r += it.dr * R * da / (giri * 2 * Math.PI);
+    if (it.r >= R) { it.r = R; it.dr = -1; }
+    if (it.r <= 0) { it.r = 0; it.dr = 1; }
+    // ellisse: si allarga di più in orizzontale sugli schermi larghi
+    it.x = cx + Math.cos(it.a) * it.r * (cx / R);
+    it.y = cy + Math.sin(it.a) * it.r * (cy / R);
   }
   // angolo, centro, angolo opposto, centro, un altro angolo... (alto-sx, basso-dx, alto-dx, basso-sx)
   var TAPPE = [[0, 0], [0.5, 0.5], [1, 1], [0.5, 0.5], [1, 0], [0.5, 0.5], [0, 1], [0.5, 0.5]];
@@ -225,6 +239,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       if (it.hold) continue;
       if (it.mode === "bordo") { lungoIlBordo(it, dist * 0.8); continue; }
       if (it.mode === "diagonale") { inDiagonale(it, dist * 0.8); continue; }
+      if (it.mode === "spirale") { aSpirale(it, dist * 0.8); continue; }
       it.x += it.vx * dist; it.y += it.vy * dist;
       if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
       if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.vx = -Math.abs(it.vx); }
