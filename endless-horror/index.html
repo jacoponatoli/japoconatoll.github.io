@@ -22,7 +22,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 #buio { background: #000; opacity: 1; z-index: 50; }
 #lampo { background: #fff; opacity: 0; z-index: 52; }
 #vig { z-index: 51; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); }
-#grana { z-index: 53; width: 100%; height: 100%; opacity: .16; }
+#grana { z-index: 53; width: 100%; height: 100%; opacity: .26; mix-blend-mode: overlay; }
 #sotto { position: fixed; left: 0; right: 0; bottom: 0; height: var(--sotto); box-sizing: border-box; padding: 0 max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; color: #8a8a8a; }
 #sotto button { font: inherit; color: #8a8a8a; background: none; border: 0; padding: 8px 0 8px 14px; cursor: pointer; }
 #sotto button:hover, #sotto button:focus-visible { color: #fff; }
@@ -40,7 +40,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 </style>
 </head>
 <body>
-<div id="film" aria-label="Endless Horror"><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="192" height="108"></canvas></div>
+<div id="film" aria-label="Endless Horror"><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="480" height="270"></canvas></div>
 <div id="modo"></div>
 <div id="sotto"><span id="timer">iniziato il 30.12.2026 · <span id="ore">00:00:00</span></span><span id="tasti"><button type="button" id="suono" aria-pressed="false">suono</button><button type="button" id="info">about</button></span></div>
 <section id="su" hidden aria-label="about">
@@ -64,7 +64,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <dt>spavento</dt><dd>Prima il silenzio. Poi.</dd>
 <dt>buio</dt><dd>Solo il suono: un respiro, dei passi, un cuore.</dd>
 </dl>
-<p>La colonna sonora è generata dal vivo, senza dialoghi: bordoni, cluster, metallo, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Si accende toccando lo schermo o premendo un tasto.</p>
+<p>La colonna sonora è generata dal vivo, senza dialoghi: bordoni, cluster, metallo, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
 <p>Contiene spaventi improvvisi, suoni forti e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
 <p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
 <p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto): <span id="fonti"></span></p>
@@ -309,23 +309,27 @@ function giro(ora) {
 }
 
 /* ---------- la grana ---------- */
-const gc = $('grana').getContext('2d'), gi = gc.createImageData(192, 108);
-setInterval(() => { if (document.hidden) return; const d = gi.data; for (let i = 0; i < d.length; i += 4) { const x = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = x; d[i + 3] = 255; } gc.putImageData(gi, 0, 0); }, 90);
+/* una grana fine e morbida, come quella della pellicola: otto fotogrammi preparati all'inizio, che girano a 24 al secondo */
+const gc = $('grana').getContext('2d'), GR = Array.from({ length: 8 }, () => { const im = gc.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { const x = 128 + (Math.random() + Math.random() + Math.random() - 1.5) * 70; d[i] = d[i + 1] = d[i + 2] = x; d[i + 3] = 255; } return im; });
+let gk = 0; setInterval(() => { if (document.hidden) return; gk = (gk + 1 + (Math.random() * 6 | 0)) % GR.length; gc.putImageData(GR[gk], 0, 0); }, 42);
 
 /* ---------- i comandi ---------- */
-function suono(x) { A.on = x; if (x) { A.avvia(); A.tensione(tens); } A.volume(x); $('suono').setAttribute('aria-pressed', x); $('suono').textContent = x ? 'muto' : 'suono'; }
-$('suono').onclick = e => { e.stopPropagation(); suono(!A.on); };
-let primo = true; const sveglia1 = e => { if (!primo) return; primo = false; if (e && e.target && e.target.id === 'suono') return; suono(true); };
+const etichetta = () => { const s = A.on && A.ctx && A.ctx.state === 'running'; $('suono').setAttribute('aria-pressed', s); $('suono').textContent = s ? 'muto' : 'suono'; };
+function suono(x) { A.on = x; if (x) { A.avvia(); A.ctx.onstatechange = etichetta; A.ctx.resume().catch(() => {}); A.tensione(tens); } A.volume(x); etichetta(); }
+$('suono').onclick = e => { e.stopPropagation(); primo = false; suono(!(A.on && A.ctx && A.ctx.state === 'running')); };
+let primo = true; const sveglia1 = e => { if (!primo) return; primo = false; if (e && e.target && e.target.id === 'suono') return; if (A.on && A.ctx) A.ctx.resume(); else suono(true); };
 addEventListener('pointerdown', sveglia1); addEventListener('keydown', e => { if (e.key.toLowerCase() !== 's') sveglia1(e); });
 const apri = x => { $('su').hidden = !x; (x ? $('chiudi') : $('info')).focus({ preventScroll: true }); };
 $('info').onclick = e => { e.stopPropagation(); apri(true); }; $('chiudi').onclick = () => apri(false);
-addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'escape') apri(false); if (k === 's') suono(!A.on); if (k === 'i') $('modo').style.display = $('modo').style.display === 'block' ? 'none' : 'block';
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'escape') apri(false); if (k === 's') { primo = false; suono(!(A.on && A.ctx && A.ctx.state === 'running')); } if (k === 'i') $('modo').style.display = $('modo').style.display === 'block' ? 'none' : 'block';
   if (k === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); } });
 let zz; const quieta = () => { document.body.classList.remove('quieto'); clearTimeout(zz); zz = setTimeout(() => document.body.classList.add('quieto'), 2600); }; ['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, quieta, { passive: true })); quieta();
 document.addEventListener('visibilitychange', () => { tPrec = 0; if (document.hidden) { for (const h of TESTE) h.v.pause(); segna(T); if (A.ctx) A.ctx.suspend(); } else { if (cur && cur.h) cur.h.v.play().catch(() => {}); if (A.ctx && A.on) A.ctx.resume(); } });
 let blocco; const veglia = () => { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(w => blocco = w).catch(() => {}); }; document.addEventListener('visibilitychange', veglia); veglia();
 window.__EH = { get tens() { return tens; }, set tens(x) { tens = x; }, coda, FIG, A, get cur() { return cur; } };
 prepara(); requestAnimationFrame(giro);
+/* il suono parte da solo quando il browser lo permette; altrimenti il film resta muto fino al primo tocco o tasto */
+try { suono(true); if (A.ctx && A.ctx.state !== 'running') { A.ctx.resume().catch(() => {}); } } catch (e) {}
 })();
 </script>
 </body>
