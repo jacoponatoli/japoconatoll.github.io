@@ -47,7 +47,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
 <div>
 <h1>Endless Horror</h1>
-<p>Un film dell'orrore senza fine. Non ci sono mostri: le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
+<p>Un film dell'orrore senza fine. Le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte, e in mezzo i volti e le ombre del cinema dell'orrore muto: Caligari, Nosferatu, il Golem, il Fantasma dell'Opera, Faust, il Gobbo di Notre-Dame, l'Uomo che ride, il Gabinetto delle figure di cera, lo Studente di Praga, Méliès. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
 <p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
 <p>Il montaggio segue la grammatica della paura. Una tensione sale e scende, e decide quale figura arriva.</p>
 <dl>
@@ -67,7 +67,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <p>La colonna sonora è generata dal vivo, senza dialoghi: bordoni, cluster, metallo, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
 <p>Contiene spaventi improvvisi, suoni forti e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
 <p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
-<p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto): <span id="fonti"></span></p>
+<p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto), tutti di pubblico dominio: <span id="fonti"></span></p>
 <p class="fonti">Jacopo Natoli, 2026</p>
 </div>
 </section>
@@ -76,8 +76,8 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 'use strict';
 const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const dati = await (await fetch('h.json?v=1')).json(), CL = dati.clip;
-$('fonti').textContent = dati.film.map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
+const dati = await (await fetch('h.json?v=2')).json(), CL = dati.clip;
+$('fonti').textContent = dati.film.filter(f => f[0]).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
 
 /* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
 const PASSO = 10, BASE = 'https://abacus.jasoncameron.dev/', CHIAVE = 'jacoponatoli-net/endless-horror';
@@ -169,7 +169,9 @@ let ultimoCarillon = 0; A.carillonLibero = () => { if (A.on && tens < .4 && Date
 /* ---------- LE IMMAGINI ---------- */
 const POOL = { l: [], v: [], g: [], c: [], q: [] }; CL.forEach(c => { for (const k of c.k) POOL[k].push(c); });
 const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 160) recenti.shift(); };
-function scegli(cat, filtro = () => true) {
+const ORRORE = c => c.f >= 204;   /* i film dell'orrore muti */
+function scegli(cat, filtro = () => true, orrore = 0) {
+  if (orrore && Math.random() < orrore) { const L = cat.split('').flatMap(k => POOL[k]).filter(c => ORRORE(c) && !recenti.includes(c.id) && filtro(c)); if (L.length) { const c = pick(L); usa(c); return c; } }
   const cats = cat.split(''); let L = cats.flatMap(k => POOL[k]).filter(c => !recenti.includes(c.id) && filtro(c));
   if (!L.length) L = cats.flatMap(k => POOL[k]); const c = pick(L); usa(c); return c;
 }
@@ -181,10 +183,10 @@ function inquadratura(c, o = {}) {   // r: velocità; d: durata sullo schermo; z
 let tens = .1, ultimoSpavento = -1e9, ultimoLampo = -1e9, orologio = 0;
 const FIG = {
   attesa() {
-    const c = scegli('l', c => c.m < .35), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13));
+    const c = scegli('l', c => c.m < .35, .35), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13));
     const sh = inquadratura(c, { r, d, z0: 1.02, z1: rnd(1.15, 1.4), b0: rnd(.35, .55), b1: rnd(.15, .4), ev: [[0, () => A.tensione(tens)]] });
     if (Math.random() < .35) sh.ev.push([rnd(1, 3), () => A.shepard(d - 1)]);
-    if (Math.random() < .3 + tens * .5) { const v = scegli('v'); sh.g = { c: v, a: rnd(d * .4, d * .8), b: 0, op: rnd(.22, .4) }; sh.g.b = sh.g.a + rnd(.12, .4); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => Math.random() < .5 && A.sussurro(1.2)]); }
+    if (Math.random() < .3 + tens * .5) { const v = scegli('v', undefined, .6); sh.g = { c: v, a: rnd(d * .4, d * .8), b: 0, op: rnd(.22, .4) }; sh.g.b = sh.g.a + rnd(.12, .4); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => Math.random() < .5 && A.sussurro(1.2)]); }
     if (Math.random() < .3) sh.ev.push([rnd(2, d - 1), () => A.passi(Math.floor(rnd(3, 7)))]);
     tens += .08; return [Object.assign({ nome: 'attesa' }, sh)];
   },
@@ -219,7 +221,7 @@ const FIG = {
   },
   avvicinamento() {
     const n = Math.floor(rnd(4, 6)), L = [], bpm = rnd(62, 75);
-    for (let k = 0; k < n; k++) { const c = scegli(k < n - 1 ? 'vg' : 'v'), r = rnd(.5, .8), z = 1 + k * .45; L.push(inquadratura(c, { r, d: clamp(3.4 - k * .45, 1, 4), z0: z, z1: z + .3, ox: 50, oy: 38, b0: .25, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 14, 3)]] })); }
+    for (let k = 0; k < n; k++) { const c = scegli(k < n - 1 ? 'vg' : 'v', undefined, .5), r = rnd(.5, .8), z = 1 + k * .45; L.push(inquadratura(c, { r, d: clamp(3.4 - k * .45, 1, 4), z0: z, z1: z + .3, ox: 50, oy: 38, b0: .25, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 14, 3)]] })); }
     tens += .2; return L;
   },
   intermittenza() {
@@ -235,7 +237,7 @@ const FIG = {
     // prima il silenzio, su un'immagine ferma o sul nero; poi un volto, grande, e il colpo
     const prima = Math.random() < .5 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
     L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
-    const v = scegli('v'), lampo = orologio - ultimoLampo > 40;
+    const v = scegli('v', undefined, .7), lampo = orologio - ultimoLampo > 40;
     L.push(inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, nome: 'spavento', ev: [[0, A.spavento]] }));
     if (lampo) ultimoLampo = orologio;
     L.push(buio(rnd(1.5, 3), 'spavento', [[.4, () => Math.random() < .5 && A.respiro(1, .3)]]));
