@@ -157,17 +157,17 @@ const paInt=()=>S.scale.includes(7)?7:S.scale.includes(5)?5:S.scale[S.scale.leng
 
 /* scene colours: what each scene leans towards */
 const COLORS={
-  ambient:{w:.18,scales:WEST,ia:{ambient:.38,drone:.2,indian:.14,nature:.1,tibet:.08,japan:.06,piano:.04},
+  ambient:{w:.18,scales:WEST,ia:{ambient:.34,drone:.18,indian:.12,nature:.08,tibet:.07,japan:.05,piano:.04,aporee:.16},
     prob:{soundtrack:0.2,forecast:0.12,violins:0.2,themes:0.15,dub:0.12,techno:0.12,haunt:0.3,animals:0.25,fauna:0.35,jazz:0.25,guitar:0.3,winds:0.15,windsclean:0.1,organ:0.12,sacred:0.2,drone:.8,loops:.7,arp:.1,phase:.08,data:0.24,radio:.5,archive:.6,grains:.45,tanpura:.05,piano:.2,voices:.3,net:.4,hum:.35,city:.4,bigdrone:.5,nature:.35,sho:.1,airwaves:.3,tanpura:.15,phrase:.35,bowls:.25,chant:.08,classical:.3,slogan:.3,binaural:.45,remnant:.35,cosmos:.35,mantra:.15,gen2:.5,song:.35,static:.3,animals:.3}},
-  indian:{w:.27,raga:true,ia:{indian:.8,drone:.1,ambient:.1},
+  indian:{w:.27,raga:true,ia:{indian:.74,drone:.1,ambient:.08,aporee:.08},
     prob:{soundtrack:0.03,forecast:0.03,violins:0.1,themes:0.03,dub:0.03,techno:0.0,haunt:0.04,animals:0.1,fauna:0.18,jazz:0.05,guitar:0.05,winds:0.12,windsclean:0.15,organ:0.03,sacred:0.08,drone:.6,loops:.2,data:0.12,radio:.4,archive:.7,grains:.35,tanpura:.95,alap:.7,piano:.08,voices:.2,net:.15,hum:.1,city:.2,bigdrone:.2,nature:.2,airwaves:.2,phrase:.45,bowls:.15,classical:.05,slogan:.2,binaural:.3,remnant:.1,cosmos:.15,mantra:.5,gen2:.25,song:.3,static:.1,animals:.2}},
-  piano:{w:.1,scales:PIANOSC,ia:{piano:.75,ambient:.15,nature:.1},
+  piano:{w:.1,scales:PIANOSC,ia:{piano:.7,ambient:.14,nature:.08,aporee:.08},
     prob:{soundtrack:0.3,forecast:0.1,violins:0.3,themes:0.25,dub:0.06,techno:0.06,haunt:0.28,animals:0.08,fauna:0.12,jazz:0.3,guitar:0.25,winds:0.15,windsclean:0.1,organ:0.5,sacred:0.15,drone:.65,loops:.35,phase:.06,data:0.14,radio:.35,archive:.65,grains:.4,piano:.95,voices:.25,net:.25,hum:.3,city:.3,bigdrone:.15,nature:.3,airwaves:.3,phrase:.3,bowls:.1,remnant:.7,cosmos:.15,mantra:.05,gen2:.35,song:.4,static:.15,classical:.3,slogan:.25,binaural:.3,animals:.15}},
-  east:{w:.16,scales:EAST,ia:{japan:.42,pacific:.3,tibet:.1,nature:.09,ambient:.09},
+  east:{w:.16,scales:EAST,ia:{japan:.38,pacific:.26,tibet:.09,nature:.07,ambient:.08,aporee:.12},
     prob:{soundtrack:0.06,forecast:0.06,violins:0.08,themes:0.05,dub:0.06,techno:0.05,haunt:0.12,animals:0.2,fauna:0.3,jazz:0.08,guitar:0.05,winds:0.3,windsclean:0.3,organ:0.05,sacred:0.1,drone:.6,loops:.3,data:0.1,radio:.35,archive:.7,grains:.35,piano:.05,voices:.15,net:.15,hum:.1,city:.15,bigdrone:.2,nature:.5,flute:.7,koto:.5,sho:.5,gamelan:.45,airwaves:.2,phrase:.4,bowls:.3,chant:.1,classical:.08,slogan:.2,binaural:.35,remnant:.1,cosmos:.2,mantra:.25,gen2:.35,song:.3,static:.1,animals:.3}},
-  tibet:{w:.14,scales:TIBET,ia:{tibet:.7,drone:.15,ambient:.15},
+  tibet:{w:.14,scales:TIBET,ia:{tibet:.66,drone:.14,ambient:.12,aporee:.08},
     prob:{soundtrack:0.04,forecast:0.04,violins:0.05,themes:0.02,dub:0.03,techno:0.0,haunt:0.06,animals:0.15,fauna:0.22,jazz:0.04,guitar:0.12,winds:0.1,windsclean:0.12,organ:0.05,sacred:0.35,drone:.7,bigdrone:.45,bowls:.95,chant:.65,archive:.7,phrase:.35,grains:.35,nature:.35,data:0.08,radio:.3,loops:.2,sho:.15,classical:.1,slogan:.2,binaural:.5,remnant:.12,cosmos:.3,mantra:.4,gen2:.35,song:.3,static:.1,voices:.1,net:.1,hum:.05,animals:.2}},
-  mixed:{w:.15,raga:true,ia:{indian:.28,ambient:.18,japan:.13,tibet:.1,piano:.08,drone:.13,pacific:.1},
+  mixed:{w:.15,raga:true,ia:{indian:.25,ambient:.16,japan:.12,tibet:.09,piano:.07,drone:.11,pacific:.08,aporee:.12},
     prob:{soundtrack:0.25,forecast:0.15,violins:0.25,themes:0.22,dub:0.18,techno:0.15,haunt:0.22,animals:0.22,fauna:0.3,jazz:0.25,guitar:0.35,winds:0.25,windsclean:0.2,organ:0.3,sacred:0.3,drone:.6,loops:.4,data:0.18,radio:.4,archive:.65,grains:.5,tanpura:.6,alap:.3,piano:.6,voices:.35,net:.35,hum:.3,city:.4,bigdrone:.3,nature:.35,flute:.2,koto:.2,sho:.2,gamelan:.2,airwaves:.35,phrase:.45,bowls:.3,chant:.15,classical:.25,slogan:.3,binaural:.4,remnant:.35,cosmos:.3,mantra:.35,gen2:.45,song:.4,static:.25,animals:.3}}
 };
 const BASE={fauna:.75,soundtrack:.6,forecast:.5,violins:.55,themes:.5,dub:.5,techno:.5,haunt:.55,animals:.6,jazz:.6,guitar:.75,winds:.7,windsclean:.65,organ:.7,sacred:.75,drone:.95,loops:.8,arp:.35,phase:.3,data:.4,radio:.5,archive:.7,grains:.65,tanpura:.75,alap:.6,piano:.75,net:.4,hum:.45,city:.45,bigdrone:.85,nature:.6,flute:.55,koto:.5,sho:.6,gamelan:.5,airwaves:.4,phrase:.65,bowls:.7,chant:.55,classical:.35,animals:.55,slogan:.4,binaural:.6,remnant:.7,cosmos:.65,mantra:.6,gen2:.65,song:.6,static:.5};
@@ -1124,6 +1124,12 @@ async function radioDeck(delay){
 const NOBEAT=' AND NOT subject:(techno OR house OR dance OR "drum and bass" OR dubstep OR beats OR "hip hop" OR breakbeat OR trance OR idm OR rock OR pop OR "tabla solo" OR bollywood OR filmi OR qawwali OR lofi OR "lo-fi")';
 const PHILO='Deleuze OR Foucault OR Heidegger OR Sartre OR Arendt OR "de Beauvoir" OR Derrida OR Lacan OR Adorno OR Pasolini OR Agamben OR Bergson OR "Bertrand Russell" OR Marcuse OR Barthes OR Baudrillard OR Krishnamurti OR "Alan Watts" OR Chomsky OR Wittgenstein OR Jung OR "Simone Weil" OR McLuhan OR Virno OR Tronti OR Negri OR Guattari OR Lyotard OR Debord OR Huxley OR Bateson OR Cage';
 const IAQ={
+  /* RADIO APOREE ::: MAPS: field recordings from all over the world (over 80,000, Creative Commons or public domain), on archive.org.
+     Half the time a theme, half the time a region of the world, so that the room opens onto a real place somewhere else. */
+  aporee:()=>'collection:radio-aporee-maps AND title:('+(Math.random()<.5
+    ?pick(['forest OR woods OR jungle','rain OR monsoon OR storm','river OR stream OR waterfall','sea OR waves OR harbour OR harbor','night OR dusk OR dawn','wind','birds OR dawn chorus','insects OR cicadas OR crickets OR frogs','market OR bazaar OR street','temple OR shrine OR church OR mosque OR prayer OR bells','village OR farm OR fields','snow OR ice','desert','train OR station OR tram','festival OR procession OR ceremony','park OR garden','cave OR tunnel OR underground'])
+    :pick(['India OR Mumbai OR Delhi OR Kolkata OR Chennai OR Bengaluru OR Kerala OR Varanasi OR Rajasthan OR Goa OR Nepal OR Kathmandu OR Bangladesh OR Dhaka OR Lanka','Japan OR Kyoto OR Tokyo OR Osaka','China OR Beijing OR Shanghai OR Yunnan OR Sichuan OR Guangzhou OR Taiwan OR Taoyuan OR Taipei OR Kaohsiung OR Kong','Korea OR Seoul','Vietnam OR Thailand OR Cambodia OR Laos OR Myanmar','Indonesia OR Java OR Bali OR Malaysia OR Philippines','Brazil OR Brasil OR Amazonas OR Bahia OR Paulo OR Janeiro OR Recife OR Belém OR Manaus','Mexico OR México OR Oaxaca OR Yucatán','Peru OR Perú OR Bolivia OR Ecuador OR Colombia','Argentina OR Chile OR Uruguay','Kenya OR Nairobi OR Tanzania OR Zanzibar OR Uganda OR Kampala OR Ethiopia OR Addis OR Rwanda OR Madagascar','Nigeria OR Lagos OR Ghana OR Accra OR Senegal OR Dakar OR Bamako OR Benin OR Cotonou OR Burkina OR Ouagadougou','Morocco OR Maroc OR Egypt OR Tunisia','Iran OR Turkey OR Türkiye OR Georgia OR Armenia','Australia OR New Zealand OR Aotearoa','Mongolia OR Kazakhstan OR Siberia','Iceland OR Norway OR Finland','Italia OR Italy OR Roma'])
+  )+')',
   ambient:'mediatype:audio AND subject:(ambient OR drone OR "field recording" OR "field recordings" OR soundscape OR "dark ambient" OR "minimal music" OR minimalism)'+NOBEAT,
   indian:'mediatype:audio AND title:(raga OR raag OR alap OR alaap OR aalap OR dhrupad OR tanpura OR sarangi OR bansuri OR "rudra veena" OR surbahar)'+NOBEAT,
   drone:'mediatype:audio AND (subject:(drone OR "drone music" OR "drone ambient" OR "dark ambient") OR title:(drone OR drones))'+NOBEAT,
@@ -1166,9 +1172,10 @@ const flen=l=>{if(!l)return 999;if(String(l).includes(':'))return String(l).spli
 async function iaNext(cat,minLen=40){
   iaPool[cat]=iaPool[cat]||[];
   if(!iaPool[cat].length){for(const p of [ri(1,12),ri(1,4),1]){try{const q=typeof IAQ[cat]==='function'?IAQ[cat]():IAQ[cat];const j=await fetchJSON(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=collection&rows=100&page=${p}&output=json`);
-      iaPool[cat]=shuffle((j.response.docs||[]).filter(d=>!iaSeen.has(d.identifier)&&!BAD.test(String(d.title||''))&&!/radio|tvnews/i.test([].concat(d.collection||[]).join(' '))));if(iaPool[cat].length)break}catch(e){}}}
+      iaPool[cat]=shuffle((j.response.docs||[]).filter(d=>!iaSeen.has(d.identifier)&&!BAD.test(String(d.title||''))&&(cat==='aporee'||!/radio|tvnews/i.test([].concat(d.collection||[]).join(' ')))));if(iaPool[cat].length)break}catch(e){}}}
   const doc=iaPool[cat].pop();if(!doc)return null;iaSeen.add(doc.identifier);
   try{const m=await fetchJSON(`https://archive.org/metadata/${encodeURIComponent(doc.identifier)}`);
+    if(cat==='aporee'&&/-nd\b|\/nd\//.test(String(m.metadata&&m.metadata.licenseurl||'')))return null;
     const fs=(m.files||[]).filter(f=>/\.mp3$/i.test(f.name)&&flen(f.length)>=minLen&&(minLen>=40||flen(f.length)<=600));if(!fs.length)return null;
     const f=pick(fs),cr=Array.isArray(doc.creator)?doc.creator[0]:doc.creator;
     return{cat,url:`https://archive.org/download/${encodeURIComponent(doc.identifier)}/${f.name.split('/').map(encodeURIComponent).join('/')}`,title:f.title||doc.title||doc.identifier,creator:cr||''};
