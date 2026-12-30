@@ -670,6 +670,107 @@ window.WORKS = [
  },
  {
   "cat": "PERFORMANCES",
+  "title": "SURFING THE SCROLLING",
+  "subtitle": "",
+  "credit": "",
+  "who": "JACOPO NATOLI, with ANASTASIIA MARUSII, JABER V12, INSTAGRAM, SANDRO MARINO, BRIGITTE SCHETT, GIACOMO ISIDORI + ALIEU SAHO, CHAT GPT, JAHAN KHAJAVI, SONY HANDYCAM, PIONEER EX DJ2, MP3, LOREDANA CALVET, FRANCESCA CAIAZZO",
+  "what": "TRANSMEDIAL HAPPENING, PERFORMANCE IN PUBLIC SPACE",
+  "when": "15 JUNE 2026, 19:00–21:22",
+  "where": "SUPERNOVA, SAN CALLISTO and SANTA MARIA IN TRASTEVERE, ROME, for the series PIÙ REALE DEL REALE, curated by NICCOLÒ GIACOMAZZI",
+  "why": "A transmedial circuit that crosses bodies and codes to join physical and virtual spaces: live streams, god to the AI, waves, charges, trajectories, tapes, interiors and exteriors, visions, slowdowns, typing, TikTok and Lime. A happening spread across three S: Supernova, San Callisto and Santa Maria in Trastevere. Starting from the everyday gesture of scrolling, fourteen stations – people, platforms and machines, each with its own verb – are scattered through the neighbourhood, between projections, live streams, radios, slowed-down sounds, devices and moving performers. The audience follows the numbers on the map and discovers the circuit.",
+  "extra": "THE MAP — follow the numbers and discover the transmedial circuit\n1 Anastasiia Marusii — SCROLL\n2 Jaber V12 — PROJECT\n3 Instagram — LIVE\n4 Sandro Marino — RADIO\n5 Brigitte Schett — PRAY\n6 Giacomo Isidori + Alieu Saho — MEET\n7 Chat Gpt — SPEAK\n8 Jahan Khajavi — TYPE\n9 Sony Handycam — TAPE\n10 Pioneer Ex Dj2 — PLAY\n11 Mp3 — FILE\n12 Loredana Calvet — LIME\n13 Francesca Caiazzo — TIKTOK\n14 Jacopo Natoli — TAP\nSoundtrack: Slow 21st Century.",
+  "links": [
+   "https://youtu.be/3J2Gb9JXaiM",
+   "https://youtu.be/njpxVc4lvgk",
+   "https://zero.eu/en/eventi/371260-piu-reale-del-reale,roma/"
+  ],
+  "images": [
+   {
+    "src": "img/st-surfing-the-scrolling-01.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-02.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-03.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-04.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "type": "video",
+    "src": "media/st-surfing-the-scrolling-reel.mp4",
+    "w": 720,
+    "h": 1280,
+    "title": "Surfing the Scrolling · reel"
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-05.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-06.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-07.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-08.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-09.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-10.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-11.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "src": "img/st-surfing-the-scrolling-12.webp",
+    "w": 1400,
+    "h": 788
+   },
+   {
+    "type": "youtube",
+    "id": "3J2Gb9JXaiM",
+    "w": 1280,
+    "h": 720,
+    "title": "Surfing the Scrolling · documentazione"
+   },
+   {
+    "type": "pdf",
+    "src": "media/st-surfing-the-scrolling-mappa.pdf",
+    "thumb": "img/st-surfing-the-scrolling-mappa-p1.webp",
+    "w": 990,
+    "h": 1400,
+    "title": "Surfing the Scrolling · mappa"
+   }
+  ]
+ },
+ {
+  "cat": "PERFORMANCES",
   "title": "LADY BUFFER",
   "subtitle": "",
   "credit": "Giulia Barone",
