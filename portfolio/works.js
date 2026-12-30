@@ -679,11 +679,7 @@ window.WORKS = [
   "where": "SUPERNOVA, SAN CALLISTO and SANTA MARIA IN TRASTEVERE, ROME, for the series PIÙ REALE DEL REALE, curated by NICCOLÒ GIACOMAZZI",
   "why": "A transmedial circuit that crosses bodies and codes to join physical and virtual spaces: live streams, god to the AI, waves, charges, trajectories, tapes, interiors and exteriors, visions, slowdowns, typing, TikTok and Lime. A happening spread across three S: Supernova, San Callisto and Santa Maria in Trastevere. Starting from the everyday gesture of scrolling, fourteen stations – people, platforms and machines, each with its own verb – are scattered through the neighbourhood, between projections, live streams, radios, slowed-down sounds, devices and moving performers. The audience follows the numbers on the map and discovers the circuit.",
   "extra": "",
-  "links": [
-   "https://youtu.be/3J2Gb9JXaiM",
-   "https://youtu.be/njpxVc4lvgk",
-   "https://zero.eu/en/eventi/371260-piu-reale-del-reale,roma/"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/st-surfing-the-scrolling-01.webp",
@@ -766,6 +762,13 @@ window.WORKS = [
     "w": 990,
     "h": 1400,
     "title": "Surfing the Scrolling · mappa"
+   },
+   {
+    "type": "youtube",
+    "id": "njpxVc4lvgk",
+    "w": 1280,
+    "h": 720,
+    "title": "Slow 21st Century · colonna sonora"
    }
   ]
  },
@@ -780,9 +783,7 @@ window.WORKS = [
   "where": "CAFE TWIN, ROME, for the event MECCANICHE IV: CATTURA, part of the project MECCANICHE, curated by GEMMA GULISANO and JACOPO NATOLI",
   "why": "A performance between dance, music and multimedia installation, named after buffering: the pause in the digital stream when data is not yet available but still promises to appear. Four devices share the space: an exhausted dancer who slowly changes posture, a neon tube on her left arm and a drone hovering motionless above her; a MiniDV camcorder connected to a projector, showing unedited footage of the same dancer recalling her first choreography in that very space; a zone of smoke and strobe light with generative music derived from a piano sonata, endlessly varying; an LP cover with the words Lady Buffer drawn in neon tubes.",
   "extra": "",
-  "links": [
-   "https://youtu.be/sVx1XRlPNSs"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/12-lady-buffer-01-r1.webp",
@@ -956,9 +957,7 @@ window.WORKS = [
   "where": "MUSEO DI SCULTURA ANTICA GIOVANNI BARRACCO, ROME, for ROMA DIFFUSA FESTIVAL",
   "why": "Dancing with the weapon. A choreography of aimed poses between the marble of the statues and the fragility of gazes. A lone body, amid the eternal beauty of the classical, points the atrocious synthesis of the present at us. The gesture remains suspended, uncomfortable, between contemplation and danger. Do you act? Do you dodge, or film? Do you look me in the eyes? A performance that stages reciprocal vision: seeing oneself see, when the moment comes.",
   "extra": "",
-  "links": [
-   "https://youtu.be/stPrlZQ-Dz0"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/14-non-e-la-rosa-01.webp",
@@ -1112,9 +1111,7 @@ window.WORKS = [
   "where": "MUSEO CIVICO DI ZOOLOGIA, ROME",
   "why": "A performance for the centenary of Gilles Deleuze’s birth, moving through the historic halls of Rome’s Civic Museum of Zoology: performers of different generations take apart and recompose his writings through voice, dance, drawing, knots, poses, singing and guided tours.",
   "extra": "",
-  "links": [
-   "https://youtu.be/ytjK1WMjkhk"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/16-reel-deleuze-r01.webp",
@@ -1421,9 +1418,7 @@ window.WORKS = [
   "where": "GAM – GALLERIA D’ARTE MODERNA, ROME",
   "why": "A revolving scene, like a music box, about time and boredom: a countertenor in military dress singing Baroque arias, two dancers (one in shibari), a pianist, a double bass playing at gabber BPM, and a text that is written but never spoken.",
   "extra": "",
-  "links": [
-   "https://youtu.be/hgnDHnnJxc0?feature=shared"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/19-aion-o-della-noia-n01.webp",
@@ -1668,9 +1663,7 @@ window.WORKS = [
   "where": "VACONE, for VACUNALIA IV, curated by NICCOLÒ GIACOMAZZI",
   "why": "A hooded figure in a golden cloak wanders for five hours through the woods and the village of Vacone, approaching inhabitants and visitors one by one.",
   "extra": "",
-  "links": [
-   "https://youtu.be/Q5l9f_jxl_M?feature=shared"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/22-in-ogni-dove-r01.webp",
@@ -1732,9 +1725,7 @@ window.WORKS = [
   "where": "FORTE BEGATO, GENOA",
   "why": "A masked figure blows up inflatable globes with its own breath, one after another, on the meadow of Forte Begato; when out of breath, it leaves these worlds to the audience.",
   "extra": "",
-  "links": [
-   "https://youtu.be/zotio1L5oEI?feature=shared"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/23-possibilmondi-r01.webp",
@@ -1786,9 +1777,7 @@ window.WORKS = [
   "where": "BIBLIOTECA ELSA MORANTE, ROME",
   "why": "The closing performance of the workshop La galassia dei buchi neri: three veiled figures, between neon lights, bring the audience evidence from the galaxy. One shows images on a tablet, one lets people listen to voices, one moves through the space carrying a speaker that plays an audio track.",
   "extra": "",
-  "links": [
-   "https://youtu.be/IVmswTh-N1s"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/24-dalla-galassia-dei-buchi-neri-r01.webp",
@@ -2091,9 +2080,7 @@ window.WORKS = [
   "where": "CAMPO DE’ FIORI and PIAZZA NAVONA, ROME, within META-TURISMO, curated by GIULIANA BENASSI for ROMA DIFFUSA FESTIVAL",
   "why": "Three figures, faces concealed and dressed in military attire, are on vacation in Rome’s Baroque quarter. Through group and individual games and drill-like moves, they navigate the public space, staging sudden and entirely unusual actions.",
   "extra": "",
-  "links": [
-   "https://youtu.be/277pMHrF1Og?feature=shared"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/28-ab-oculis-barocca-r01.webp",
@@ -2180,9 +2167,7 @@ window.WORKS = [
   "where": "WORKSHOP: ACCADEMIA DI BELLE ARTI, L’AQUILA\nPERFORMANCE: MAXXI L’AQUILA, for PERFORMATIVE 03 – INTERNATIONAL PERFORMANCE FESTIVAL",
   "why": "A collective performance developed with students of the Accademia di Belle Arti during a four-day workshop: a party with many centres of action at once, spread through MAXXI L’Aquila.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=nxkfN4bLu6U"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/29-loltrefesta-r01.webp",
@@ -2279,9 +2264,7 @@ window.WORKS = [
   "where": "QUINTANA PARADE and OFFICINE BRANDIMARTE, ASCOLI PICENO, for the show INCODA, curated by NICCOLÒ GIACOMAZZI",
   "why": "To embody the figure of a jester without a job, reduced to begging during a major medieval festival, and to stream the event online and into an exhibition space.",
   "extra": "",
-  "links": [
-   "https://youtu.be/lY-Aj8M6huI?feature=shared"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/30-visti-i-tempi-che-corrono-r01.webp",
@@ -2409,9 +2392,7 @@ window.WORKS = [
   "where": "SPAZIO CONCORDIA II, MILAN",
   "why": "Cycling for 4 hours non-stop, delivering nothing to nobody, nowhere.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=B5Uw68FQRSU"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/33-the-artist-is-cycling-01.webp",
@@ -2683,9 +2664,7 @@ window.WORKS = [
   "where": "VARIOUS VENUES: GALLERIES, BARS, FESTIVALS",
   "why": "To overturn the participants’ point of view: the public does not just watch but makes the experience, becoming an active part of the event.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=3XDP6Mzyktk"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/38-ritratt0-atipic0-01.webp",
@@ -3164,9 +3143,7 @@ window.WORKS = [
   "where": "LABARO, LAURENTINO, CORVIALE, TUFELLO, ROME, for the festival CITTÀ FORESTA. LE COSMICOMICHE, curated by LATITUDO ART PROJECTS",
   "why": "To collectively draw on a 36 m² canvas, transforming a selection of keywords from Italo Calvino’s Cosmicomiche into drawings.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=gO3v5UKZGkY"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/43-giro-cosmico-r01.webp",
@@ -3263,9 +3240,7 @@ window.WORKS = [
   "where": "ISTITUTO COMPRENSIVO LARGO VOLUMNIA, ROME",
   "why": "To shoot and edit a series of short clips on a mobile phone, mocking the school.",
   "extra": "",
-  "links": [
-   "https://youtu.be/XW3c1rBkLec"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/44-sticlip-x3.webp",
@@ -3342,9 +3317,7 @@ window.WORKS = [
   "where": "GALLINE BIANCHE LIBRARY, LABARO, ROME, within the project 15LAB, curated by LATITUDO ART PROJECTS",
   "why": "To teach how to make an artist’s book from simple paper, to play with notebook formats and to make collective zines.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=5R-doMj37dI"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/45-zine-lab-01.webp",
@@ -3825,9 +3798,7 @@ window.WORKS = [
   "where": "VILLA LETIZIA PSYCHIATRIC CLINIC, ROME + ONLINE",
   "why": "To make a workshop and a documentary with (not about) so-called “madness”.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=6ofe1OBlJWw"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/51-aacccddffggggkllmmmpsssv-01.webp",
@@ -5455,9 +5426,7 @@ window.WORKS = [
   "where": "PARCO DELLA CAFFARELLA, ROME + ZOOM (CAMERA DI ESPANSIONE 20.20)",
   "why": "To claim the night, after the first lockdown.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/watch?v=3pknHOSTKcw&t=9s"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/69-vogliamo-la-notte-r01.webp",
@@ -5519,9 +5488,7 @@ window.WORKS = [
   "where": "FACEBOOK",
   "why": "To perform and live-stream a concert based on texts by William S. Burroughs during the first Covid lockdown.",
   "extra": "",
-  "links": [
-   "https://youtu.be/dObkY0h8miI"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/71-politica-qui-e-morte-n01.webp",
@@ -5697,9 +5664,7 @@ window.WORKS = [
   "where": "ART EVENTS AND OPENINGS",
   "why": "To interview the public at art events.",
   "extra": "",
-  "links": [
-   "https://www.youtube.com/playlist?list=PLTdUv4eHYpVFRjxfdTlwnc_3raPoqIzEZ"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/73-enjambement-01.webp",
