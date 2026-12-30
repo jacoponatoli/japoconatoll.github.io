@@ -146,10 +146,13 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   var items = Array.prototype.map.call(document.querySelectorAll(".float"), function (el) {
     // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
     var href = el.getAttribute("href") || "";
-    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^cv\//.test(href) ? "spirale" : "";
+    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^cv\//.test(href) ? "spirale" : /^links\//.test(href) ? "links" : "";
+    // Blog va piano e ogni tanto si ferma, come chi legge
+    var lento = /^blog\//.test(href);
     // Portfolio si muove libero come gli altri, ma quando tocca un bordo fa un giro su se stesso
     var gira = /^portfolio\//.test(href);
-    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1, gira: gira, rot: 0, spin: 0 };
+    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1, gira: gira, rot: 0, spin: 0, lento: lento, pausa: 0, prossima: 3 + Math.random() * 4,
+             fase: "salta", tFase: 10, capo: null, gx: 0, gy: 0, rientro: 1 };
   });
   // percorsi fissi: chi ha un percorso non viene spinto dagli altri (sono gli altri a rimbalzarci contro)
   function fixed(it) { return it.hold || !!it.mode; }
@@ -161,6 +164,37 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     else if (d < mw + mh) { it.x = mw; it.y = d - mw; }
     else if (d < 2 * mw + mh) { it.x = mw - (d - mw - mh); it.y = mh; }
     else { it.x = 0; it.y = mh - (d - 2 * mw - mh); }
+  }
+  // Links: 10 secondi salta come una pallina (con la gravità), poi 10 secondi va a rimorchio di un'altra parola
+  function links(it, dt) {
+    it.tFase -= dt;
+    if (it.tFase <= 0) {
+      it.tFase = 10;
+      if (it.fase === "salta") {
+        var altri = items.filter(function (o) { return o !== it; });
+        it.capo = altri[Math.floor(Math.random() * altri.length)]; it.fase = "rimorchio";
+      } else { it.fase = "salta"; it.gx = (Math.random() < 0.5 ? -1 : 1) * 0.12 * diag; it.gy = 0; }
+    }
+    if (it.fase === "rimorchio" && it.capo) {
+      var c = it.capo, tx = c.x + (c.w - it.w) / 2, ty = c.y + c.h + 4;
+      if (ty + it.h > H) ty = c.y - it.h - 4;
+      var k = 1 - Math.exp(-dt * 4);
+      it.x += (Math.min(Math.max(0, tx), W - it.w) - it.x) * k;
+      it.y += (Math.min(Math.max(0, ty), H - it.h) - it.y) * k;
+      return;
+    }
+    var g = 1.6 * H;
+    if (!it.gx) it.gx = 0.12 * diag;
+    it.gy += g * dt;
+    it.x += it.gx * dt; it.y += it.gy * dt;
+    if (it.x <= 0) { it.x = 0; it.gx = Math.abs(it.gx); }
+    if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.gx = -Math.abs(it.gx); }
+    if (it.y <= 0) { it.y = 0; it.gy = Math.abs(it.gy); }
+    if (it.y + it.h >= H) {
+      it.y = Math.max(0, H - it.h);
+      // rimbalza sempre fino a circa metà schermo, così non si spegne mai
+      it.gy = -Math.sqrt(2 * g * H * (0.35 + Math.random() * 0.25));
+    }
   }
   // CV: spirale che parte dal centro, si allarga fino ai bordi e poi rientra verso il centro, di continuo
   function aSpirale(it, dist) {
@@ -227,6 +261,10 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   }
 
   // tempo tra un fotogramma e l'altro, ammorbidito: i piccoli scatti del browser non si vedono
+  var RIPOSO = 25000, ultimoGesto = performance.now();
+  ["mousemove", "pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (ev) {
+    addEventListener(ev, function () { ultimoGesto = performance.now(); }, { passive: true });
+  });
   var lastT = 0, dtS = 1 / 60;
   function step(now) {
     var raw = lastT ? (now - lastT) / 1000 : dtS;
@@ -236,13 +274,43 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     var dt = dtS;
 
     var dist = VELOCITA * diag * dt;
-    for (var n = 0; n < items.length; n++) {
+    // pagina ferma da un po': le parole si mettono in colonna al centro, come un indice
+    var fermo = now - ultimoGesto > RIPOSO;
+    if (fermo) {
+      var liberi = items.filter(function (it) { return !it.stopped; });
+      var tot = liberi.reduce(function (t, it) { return t + it.h; }, 0), gap = Math.min(18, H * 0.02);
+      var y0 = Math.max(0, (H - tot - gap * (liberi.length - 1)) / 2), kk = 1 - Math.exp(-dt * 2.5);
+      liberi.forEach(function (it) {
+        if (!it.hold) { it.x += ((W - it.w) / 2 - it.x) * kk; it.y += (y0 - it.y) * kk; }
+        it.rot = 0; it.spin = 0; it.rientro = 0;
+        y0 += it.h + gap;
+      });
+    }
+    for (var n = 0; n < items.length && !fermo; n++) {
       var it = items[n];
       if (it.hold) continue;
-      if (it.mode === "bordo") { lungoIlBordo(it, dist * 0.8); continue; }
-      if (it.mode === "diagonale") { inDiagonale(it, dist * 0.8); continue; }
-      if (it.mode === "spirale") { aSpirale(it, dist * 0.8); continue; }
-      it.x += it.vx * dist; it.y += it.vy * dist;
+      if (it.mode) {
+        // dopo la colonna i percorsi fissi ripartono scivolando dolcemente, senza salti
+        var ox = it.x, oy = it.y;
+        if (it.mode === "bordo") lungoIlBordo(it, dist * 0.8);
+        else if (it.mode === "diagonale") inDiagonale(it, dist * 0.8);
+        else if (it.mode === "spirale") aSpirale(it, dist * 0.8);
+        else if (it.mode === "links") links(it, dt);
+        if (it.rientro < 1) {
+          it.rientro = Math.min(1, it.rientro + dt / 1.5);
+          var f = it.rientro >= 1 ? 1 : 1 - Math.exp(-dt * 3);
+          if (it.mode === "bordo" || it.mode === "spirale") { it.x = ox + (it.x - ox) * f; it.y = oy + (it.y - oy) * f; }
+        }
+        continue;
+      }
+      var d = dist;
+      if (it.lento) {
+        if (it.pausa > 0) { it.pausa -= dt; if (it.pausa <= 0) { var an = Math.random() * 6.283; it.vx = Math.cos(an) * 0.8; it.vy = Math.sin(an) * 0.8; } continue; }
+        it.prossima -= dt;
+        if (it.prossima <= 0) { it.pausa = 1.5 + Math.random() * 1.5; it.prossima = 4 + Math.random() * 4; }
+        d = dist * 0.35;
+      }
+      it.x += it.vx * d; it.y += it.vy * d;
       var urto = false;
       if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); urto = true; }
       if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.vx = -Math.abs(it.vx); urto = true; }
@@ -257,7 +325,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       }
     }
     // urti tra le parole: rimbalzano invece di attraversarsi
-    for (var i = 0; i < items.length; i++) {
+    for (var i = 0; i < items.length && !fermo; i++) {
       for (var j = i + 1; j < items.length; j++) {
         var a = items[i], b = items[j];
         var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
@@ -266,15 +334,19 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
         if (ox < oy) {
           var dx = (a.x + a.w / 2) < (b.x + b.w / 2) ? -1 : 1;
           shift(a, b, dx * ox, 0);
-          var tx = a.vx; a.vx = b.vx; b.vx = tx;
-          if ((b.vx - a.vx) * -dx < 0) { a.vx = dx * Math.abs(a.vx); b.vx = -dx * Math.abs(b.vx); }
+          if (!fixed(a) && !fixed(b)) {
+            var tx = a.vx; a.vx = b.vx; b.vx = tx;
+            if ((b.vx - a.vx) * -dx < 0) { a.vx = dx * Math.abs(a.vx); b.vx = -dx * Math.abs(b.vx); }
+          }
           if (fixed(a)) b.vx = -dx * Math.abs(b.vx);
           if (fixed(b)) a.vx = dx * Math.abs(a.vx);
         } else {
           var dy = (a.y + a.h / 2) < (b.y + b.h / 2) ? -1 : 1;
           shift(a, b, 0, dy * oy);
-          var ty = a.vy; a.vy = b.vy; b.vy = ty;
-          if ((b.vy - a.vy) * -dy < 0) { a.vy = dy * Math.abs(a.vy); b.vy = -dy * Math.abs(b.vy); }
+          if (!fixed(a) && !fixed(b)) {
+            var ty = a.vy; a.vy = b.vy; b.vy = ty;
+            if ((b.vy - a.vy) * -dy < 0) { a.vy = dy * Math.abs(a.vy); b.vy = -dy * Math.abs(b.vy); }
+          }
           if (fixed(a)) b.vy = -dy * Math.abs(b.vy);
           if (fixed(b)) a.vy = dy * Math.abs(a.vy);
         }
