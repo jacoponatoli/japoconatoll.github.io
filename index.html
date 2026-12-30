@@ -144,8 +144,32 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   // tolto, così su iPad e iPhone hanno lo stesso ritmo del computer)
 
   var items = Array.prototype.map.call(document.querySelectorAll(".float"), function (el) {
-    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false };
+    // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
+    var mode = /news\/$/.test(el.getAttribute("href") || "") ? "bordo" : el.id === "online-btn" ? "diagonale" : "";
+    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0 };
   });
+  // percorsi fissi: chi ha un percorso non viene spinto dagli altri (sono gli altri a rimbalzarci contro)
+  function fixed(it) { return it.hold || !!it.mode; }
+  function lungoIlBordo(it, dist) {
+    var mw = Math.max(1, W - it.w), mh = Math.max(1, H - it.h), per = 2 * (mw + mh);
+    it.s = ((it.s * per + dist) % per) / per;
+    var d = it.s * per;
+    if (d < mw) { it.x = d; it.y = 0; }
+    else if (d < mw + mh) { it.x = mw; it.y = d - mw; }
+    else if (d < 2 * mw + mh) { it.x = mw - (d - mw - mh); it.y = mh; }
+    else { it.x = 0; it.y = mh - (d - 2 * mw - mh); }
+  }
+  // angolo, centro, angolo opposto, centro, un altro angolo... (alto-sx, basso-dx, alto-dx, basso-sx)
+  var TAPPE = [[0, 0], [0.5, 0.5], [1, 1], [0.5, 0.5], [1, 0], [0.5, 0.5], [0, 1], [0.5, 0.5]];
+  function inDiagonale(it, dist) {
+    var mw = Math.max(0, W - it.w), mh = Math.max(0, H - it.h);
+    while (dist > 0) {
+      var t = TAPPE[it.wp], tx = t[0] * mw, ty = t[1] * mh;
+      var dx = tx - it.x, dy = ty - it.y, l = Math.hypot(dx, dy);
+      if (l <= dist) { it.x = tx; it.y = ty; dist -= l; it.wp = (it.wp + 1) % TAPPE.length; if (l < 0.01 && dist === 0) break; }
+      else { it.x += dx / l * dist; it.y += dy / l * dist; dist = 0; }
+    }
+  }
   var W = innerWidth, H = innerHeight, diag = Math.hypot(W, H);
 
   // misura una volta sola (e al resize), non a ogni fotogramma: animazione più fluida
@@ -156,9 +180,9 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
 
   // separa due parole che si sovrappongono (dx,dy = di quanto spostare "a")
   function shift(a, b, dx, dy) {
-    if (a.hold && b.hold) return;
-    if (a.hold) { b.x -= dx; b.y -= dy; }
-    else if (b.hold) { a.x += dx; a.y += dy; }
+    if (fixed(a) && fixed(b)) return;
+    if (fixed(a)) { b.x -= dx; b.y -= dy; }
+    else if (fixed(b)) { a.x += dx; a.y += dy; }
     else { a.x += dx / 2; a.y += dy / 2; b.x -= dx / 2; b.y -= dy / 2; }
   }
 
@@ -199,6 +223,8 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     for (var n = 0; n < items.length; n++) {
       var it = items[n];
       if (it.hold) continue;
+      if (it.mode === "bordo") { lungoIlBordo(it, dist * 0.8); continue; }
+      if (it.mode === "diagonale") { inDiagonale(it, dist * 0.8); continue; }
       it.x += it.vx * dist; it.y += it.vy * dist;
       if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
       if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.vx = -Math.abs(it.vx); }
@@ -217,15 +243,15 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
           shift(a, b, dx * ox, 0);
           var tx = a.vx; a.vx = b.vx; b.vx = tx;
           if ((b.vx - a.vx) * -dx < 0) { a.vx = dx * Math.abs(a.vx); b.vx = -dx * Math.abs(b.vx); }
-          if (a.hold) b.vx = -dx * Math.abs(b.vx);
-          if (b.hold) a.vx = dx * Math.abs(a.vx);
+          if (fixed(a)) b.vx = -dx * Math.abs(b.vx);
+          if (fixed(b)) a.vx = dx * Math.abs(a.vx);
         } else {
           var dy = (a.y + a.h / 2) < (b.y + b.h / 2) ? -1 : 1;
           shift(a, b, 0, dy * oy);
           var ty = a.vy; a.vy = b.vy; b.vy = ty;
           if ((b.vy - a.vy) * -dy < 0) { a.vy = dy * Math.abs(a.vy); b.vy = -dy * Math.abs(b.vy); }
-          if (a.hold) b.vy = -dy * Math.abs(b.vy);
-          if (b.hold) a.vy = dy * Math.abs(a.vy);
+          if (fixed(a)) b.vy = -dy * Math.abs(b.vy);
+          if (fixed(b)) a.vy = dy * Math.abs(a.vy);
         }
       }
     }
