@@ -39,10 +39,16 @@ header { flex-wrap: wrap; }
 .close:hover, .close:focus-visible { color: var(--hc, var(--red)); outline: none; }
 #grid {
   flex: 1; min-height: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line);
-    "sit  tes  lat  amb  psi  pen";
 }
-.t { background: var(--bg); color: var(--fg); text-decoration: none; overflow: hidden; min-width: 0; min-height: 0;
+/* ogni riquadro è una finestrella chiusa (un colore pieno): passandoci sopra, o toccandola, il colore sfarfalla, poi gira e mostra la news */
+.t { position: relative; display: block; color: var(--fg); text-decoration: none; min-width: 0; min-height: 0; perspective: 1100px; background: var(--bg); cursor: pointer; }
+.card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.t.open .card { transform: rotateY(180deg); }
+.fr, .bk { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.fr { background: var(--fc, #222); }
+.bk { transform: rotateY(180deg); background: var(--bg); overflow: hidden;
   padding: clamp(8px, 1.4vmin, 18px); display: flex; flex-direction: column; justify-content: space-between; gap: 0.4em; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 a.t:hover .ti, a.t:focus-visible .ti { color: var(--hc, var(--red)); }
 a.t:focus-visible { outline: none; }
 .d { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--mono); }
@@ -53,7 +59,7 @@ a.t:focus-visible { outline: none; }
 </head>
 <body>
 <a class="close disp" href="../" aria-label="Torna alla home">×</a>
-<header><h1 class="disp">News</h1><span id="mese"></span><nav class="arch" id="arch" aria-label="Archivio delle news"></nav></header>
+<header><h1 class="disp">News</h1><span id="mese"></span><span id="hint">passa sopra i riquadri per aprirli</span><nav class="arch" id="arch" aria-label="Archivio delle news"></nav></header>
 <main id="grid"></main>
 <script>
 // Le news stanno in news/mesi/: un file per mese (es. 2026-12.js) ed elenco.js con tutti i mesi.
@@ -93,14 +99,35 @@ window.NEWS_MESI = {};
     }
     apply();
     g.innerHTML = M.voci.map(function (n) {
-      var tag = n.u ? 'a href="' + esc(n.u) + '"' + (/^https?:/.test(n.u) ? ' target="_blank" rel="noopener"' : "") : "div";
-      return "<" + tag + ' class="t' + (n.q ? " q" : "") + '" style="grid-area:' + n.a + '">' +
+      var tag = n.u ? 'a href="' + esc(n.u) + '"' + (/^https?:/.test(n.u) ? ' target="_blank" rel="noopener"' : "") : 'div tabindex="0"';
+      return "<" + tag + ' class="t' + (n.q ? " q" : "") + '" style="grid-area:' + n.a + '"><span class="card"><span class="fr" aria-hidden="true"></span><span class="bk">' +
         '<span class="d">' + esc(n.d) + '</span><span class="ti disp">' + esc(n.t) + "</span>" +
-        (n.x ? '<span class="x">' + esc(n.x) + "</span>" : "") + "</" + (n.u ? "a" : "div") + ">";
+        (n.x ? '<span class="x">' + esc(n.x) + "</span>" : "") + "</span></span></" + (n.u ? "a" : "div") + ">";
     }).join("");
+    // finestrelle: colori diversi a ogni visita (la stessa sequenza di colori del resto del sito)
+    var colore = window.jnNextColor || function () { return "hsl(" + Math.floor(Math.random() * 360) + ", 100%, 58%)"; };
+    var aperte = 0, tot = g.children.length, hint = document.getElementById("hint");
+    Array.prototype.forEach.call(g.children, function (t) {
+      t.style.setProperty("--fc", colore());
+      function apri() {
+        if (t.classList.contains("open") || t.dataset.gira) return;
+        t.dataset.gira = "1";
+        var n = 0, flick = setInterval(function () {
+          t.style.setProperty("--fc", colore());
+          if (++n >= 8) { clearInterval(flick); t.classList.add("open"); delete t.dataset.gira; if (++aperte === tot) hint.textContent = ""; }
+        }, 65);
+      }
+      t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") apri(); });
+      t.addEventListener("focus", apri);
+      t.addEventListener("click", function (e) {
+        // finché è chiusa, il primo clic (o tocco) la apre soltanto
+        if (!t.classList.contains("open")) { e.preventDefault(); apri(); }
+      });
+    });
+    if (matchMedia("(hover: none)").matches) hint.textContent = "tocca i riquadri per aprirli";
     // ogni riquadro: il testo più grande possibile che ci stia senza uscire
     function fit() {
-      Array.prototype.forEach.call(g.children, function (t) {
+      Array.prototype.forEach.call(g.querySelectorAll(".bk"), function (t) {
         var lo = 8, hi = 160;
         while (hi - lo > 1) {
           var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px";

@@ -517,7 +517,7 @@ window.CV_IT = {
     },
     {
      "t": "item",
-     "v": "*ENDLESS MOVIE*, film found footage infinito, https://jacoponatoli.net/endless-movie/"
+     "v": "*ENDLESS HORROR*, film found footage infinito, https://jacoponatoli.net/endless-horror/"
     },
     {
      "t": "item",
