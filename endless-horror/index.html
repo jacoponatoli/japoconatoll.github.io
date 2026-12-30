@@ -47,27 +47,27 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
 <div>
 <h1>Endless Horror</h1>
-<p>Un film dell'orrore senza fine. Le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte, e in mezzo i volti e le ombre del cinema dell'orrore muto: Caligari, Nosferatu, il Golem, il Fantasma dell'Opera, Faust, il Gobbo di Notre-Dame, il Gabinetto delle figure di cera, lo Studente di Praga, Méliès. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
+<p>Un film dell'orrore senza fine, chiuso in un bosco. Le immagini sono foreste, alberi, nebbia, acqua, vento, notte, da filmati d'archivio di tutto il mondo: documentari forestali, cinegiornali, il primo cinema giapponese (Momijigari, 1899, il demone nella foresta d'autunno) e indiano. Tra gli alberi a volte si intravedono figure e volti, che vengono dal cinema dell'orrore muto. Non si vede mai tutto: si cammina, si aspetta, si sente.</p>
 <p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
 <p>Il montaggio segue la grammatica della paura. Una tensione sale e scende, e decide quale figura arriva.</p>
 <dl>
-<dt>attesa</dt><dd>Un luogo vuoto, lentissimo, la macchina che si avvicina. Non succede niente, ma potrebbe.</dd>
-<dt>quasi visto</dt><dd>Un volto per pochi fotogrammi dentro un'altra scena.</dd>
-<dt>doppio</dt><dd>Una figura in trasparenza su una stanza vuota, come nelle fotografie spiritiche.</dd>
-<dt>quotidiano</dt><dd>Gesti di tutti i giorni, un poco troppo lenti, un poco troppo lunghi.</dd>
-<dt>catena</dt><dd>Ogni scena porta a termine quella prima, verso il peggio.</dd>
-<dt>al contrario</dt><dd>Le persone camminano, mangiano, si abbracciano all'indietro.</dd>
-<dt>ripetizione</dt><dd>La stessa scena torna, e ogni volta qualcosa è cambiato.</dd>
-<dt>avvicinamento</dt><dd>Ogni stacco più vicino a un volto, il cuore che accelera.</dd>
-<dt>intermittenza</dt><dd>L'immagine che va e viene nel buio.</dd>
-<dt>assalto</dt><dd>Stacchi sempre più rapidi, fino al nero.</dd>
-<dt>spavento</dt><dd>Prima il silenzio. Poi.</dd>
-<dt>buio</dt><dd>Solo il suono: un respiro, dei passi, un cuore.</dd>
+<dt>attesa</dt><dd>Il bosco fermo, lentissimo, la macchina che si avvicina. Non succede niente, ma potrebbe.</dd>
+<dt>quasi visto</dt><dd>Un volto tra gli alberi, per pochi fotogrammi.</dd>
+<dt>cammino</dt><dd>Si cammina nel bosco con la macchina a mano, i passi sulle foglie, il fiato corto, a volte una torcia.</dd>
+<dt>radura</dt><dd>Un paesaggio largo e lunghissimo, il vento. A volte, lontano, una figura.</dd>
+<dt>doppio</dt><dd>Una figura in trasparenza sugli alberi, come nelle fotografie spiritiche.</dd>
+<dt>al contrario</dt><dd>Il vento che torna indietro, l'acqua che risale.</dd>
+<dt>ripetizione</dt><dd>La stessa inquadratura torna, e ogni volta qualcuno è più vicino.</dd>
+<dt>avvicinamento</dt><dd>Sempre più dentro il buio del bosco, il cuore che accelera, e in fondo un volto.</dd>
+<dt>intermittenza</dt><dd>Il bosco che va e viene nel buio.</dd>
+<dt>assalto</dt><dd>La fuga: stacchi sempre più rapidi tra gli alberi, fino al nero.</dd>
+<dt>spavento</dt><dd>Il bosco tace. Poi.</dd>
+<dt>buio</dt><dd>Solo il suono: un gufo, un ramo, dei passi, i grilli che si zittiscono.</dd>
 </dl>
-<p>La colonna sonora è generata dal vivo, senza dialoghi: bordoni, cluster, metallo, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
+<p>La colonna sonora è generata dal vivo, senza dialoghi: il vento, i rami, i passi sulle foglie, i grilli, un gufo, qualcosa di lontano, bordoni e cluster, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
 <p>Contiene spaventi improvvisi, suoni forti e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
 <p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
-<p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto), tutti di pubblico dominio: <span id="fonti"></span></p>
+<p class="fonti">Film dall'Internet Archive (Prelinger Archives, National Archives degli Stati Uniti, cinema muto), tutti di pubblico dominio: <span id="fonti"></span></p>
 <p class="fonti">Jacopo Natoli, 2026</p>
 </div>
 </section>
@@ -76,7 +76,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 'use strict';
 const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const dati = await (await fetch('h.json?v=3')).json(), CL = dati.clip;
+const dati = await (await fetch('h.json?v=4')).json(), CL = dati.clip;
 $('fonti').textContent = dati.film.filter(f => f[0]).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
 
 /* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
@@ -114,7 +114,7 @@ A.avvia = function () {
 };
 A.n = () => A.ctx.currentTime;
 A.volume = x => { if (A.ctx) A.out.gain.setTargetAtTime(x ? .9 : 0, A.n(), .4); };
-A.tensione = t => { if (!A.ctx) return; const n = A.n(); A.dr.gain.setTargetAtTime(.25 + .55 * t, n, 2); A.lp.frequency.setTargetAtTime(120 + 900 * t * t, n, 2); A.dis.gain.setTargetAtTime(t > .35 ? (t - .35) * 1.2 : 0, n, 2.5); };
+A.tensione = t => { if (!A.ctx) return; A.vento(.3 + t * .5); const n = A.n(); A.dr.gain.setTargetAtTime(.25 + .55 * t, n, 2); A.lp.frequency.setTargetAtTime(120 + 900 * t * t, n, 2); A.dis.gain.setTargetAtTime(t > .35 ? (t - .35) * 1.2 : 0, n, 2.5); };
 A.silenzio = sec => { if (!A.ctx) return; const n = A.n(); A.bus.gain.cancelScheduledValues(n); A.bus.gain.setTargetAtTime(.015, n, .12); };
 A.ritorno = () => { if (!A.ctx) return; const n = A.n(); A.bus.gain.cancelScheduledValues(n); A.bus.gain.setTargetAtTime(1, n, .02); };
 function nodo(tipo, f, q) { const b = A.ctx.createBiquadFilter(); b.type = tipo; b.frequency.value = f; if (q) b.Q.value = q; return b; }
@@ -164,93 +164,126 @@ A.colpo = function () { if (!A.ctx) return; const C = A.ctx, t = A.n(), s = sorg
 A.rombo = function (dur = 3) {   // rumore che cresce (per l'assalto)
   if (!A.ctx) return; const C = A.ctx, t = A.n(), s = sorgenteRumore(t, dur), bp = nodo('bandpass', 300, 1); bp.frequency.exponentialRampToValueAtTime(3000, t + dur); const g = C.createGain(); g.gain.setValueAtTime(.02, t); g.gain.exponentialRampToValueAtTime(.4, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .05); s.connect(bp).connect(g).connect(A.bus);
 };
+/* i suoni del bosco */
+A.vento = function (forza = .5) {   // un letto di vento che si alza e cala; resta acceso, cambia solo forza
+  if (!A.ctx) return; const C = A.ctx, n = A.n();
+  if (!A.v) { const s = C.createBufferSource(); s.buffer = A.rumore; s.loop = true; const bp = nodo('bandpass', 500, .7), g = C.createGain(); g.gain.value = 0; s.connect(bp).connect(g).connect(A.bus); s.start();
+    const l = C.createOscillator(), lg = C.createGain(); l.frequency.value = .09; lg.gain.value = 260; l.connect(lg).connect(bp.frequency); l.start(); const l2 = C.createOscillator(), lg2 = C.createGain(); l2.frequency.value = .13; lg2.gain.value = .05; l2.connect(lg2).connect(g.gain); l2.start(); A.v = { g, bp }; versoRiverbero(g, .3); }
+  A.v.g.gain.setTargetAtTime(.04 + .12 * forza, n, 1.5);
+};
+A.ramo = function () {   // un rametto che si spezza, da qualche parte
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), pn = C.createStereoPanner ? C.createStereoPanner() : C.createGain(); if (pn.pan) pn.pan.value = rnd(-1, 1); pn.connect(A.bus); versoRiverbero(pn, .6);
+  for (let k = 0; k < Math.floor(rnd(1, 4)); k++) { const tt = t + k * rnd(.03, .09), s = sorgenteRumore(tt, .05), bp = nodo('bandpass', rnd(1500, 3500), 4), g = C.createGain(); inviluppo(g, tt, .001, .5, .04); s.connect(bp).connect(g).connect(pn); }
+};
+A.gufo = function () {
+  if (!A.ctx) return; const C = A.ctx; let t = A.n(); const f = rnd(330, 420), pn = C.createStereoPanner ? C.createStereoPanner() : C.createGain(); if (pn.pan) pn.pan.value = rnd(-.9, .9); pn.connect(A.bus); versoRiverbero(pn, 1.2);
+  [[.0, .35], [.55, .18], [.8, .5]].forEach(([d, l]) => { const o = C.createOscillator(); o.frequency.setValueAtTime(f, t + d); o.frequency.linearRampToValueAtTime(f * .92, t + d + l); const g = C.createGain(); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.09, t + d + .05); g.gain.linearRampToValueAtTime(0, t + d + l); o.connect(g).connect(pn); o.start(t + d); o.stop(t + d + l + .05); });
+};
+A.ululato = function () {   // qualcosa di lontano, che non si sa cosa sia
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), d = rnd(2.5, 4), o = C.createOscillator(); o.type = 'sawtooth'; const f = rnd(220, 340); o.frequency.setValueAtTime(f * .8, t); o.frequency.linearRampToValueAtTime(f, t + d * .3); o.frequency.linearRampToValueAtTime(f * .7, t + d);
+  const v = C.createOscillator(), vg = C.createGain(); v.frequency.value = 5.5; vg.gain.value = 6; v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + d);
+  const lp = nodo('lowpass', 900), g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); o.connect(lp).connect(g); const pn = C.createStereoPanner ? C.createStereoPanner() : C.createGain(); if (pn.pan) pn.pan.value = pick([-.8, .8]); g.connect(pn).connect(A.rev); o.start(t); o.stop(t + d + .1);
+};
+A.grilli = function (dur = 6) {   // grilli, e a volte si zittiscono tutti
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), o = C.createOscillator(); o.frequency.value = rnd(4200, 5200); const am = C.createOscillator(), amg = C.createGain(); am.type = 'square'; am.frequency.value = rnd(18, 28); amg.gain.value = .5;
+  const g = C.createGain(), gg = C.createGain(); g.gain.value = .5; am.connect(amg).connect(g.gain); gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.025, t + .8); const stop = Math.random() < .4 ? t + dur * rnd(.4, .7) : t + dur; gg.gain.setValueAtTime(.025, stop - .05); gg.gain.linearRampToValueAtTime(0, stop);
+  o.connect(g).connect(gg).connect(A.bus); o.start(t); am.start(t); o.stop(t + dur + .1); am.stop(t + dur + .1);
+};
+A.passiFoglie = function (n = 8, quando = 0, passo = .6) {   // passi sulle foglie secche
+  if (!A.ctx) return; const C = A.ctx; let t = A.n() + quando;
+  for (let k = 0; k < n; k++) { const s = sorgenteRumore(t, .2), bp = nodo('bandpass', rnd(1800, 3200), .8), lp = nodo('lowpass', 300), g = C.createGain(), g2 = C.createGain(); inviluppo(g, t, .01, .22, .16); inviluppo(g2, t, .005, .4, .1); s.connect(bp).connect(g).connect(A.bus); s.connect(lp).connect(g2).connect(A.bus); t += passo * rnd(.85, 1.15); }
+};
 let ultimoCarillon = 0; A.carillonLibero = () => { if (A.on && tens < .4 && Date.now() - ultimoCarillon > 70000 && Math.random() < .03) { ultimoCarillon = Date.now(); A.carillon(Math.floor(rnd(6, 11))); } };
 
-/* ---------- LE IMMAGINI ---------- */
-const POOL = { l: [], v: [], g: [], c: [], q: [] }; CL.forEach(c => { for (const k of c.k) POOL[k].push(c); });
-const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 160) recenti.shift(); };
-const ORRORE = c => c.f >= 204;   /* i film dell'orrore muti */
-function scegli(cat, filtro = () => true, orrore = 0) {
-  if (orrore && Math.random() < orrore) { const L = cat.split('').flatMap(k => POOL[k]).filter(c => ORRORE(c) && !recenti.includes(c.id) && filtro(c)); if (L.length) { const c = pick(L); usa(c); return c; } }
+/* ---------- LE IMMAGINI: il bosco, e quello che ci abita ----------
+   n = 1: natura (bosco, alberi, nebbia, acqua, vento, notte), la materia del film. Dai film dell'orrore muti vengono solo le apparizioni:
+   volti e figure che si intravedono, mai il racconto. */
+const NAT = CL.filter(c => c.n), APP = CL.filter(c => c.f >= 204 && c.f <= 213 && c.k.includes('v')), FIGURE = CL.filter(c => (c.f >= 204 && c.f <= 213) || c.a);
+const POOL = { l: [], g: [], c: [], v: APP, f: FIGURE }; NAT.forEach(c => { const k = c.m < .3 ? 'l' : c.m < .7 ? 'g' : 'c'; POOL[k].push(c); if (k !== 'l' && c.l < .25) POOL.l.push(c); });
+const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 70) recenti.shift(); };
+function scegli(cat, filtro = () => true) {
   const cats = cat.split(''); let L = cats.flatMap(k => POOL[k]).filter(c => !recenti.includes(c.id) && filtro(c));
-  if (!L.length) L = cats.flatMap(k => POOL[k]); const c = pick(L); usa(c); return c;
+  if (!L.length) L = cats.flatMap(k => POOL[k]); if (!L.length) L = NAT; const c = pick(L); usa(c); return c;
 }
 const buio = (d, nome, ev) => ({ id: null, d, nome, ev: ev || [] });
-function inquadratura(c, o = {}) {   // r: velocità; d: durata sullo schermo; z0, z1: ingrandimento; b0, b1: buio sopra l'immagine
+function inquadratura(c, o = {}) {   // r: velocità; d: durata; z0, z1: ingrandimento; b0, b1: buio sopra; mano: macchina a mano; torcia: luce di una torcia
   const r = o.r || 1, d = o.d || c.d / r, s = o.s != null ? o.s : Math.max(0, rnd(0, Math.max(0, c.d - d * r)));
   return Object.assign({ id: c.id + (o.rev ? 'r' : ''), c, s, r, d, z0: 1, z1: 1, ox: rnd(30, 70), oy: rnd(30, 60), b0: 0, b1: 0, ev: [] }, o, { r, d, s });
 }
+const fantasma = (sh, cat, a, b, op) => { const v = scegli(cat); sh.g = { c: v, a, b, op, r: rnd(.3, .6), rev: v.r && Math.random() < .4 }; return sh; };
 let tens = .1, ultimoSpavento = -1e9, ultimoLampo = -1e9, orologio = 0;
+const notte = () => Math.random() < .35 + tens * .4;
 const FIG = {
-  attesa() {
-    const c = scegli('l', c => c.m < .35, .35), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13));
-    const sh = inquadratura(c, { r, d, z0: 1.02, z1: rnd(1.15, 1.4), b0: rnd(.35, .55), b1: rnd(.15, .4), ev: [[0, () => A.tensione(tens)]] });
-    if (Math.random() < .35) sh.ev.push([rnd(1, 3), () => A.shepard(d - 1)]);
-    if (Math.random() < .3 + tens * .5) { const v = scegli('v', undefined, .6); sh.g = { c: v, a: rnd(d * .4, d * .8), b: 0, op: rnd(.22, .4) }; sh.g.b = sh.g.a + rnd(.12, .4); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => Math.random() < .5 && A.sussurro(1.2)]); }
-    if (Math.random() < .3) sh.ev.push([rnd(2, d - 1), () => A.passi(Math.floor(rnd(3, 7)))]);
+  attesa() {   // il bosco fermo, la macchina che si avvicina; qualcosa forse tra gli alberi
+    const c = scegli('l'), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13)), t = notte();
+    const sh = inquadratura(c, { r, d, z0: 1.04, z1: rnd(1.15, 1.4), b0: rnd(.35, .55), b1: rnd(.2, .4), torcia: t, ev: [[0, () => A.vento(.3 + tens * .4)]] });
+    if (Math.random() < .3) sh.ev.push([rnd(1, 3), () => A.shepard(d - 1)]);
+    if (Math.random() < .35 + tens * .5) { fantasma(sh, 'v', rnd(d * .4, d * .8), 0, rnd(.2, .38)); sh.g.b = sh.g.a + rnd(.12, .4); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => A.ramo()]); }
+    else if (Math.random() < .5) sh.ev.push([rnd(2, d - 1), () => pick([A.ramo, A.gufo, A.ululato])()]);
+    if (t) sh.ev.push([0, () => A.grilli(d)]);
     tens += .08; return [Object.assign({ nome: 'attesa' }, sh)];
   },
+  cammino() {   // si cammina nel bosco, a mano, il fiato corto
+    const n = Math.floor(rnd(3, 6)), L = [], t = notte();
+    for (let k = 0; k < n; k++) { const c = scegli('lg'), r = rnd(.5, .8); L.push(inquadratura(c, { r, d: clamp(c.d / r, 2.2, 5), z0: 1.08, z1: 1.3, ox: 50, oy: 50, b0: t ? .45 : .2, b1: t ? .4 : .2, mano: 1, torcia: t, nome: 'cammino' })); }
+    L[0].ev.push([.2, () => A.passiFoglie(Math.floor(n * 4))], [.4, () => A.respiro(n)]);
+    if (Math.random() < .4 + tens * .4) { const ult = L[L.length - 1]; fantasma(ult, 'f', ult.d * .5, ult.d, rnd(.16, .3)); ult.nome = 'cammino · qualcuno'; }
+    tens += .09; return L;
+  },
+  radura() {   // un paesaggio largo, lunghissimo, il vento
+    const c = scegli('lg'), r = rnd(.3, .5), d = clamp(c.d / r, 7, 14);
+    const sh = inquadratura(c, { r, d, z0: rnd(1.25, 1.4), z1: 1.02, b0: .45, b1: .25, nome: 'radura', ev: [[0, () => A.vento(.7)]] });
+    if (Math.random() < .5) { fantasma(sh, 'f', d * .3, d, rnd(.12, .22)); sh.nome = 'radura · una figura lontana'; }
+    if (Math.random() < .4) sh.ev.push([rnd(2, 5), () => A.carillon(Math.floor(rnd(5, 9)))]);
+    tens += .05; return [sh];
+  },
   doppio() {
-    const c = scegli('l'), r = rnd(.35, .6), d = clamp(c.d / r, 5, 11), v = scegli('gv', x => x.m > .1);
-    tens += .07; return [inquadratura(c, { r, d, z0: 1, z1: 1.12, b0: .4, b1: .3, g: { c: v, a: 0, b: d, op: rnd(.18, .32), r: rnd(.3, .6), rev: v.r && Math.random() < .5 }, nome: 'doppio', ev: [[.5, () => A.sussurro(d * .7)]] })];
+    const c = scegli('l'), r = rnd(.35, .6), d = clamp(c.d / r, 5, 11);
+    tens += .07; return [fantasma(inquadratura(c, { r, d, z0: 1.02, z1: 1.14, b0: .4, b1: .3, torcia: notte(), nome: 'doppio', ev: [[.5, () => A.sussurro(d * .7)]] }), 'f', 0, d, rnd(.18, .32))];
   },
-  quotidiano() {
+  contrario() {   // il vento che torna indietro, l'acqua che risale
     const n = Math.floor(rnd(2, 4)), L = [];
-    for (let k = 0; k < n; k++) { const c = scegli('gq'), r = rnd(.45, .7); L.push(inquadratura(c, { r, d: clamp(c.d / r, 2.5, 7), b0: .2, b1: .25, z0: 1, z1: 1.06, nome: 'quotidiano' })); }
-    if (Math.random() < .5) L[0].ev.push([.5, () => A.carillon(Math.floor(rnd(6, 10)))]);
-    tens += .05; return L;
-  },
-  catena() {   // la conseguenza di Endless Movie, verso il peggio
-    let c = scegli('gqlc'); const L = [];
-    for (let k = 0; k < 4; k++) { const r = rnd(.45, .8); L.push(inquadratura(c, { r, d: clamp(c.d / r, 2, 6), b0: .15 + k * .08, b1: .2 + k * .08, z1: 1.05 + k * .05, nome: 'catena' }));
-      const nx = CL.filter(x => !recenti.includes(x.id) && x.i.some(t => c.o.includes(t))); if (!nx.length) break; c = pick(nx); usa(c); }
-    tens += .06; return L;
-  },
-  contrario() {
-    const n = Math.floor(rnd(2, 4)), L = [];
-    for (let k = 0; k < n; k++) { const c = scegli('gv', x => x.r), r = rnd(.5, .9); L.push(inquadratura(c, { rev: true, r, d: clamp(c.d / r, 2, 6), b0: .2, b1: .3, z1: 1.08, nome: 'al contrario' })); }
+    for (let k = 0; k < n; k++) { const c = scegli('gc', x => x.r), r = rnd(.4, .8); L.push(inquadratura(c, { rev: !!c.r, r, d: clamp(c.d / r, 2, 6), b0: .2, b1: .3, z1: 1.08, nome: 'al contrario' })); }
     L[0].ev.push([0, () => A.stridio(rnd(2, 4))]); tens += .08; return L;
   },
-  ripetizione() {
-    const c = scegli('gvl', x => x.d > 1.5), n = Math.floor(rnd(3, 6)), s = rnd(0, Math.max(0, c.d - 1.6)), L = [];
-    for (let k = 0; k < n; k++) { const ult = k === n - 1, r = 1 - k * .12, d = 1.4 + k * .25;
-      L.push(inquadratura(c, { s, r, d, z0: 1 + k * .12, z1: 1.04 + k * .14, b0: .1 + k * .1, b1: .15 + k * .1, inv: ult && Math.random() < .4, nome: 'ripetizione', ev: [[0, A.colpo]] }));
-      if (k < n - 1) L.push(buio(rnd(.35, .6), 'ripetizione')); }
-    if (Math.random() < .5) { const v = scegli('v'); L.push(inquadratura(v, { r: .5, d: 1.2, z0: 1.3, z1: 1.5, nome: 'ripetizione', ev: [[0, () => A.stridio(1.2)]] })); }
+  ripetizione() {   // la stessa inquadratura torna, e ogni volta qualcuno è più vicino
+    const c = scegli('l', x => x.d > 1.5), n = Math.floor(rnd(3, 6)), s = rnd(0, Math.max(0, c.d - 1.6)), v = scegli('v'), L = [];
+    for (let k = 0; k < n; k++) { const d = 1.5 + k * .25, sh = inquadratura(c, { s, r: 1 - k * .1, d, z0: 1 + k * .1, z1: 1.04 + k * .12, b0: .15 + k * .08, b1: .2 + k * .08, nome: 'ripetizione', ev: [[0, A.colpo]] });
+      if (k) sh.g = { c: v, a: 0, b: d, op: .06 + k * .07, r: .5 }; L.push(sh); if (k < n - 1) L.push(buio(rnd(.35, .6), 'ripetizione')); }
     tens += .1; return L;
   },
-  avvicinamento() {
-    const n = Math.floor(rnd(4, 6)), L = [], bpm = rnd(62, 75);
-    for (let k = 0; k < n; k++) { const c = scegli(k < n - 1 ? 'vg' : 'v', undefined, .5), r = rnd(.5, .8), z = 1 + k * .45; L.push(inquadratura(c, { r, d: clamp(3.4 - k * .45, 1, 4), z0: z, z1: z + .3, ox: 50, oy: 38, b0: .25, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 14, 3)]] })); }
+  avvicinamento() {   // sempre più dentro il buio del bosco, il cuore che accelera, e in fondo un volto
+    const n = Math.floor(rnd(3, 5)), L = [], bpm = rnd(62, 75);
+    for (let k = 0; k < n; k++) { const c = scegli('l'), z = 1 + k * .5; L.push(inquadratura(c, { r: rnd(.4, .6), d: clamp(3.2 - k * .5, 1.1, 4), z0: z, z1: z + .35, ox: 50, oy: 45, b0: .3 + k * .08, b1: .25 + k * .08, mano: 1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 16, 3)]] })); }
+    const v = scegli('v'); L.push(inquadratura(v, { r: .5, d: 1.4, z0: 1.4, z1: 1.7, ox: 50, oy: 40, b0: .2, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + n * 16 + 10, 2)]] }));
     tens += .2; return L;
   },
-  intermittenza() {
-    const c = scegli('vgl'), r = rnd(.4, .7), d = rnd(2.5, 4.5);
+  intermittenza() {   // il bosco che va e viene nel buio, come sotto un lampo lontano
+    const c = scegli('lg'), r = rnd(.4, .7), d = rnd(2.5, 4.5);
     tens += .08; return [inquadratura(c, { r, d, strobo: rnd(1.6, 2.6), z1: 1.15, nome: 'intermittenza', ev: [[0, () => A.cuore(rnd(90, 120), Math.ceil(d * 1.7))]] })];
   },
-  assalto() {
-    const n = Math.floor(rnd(6, 10)), L = [buio(.6, 'assalto', [[0, () => A.rombo(n * .42 + .4)]])];
-    for (let k = 0; k < n; k++) { const c = scegli(k % 3 === 2 ? 'v' : 'cgv'); L.push(inquadratura(c, { r: 1, d: clamp(.7 - k * .04, .36, .7), z0: 1.1 + k * .05, z1: 1.2 + k * .05, b0: 0, b1: 0, nome: 'assalto' })); }
+  assalto() {   // la fuga: stacchi sempre più rapidi tra gli alberi
+    const n = Math.floor(rnd(6, 10)), L = [buio(.6, 'assalto', [[0, () => A.rombo(n * .42 + .4)], [0, () => A.passiFoglie(n * 3, .1, .22)]])];
+    for (let k = 0; k < n; k++) { const c = k % 4 === 3 ? scegli('v') : scegli('gc'); L.push(inquadratura(c, { r: 1, d: clamp(.7 - k * .04, .36, .7), z0: 1.1 + k * .05, z1: 1.2 + k * .05, mano: 2, nome: 'assalto' })); }
     L.push(buio(rnd(1.5, 2.5), 'assalto')); tens = .45; return L;
   },
-  spavento() {
-    // prima il silenzio, su un'immagine ferma o sul nero; poi un volto, grande, e il colpo
-    const prima = Math.random() < .5 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
-    L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
-    const v = scegli('v', undefined, .7), lampo = orologio - ultimoLampo > 40;
+  spavento() {   // il bosco tace, poi
+    const prima = Math.random() < .6 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
+    L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, torcia: true, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
+    const v = scegli('v'), lampo = orologio - ultimoLampo > 40;
     L.push(inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, nome: 'spavento', ev: [[0, A.spavento]] }));
     if (lampo) ultimoLampo = orologio;
     L.push(buio(rnd(1.5, 3), 'spavento', [[.4, () => Math.random() < .5 && A.respiro(1, .3)]]));
     ultimoSpavento = orologio; tens = .08; return L;
   },
-  nero() {
-    const d = rnd(3.5, 7), k = pick(['respiro', 'passi', 'cuore', 'sussurro']);
-    tens += .05; return [buio(d, 'buio', [[.3, () => k === 'respiro' ? A.respiro(2) : k === 'passi' ? A.passi(Math.floor(d * 1.4)) : k === 'cuore' ? A.cuore(rnd(55, 70), Math.floor(d)) : A.sussurro(d - 1)]])];
+  nero() {   // il buio del bosco: solo il suono
+    const d = rnd(3.5, 7), k = pick(['respiro', 'passi', 'cuore', 'sussurro', 'gufo', 'ululato', 'grilli']);
+    tens += .05; return [buio(d, 'buio', [[.3, () => k === 'respiro' ? A.respiro(2) : k === 'passi' ? A.passiFoglie(Math.floor(d * 2)) : k === 'cuore' ? A.cuore(rnd(55, 70), Math.floor(d)) : k === 'gufo' ? A.gufo() : k === 'ululato' ? A.ululato() : k === 'grilli' ? A.grilli(d) : A.sussurro(d - 1)], [.1, () => A.vento(.4)]])];
   },
 };
-function pesi() {   // la tensione decide quale figura arriva
+function pesi() {
   const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7;
-  return { attesa: 3 - t, doppio: 1.2, quotidiano: 2.2 * (1 - t), catena: 1.6 * (1 - t), contrario: 1 + t, ripetizione: .6 + 1.5 * t, avvicinamento: t > .5 ? 1.5 * t : 0, intermittenza: .4 + t, assalto: t > .6 ? .7 : 0, spavento: pronto ? 4 * t : 0, nero: .9 };
+  return { attesa: 3 - t, cammino: 2.2, radura: 1.6 * (1 - t), doppio: 1.2, contrario: .7 + .5 * t, ripetizione: .6 + 1.5 * t, avvicinamento: t > .5 ? 1.5 * t : 0, intermittenza: .4 + t, assalto: t > .6 ? .7 : 0, spavento: pronto ? 4 * t : 0, nero: .9 };
 }
 let ultimaFig = '';
 function figura() {
@@ -288,7 +321,7 @@ function entra(sh) {
   A.tensione(tens);
   if (!sh.nome.startsWith('spavento')) A.ritorno();
 }
-let tPrec = 0;
+let tPrec = 0, vigTorcia = false;
 function giro(ora) {
   requestAnimationFrame(giro); const dt = Math.min(.1, (ora - (tPrec || ora)) / 1000); tPrec = ora; if (document.hidden) return;
   orologio += dt; T += dt; scrivi(); if (T - contato >= PASSO) { contato = T; conta(); }
@@ -306,7 +339,11 @@ function giro(ora) {
   if (sh.id && curT < .35 && !sh.nome.startsWith('assalto') && !sh.nome.startsWith('spavento') && !sh.nome.startsWith('ripetizione')) b = Math.max(b, 1 - curT / .35);   // ogni inquadratura esce dal buio
   $('buio').style.opacity = b.toFixed(3);
   $('lampo').style.opacity = sh.lampo && curT < .07 ? 1 : 0;
-  if (sh.id && sh.h) sh.h.v.style.transform = 'scale(' + (sh.z0 + (sh.z1 - sh.z0) * e).toFixed(4) + ')';
+  if (sh.id && sh.h) { let z = sh.z0 + (sh.z1 - sh.z0) * e, tx = 0, ty = 0;
+    if (sh.mano) { const a = sh.mano * .55, q = orologio; tx = a * (Math.sin(q * 1.7 + sh.s) + .6 * Math.sin(q * 3.9) + .3 * Math.sin(q * 7.3)); ty = a * (Math.sin(q * 2.3 + 1) + .5 * Math.sin(q * 4.7 + 2) + .25 * Math.sin(q * 8.1)); z = Math.max(z, 1.06); }
+    sh.h.v.style.transform = 'translate(' + tx.toFixed(2) + '%,' + ty.toFixed(2) + '%) scale(' + z.toFixed(4) + ')'; }
+  if (sh.torcia && sh.id) { const q = orologio, x = 50 + 14 * Math.sin(q * .9 + sh.s) + 4 * Math.sin(q * 2.7), y = 48 + 9 * Math.sin(q * 1.3 + 2) + 3 * Math.sin(q * 3.1); $('vig').style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(0,0,0,0) 12%, rgba(0,0,0,.6) 34%, rgba(0,0,0,.96) 62%)`; vigTorcia = true; }
+  else if (vigTorcia) { $('vig').style.background = ''; vigTorcia = false; }
   if (fant) { const g = fant, x = curT >= g.a && curT <= g.b ? g.op : 0; g.h.v.style.opacity = x; }
 }
 
