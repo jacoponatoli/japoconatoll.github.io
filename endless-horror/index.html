@@ -47,7 +47,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
 <div>
 <h1>Endless Horror</h1>
-<p>Un film dell'orrore senza fine. Le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte, e in mezzo i volti e le ombre del cinema dell'orrore muto: Caligari, Nosferatu, il Golem, il Fantasma dell'Opera, Faust, il Gobbo di Notre-Dame, l'Uomo che ride, il Gabinetto delle figure di cera, lo Studente di Praga, Méliès. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
+<p>Un film dell'orrore senza fine. Le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte, e in mezzo i volti e le ombre del cinema dell'orrore muto: Caligari, Nosferatu, il Golem, il Fantasma dell'Opera, Faust, il Gobbo di Notre-Dame, il Gabinetto delle figure di cera, lo Studente di Praga, Méliès. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
 <p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
 <p>Il montaggio segue la grammatica della paura. Una tensione sale e scende, e decide quale figura arriva.</p>
 <dl>
@@ -76,7 +76,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 'use strict';
 const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const dati = await (await fetch('h.json?v=2')).json(), CL = dati.clip;
+const dati = await (await fetch('h.json?v=3')).json(), CL = dati.clip;
 $('fonti').textContent = dati.film.filter(f => f[0]).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
 
 /* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
