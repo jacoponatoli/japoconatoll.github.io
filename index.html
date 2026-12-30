@@ -147,7 +147,9 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
     var href = el.getAttribute("href") || "";
     var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^cv\//.test(href) ? "spirale" : "";
-    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1 };
+    // Portfolio si muove libero come gli altri, ma quando tocca un bordo fa un giro su se stesso
+    var gira = /^portfolio\//.test(href);
+    return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1, gira: gira, rot: 0, spin: 0 };
   });
   // percorsi fissi: chi ha un percorso non viene spinto dagli altri (sono gli altri a rimbalzarci contro)
   function fixed(it) { return it.hold || !!it.mode; }
@@ -241,10 +243,18 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       if (it.mode === "diagonale") { inDiagonale(it, dist * 0.8); continue; }
       if (it.mode === "spirale") { aSpirale(it, dist * 0.8); continue; }
       it.x += it.vx * dist; it.y += it.vy * dist;
-      if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
-      if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.vx = -Math.abs(it.vx); }
-      if (it.y <= 0) { it.y = 0; it.vy = Math.abs(it.vy); }
-      if (it.y + it.h >= H) { it.y = Math.max(0, H - it.h); it.vy = -Math.abs(it.vy); }
+      var urto = false;
+      if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); urto = true; }
+      if (it.x + it.w >= W) { it.x = Math.max(0, W - it.w); it.vx = -Math.abs(it.vx); urto = true; }
+      if (it.y <= 0) { it.y = 0; it.vy = Math.abs(it.vy); urto = true; }
+      if (it.y + it.h >= H) { it.y = Math.max(0, H - it.h); it.vy = -Math.abs(it.vy); urto = true; }
+      // un giro intero in circa 0,9 secondi, nel verso del rimbalzo
+      if (it.gira && urto && !it.spin) it.spin = (it.vx * it.vy > 0 ? 1 : -1) * 360;
+      if (it.spin) {
+        var passo = Math.sign(it.spin) * Math.min(Math.abs(it.spin), 400 * dt);
+        it.rot = (it.rot + passo) % 360; it.spin -= passo;
+        if (Math.abs(it.spin) < 0.01) { it.spin = 0; it.rot = 0; }
+      }
     }
     // urti tra le parole: rimbalzano invece di attraversarsi
     for (var i = 0; i < items.length; i++) {
@@ -271,7 +281,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       }
     }
     for (var m = 0; m < items.length; m++) {
-      items[m].el.style.transform = "translate3d(" + items[m].x + "px," + items[m].y + "px,0)";
+      items[m].el.style.transform = "translate3d(" + items[m].x + "px," + items[m].y + "px,0)" + (items[m].rot ? " rotate(" + items[m].rot + "deg)" : "");
     }
     requestAnimationFrame(step);
   }
