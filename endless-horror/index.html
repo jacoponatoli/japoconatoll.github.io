@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENDLESS HORROR — Jacopo Natoli</title>
+<meta name="description" content="Un film dell'orrore senza fine, fatto di immagini d'archivio qualsiasi. Esiste solo quando qualcuno lo guarda. Jacopo Natoli, 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jacoponatoli.net/endless-horror/">
+<meta property="og:title" content="ENDLESS HORROR">
+<meta property="og:description" content="Un film dell'orrore senza fine. Esiste solo quando qualcuno lo guarda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --display: "Archivo", "Arial Black", Arial, sans-serif; --sotto: calc(38px + env(safe-area-inset-bottom, 0px)); color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; font-family: var(--mono); }
+#film { position: fixed; inset: 0 0 var(--sotto) 0; background: #000; overflow: hidden; }
+#film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity; }
+#film video.fantasma { mix-blend-mode: screen; }
+#buio, #lampo, #vig, #grana { position: absolute; inset: 0; pointer-events: none; }
+#buio { background: #000; opacity: 1; z-index: 50; }
+#lampo { background: #fff; opacity: 0; z-index: 52; }
+#vig { z-index: 51; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); }
+#grana { z-index: 53; width: 100%; height: 100%; opacity: .16; }
+#sotto { position: fixed; left: 0; right: 0; bottom: 0; height: var(--sotto); box-sizing: border-box; padding: 0 max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; color: #8a8a8a; }
+#sotto button { font: inherit; color: #8a8a8a; background: none; border: 0; padding: 8px 0 8px 14px; cursor: pointer; }
+#sotto button:hover, #sotto button:focus-visible { color: #fff; }
+#sotto button:focus-visible, #su button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#tasti { transition: opacity .5s; } body.quieto #tasti { opacity: 0; } body.quieto { cursor: none; }
+@media (hover: none) { body.quieto #tasti { opacity: 1; } }
+#modo { position: fixed; left: 14px; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 60; font-size: 12px; background: #000; padding: 4px 7px; display: none; }
+#su { position: fixed; inset: 0; z-index: 70; background: #000; overflow-y: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 40px; font-size: 14px; line-height: 1.55; }
+#su[hidden] { display: none; }
+#su > div { max-width: 44rem; } #su h1 { font: 800 clamp(26px, 6vw, 60px)/.9 var(--display); font-stretch: 125%; margin: 0 2.5rem 20px 0; text-transform: uppercase; }
+#su dl { margin: 18px 0; display: grid; grid-template-columns: 8.6rem 1fr; gap: 7px 14px; } #su dt { color: #8a8a8a; } #su dd { margin: 0; }
+#su .x { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 16px; font: 800 34px/1 var(--display); color: #fff; background: #000; border: 0; cursor: pointer; }
+#su .fonti { color: #8a8a8a; font-size: 12px; }
+@media (max-width: 520px) { #su dl { grid-template-columns: 1fr; gap: 1px; } #su dd { margin-bottom: 9px; } #sotto { font-size: 11px; } }
+</style>
+</head>
+<body>
+<div id="film" aria-label="Endless Horror"><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="192" height="108"></canvas></div>
+<div id="modo"></div>
+<div id="sotto"><span id="timer">iniziato il 30.12.2026 · <span id="ore">00:00:00</span></span><span id="tasti"><button type="button" id="suono" aria-pressed="false">suono</button><button type="button" id="info">about</button></span></div>
+<section id="su" hidden aria-label="about">
+<button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
+<div>
+<h1>Endless Horror</h1>
+<p>Un film dell'orrore senza fine. Non ci sono mostri: le immagini sono quelle di sempre, filmati d'archivio di lavoro, scuola, cucina, igiene, folla, una porta, una finestra di notte. Il film le rallenta, le rovescia, le ripete, le avvicina, le lascia al buio, e lascia che il familiare diventi estraneo. È il perturbante di Freud: fa paura ciò che conosciamo da sempre.</p>
+<p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
+<p>Il montaggio segue la grammatica della paura. Una tensione sale e scende, e decide quale figura arriva.</p>
+<dl>
+<dt>attesa</dt><dd>Un luogo vuoto, lentissimo, la macchina che si avvicina. Non succede niente, ma potrebbe.</dd>
+<dt>quasi visto</dt><dd>Un volto per pochi fotogrammi dentro un'altra scena.</dd>
+<dt>doppio</dt><dd>Una figura in trasparenza su una stanza vuota, come nelle fotografie spiritiche.</dd>
+<dt>quotidiano</dt><dd>Gesti di tutti i giorni, un poco troppo lenti, un poco troppo lunghi.</dd>
+<dt>catena</dt><dd>Ogni scena porta a termine quella prima, verso il peggio.</dd>
+<dt>al contrario</dt><dd>Le persone camminano, mangiano, si abbracciano all'indietro.</dd>
+<dt>ripetizione</dt><dd>La stessa scena torna, e ogni volta qualcosa è cambiato.</dd>
+<dt>avvicinamento</dt><dd>Ogni stacco più vicino a un volto, il cuore che accelera.</dd>
+<dt>intermittenza</dt><dd>L'immagine che va e viene nel buio.</dd>
+<dt>assalto</dt><dd>Stacchi sempre più rapidi, fino al nero.</dd>
+<dt>spavento</dt><dd>Prima il silenzio. Poi.</dd>
+<dt>buio</dt><dd>Solo il suono: un respiro, dei passi, un cuore.</dd>
+</dl>
+<p>La colonna sonora è generata dal vivo, senza dialoghi: bordoni, cluster, metallo, un carillon stonato, un tono che sale senza fine, e soprattutto il silenzio. Si accende toccando lo schermo o premendo un tasto.</p>
+<p>Contiene spaventi improvvisi, suoni forti e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
+<p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
+<p class="fonti">Film dall'Internet Archive (Prelinger Archives e cinema muto): <span id="fonti"></span></p>
+<p class="fonti">Jacopo Natoli, 2026</p>
+</div>
+</section>
+<script>
+(async function () {
+'use strict';
+const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const dati = await (await fetch('h.json?v=1')).json(), CL = dati.clip;
+$('fonti').textContent = dati.film.map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
+
+/* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
+const PASSO = 10, BASE = 'https://abacus.jasoncameron.dev/', CHIAVE = 'jacoponatoli-net/endless-horror';
+const noto = () => { try { return +localStorage.getItem('eh_T') || 0; } catch (e) { return 0; } }, segna = T => { try { localStorage.setItem('eh_T', String(Math.floor(T))); } catch (e) {} };
+const chiedi = (cosa, ms = 4000) => { const a = new AbortController(), z = setTimeout(() => a.abort(), ms); return fetch(BASE + cosa + '/' + CHIAVE, { cache: 'no-store', signal: a.signal }).then(r => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()).then(j => +j.value || 0).finally(() => clearTimeout(z)); };
+let T = noto(), contato = T, inVolo = false;
+chiedi('get').then(v => { if (v * PASSO > T) { T = v * PASSO; contato = T; } }).catch(() => {});
+async function conta() {
+  if (inVolo) return; inVolo = true;
+  try { let v = await chiedi('get'); if (v * PASSO > T + 2) T = v * PASSO; else for (let k = 0; k < 6 && (v + 1) * PASSO <= T + .5; k++) v = await chiedi('hit'); } catch (e) {}
+  segna(T); inVolo = false;
+}
+const due = n => String(n).padStart(2, '0');
+let scritto = ''; function scrivi() { const s = Math.floor(T), x = due(Math.floor(s / 3600)) + ':' + due(Math.floor(s / 60) % 60) + ':' + due(s % 60); if (x !== scritto) $('ore').textContent = scritto = x; }
+
+/* ---------- IL SUONO: tutto generato, niente dialoghi ---------- */
+const A = { on: false, ctx: null };
+A.avvia = function () {
+  if (A.ctx) { A.ctx.resume(); return; }
+  const C = A.ctx = new (window.AudioContext || window.webkitAudioContext)(), sr = C.sampleRate;
+  A.out = C.createGain(); A.out.gain.value = 0; const comp = C.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6; A.out.connect(comp).connect(C.destination);
+  A.bus = C.createGain(); A.bus.connect(A.out);   /* il bus si spegne nei silenzi prima dello spavento */
+  const ir = C.createBuffer(2, sr * 3.5, sr); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
+  A.rev = C.createConvolver(); A.rev.buffer = ir; A.rev.connect(A.bus);
+  const nb = C.createBuffer(1, sr * 2, sr), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1; A.rumore = nb;
+  // il bordone: tre voci basse, un filtro che si apre con la tensione, e due voci dissonanti che entrano quando sale
+  A.dr = C.createGain(); A.dr.gain.value = .0; A.lp = C.createBiquadFilter(); A.lp.type = 'lowpass'; A.lp.frequency.value = 160; A.lp.Q.value = 3;
+  A.lp.connect(A.dr); A.dr.connect(A.bus); const s = C.createGain(); s.gain.value = .25; A.dr.connect(s); s.connect(A.rev);
+  const f0 = 55 * Math.pow(2, Math.floor(rnd(-3, 3)) / 12); A.dis = C.createGain(); A.dis.gain.value = 0; A.dis.connect(A.lp);
+  [[1, -7], [1, 6], [.5, 0], [1.5, 3]].forEach(([m, c]) => { const o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f0 * m; o.detune.value = c; const g = C.createGain(); g.gain.value = .12; o.connect(g).connect(A.lp); o.start(); });
+  [Math.pow(2, 6 / 12), Math.pow(2, 1 / 12), Math.pow(2, 13 / 12)].forEach(m => { const o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f0 * 2 * m; const g = C.createGain(); g.gain.value = .07; o.connect(g).connect(A.dis); o.start(); });
+  const lfo = C.createOscillator(), lg = C.createGain(); lfo.frequency.value = .07; lg.gain.value = 40; lfo.connect(lg).connect(A.lp.frequency); lfo.start();
+  setInterval(A.carillonLibero, 1000);
+};
+A.n = () => A.ctx.currentTime;
+A.volume = x => { if (A.ctx) A.out.gain.setTargetAtTime(x ? .9 : 0, A.n(), .4); };
+A.tensione = t => { if (!A.ctx) return; const n = A.n(); A.dr.gain.setTargetAtTime(.25 + .55 * t, n, 2); A.lp.frequency.setTargetAtTime(120 + 900 * t * t, n, 2); A.dis.gain.setTargetAtTime(t > .35 ? (t - .35) * 1.2 : 0, n, 2.5); };
+A.silenzio = sec => { if (!A.ctx) return; const n = A.n(); A.bus.gain.cancelScheduledValues(n); A.bus.gain.setTargetAtTime(.015, n, .12); };
+A.ritorno = () => { if (!A.ctx) return; const n = A.n(); A.bus.gain.cancelScheduledValues(n); A.bus.gain.setTargetAtTime(1, n, .02); };
+function nodo(tipo, f, q) { const b = A.ctx.createBiquadFilter(); b.type = tipo; b.frequency.value = f; if (q) b.Q.value = q; return b; }
+function inviluppo(g, t, a, pk, d) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+function sorgenteRumore(t, dur) { const s = A.ctx.createBufferSource(); s.buffer = A.rumore; s.loop = true; s.start(t, rnd(1.5)); s.stop(t + dur + .1); return s; }
+function versoRiverbero(node, x) { const g = A.ctx.createGain(); g.gain.value = x; node.connect(g).connect(A.rev); }
+A.spavento = function () {   // un cluster d'ottoni, un colpo di rumore, un tonfo che cade
+  if (!A.ctx) return; A.ritorno(); const C = A.ctx, t = A.n() + .005, out = C.createGain(); out.gain.value = .55; out.connect(A.bus); versoRiverbero(out, .8);
+  const base = 180 * Math.pow(2, rnd(0, 1)); for (let k = 0; k < 6; k++) { const o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.value = base * Math.pow(2, (k + rnd(-.3, .3)) / 12) * (k % 2 ? 2 : 1); o.frequency.exponentialRampToValueAtTime(o.frequency.value * .94, t + 1.6); const g = C.createGain(); inviluppo(g, t, .006, .16, 1.6); o.connect(g).connect(out); o.start(t); o.stop(t + 1.8); }
+  const r = sorgenteRumore(t, .6), hp = nodo('highpass', 1800), g = C.createGain(); inviluppo(g, t, .003, .7, .5); r.connect(hp).connect(g).connect(out);
+  const b = C.createOscillator(); b.frequency.setValueAtTime(110, t); b.frequency.exponentialRampToValueAtTime(28, t + .9); const bg = C.createGain(); inviluppo(bg, t, .005, 1, 1.1); b.connect(bg).connect(out); b.start(t); b.stop(t + 1.3);
+};
+A.stridio = function (dur = 1.6) {   // metallo, archi graffiati
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(rnd(900, 1500), t); o.frequency.exponentialRampToValueAtTime(rnd(1700, 3200), t + dur);
+  const v = C.createOscillator(), vg = C.createGain(); v.frequency.value = rnd(5, 11); vg.gain.value = rnd(20, 70); v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + dur);
+  const bp = nodo('bandpass', 2200, 6), g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(bp).connect(g).connect(A.bus); versoRiverbero(g, .7); o.start(t); o.stop(t + dur + .05);
+};
+A.cuore = function (bpm, colpi, quando = 0) {
+  if (!A.ctx) return; const C = A.ctx; let t = A.n() + quando; const p = 60 / bpm;
+  for (let k = 0; k < colpi; k++) [[0, 1], [.16, .6]].forEach(([d, a]) => { const o = C.createOscillator(); o.frequency.value = 52; const g = C.createGain(); inviluppo(g, t + d, .01, .55 * a, .18); o.connect(g).connect(A.bus); o.start(t + d); o.stop(t + d + .3); }), t += p;
+};
+A.respiro = function (n = 2, quando = 0) {
+  if (!A.ctx) return; const C = A.ctx; let t = A.n() + quando;
+  for (let k = 0; k < n; k++) { [[1.1, 900], [1.5, 650]].forEach(([d, f], j) => { const s = sorgenteRumore(t, d), bp = nodo('bandpass', f, 1.4), g = C.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + d * .45); g.gain.linearRampToValueAtTime(0, t + d); const pn = C.createStereoPanner ? C.createStereoPanner() : C.createGain(); if (pn.pan) pn.pan.value = rnd(-.5, .5); s.connect(bp).connect(g).connect(pn).connect(A.bus); t += d + (j ? rnd(.6, 1.4) : .15); }); }
+};
+A.passi = function (n = 5, quando = 0) {
+  if (!A.ctx) return; const C = A.ctx; let t = A.n() + quando; const pn = C.createStereoPanner ? C.createStereoPanner() : null, dir = rnd(-1, 1);
+  for (let k = 0; k < n; k++) { const s = sorgenteRumore(t, .15), lp = nodo('lowpass', 380), g = C.createGain(); inviluppo(g, t, .004, .5 * (.4 + k / n), .12); s.connect(lp).connect(g); if (pn) { pn.pan.setValueAtTime(dir * (1 - k / n), t); g.connect(pn); } else g.connect(A.bus); t += rnd(.55, .75); }
+  if (pn) { pn.connect(A.bus); }
+};
+A.carillon = function (note = 8, quando = 0) {   // un carillon stonato che rallenta
+  if (!A.ctx) return; const C = A.ctx; let t = A.n() + quando, p = rnd(.28, .4), cal = 0; const scala = [0, 1, 3, 5, 7, 8, 11, 12, 15], r0 = 880 * Math.pow(2, Math.floor(rnd(-4, 3)) / 12);
+  const g0 = C.createGain(); g0.gain.value = .5; g0.connect(A.bus); versoRiverbero(g0, 1.2);
+  for (let k = 0; k < note; k++) { const f = r0 * Math.pow(2, pick(scala) / 12) * Math.pow(2, cal / 1200); [1, 2.76, 5.4].forEach((m, j) => { const o = C.createOscillator(); o.type = j ? 'sine' : 'triangle'; o.frequency.value = f * m; const g = C.createGain(); inviluppo(g, t, .002, [.12, .04, .02][j], 1.1 / (j + 1)); o.connect(g).connect(g0); o.start(t); o.stop(t + 1.3); }); t += p; p *= rnd(1.03, 1.12); cal -= rnd(5, 25); }
+};
+A.sussurro = function (dur = 2.5, quando = 0) {
+  if (!A.ctx) return; const C = A.ctx, t = A.n() + quando, s = sorgenteRumore(t, dur), g = C.createGain(), am = C.createOscillator(), amg = C.createGain(); am.frequency.value = rnd(4, 7); amg.gain.value = .05; am.connect(amg).connect(g.gain); am.start(t); am.stop(t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .3); g.gain.linearRampToValueAtTime(0, t + dur); const pn = C.createStereoPanner ? C.createStereoPanner() : C.createGain(); if (pn.pan) pn.pan.value = pick([-.9, .9]);
+  [[700, 6], [1200, 8], [2600, 9]].forEach(([f, q]) => { const b = nodo('bandpass', f * rnd(.8, 1.25), q); s.connect(b).connect(g); }); g.connect(pn).connect(A.bus); versoRiverbero(pn, .5);
+};
+A.shepard = function (dur = 10) {   // un tono che sale senza fine
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), P = 3, N = 6, out = C.createGain(); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.2, t + 1.5); out.gain.setValueAtTime(.2, t + dur - .4); out.gain.linearRampToValueAtTime(0, t + dur); out.connect(A.bus); versoRiverbero(out, .5);
+  for (let k = 0; k < Math.ceil(dur / P) + N; k++) { const ts = t + (k - N + 1) * P, te = ts + N * P; if (te < t) continue; const o = C.createOscillator(); o.type = 'sine'; const f0 = 55, a = Math.max(ts, t), u = (a - ts) / (N * P);
+    o.frequency.setValueAtTime(f0 * Math.pow(64, u), a); o.frequency.exponentialRampToValueAtTime(f0 * 64, te); const g = C.createGain(); g.gain.setValueAtTime(Math.sin(Math.PI * u) * .3, a); const mid = ts + N * P / 2; if (mid > a) g.gain.linearRampToValueAtTime(.3, mid); g.gain.linearRampToValueAtTime(0, te); o.connect(g).connect(out); o.start(a); o.stop(Math.min(te, t + dur + .1)); }
+};
+A.colpo = function () { if (!A.ctx) return; const C = A.ctx, t = A.n(), s = sorgenteRumore(t, .1), lp = nodo('lowpass', 1200), g = C.createGain(); inviluppo(g, t, .002, .35, .08); s.connect(lp).connect(g).connect(A.bus); };
+A.rombo = function (dur = 3) {   // rumore che cresce (per l'assalto)
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), s = sorgenteRumore(t, dur), bp = nodo('bandpass', 300, 1); bp.frequency.exponentialRampToValueAtTime(3000, t + dur); const g = C.createGain(); g.gain.setValueAtTime(.02, t); g.gain.exponentialRampToValueAtTime(.4, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .05); s.connect(bp).connect(g).connect(A.bus);
+};
+let ultimoCarillon = 0; A.carillonLibero = () => { if (A.on && tens < .4 && Date.now() - ultimoCarillon > 70000 && Math.random() < .03) { ultimoCarillon = Date.now(); A.carillon(Math.floor(rnd(6, 11))); } };
+
+/* ---------- LE IMMAGINI ---------- */
+const POOL = { l: [], v: [], g: [], c: [], q: [] }; CL.forEach(c => { for (const k of c.k) POOL[k].push(c); });
+const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 160) recenti.shift(); };
+function scegli(cat, filtro = () => true) {
+  const cats = cat.split(''); let L = cats.flatMap(k => POOL[k]).filter(c => !recenti.includes(c.id) && filtro(c));
+  if (!L.length) L = cats.flatMap(k => POOL[k]); const c = pick(L); usa(c); return c;
+}
+const buio = (d, nome, ev) => ({ id: null, d, nome, ev: ev || [] });
+function inquadratura(c, o = {}) {   // r: velocità; d: durata sullo schermo; z0, z1: ingrandimento; b0, b1: buio sopra l'immagine
+  const r = o.r || 1, d = o.d || c.d / r, s = o.s != null ? o.s : Math.max(0, rnd(0, Math.max(0, c.d - d * r)));
+  return Object.assign({ id: c.id + (o.rev ? 'r' : ''), c, s, r, d, z0: 1, z1: 1, ox: rnd(30, 70), oy: rnd(30, 60), b0: 0, b1: 0, ev: [] }, o, { r, d, s });
+}
+let tens = .1, ultimoSpavento = -1e9, ultimoLampo = -1e9, orologio = 0;
+const FIG = {
+  attesa() {
+    const c = scegli('l', c => c.m < .35), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13));
+    const sh = inquadratura(c, { r, d, z0: 1.02, z1: rnd(1.15, 1.4), b0: rnd(.35, .55), b1: rnd(.15, .4), ev: [[0, () => A.tensione(tens)]] });
+    if (Math.random() < .35) sh.ev.push([rnd(1, 3), () => A.shepard(d - 1)]);
+    if (Math.random() < .3 + tens * .5) { const v = scegli('v'); sh.g = { c: v, a: rnd(d * .4, d * .8), b: 0, op: rnd(.22, .4) }; sh.g.b = sh.g.a + rnd(.12, .4); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => Math.random() < .5 && A.sussurro(1.2)]); }
+    if (Math.random() < .3) sh.ev.push([rnd(2, d - 1), () => A.passi(Math.floor(rnd(3, 7)))]);
+    tens += .08; return [Object.assign({ nome: 'attesa' }, sh)];
+  },
+  doppio() {
+    const c = scegli('l'), r = rnd(.35, .6), d = clamp(c.d / r, 5, 11), v = scegli('gv', x => x.m > .1);
+    tens += .07; return [inquadratura(c, { r, d, z0: 1, z1: 1.12, b0: .4, b1: .3, g: { c: v, a: 0, b: d, op: rnd(.18, .32), r: rnd(.3, .6), rev: v.r && Math.random() < .5 }, nome: 'doppio', ev: [[.5, () => A.sussurro(d * .7)]] })];
+  },
+  quotidiano() {
+    const n = Math.floor(rnd(2, 4)), L = [];
+    for (let k = 0; k < n; k++) { const c = scegli('gq'), r = rnd(.45, .7); L.push(inquadratura(c, { r, d: clamp(c.d / r, 2.5, 7), b0: .2, b1: .25, z0: 1, z1: 1.06, nome: 'quotidiano' })); }
+    if (Math.random() < .5) L[0].ev.push([.5, () => A.carillon(Math.floor(rnd(6, 10)))]);
+    tens += .05; return L;
+  },
+  catena() {   // la conseguenza di Endless Movie, verso il peggio
+    let c = scegli('gqlc'); const L = [];
+    for (let k = 0; k < 4; k++) { const r = rnd(.45, .8); L.push(inquadratura(c, { r, d: clamp(c.d / r, 2, 6), b0: .15 + k * .08, b1: .2 + k * .08, z1: 1.05 + k * .05, nome: 'catena' }));
+      const nx = CL.filter(x => !recenti.includes(x.id) && x.i.some(t => c.o.includes(t))); if (!nx.length) break; c = pick(nx); usa(c); }
+    tens += .06; return L;
+  },
+  contrario() {
+    const n = Math.floor(rnd(2, 4)), L = [];
+    for (let k = 0; k < n; k++) { const c = scegli('gv', x => x.r), r = rnd(.5, .9); L.push(inquadratura(c, { rev: true, r, d: clamp(c.d / r, 2, 6), b0: .2, b1: .3, z1: 1.08, nome: 'al contrario' })); }
+    L[0].ev.push([0, () => A.stridio(rnd(2, 4))]); tens += .08; return L;
+  },
+  ripetizione() {
+    const c = scegli('gvl', x => x.d > 1.5), n = Math.floor(rnd(3, 6)), s = rnd(0, Math.max(0, c.d - 1.6)), L = [];
+    for (let k = 0; k < n; k++) { const ult = k === n - 1, r = 1 - k * .12, d = 1.4 + k * .25;
+      L.push(inquadratura(c, { s, r, d, z0: 1 + k * .12, z1: 1.04 + k * .14, b0: .1 + k * .1, b1: .15 + k * .1, inv: ult && Math.random() < .4, nome: 'ripetizione', ev: [[0, A.colpo]] }));
+      if (k < n - 1) L.push(buio(rnd(.35, .6), 'ripetizione')); }
+    if (Math.random() < .5) { const v = scegli('v'); L.push(inquadratura(v, { r: .5, d: 1.2, z0: 1.3, z1: 1.5, nome: 'ripetizione', ev: [[0, () => A.stridio(1.2)]] })); }
+    tens += .1; return L;
+  },
+  avvicinamento() {
+    const n = Math.floor(rnd(4, 6)), L = [], bpm = rnd(62, 75);
+    for (let k = 0; k < n; k++) { const c = scegli(k < n - 1 ? 'vg' : 'v'), r = rnd(.5, .8), z = 1 + k * .45; L.push(inquadratura(c, { r, d: clamp(3.4 - k * .45, 1, 4), z0: z, z1: z + .3, ox: 50, oy: 38, b0: .25, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 14, 3)]] })); }
+    tens += .2; return L;
+  },
+  intermittenza() {
+    const c = scegli('vgl'), r = rnd(.4, .7), d = rnd(2.5, 4.5);
+    tens += .08; return [inquadratura(c, { r, d, strobo: rnd(1.6, 2.6), z1: 1.15, nome: 'intermittenza', ev: [[0, () => A.cuore(rnd(90, 120), Math.ceil(d * 1.7))]] })];
+  },
+  assalto() {
+    const n = Math.floor(rnd(6, 10)), L = [buio(.6, 'assalto', [[0, () => A.rombo(n * .42 + .4)]])];
+    for (let k = 0; k < n; k++) { const c = scegli(k % 3 === 2 ? 'v' : 'cgv'); L.push(inquadratura(c, { r: 1, d: clamp(.7 - k * .04, .36, .7), z0: 1.1 + k * .05, z1: 1.2 + k * .05, b0: 0, b1: 0, nome: 'assalto' })); }
+    L.push(buio(rnd(1.5, 2.5), 'assalto')); tens = .45; return L;
+  },
+  spavento() {
+    // prima il silenzio, su un'immagine ferma o sul nero; poi un volto, grande, e il colpo
+    const prima = Math.random() < .5 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
+    L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
+    const v = scegli('v'), lampo = orologio - ultimoLampo > 40;
+    L.push(inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, nome: 'spavento', ev: [[0, A.spavento]] }));
+    if (lampo) ultimoLampo = orologio;
+    L.push(buio(rnd(1.5, 3), 'spavento', [[.4, () => Math.random() < .5 && A.respiro(1, .3)]]));
+    ultimoSpavento = orologio; tens = .08; return L;
+  },
+  nero() {
+    const d = rnd(3.5, 7), k = pick(['respiro', 'passi', 'cuore', 'sussurro']);
+    tens += .05; return [buio(d, 'buio', [[.3, () => k === 'respiro' ? A.respiro(2) : k === 'passi' ? A.passi(Math.floor(d * 1.4)) : k === 'cuore' ? A.cuore(rnd(55, 70), Math.floor(d)) : A.sussurro(d - 1)]])];
+  },
+};
+function pesi() {   // la tensione decide quale figura arriva
+  const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7;
+  return { attesa: 3 - t, doppio: 1.2, quotidiano: 2.2 * (1 - t), catena: 1.6 * (1 - t), contrario: 1 + t, ripetizione: .6 + 1.5 * t, avvicinamento: t > .5 ? 1.5 * t : 0, intermittenza: .4 + t, assalto: t > .6 ? .7 : 0, spavento: pronto ? 4 * t : 0, nero: .9 };
+}
+let ultimaFig = '';
+function figura() {
+  const P = pesi(); delete P[ultimaFig]; let s = 0; for (const k in P) s += Math.max(0, P[k]); let x = Math.random() * s;
+  for (const k in P) { x -= Math.max(0, P[k]); if (x <= 0) { ultimaFig = k; const L = FIG[k](); tens = clamp(tens, 0, 1); return L; } }
+  return FIG.attesa();
+}
+
+/* ---------- LA PROIEZIONE: quattro teste, al massimo due in movimento ---------- */
+const TESTE = Array.from({ length: 4 }, () => { const v = document.createElement('video'); v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.disablePictureInPicture = true; box.prepend(v); return { v, src: '', sh: null }; });
+const coda = []; let cur = null, curT = 0, fant = null, attesa = 0;
+function testaLibera(eccetto) { return TESTE.find(h => !eccetto.includes(h) && !coda.slice(0, 3).some(s => s.h === h || (s.g && s.g.h === h))) || null; }
+function carica(h, id, s) {
+  const src = 'c/' + id + '.mp4'; h.v.pause();
+  if (h.src !== src) { h.src = src; h.v.src = src; h.v.load(); h.v.onloadedmetadata = () => { try { h.v.currentTime = s; } catch (e) {} }; }
+  else { try { h.v.currentTime = s; } catch (e) {} }
+}
+function prepara() {
+  while (coda.length < 4) coda.push(...figura());
+  const occ = [cur && cur.h, fant && fant.h].filter(Boolean);
+  for (const sh of coda.slice(0, 2)) {
+    if (sh.id && !sh.h) { const h = testaLibera(occ.concat(coda.map(x => x.h))); if (h) { sh.h = h; carica(h, sh.id, sh.s); } }
+    if (sh.g && !sh.g.h) { const h = testaLibera(occ.concat(coda.map(x => x.h), [sh.h])); if (h) { sh.g.h = h; carica(h, sh.g.c.id + (sh.g.rev ? 'r' : ''), Math.max(0, rnd(0, sh.g.c.d - 1))); } }
+    if (sh.id) occ.push(sh.h); if (sh.g) occ.push(sh.g.h);
+  }
+}
+const pronta = sh => !sh.id || (sh.h && (sh.h.v.readyState >= 2 && !sh.h.v.seeking || sh.h.v.error));
+function entra(sh) {
+  const prima = cur; cur = sh; curT = 0; sh.fatti = 0;
+  for (const h of TESTE) if (h !== sh.h && !(sh.g && sh.g.h === h)) { h.v.style.opacity = 0; h.v.classList.remove('fantasma'); if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); }
+  if (sh.id && sh.h) { const v = sh.h.v; v.style.opacity = 1; v.style.zIndex = 10; v.style.filter = sh.inv ? 'invert(1)' : ''; v.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; v.playbackRate = sh.r; v.play().catch(() => {}); }
+  fant = sh.g && sh.g.h ? sh.g : null;
+  if (fant) { const v = fant.h.v; v.classList.add('fantasma'); v.style.zIndex = 11; v.style.opacity = 0; v.playbackRate = fant.r || .6; v.play().catch(() => {}); }
+  $('modo').textContent = sh.nome + ' · tensione ' + tens.toFixed(2);
+  A.tensione(tens);
+  if (!sh.nome.startsWith('spavento')) A.ritorno();
+}
+let tPrec = 0;
+function giro(ora) {
+  requestAnimationFrame(giro); const dt = Math.min(.1, (ora - (tPrec || ora)) / 1000); tPrec = ora; if (document.hidden) return;
+  orologio += dt; T += dt; scrivi(); if (T - contato >= PASSO) { contato = T; conta(); }
+  prepara();
+  if (!cur || curT >= cur.d) {
+    const nx = coda[0];
+    if (!pronta(nx) && attesa < 2.5) { attesa += dt; if (cur) curT = Math.min(curT, cur.d); }
+    else { attesa = 0; coda.shift(); if (nx.id && !nx.h) { /* nessuna testa: si salta */ } else entra(nx); }
+  }
+  if (!cur) return; curT += dt;
+  const sh = cur, u = clamp(curT / sh.d, 0, 1), e = u * u * (3 - 2 * u);
+  while (sh.ev && sh.fatti < sh.ev.length && sh.ev[sh.fatti][0] <= curT) { try { sh.ev[sh.fatti][1](); } catch (x) {} sh.fatti++; }
+  let b = sh.id ? sh.b0 + (sh.b1 - sh.b0) * u : 1;
+  if (sh.strobo) b = Math.floor(curT * sh.strobo * 2) % 2 ? 1 : .1;   // al massimo tre volte al secondo
+  if (sh.id && curT < .35 && !sh.nome.startsWith('assalto') && !sh.nome.startsWith('spavento') && !sh.nome.startsWith('ripetizione')) b = Math.max(b, 1 - curT / .35);   // ogni inquadratura esce dal buio
+  $('buio').style.opacity = b.toFixed(3);
+  $('lampo').style.opacity = sh.lampo && curT < .07 ? 1 : 0;
+  if (sh.id && sh.h) sh.h.v.style.transform = 'scale(' + (sh.z0 + (sh.z1 - sh.z0) * e).toFixed(4) + ')';
+  if (fant) { const g = fant, x = curT >= g.a && curT <= g.b ? g.op : 0; g.h.v.style.opacity = x; }
+}
+
+/* ---------- la grana ---------- */
+const gc = $('grana').getContext('2d'), gi = gc.createImageData(192, 108);
+setInterval(() => { if (document.hidden) return; const d = gi.data; for (let i = 0; i < d.length; i += 4) { const x = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = x; d[i + 3] = 255; } gc.putImageData(gi, 0, 0); }, 90);
+
+/* ---------- i comandi ---------- */
+function suono(x) { A.on = x; if (x) { A.avvia(); A.tensione(tens); } A.volume(x); $('suono').setAttribute('aria-pressed', x); $('suono').textContent = x ? 'muto' : 'suono'; }
+$('suono').onclick = e => { e.stopPropagation(); suono(!A.on); };
+let primo = true; const sveglia1 = e => { if (!primo) return; primo = false; if (e && e.target && e.target.id === 'suono') return; suono(true); };
+addEventListener('pointerdown', sveglia1); addEventListener('keydown', e => { if (e.key.toLowerCase() !== 's') sveglia1(e); });
+const apri = x => { $('su').hidden = !x; (x ? $('chiudi') : $('info')).focus({ preventScroll: true }); };
+$('info').onclick = e => { e.stopPropagation(); apri(true); }; $('chiudi').onclick = () => apri(false);
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'escape') apri(false); if (k === 's') suono(!A.on); if (k === 'i') $('modo').style.display = $('modo').style.display === 'block' ? 'none' : 'block';
+  if (k === 'f') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); } });
+let zz; const quieta = () => { document.body.classList.remove('quieto'); clearTimeout(zz); zz = setTimeout(() => document.body.classList.add('quieto'), 2600); }; ['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, quieta, { passive: true })); quieta();
+document.addEventListener('visibilitychange', () => { tPrec = 0; if (document.hidden) { for (const h of TESTE) h.v.pause(); segna(T); if (A.ctx) A.ctx.suspend(); } else { if (cur && cur.h) cur.h.v.play().catch(() => {}); if (A.ctx && A.on) A.ctx.resume(); } });
+let blocco; const veglia = () => { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(w => blocco = w).catch(() => {}); }; document.addEventListener('visibilitychange', veglia); veglia();
+window.__EH = { get tens() { return tens; }, set tens(x) { tens = x; }, coda, FIG, A, get cur() { return cur; } };
+prepara(); requestAnimationFrame(giro);
+})();
+</script>
+</body>
+</html>
