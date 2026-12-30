@@ -146,11 +146,11 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   var items = Array.prototype.map.call(document.querySelectorAll(".float"), function (el) {
     // News gira lungo il bordo dello schermo; Onlife va in diagonale da un angolo al centro e poi all'angolo opposto
     var href = el.getAttribute("href") || "";
-    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^cv\//.test(href) ? "spirale" : /^links\//.test(href) ? "links" : "";
+    var mode = /news\/$/.test(href) ? "bordo" : el.id === "online-btn" ? "diagonale" : /^portfolio\//.test(href) ? "zigzag" : /^links\//.test(href) ? "links" : "";
     // Blog va piano e ogni tanto si ferma, come chi legge
     var lento = /^blog\//.test(href);
-    // Portfolio si muove libero come gli altri, ma quando tocca un bordo fa un giro su se stesso
-    var gira = /^portfolio\//.test(href);
+    // CV (la più piccola) si muove libera, ma quando tocca un bordo fa un giro su se stessa
+    var gira = /^cv\//.test(href);
     return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1, gira: gira, rot: 0, spin: 0, lento: lento, pausa: 0, prossima: 3 + Math.random() * 4,
              fase: "salta", tFase: 10, capo: null, gx: 0, gy: 0, rientro: 1, dir: 1, cool: 0 };
   });
@@ -199,7 +199,17 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       it.gy = -Math.sqrt(2 * g * H * (0.35 + Math.random() * 0.25));
     }
   }
-  // CV: spirale che parte dal centro, si allarga fino ai bordi e poi rientra verso il centro, di continuo
+  // Portfolio: zigzag tra il bordo di sopra e quello di sotto, avanzando in orizzontale (rimbalza ai lati)
+  function aZigzag(it, dist) {
+    var mw = Math.max(1, W - it.w), mh = Math.max(1, H - it.h);
+    var passo = Math.max(mw / 3, 1);                 // in un terzo di larghezza va da sopra a sotto
+    var len = Math.hypot(passo, mh), ux = passo / len, uy = mh / len;
+    if (!it.zx) { it.zx = Math.random() < 0.5 ? -1 : 1; it.zy = Math.random() < 0.5 ? -1 : 1; }
+    it.x += it.zx * it.dir * ux * dist; it.y += it.zy * it.dir * uy * dist;
+    if (it.x <= 0) { it.x = 0; it.zx = it.dir; } if (it.x >= mw) { it.x = mw; it.zx = -it.dir; }
+    if (it.y <= 0) { it.y = 0; it.zy = it.dir; } if (it.y >= mh) { it.y = mh; it.zy = -it.dir; }
+  }
+  // spirale che parte dal centro (ora non usata), si allarga fino ai bordi e poi rientra verso il centro, di continuo
   function aSpirale(it, dist) {
     var cx = (W - it.w) / 2, cy = (H - it.h) / 2, R = Math.max(10, Math.min(cx, cy));
     var giri = 4;                                   // giri per andare dal centro al bordo
@@ -233,11 +243,12 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
 
   // due parole con percorso fisso che si scontrano: tornano indietro lungo il proprio percorso
   function rimbalzaPercorso(it) {
-    if (it.cool > 0 || it.hold) return;
-    it.cool = 0.5;
+    if (it.cool > 0 || it.hold) return false;
+    it.cool = 0.25;
     if (it.mode === "diagonale") it.wp = (it.wp - it.dir + TAPPE.length) % TAPPE.length;
     if (it.mode === "links") { it.gx = -it.gx; if (it.fase === "salta") it.gy = -it.gy; else it.tFase = 0; }
     it.dir = -it.dir;
+    return true;
   }
   // separa due parole che si sovrappongono (dx,dy = di quanto spostare "a")
   function shift(a, b, dx, dy) {
@@ -303,11 +314,27 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       if (it.mode) {
         // dopo la colonna i percorsi fissi ripartono scivolando dolcemente, senza salti
         var ox = it.x, oy = it.y;
-        it.prev = [it.x, it.y, it.s, it.a, it.r, it.dr, it.wp];
+        it.prev = [it.x, it.y, it.s, it.a, it.r, it.dr, it.wp, it.zx, it.zy];
         if (it.mode === "bordo") lungoIlBordo(it, dist * 0.8);
         else if (it.mode === "diagonale") inDiagonale(it, dist * 0.8);
         else if (it.mode === "spirale") aSpirale(it, dist * 0.8);
+        else if (it.mode === "zigzag") aZigzag(it, dist * 0.8);
         else if (it.mode === "links") links(it, dt);
+        // se così finisce addosso a un'altra parola col percorso, annulla il passo e torna indietro
+        if (it.mode !== "links") {
+          for (var o2 = 0; o2 < items.length; o2++) {
+            var q = items[o2];
+            if (q === it || !q.mode) continue;
+            if (q.mode === "links" && q.fase === "rimorchio" && q.capo === it) continue;
+            var nx = Math.min(it.x + it.w, q.x + q.w) - Math.max(it.x, q.x), ny = Math.min(it.y + it.h, q.y + q.h) - Math.max(it.y, q.y);
+            var bx = Math.min(ox + it.w, q.x + q.w) - Math.max(ox, q.x), by = Math.min(oy + it.h, q.y + q.h) - Math.max(oy, q.y);
+            if (nx > 0 && ny > 0 && !(bx > 0 && by > 0)) {
+              var P = it.prev; it.x = P[0]; it.y = P[1]; it.s = P[2]; it.a = P[3]; it.r = P[4]; it.dr = P[5]; it.wp = P[6]; it.zx = P[7]; it.zy = P[8];
+              it.cool = 0; rimbalzaPercorso(it);
+              break;
+            }
+          }
+        }
         if (it.rientro < 1) {
           it.rientro = Math.min(1, it.rientro + dt / 1.5);
           var f = it.rientro >= 1 ? 1 : 1 - Math.exp(-dt * 3);
@@ -349,11 +376,6 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
         if (a.mode && b.mode) {
           // Links a rimorchio non urta la parola che segue
           if ((a.mode === "links" && a.fase === "rimorchio" && a.capo === b) || (b.mode === "links" && b.fase === "rimorchio" && b.capo === a)) continue;
-          rimbalzaPercorso(a); rimbalzaPercorso(b);
-          // e tornano dov'erano un attimo prima, così non si sovrappongono
-          [a, b].forEach(function (q) {
-            if (q.mode !== "links" && q.prev && !q.hold) { q.x = q.prev[0]; q.y = q.prev[1]; q.s = q.prev[2]; q.a = q.prev[3]; q.r = q.prev[4]; q.dr = q.prev[5]; q.wp = q.prev[6]; }
-          });
           // Links si può anche spostare: lo separo subito
           var L = a.mode === "links" ? a : b.mode === "links" ? b : null, O = L === a ? b : a;
           if (L && !L.hold) {
@@ -393,6 +415,10 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
         g1.x = Math.min(Math.max(0, g1.x), Math.max(0, W - g1.w)); g1.y = Math.min(Math.max(0, g1.y), Math.max(0, H - g1.h));
         var qx = Math.min(f1.x + f1.w, g1.x + g1.w) - Math.max(f1.x, g1.x), qy = Math.min(f1.y + f1.h, g1.y + g1.h) - Math.max(f1.y, g1.y);
         if (qx > 1 && qy > 1) {
+          if (f1.mode !== "links" && f1.prev) {
+            var P2 = f1.prev, wx = Math.min(P2[0] + f1.w, g1.x + g1.w) - Math.max(P2[0], g1.x), wy = Math.min(P2[1] + f1.h, g1.y + g1.h) - Math.max(P2[1], g1.y);
+            if (!(wx > 1 && wy > 1)) { f1.x = P2[0]; f1.y = P2[1]; f1.s = P2[2]; f1.a = P2[3]; f1.r = P2[4]; f1.dr = P2[5]; f1.wp = P2[6]; f1.zx = P2[7]; f1.zy = P2[8]; f1.cool = 0; }
+          }
           rimbalzaPercorso(f1);
           if (f1.mode === "links") {
             if (qx < qy) f1.x += (f1.x + f1.w / 2 < g1.x + g1.w / 2) ? -qx : qx; else f1.y += (f1.y + f1.h / 2 < g1.y + g1.h / 2) ? -qy : qy;
