@@ -54,7 +54,9 @@ a:hover, a:focus-visible, button:hover, button:focus-visible { color: var(--hc, 
 .cat-head a { text-decoration: none; }
 .cat-head .crumb { display: block; font-size: 0.42em; color: var(--muted); margin-bottom: 0.25em; }
 .cat-head .crumb2 { display: block; font-size: 0.42em; color: var(--muted); }
-.w-index { list-style: none; margin: calc(-1 * clamp(14px, 3vw, 40px)) 0 clamp(36px, 7vw, 84px); padding: 0; columns: 2 16em; column-gap: 2em; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.9; }
+.w-index { margin: calc(-1 * clamp(14px, 3vw, 40px)) 0 clamp(36px, 7vw, 84px); max-width: 1100px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.9; color: #555; }
+.w-index .y { color: var(--fg); font-weight: 500; margin-right: 0.5em; }
+.w-index .y:not(:first-child) { margin-left: 1.1em; }
 .w-index a { color: var(--muted); text-decoration: none; }
 .w-index a:hover, .w-index a:focus-visible { color: var(--hc, var(--red)); outline: none; }
 .w-title a { color: inherit; text-decoration: none; }
@@ -187,7 +189,16 @@ dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
       ? '<p class="cat-head disp"><a class="crumb" href="#">Portfolio</a><a class="crumb2" href="#' + cs + '">' + cat + '</a></p>'
       : '<h1 class="cat-head disp"><a class="crumb" href="#">Portfolio</a>' + cat + '</h1>';
     if (!only) {
-      h += '<ul class="w-index">' + current.map(function (w) { return '<li><a href="#' + cs + '/' + wslug(w) + '">' + esc(w.title) + '</a></li>'; }).join("") + '</ul>';
+      // indice di seguito, diviso per anno: 2026 TITOLO · TITOLO  2025 TITOLO …
+      var last = null, first = true;
+      h += '<p class="w-index">' + current.map(function (w) {
+        var m = (w.when || "").match(/(?:19|20)\d\d/), y = m ? m[0] : (w.when || "").split(",")[0].trim();
+        var out = "";
+        if (y !== last) { out += '<span class="y">' + esc(y) + '</span>'; last = y; first = true; }
+        out += (first ? "" : " · ") + '<a href="#' + cs + '/' + wslug(w) + '">' + esc(w.title) + '</a>';
+        first = false;
+        return out;
+      }).join("") + '</p>';
     }
     current.forEach(function (w, wi) {
       h += '<article class="work"><div class="work-top"><div>';
