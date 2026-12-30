@@ -338,7 +338,9 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     }
     // urti tra le parole: rimbalzano invece di attraversarsi
     items.forEach(function (it) { if (it.cool > 0) it.cool -= dt; });
-    for (var i = 0; i < items.length && !fermo; i++) {
+    // tre passate: se spingendo una parola la si manda contro un'altra, si sistema anche quella
+    for (var pass = 0; pass < 3 && !fermo; pass++)
+    for (var i = 0; i < items.length; i++) {
       for (var j = i + 1; j < items.length; j++) {
         var a = items[i], b = items[j];
         var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
@@ -363,7 +365,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
         if (ox < oy) {
           var dx = (a.x + a.w / 2) < (b.x + b.w / 2) ? -1 : 1;
           shift(a, b, dx * ox, 0);
-          if (!fixed(a) && !fixed(b)) {
+          if (pass === 0 && !fixed(a) && !fixed(b)) {
             var tx = a.vx; a.vx = b.vx; b.vx = tx;
             if ((b.vx - a.vx) * -dx < 0) { a.vx = dx * Math.abs(a.vx); b.vx = -dx * Math.abs(b.vx); }
           }
@@ -372,7 +374,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
         } else {
           var dy = (a.y + a.h / 2) < (b.y + b.h / 2) ? -1 : 1;
           shift(a, b, 0, dy * oy);
-          if (!fixed(a) && !fixed(b)) {
+          if (pass === 0 && !fixed(a) && !fixed(b)) {
             var ty = a.vy; a.vy = b.vy; b.vy = ty;
             if ((b.vy - a.vy) * -dy < 0) { a.vy = dy * Math.abs(a.vy); b.vy = -dy * Math.abs(b.vy); }
           }
