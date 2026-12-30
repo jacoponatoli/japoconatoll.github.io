@@ -152,13 +152,13 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     // Portfolio si muove libero come gli altri, ma quando tocca un bordo fa un giro su se stesso
     var gira = /^portfolio\//.test(href);
     return { el: el, x: 0, y: 0, w: 0, h: 0, vx: 0.7, vy: 0.7, hold: false, stopped: false, mode: mode, s: Math.random(), wp: 0, a: Math.random() * 6.28, r: 0, dr: 1, gira: gira, rot: 0, spin: 0, lento: lento, pausa: 0, prossima: 3 + Math.random() * 4,
-             fase: "salta", tFase: 10, capo: null, gx: 0, gy: 0, rientro: 1 };
+             fase: "salta", tFase: 10, capo: null, gx: 0, gy: 0, rientro: 1, dir: 1, cool: 0 };
   });
   // percorsi fissi: chi ha un percorso non viene spinto dagli altri (sono gli altri a rimbalzarci contro)
   function fixed(it) { return it.hold || !!it.mode; }
   function lungoIlBordo(it, dist) {
     var mw = Math.max(1, W - it.w), mh = Math.max(1, H - it.h), per = 2 * (mw + mh);
-    it.s = ((it.s * per + dist) % per) / per;
+    it.s = (((it.s * per + it.dir * dist) % per + per) % per) / per;
     var d = it.s * per;
     if (d < mw) { it.x = d; it.y = 0; }
     else if (d < mw + mh) { it.x = mw; it.y = d - mw; }
@@ -181,6 +181,9 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       var k = 1 - Math.exp(-dt * 4);
       it.x += (Math.min(Math.max(0, tx), W - it.w) - it.x) * k;
       it.y += (Math.min(Math.max(0, ty), H - it.h) - it.y) * k;
+      // mai sopra la parola che segue
+      var qx = Math.min(it.x + it.w, c.x + c.w) - Math.max(it.x, c.x), qy = Math.min(it.y + it.h, c.y + c.h) - Math.max(it.y, c.y);
+      if (qx > 0 && qy > 0) it.y = (it.y + it.h / 2 < c.y + c.h / 2) ? c.y - it.h - 4 : c.y + c.h + 4;
       return;
     }
     var g = 1.6 * H;
@@ -201,7 +204,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     var cx = (W - it.w) / 2, cy = (H - it.h) / 2, R = Math.max(10, Math.min(cx, cy));
     var giri = 4;                                   // giri per andare dal centro al bordo
     var da = dist / Math.max(it.r, R * 0.12);       // velocità quasi costante anche vicino al centro
-    it.a += da;
+    it.a += da * it.dir;
     it.r += it.dr * R * da / (giri * 2 * Math.PI);
     if (it.r >= R) { it.r = R; it.dr = -1; }
     if (it.r <= 0) { it.r = 0; it.dr = 1; }
@@ -216,7 +219,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     while (dist > 0) {
       var t = TAPPE[it.wp], tx = t[0] * mw, ty = t[1] * mh;
       var dx = tx - it.x, dy = ty - it.y, l = Math.hypot(dx, dy);
-      if (l <= dist) { it.x = tx; it.y = ty; dist -= l; it.wp = (it.wp + 1) % TAPPE.length; if (l < 0.01 && dist === 0) break; }
+      if (l <= dist) { it.x = tx; it.y = ty; dist -= l; it.wp = (it.wp + it.dir + TAPPE.length) % TAPPE.length; if (l < 0.01 && dist === 0) break; }
       else { it.x += dx / l * dist; it.y += dy / l * dist; dist = 0; }
     }
   }
@@ -228,6 +231,14 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     items.forEach(function (it) { it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; });
   }
 
+  // due parole con percorso fisso che si scontrano: tornano indietro lungo il proprio percorso
+  function rimbalzaPercorso(it) {
+    if (it.cool > 0 || it.hold) return;
+    it.cool = 0.5;
+    if (it.mode === "diagonale") it.wp = (it.wp - it.dir + TAPPE.length) % TAPPE.length;
+    if (it.mode === "links") { it.gx = -it.gx; if (it.fase === "salta") it.gy = -it.gy; else it.tFase = 0; }
+    it.dir = -it.dir;
+  }
   // separa due parole che si sovrappongono (dx,dy = di quanto spostare "a")
   function shift(a, b, dx, dy) {
     if (fixed(a) && fixed(b)) return;
@@ -292,6 +303,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       if (it.mode) {
         // dopo la colonna i percorsi fissi ripartono scivolando dolcemente, senza salti
         var ox = it.x, oy = it.y;
+        it.prev = [it.x, it.y, it.s, it.a, it.r, it.dr, it.wp];
         if (it.mode === "bordo") lungoIlBordo(it, dist * 0.8);
         else if (it.mode === "diagonale") inDiagonale(it, dist * 0.8);
         else if (it.mode === "spirale") aSpirale(it, dist * 0.8);
@@ -325,12 +337,29 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
       }
     }
     // urti tra le parole: rimbalzano invece di attraversarsi
+    items.forEach(function (it) { if (it.cool > 0) it.cool -= dt; });
     for (var i = 0; i < items.length && !fermo; i++) {
       for (var j = i + 1; j < items.length; j++) {
         var a = items[i], b = items[j];
         var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
         var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
         if (ox <= 0 || oy <= 0) continue;
+        if (a.mode && b.mode) {
+          // Links a rimorchio non urta la parola che segue
+          if ((a.mode === "links" && a.fase === "rimorchio" && a.capo === b) || (b.mode === "links" && b.fase === "rimorchio" && b.capo === a)) continue;
+          rimbalzaPercorso(a); rimbalzaPercorso(b);
+          // e tornano dov'erano un attimo prima, così non si sovrappongono
+          [a, b].forEach(function (q) {
+            if (q.mode !== "links" && q.prev && !q.hold) { q.x = q.prev[0]; q.y = q.prev[1]; q.s = q.prev[2]; q.a = q.prev[3]; q.r = q.prev[4]; q.dr = q.prev[5]; q.wp = q.prev[6]; }
+          });
+          // Links si può anche spostare: lo separo subito
+          var L = a.mode === "links" ? a : b.mode === "links" ? b : null, O = L === a ? b : a;
+          if (L && !L.hold) {
+            if (ox < oy) L.x += ((L.x + L.w / 2) < (O.x + O.w / 2) ? -ox : ox);
+            else L.y += ((L.y + L.h / 2) < (O.y + O.h / 2) ? -oy : oy);
+          }
+          continue;
+        }
         if (ox < oy) {
           var dx = (a.x + a.w / 2) < (b.x + b.w / 2) ? -1 : 1;
           shift(a, b, dx * ox, 0);
@@ -349,6 +378,24 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
           }
           if (fixed(a)) b.vy = -dy * Math.abs(b.vy);
           if (fixed(b)) a.vy = dy * Math.abs(a.vy);
+        }
+      }
+    }
+    // se una parola libera è schiacciata contro il bordo da una con percorso fisso, è quella col percorso a tornare indietro
+    if (!fermo) for (var p1 = 0; p1 < items.length; p1++) {
+      var f1 = items[p1];
+      if (!f1.mode || f1.hold) continue;
+      for (var p2 = 0; p2 < items.length; p2++) {
+        var g1 = items[p2];
+        if (g1 === f1 || g1.mode) continue;
+        g1.x = Math.min(Math.max(0, g1.x), Math.max(0, W - g1.w)); g1.y = Math.min(Math.max(0, g1.y), Math.max(0, H - g1.h));
+        var qx = Math.min(f1.x + f1.w, g1.x + g1.w) - Math.max(f1.x, g1.x), qy = Math.min(f1.y + f1.h, g1.y + g1.h) - Math.max(f1.y, g1.y);
+        if (qx > 1 && qy > 1) {
+          rimbalzaPercorso(f1);
+          if (f1.mode === "links") {
+            if (qx < qy) f1.x += (f1.x + f1.w / 2 < g1.x + g1.w / 2) ? -qx : qx; else f1.y += (f1.y + f1.h / 2 < g1.y + g1.h / 2) ? -qy : qy;
+            f1.x = Math.min(Math.max(0, f1.x), Math.max(0, W - f1.w)); f1.y = Math.min(Math.max(0, f1.y), Math.max(0, H - f1.h));
+          }
         }
       }
     }
