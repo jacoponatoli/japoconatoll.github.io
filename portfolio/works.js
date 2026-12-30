@@ -5706,9 +5706,7 @@ window.WORKS = [
   "where": "ONLINE",
   "why": "To study and visualize A Thousand Plateaus by Gilles Deleuze and Félix Guattari through the practice of found-footage film.",
   "extra": "",
-  "links": [
-   "https://vimeo.com/showcase/2002956"
-  ],
+  "links": [],
   "images": [
    {
     "src": "img/74-millepiani-a-movie-01.webp",
