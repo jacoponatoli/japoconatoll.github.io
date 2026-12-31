@@ -49,11 +49,14 @@ header { flex-wrap: wrap; }
 .bk { transform: rotateY(180deg); background: var(--bg); overflow: hidden;
   padding: clamp(8px, 1.4vmin, 18px); display: flex; flex-direction: column; justify-content: space-between; gap: 0.4em; }
 /* news con immagine: l'immagine riempie il riquadro, il testo sta sopra, con un'ombra scura dal basso per leggerlo */
-.bk.im { background: #000 var(--img) center / cover no-repeat; }
+.bk.im { background: #000 var(--img) var(--pos, center) / cover no-repeat; }
 .bk.im::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.4) 100%); }
 .bk.im > * { position: relative; }
 .bk.im .x { color: #d0d0d0; }
 .bk.im .d { color: #d0d0d0; }
+.bk.no-x .x, .bk.no-d .d { display: none; }
+.bk.mini .x, .bk.mini .d { font-size: 0.3em; }
+.q .bk.mini .ti { font-size: max(7px, min(0.5em, 22px)); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 a.t:hover .ti, a.t:focus-visible .ti { color: var(--hc, var(--red)); }
 a.t:focus-visible { outline: none; }
@@ -106,7 +109,7 @@ window.NEWS_MESI = {};
     apply();
     g.innerHTML = M.voci.map(function (n) {
       var tag = n.u ? 'a href="' + esc(n.u) + '"' + (/^https?:/.test(n.u) ? ' target="_blank" rel="noopener"' : "") : 'div tabindex="0"';
-      return "<" + tag + ' class="t' + (n.q ? " q" : "") + '" style="grid-area:' + n.a + '"><span class="card"><span class="fr" aria-hidden="true"></span><span class="bk' + (n.img ? ' im" style="--img:url(\'' + esc(n.img) + '\')' : '') + '">' +
+      return "<" + tag + ' class="t' + (n.q ? " q" : "") + '" style="grid-area:' + n.a + '"><span class="card"><span class="fr" aria-hidden="true"></span><span class="bk' + (n.img ? ' im" style="--img:url(\'' + esc(n.img) + '\')' + (n.pos ? ';--pos:' + esc(n.pos) : '') : '') + '">' +
         '<span class="d">' + esc(n.d) + '</span><span class="ti disp">' + esc(n.t) + "</span>" +
         (n.x ? '<span class="x">' + esc(n.x) + "</span>" : "") + "</span></span></" + (n.u ? "a" : "div") + ">";
     }).join("");
@@ -134,14 +137,23 @@ window.NEWS_MESI = {};
     function prossima() { var t = coda.shift(); if (t) apri(t, prossima); }
     setTimeout(prossima, 900);
     // ogni riquadro: il testo più grande possibile che ci stia senza uscire
+    // sugli schermi piccoli, se non ci sta neanche al minimo: prima toglie la riga breve, poi la data, poi rimpicciolisce ancora
     function fit() {
       Array.prototype.forEach.call(g.querySelectorAll(".bk"), function (t) {
-        var lo = 8, hi = 160;
-        while (hi - lo > 1) {
-          var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px";
-          if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) hi = mid; else lo = mid;
+        function trabocca() { return t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1; }
+        function cerca(min) {
+          var lo = min, hi = 160;
+          while (hi - lo > 1) { var mid = (lo + hi) >> 1; t.style.fontSize = mid + "px"; if (trabocca()) hi = mid; else lo = mid; }
+          t.style.fontSize = lo + "px";
         }
-        t.style.fontSize = lo + "px";
+        t.classList.remove("no-x", "no-d", "mini");
+        // il titolo deve restare leggibile: se scende sotto i 15 px, prima via la riga breve, poi la data
+        var q = t.parentNode.parentNode.classList.contains("q");
+        function piccolo() { return trabocca() || (!q && parseFloat(t.style.fontSize) < 15); }
+        cerca(8);
+        if (piccolo() && t.querySelector(".x")) { t.classList.add("no-x"); cerca(8); }
+        if (trabocca()) { t.classList.add("no-d"); cerca(8); }
+        if (trabocca()) { t.classList.add("mini"); cerca(4); }
       });
     }
     fit();
