@@ -17,7 +17,8 @@
 html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; font-family: var(--mono); }
 #film { position: fixed; inset: 0 0 var(--sotto) 0; background: #000; overflow: hidden; }
 #film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity; }
-#film video.fantasma { mix-blend-mode: screen; } #film video.fantasma.diff { mix-blend-mode: difference; }
+#film video.fantasma { mix-blend-mode: screen; } #film video.fantasma.ombra { mix-blend-mode: multiply; }
+#sipario { position: absolute; inset: 0; z-index: 49; pointer-events: none; overflow: hidden; } #sipario i { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #0a0a0a 0, #2b2b2b 2.2%, #141414 4%, #050505 6%); transform: translateX(-101%); } #sipario i + i { right: 0; transform: translateX(101%); } #film video.fantasma.diff { mix-blend-mode: difference; }
 #buio, #lampo, #vig, #grana, #spec, #segni { position: absolute; inset: 0; pointer-events: none; }
 #spec, #segni { width: 100%; height: 100%; opacity: 0; } #spec { z-index: 12; object-fit: cover; } #segni { z-index: 13; }
 #buio { background: #000; opacity: 1; z-index: 50; }
@@ -41,7 +42,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 </style>
 </head>
 <body>
-<div id="film" aria-label="Endless Horror"><canvas id="spec" width="480" height="270"></canvas><canvas id="segni" width="640" height="360"></canvas><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="480" height="270"></canvas></div>
+<div id="film" aria-label="Endless Horror"><canvas id="spec" width="480" height="270"></canvas><canvas id="segni" width="640" height="360"></canvas><div id="sipario"><i></i><i></i></div><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="480" height="270"></canvas></div>
 <div id="modo"></div>
 <div id="sotto"><span id="timer">iniziato il 30.12.2026 · <span id="ore">00:00:00</span></span><span id="tasti"><button type="button" id="suono" aria-pressed="false">suono</button><button type="button" id="info">about</button></span></div>
 <section id="su" hidden aria-label="about">
@@ -50,7 +51,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <h1>Endless Horror</h1>
 <p>Un film dell'orrore senza fine, chiuso in un bosco. Le immagini sono foreste, alberi, nebbia, acqua, vento, notte, da filmati d'archivio di tutto il mondo: documentari forestali, cinegiornali, il primo cinema giapponese (Momijigari, 1899, il demone nella foresta d'autunno) e indiano. Il bosco è abitato: figure e volti del cinema dell'orrore muto, bambini che giocano lontano, qualcuno che opera di notte come una strega, insetti, ragni, larve, uccelli, volti spaventati, cibo da vicinissimo, mani che fanno, segni, esseri fatti di metà riflesse, e i corpi: nudi della pittura antica, streghe, amanti, tavole anatomiche, il corpo aperto. Non si vede mai tutto: si cammina, si aspetta, si sente.</p>
 <p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
-<p>Il montaggio segue la retorica della paura: l'attesa e lo spavento improvviso, il fuori campo, il silenzio prima del colpo, il fotogramma subliminale, la ripetizione. Una tensione sale e scende, e decide quale figura arriva.</p>
+<p>Il film procede per atti, come nella catena del folk horror: paesaggio, isolamento, credenze, evocazione. Il montaggio segue la retorica della paura: l'attesa e lo spavento improvviso, il fuori campo, il silenzio prima del colpo, il fotogramma subliminale, la ripetizione. Una tensione sale e scende, e decide quale figura arriva.</p>
 <dl>
 <dt>attesa</dt><dd>Il bosco fermo, lentissimo, la macchina che si avvicina. Non succede niente, ma potrebbe.</dd>
 <dt>quasi visto</dt><dd>Un volto tra gli alberi, per pochi fotogrammi. A volte solo due o tre: un volto, una creatura, un segno.</dd>
@@ -74,6 +75,15 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <dt>fuori campo</dt><dd>Non si vede niente. Passi che girano intorno, una voce senza parole che chiama, un respiro in un orecchio solo: il pericolo è fuori dal quadro.</dd>
 <dt>yūrei</dt><dd>Una presenza che fluttua piano da una parte all'altra; un legno battuto, poi la pausa.</dd>
 <dt>pellicola</dt><dd>La pellicola stessa entra nel film: salta nel proiettore, si vedono le perforazioni e la colonna sonora ottica (Peter Tscherkassky, Outer Space, 1999); poi la stessa immagine due volte, sfasata.</dd>
+<dt>la bomba</dt><dd>Prima si vede la minaccia; poi tutto è normale, a lungo, e un orologio batte sempre più in fretta. A volte esplode, a volte no. (Hitchcock: la bomba sotto il tavolo.)</dd>
+<dt>sguardo</dt><dd>Un volto guarda; il bosco; il volto di nuovo, più vicino. La luce solo sugli occhi, niente musica. (Kuleshov, Hitchcock; Dracula, 1931.)</dd>
+<dt>doccia</dt><dd>Volti, mani, acqua, in pezzi brevissimi e gli archi che pugnalano; poi l'acqua gira nello scarico e diventa un occhio. (Psycho.)</dd>
+<dt>impero</dt><dd>L'elettricità che ronza, una lampada che sfarfalla, una voce che parla al contrario, un sipario; poi un volto si gonfia verso l'obiettivo, sovraesposto. (Lynch: Twin Peaks, Inland Empire.)</dd>
+<dt>carrozza fantasma</dt><dd>Il bosco in negativo, alberi bianchi su cielo nero, a velocità innaturale. (Murnau, Nosferatu.)</dd>
+<dt>ombra</dt><dd>Non la figura: la sua ombra che sale sugli alberi. (Nosferatu.)</dd>
+<dt>il limite del bosco</dt><dd>Ci si avvicina piano al bordo degli alberi, nella luce grigia, con un metallo strofinato. (The Witch.)</dd>
+<dt>sparizione</dt><dd>Mani sugli occhi; quando si riaprono qualcosa non c'è più, o c'è. (The Witch.)</dd>
+<dt>i morti</dt><dd>Figure lente che avanzano, mani che sfondano. (Romero, La notte dei morti viventi; Carnival of Souls.)</dd>
 <dt>al contrario</dt><dd>Il vento che torna indietro, l'acqua che risale.</dd>
 <dt>ripetizione</dt><dd>La stessa inquadratura torna, e ogni volta qualcuno è più vicino.</dd>
 <dt>loop</dt><dd>All'improvviso un frammento s'incanta e torna, quattro, otto volte, a volte in negativo, come un disco rotto.</dd>
@@ -99,7 +109,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 'use strict';
 const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const dati = await (await fetch('h.json?v=7')).json(), CL = dati.clip;
+const dati = await (await fetch('h.json?v=8')).json(), CL = dati.clip;
 $('fonti').textContent = dati.film.filter(f => f[0] && !f[0].startsWith('Wellcome')).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
 
 /* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
@@ -415,6 +425,39 @@ A.crepitio = function (dur = 4) {   // la colonna sonora ottica che crepita: sca
   o.type = 'sawtooth'; o.frequency.value = 50; og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(.05, t + .3); og.gain.setValueAtTime(.05, t + dur - .2); og.gain.linearRampToValueAtTime(0, t + dur); o.connect(lp).connect(og).connect(g); o.start(t); o.stop(t + dur + .1);
   for (let i = 0, n = Math.floor(dur * 30); i < n; i++) { const ti = t + Math.random() * dur, s = C.createBufferSource(), e = C.createGain(); s.buffer = A.rumore; e.gain.setValueAtTime(rnd(.05, .5), ti); e.gain.exponentialRampToValueAtTime(.001, ti + rnd(.002, .02)); s.connect(e).connect(g); s.start(ti, rnd(1.5), .03); }
 };
+A.tictac = function (dur = 10, bpm0 = 60, bpm1 = 110) {   // un orologio: la bomba sotto il tavolo
+  if (!A.ctx) return; const C = A.ctx, t0 = A.n(); let t = t0, k = 0;
+  while (t < t0 + dur) { const u = (t - t0) / dur, bpm = bpm0 + (bpm1 - bpm0) * u * u, o = C.createOscillator(), g = C.createGain(), s = sorgenteRumore(t, .02), hp = nodo('bandpass', k % 2 ? 2400 : 3000, 6), g2 = C.createGain();
+    o.frequency.value = k % 2 ? 1800 : 2200; inviluppo(g, t, .001, .08, .03); inviluppo(g2, t, .001, .25, .02); o.connect(g).connect(A.bus); s.connect(hp).connect(g2).connect(A.bus); o.start(t); o.stop(t + .05); t += 60 / bpm; k++; }
+};
+A.parlataInversa = function (dur = 3) {   // una voce che parla al contrario, come nella stanza rossa: ogni sillaba cresce e si tronca
+  if (!A.ctx) return; const C = A.ctx, t0 = A.n() + .05, f0 = rnd(90, 160), g = C.createGain(), o = C.createOscillator(), f1 = nodo('bandpass', 600, 5), f2 = nodo('bandpass', 1400, 7), am = C.createGain();
+  g.gain.value = .9; uscita(g, rnd(-.3, .3), .25); o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t0); am.gain.value = 0; o.connect(f1); o.connect(f2); f1.connect(am); f2.connect(am); am.connect(g); o.start(t0); o.stop(t0 + dur + .2);
+  const V = [[300, 870], [400, 2000], [700, 1200], [500, 900], [350, 2300], [600, 1000]];
+  for (let t = t0; t < t0 + dur - .1;) { const d = rnd(.12, .32), [a, b] = pick(V);
+    am.gain.setValueAtTime(.0001, t); am.gain.exponentialRampToValueAtTime(rnd(.4, .8), t + d * .92); am.gain.setValueAtTime(.0001, t + d);
+    f1.frequency.setValueAtTime(a, t); f2.frequency.setValueAtTime(b, t); o.frequency.setValueAtTime(f0 * rnd(.85, 1.25), t); o.frequency.linearRampToValueAtTime(f0 * rnd(.8, 1.3), t + d);
+    t += d + (Math.random() < .25 ? rnd(.1, .35) : .02); }
+};
+A.elettrico = function (dur = 5) {   // l'elettricità di Lynch: un ronzio che sale, scariche, una lampadina che sfrigola
+  if (!A.ctx) return; const C = A.ctx, t = A.n(), g = C.createGain(); g.connect(A.bus); versoRiverbero(g, .3);
+  [60, 120, 180, 240].forEach((f, i) => { const o = C.createOscillator(), og = C.createGain(); o.type = i ? 'sine' : 'sawtooth'; o.frequency.value = f; og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(.06 / (i + 1), t + dur * .5); og.gain.linearRampToValueAtTime(0, t + dur); o.connect(og).connect(g); o.start(t); o.stop(t + dur + .1); });
+  for (let i = 0, n = Math.floor(dur * 6); i < n; i++) { const ti = t + Math.random() * dur, s = sorgenteRumore(ti, rnd(.02, .12)), hp = nodo('highpass', 2500), e = C.createGain(); inviluppo(e, ti, .002, rnd(.1, .35), rnd(.02, .1)); s.connect(hp).connect(e).connect(g); }
+};
+A.zoccoli = function (dur = 3) {   // zoccoli veloci: una carrozza che corre nel bosco
+  if (!A.ctx) return; const C = A.ctx, t0 = A.n(); let k = 0;
+  for (let t = t0; t < t0 + dur; t += .11, k++) { if (k % 4 === 3) continue; const o = C.createOscillator(), g = C.createGain(), s = sorgenteRumore(t, .03), bp = nodo('bandpass', rnd(700, 1100), 4), g2 = C.createGain(); o.frequency.setValueAtTime(rnd(180, 240), t); o.frequency.exponentialRampToValueAtTime(90, t + .04); inviluppo(g, t, .001, .25, .05); inviluppo(g2, t, .001, .3, .03); o.connect(g).connect(A.bus); s.connect(bp).connect(g2).connect(A.bus); o.start(t); o.stop(t + .06); }
+};
+A.waterphone = function (dur = 6) {   // metallo strofinato, armonici storti che scivolano
+  if (!A.ctx) return; const C = A.ctx, t = A.n() + .02, g = C.createGain(), f0 = rnd(300, 700); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + dur * .3); g.gain.linearRampToValueAtTime(0, t + dur); g.connect(A.bus); versoRiverbero(g, 1.1);
+  [1, 2.76, 5.4, 8.93].forEach((m, i) => { const o = C.createOscillator(), og = C.createGain(), l = C.createOscillator(), lg = C.createGain(); o.frequency.setValueAtTime(f0 * m, t); o.frequency.linearRampToValueAtTime(f0 * m * rnd(.94, 1.07), t + dur); og.gain.value = .25 / (i + 1); l.frequency.value = rnd(3, 7); lg.gain.value = f0 * m * .01; l.connect(lg).connect(o.frequency); o.connect(og).connect(g); [o, l].forEach(x => { x.start(t); x.stop(t + dur + .1); }); });
+  const s = sorgenteRumore(t, dur), bp = nodo('bandpass', f0 * 2.76, 20), sg = C.createGain(); sg.gain.value = .6; s.connect(bp).connect(sg).connect(g);
+};
+A.filastrocca = function () {   // due voci di bambini che cantano una filastrocca all'unisono, un po' stonate
+  if (!A.ctx) return; const C = A.ctx, base = rnd(380, 480), M = pick([[0, 0, 3, 0, 7, 5], [7, 4, 7, 4, 5, 2, 0], [0, 2, 0, 2, 3, 3, 0]]), g = C.createGain(), passo = rnd(.28, .36); uscita(g, rnd(-.4, .4), rnd(.4, .7));
+  let t = A.n() + .1;
+  for (let r = 0; r < 2; r++) M.forEach((q, i) => { const d = passo * (i === M.length - 1 ? 2 : 1); [0, 14].forEach(c => { const o = C.createOscillator(), e = C.createGain(), bp = nodo('bandpass', 1000, 3); o.type = 'triangle'; o.frequency.value = base * Math.pow(2, q / 12); o.detune.value = c + rnd(-10, 10); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.08, t + .03); e.gain.setTargetAtTime(0, t + d * .7, .05); o.connect(bp).connect(e).connect(g); o.start(t); o.stop(t + d + .3); }); t += d; });
+};
 let ultimoCarillon = 0; A.carillonLibero = () => { if (A.on && tens < .4 && Date.now() - ultimoCarillon > 70000 && Math.random() < .03) { ultimoCarillon = Date.now(); A.carillon(Math.floor(rnd(6, 11))); } };
 
 /* ---------- LE IMMAGINI: il bosco, e quello che ci abita ----------
@@ -459,6 +502,12 @@ function disegnaSegno(s, t) {
 function specchia(v, sp) {
   const W = spc.width, H = spc.height, vw = v.videoWidth, vh = v.videoHeight; if (!vw) return;
   const k = Math.max(W / vw, H / vh), dw = vw * k, dh = vh * k, ox = (W - dw) / 2, oy = (H - dh) / 2;
+  if (sp.modo === 'bolla') {   // il volto che si gonfia verso l'obiettivo, come in una telecamera economica col grandangolo
+    spx.fillStyle = '#000'; spx.fillRect(0, 0, W, H); const K = sp.K || 0, kk = dw / vw;
+    for (let y = 0; y < H; y += 2) { const ny = (y - H / 2) / (H / 2), sy = H / 2 + Math.sign(ny) * Math.pow(Math.abs(ny), 1 + K) * H / 2, sc = 1 + K * 1.2 * (1 - ny * ny), vy = (sy - oy) / kk;
+      if (vy < 0 || vy > vh - 1) continue; spx.drawImage(v, 0, vy, vw, Math.max(1, 2 / kk), W / 2 - (W / 2 - ox) * sc, y, dw * sc, 2); }
+    return;
+  }
   if (sp.modo === 'pellicola') {   // la pellicola salta nel proiettore (al massimo tre volte al secondo): la riga tra i fotogrammi, le perforazioni, la colonna sonora ottica
     const q = Math.floor(orologio / .34); if (q !== sp.q) { sp.q = q; sp.off = Math.random() < .5 ? 0 : rnd(-.45, .45); }
     spx.fillStyle = '#000'; spx.fillRect(0, 0, W, H);
@@ -487,7 +536,7 @@ const NAT = CL.filter(c => c.n), APP = CL.filter(c => c.f >= 204 && c.f <= 213 &
 /* le presenze del bosco (p): b bambini che giocano, k bambini che guardano, o operazioni (streghe, medici, alambicchi), x creature (insetti, ragni, larve, uccelli),
    s volti spaventati, c cibo, m bocche che mangiano, h mani che fanno (seghe, fiamme, martelli, esplosioni), r liquidi che in negativo sembrano sangue */
 const POOL = { l: [], g: [], c: [], v: APP, f: FIGURE }; NAT.forEach(c => { const k = c.m < .3 ? 'l' : c.m < .7 ? 'g' : 'c'; POOL[k].push(c); if (k !== 'l' && c.l < .25) POOL.l.push(c); });
-'bkoxsCMhRead'.split('').forEach(k => POOL[k] = []); CL.forEach(c => { if (c.p) POOL[{ c: 'C', m: 'M', r: 'R' }[c.p] || c.p].push(c); });
+'bkoxsCMhReadz'.split('').forEach(k => POOL[k] = []); CL.forEach(c => { if (c.p) POOL[{ c: 'C', m: 'M', r: 'R' }[c.p] || c.p].push(c); });
 const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 90) recenti.shift(); };
 /* i bambini e i corpi adulti (nudi, anatomie, streghe, demoni) non stanno mai vicini: tra gli uni e gli altri passano almeno cinque minuti;
    il film passa per stagioni: una dei bambini, una vuota di almeno cinque minuti e mezzo, una dei corpi, una vuota, e così via */
@@ -504,7 +553,7 @@ function scegli(cat, filtro = () => true) {
 const buio = (d, nome, ev) => ({ id: null, d, nome, ev: ev || [] });
 function inquadratura(c, o = {}) {   // r: velocità; d: durata; z0, z1: ingrandimento; b0, b1: buio sopra; mano: macchina a mano; torcia; rot0, rot1: inclinazione; diss: dissolvenza in entrata; iris; invW: finestre in negativo; loop
   let r = Math.max(o.r || 1, o.lento ? .25 : .55); if (c.id.startsWith('w_')) r = Math.max(r, rnd(1.1, 1.7));   // le immagini ferme scorrono più svelte
-  let d = o.d || c.d / r; if (!o.loop && d * r > c.d) d = Math.max(.34, c.d / r);
+  let d = o.d || c.d / r; if (!o.loop && d * r > c.d - (o.s || 0)) d = Math.max(.34, (c.d - (o.s || 0)) / r);
   const s = o.s != null ? o.s : Math.max(0, rnd(0, Math.max(0, c.d - d * r)));
   const sh = Object.assign({ id: c.id + (o.rev ? 'r' : ''), c, s, r, d, z0: 1, z1: 1, ox: rnd(30, 70), oy: rnd(30, 60), b0: 0, b1: 0, ev: [] }, o, { r, d, s });
   if (sh.loopDa != null && sh.loopDa > d - .2) { sh.loopDa = Math.max(0, d * .3); }
@@ -577,13 +626,13 @@ const FIG = {
   },
   assalto() {   // la fuga: stacchi sempre più rapidi tra gli alberi
     const n = Math.floor(rnd(6, 10)), L = [buio(.6, 'assalto', [[0, () => A.rombo(n * .42 + .4)], [0, () => A.passiFoglie(n * 3, .1, .22)], [0, () => Math.random() < .5 && A.archi('gliss', n * .5)]])];
-    for (let k = 0; k < n; k++) { const c = k % 4 === 3 ? scegli(pick(['v', 'x', 's'])) : scegli('gc'); L.push(inquadratura(c, { r: 1, d: clamp(.7 - k * .04, .36, .7), z0: 1.1 + k * .05, z1: 1.2 + k * .05, mano: 2, rot0: rnd(-4, 4), rot1: rnd(-4, 4), nome: 'assalto' })); }
+    for (let k = 0; k < n; k++) { const c = k % 4 === 3 ? scegli(pick(['v', 'x', 's', 'z'])) : scegli('gc'); L.push(inquadratura(c, { r: 1, d: clamp(.7 - k * .04, .36, .7), z0: 1.1 + k * .05, z1: 1.2 + k * .05, mano: 2, rot0: rnd(-4, 4), rot1: rnd(-4, 4), nome: 'assalto' })); }
     L.push(buio(rnd(1.5, 2.5), 'assalto')); tens = .45; return L;
   },
   spavento() {   // il bosco tace, poi
     const prima = Math.random() < .6 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
     L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, torcia: true, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
-    const v = scegli(pick(['s', 'v', 'v', 'v', 'd'])), lampo = orologio - ultimoLampo > 40;
+    const v = scegli(pick(['s', 'v', 'v', 'z', 'd'])), lampo = orologio - ultimoLampo > 40;
     const sh = inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, lato: Math.random() < .35 ? pick([-1, 1]) : 0, nome: 'spavento', ev: [[0, A.spavento]] });
     if (Math.random() < .25) sh.spec = { modo: SPEC() }; L.push(sh);
     if (lampo) ultimoLampo = orologio;
@@ -600,7 +649,7 @@ const FIG = {
     for (let k = 0; k < n; k++) {
       const b = scegli('b'), r = rnd(.35, .6) - k * .06, d = clamp(b.d / r, 2.5, 5.5);
       const sh = inquadratura(b, { rev: !!b.r && Math.random() < .3, r, d, z0: 1.05, z1: 1.18 + k * .1, b0: .25 + k * .1, b1: .3 + k * .1, nome: 'il gioco', diss: !k && Math.random() < .5 ? .9 : 0 });
-      if (!k) sh.ev.push([0, () => (Math.random() < .5 && A.musica('p', { tipo: 'quieto', r: rnd(.5, .7), dopo: 25 })) || (Math.random() < .5 ? A.ninna() : A.carillon(9))]);
+      if (!k) sh.ev.push([0, () => (Math.random() < .4 && A.musica('p', { tipo: 'quieto', r: rnd(.5, .7), dopo: 25 })) || pick([A.ninna, A.filastrocca, A.filastrocca, () => A.carillon(9)])()]);
       if (Math.random() < .35) sh.invW = [[d * rnd(.45, .65), d]];   // il gioco che va in negativo
       else if (Math.random() < .3) { sh.loopDa = d * .35; sh.loop = rnd(.4, .6); sh.d = sh.loopDa + sh.loop * Math.floor(rnd(4, 8)); sh.nome = 'il gioco · loop'; }   // un gesto che s'incanta
       else if (Math.random() < .4) fantasma(sh, 'l', 0, d, rnd(.3, .45));   // il bosco in trasparenza sopra i bambini
@@ -728,7 +777,7 @@ const FIG = {
     tens += .12; return L;
   },
   raffica() {   // una raffica: immagini una dopo l'altra, velocissime, mai più di tre stacchi al secondo
-    const n = Math.floor(rnd(10, 22)), cats = pick(['gcxh', 'xsoh', 'gcvx', 'hcgM', 'oxsC', 'gcfx']) + 'ea', set = Array.from({ length: Math.floor(rnd(4, 7)) }, () => scegli(pick(cats.split('')))), L = [];
+    const n = Math.floor(rnd(10, 22)), cats = pick(['gcxh', 'xsoh', 'gcvx', 'hcgM', 'oxsC', 'gcfx', 'zhgx']) + 'ea', set = Array.from({ length: Math.floor(rnd(4, 7)) }, () => scegli(pick(cats.split('')))), L = [];
     for (let k = 0; k < n; k++) { const c = pick(set), d = rnd(.34, .5); L.push(inquadratura(c, { r: rnd(.95, 1.25), d, z0: rnd(1.05, 1.3), z1: rnd(1.2, 1.6), mano: Math.random() < .5 ? 1 : 0, secco: true, inv: Math.random() < .08, rot0: Math.random() < .3 ? rnd(-4, 4) : 0, rot1: rnd(-4, 4), nome: 'raffica', ev: k % 2 ? [] : [[0, () => A.impatto(k % 6)]] })); }
     L[0].ev.push([0, () => A.archi(pick(['tremolo', 'gliss', 'psycho']), n * .42 + 1)]);
     L.push(Math.random() < .5 ? buio(rnd(.8, 1.5), 'raffica') : inquadratura(scegli('lg'), { r: .7, d: rnd(2, 3), b0: .3, b1: .4, nome: 'raffica' }));
@@ -778,18 +827,92 @@ const FIG = {
     sh2.g = { c: c2, a: 0, b: sh2.d, op: .5, r: 1, s: Math.min(c2.d - .3, sh2.s + .25) }; L.push(sh2);
     tens += .1; return L;
   },
+  bomba() {   // la bomba sotto il tavolo (Hitchcock): prima si mostra la minaccia, poi tutto è normale, a lungo, con un orologio che batte sempre più in fretta
+    const L = [], m = scegli(pick(['f', 'v', 'd', 'h', 'x', 'z'])), n = Math.floor(rnd(3, 6));
+    L.push(inquadratura(m, { r: .7, d: rnd(1.2, 2), z0: 1.2, z1: 1.35, secco: true, nome: 'la bomba · la minaccia', ev: [[0, () => A.archi('armonici', 3)]] }));
+    for (let k = 0; k < n; k++) { const c = scegli(pick(['lg', 'g', 'b', 'gc'])), sh = inquadratura(c, { r: rnd(.7, .9), d: rnd(2.4, 3.8), b0: .1, b1: .15, nome: 'la bomba · tutto normale' }); if (!k) sh.ev.push([0, () => A.tictac(n * 3.6 + 2, 56, 132)]); L.push(sh);
+      if (k && Math.random() < .5) L.push(inquadratura(m, { r: .7, d: rnd(.4, .6), z0: 1.3 + k * .1, z1: 1.4 + k * .1, secco: true, nome: 'la bomba · ancora lì' })); }
+    if (Math.random() < .65) { const lampo = orologio - ultimoLampo > 40; L.push(buio(.25, 'la bomba', [[0, () => A.silenzio()]])); L.push(inquadratura(m, { r: 1, d: rnd(.7, 1.1), z0: 1.6, z1: 2.2, scatto: 7, secco: true, lampo, nome: 'la bomba · boom', ev: [[0, () => { A.ritorno(); A.spavento(); A.esplosione(); }]] })); if (lampo) ultimoLampo = orologio; ultimoSpavento = orologio; tens = .1; L.push(buio(rnd(1.5, 2.5), 'la bomba')); }
+    else { L.push(inquadratura(scegli('l'), { r: .55, d: rnd(3, 5), b0: .2, b1: .3, nome: 'la bomba · non esplode', ev: [[0, () => A.silenzio()], [.8, () => A.ritorno()]] })); tens += .2; }
+    return L;
+  },
+  sguardo() {   // lo sguardo e ciò che vede (Kuleshov, Hitchcock): un volto guarda, il bosco, il volto di nuovo, più vicino; la luce solo sugli occhi, e niente musica (Dracula, 1931)
+    const v = scegli(pick(['s', 's', 'v'])), n = Math.floor(rnd(2, 4)), L = [], y = rnd(30, 42);
+    for (let k = 0; k < n; k++) {
+      L.push(inquadratura(v, { r: .6, d: rnd(1.4, 2.2), z0: 1.2 + k * .25, z1: 1.35 + k * .3, ox: 50, oy: y + 3, occhi: y, nome: 'sguardo', ev: k ? [] : [[0, () => { A.musicaVia(.5); A.silenzio(); }], [.6, () => A.ritorno()]] }));
+      const c = scegli('l'), sh = inquadratura(c, { r: .6, d: rnd(1.8, 3), z0: 1.05, z1: 1.2 + k * .1, mano: 1, nome: 'sguardo · ciò che vede', ev: [[0, () => pick([A.ramo, A.fruscio, A.gufo])()]] });
+      if (k === n - 1 || Math.random() < .3) fantasma(sh, pick(['f', 'v', 'd', 'z']), sh.d * .4, sh.d, rnd(.2, .35));
+      L.push(sh); }
+    L.push(inquadratura(v, { r: .7, d: rnd(1, 1.6), z0: 1.8, z1: 2.4, scatto: 5, ox: 50, oy: y + 3, occhi: y, secco: true, nome: 'sguardo · la reazione', ev: [[0, () => A.archi(pick(['stab', 'psycho']))]] }));
+    tens += .15; return L;
+  },
+  doccia() {   // la doccia di Psycho: tanti pezzi brevissimi di volti, mani, acqua (mai più di tre stacchi al secondo); poi l'acqua che gira nello scarico diventa un occhio
+    const L = [], nessuno = c => !BIMBI.has(c.p) && !ADULTI.has(c.p), acqua = CL.filter(c => !c.p && c.i.concat(c.o).some(t => /pioggia|fiume|onde|acqua|cascata/.test(t))), n = Math.floor(rnd(12, 22));
+    for (let k = 0; k < n; k++) { const tipo = k % 3, c = tipo === 0 ? scegli('s') : tipo === 1 ? scegli('h') : (acqua.length ? pick(acqua) : scegli('gc'));
+      L.push(inquadratura(c, { r: 1, d: rnd(.34, .5), z0: rnd(1.2, 1.6), z1: rnd(1.3, 1.8), rot0: rnd(-6, 6), rot1: rnd(-6, 6), secco: true, nome: 'doccia', ev: [[0, k % 3 ? A.colpo : () => A.archi('psycho')]] })); }
+    const w = acqua.length ? pick(acqua) : scegli('gc'); L.push(inquadratura(w, { r: .7, d: rnd(2.4, 3.2), z0: 1.3, z1: 2, rot0: 0, rot1: rnd(140, 220), nome: 'doccia · lo scarico', ev: [[0, () => A.silenzio()], [.3, () => { A.ritorno(); A.archi('cello', 4); }]] }));
+    const occhi = CL.filter(c => nessuno(c) && c.i.concat(c.o).includes('occhi')); L.push(inquadratura(occhi.length ? pick(occhi) : scegli('s'), { r: .55, d: rnd(2.5, 3.5), z0: 1.8, z1: 1.2, rot0: 30, rot1: 0, diss: 1.4, nome: "doccia · l'occhio" }));
+    tens = Math.max(tens, .5); return L;
+  },
+  impero() {   // Lynch: il bosco buio, l'elettricità che ronza, una lampada che sfarfalla, una voce che parla al contrario; poi un volto si gonfia verso l'obiettivo, sovraesposto (Inland Empire)
+    const L = [], c = scegli('l'), d0 = rnd(5, 8), v = scegli(pick(['s', 's', 'v'])), d = rnd(1.8, 3);
+    const s0 = inquadratura(c, { r: .55, d: d0, z0: 1.05, z1: 1.35, b0: .3, b1: .35, lampada: 1, ox: 50, oy: 50, nome: 'impero', ev: [[0, () => A.elettrico(d0 + 2)], [rnd(1, 2.5), () => A.parlataInversa(rnd(2, 3.5))]] });
+    if (Math.random() < .45) s0.sipario = 'apre'; L.push(s0);
+    L.push(inquadratura(v, { r: .8, d, z0: 1.1, z1: 1.3, ox: 50, oy: 45, secco: true, luceX: 'brightness(1.7) contrast(1.35)', spec: { modo: 'bolla', k0: .05, k1: rnd(.7, 1) }, scatto: Math.random() < .5 ? 4 : 0, nome: 'impero · il volto', ev: [[0, () => A.archi(pick(['stab', 'gliss']), d + 1)], [d * .6, () => Math.random() < .5 && A.parlataInversa(1.5)]] }));
+    L.push(inquadratura(scegli('l'), { r: .55, d: rnd(2, 3.5), b0: .3, b1: .4, sipario: Math.random() < .5 ? 'chiude' : 0, lampada: 1, nome: 'impero', ev: [[0, () => A.elettrico(3)]] }));
+    tens += .15; return L;
+  },
+  carrozza() {   // la carrozza fantasma di Murnau: il bosco in negativo, alberi bianchi su cielo nero, a velocità innaturale
+    const n = Math.floor(rnd(3, 6)), L = [];
+    for (let k = 0; k < n; k++) { const c = scegli('gc', x => x.m > .4); L.push(inquadratura(c, { r: rnd(2, 2.6), d: rnd(1, 1.8), z0: 1.1, z1: 1.25, inv: true, mano: 1, nome: 'carrozza fantasma', ev: k ? [] : [[0, () => A.zoccoli(n * 1.5)], [0, () => A.vento(.8)]] })); }
+    L.push(inquadratura(scegli('l'), { r: .55, d: rnd(2.5, 4), b0: .3, b1: .4, iris: 'out', nome: 'carrozza fantasma' }));
+    tens += .1; return L;
+  },
+  ombra() {   // l'ombra di Nosferatu: non la figura, la sua ombra che sale sugli alberi
+    const c = scegli('lg', x => x.l > .3), d = rnd(5, 8), v = scegli(pick(['f', 'v', 'z', 'd'])), lato = pick([-1, 1]);
+    const sh = inquadratura(c, { r: .55, d, z0: 1.05, z1: 1.15, b0: .1, b1: .15, nome: 'ombra', ev: [[0, () => A.archi('cello', d)], [d * .5, () => A.respiro(1)]] });
+    sh.g = { c: v, a: sh.d * .15, b: sh.d, op: .85, r: .4, ombra: true, pos: { x: lato * 30, y: -5, k: rnd(.9, 1.2), dx: -lato * 35, dy: -10 } };
+    tens += .12; return [sh];
+  },
+  margine() {   // il limite del bosco (The Witch): ci si avvicina piano al bordo degli alberi, luce grigia naturale, archi stonati e un metallo strofinato
+    const c = scegli('lg', x => x.l > .25), d = rnd(8, 12);
+    const sh = inquadratura(c, { r: .55, d, z0: 1.02, z1: 1.45, ox: 50, oy: 50, b0: .05, b1: .2, nome: 'il limite del bosco', ev: [[0, () => A.waterphone(d)], [d * .4, () => A.archi('tremolo', d * .6)]] });
+    if (Math.random() < .5) fantasma(sh, pick(['f', 'd', 'v']), sh.d * .7, sh.d, rnd(.18, .3));
+    tens += .1; return [sh];
+  },
+  sparizione() {   // il cucù (The Witch): mani sugli occhi, e quando si riaprono qualcosa non c'è più, o c'è
+    const c = scegli('l', x => x.d > 3), d1 = rnd(2.5, 3.5), s0 = Math.max(0, rnd(0, Math.max(0, c.d - 3.8))), v = scegli(pick(['f', 'v', 'd', 'z'])), copre = CL.filter(x => ['a455', 'a1354', 'a1398', 'b401'].includes(x.id)), appare = Math.random() < .5, x0 = rnd(-25, 25);
+    const a = inquadratura(c, { s: s0, r: .6, d: d1, b0: .2, b1: .25, nome: 'sparizione' }); if (!appare) a.g = { c: v, a: 0, b: a.d, op: .45, r: .5, pos: { x: x0, y: 0, k: .45 } };
+    const b = inquadratura(copre.length ? pick(copre) : scegli('s'), { r: .7, d: rnd(.9, 1.3), z0: 1.2, z1: 1.3, secco: true, nome: 'sparizione · gli occhi coperti', ev: [[0, () => A.silenzio()]] });
+    const c2 = inquadratura(c, { s: Math.min(c.d - .5, s0 + a.d * .6 + .2), r: .6, d: rnd(2.5, 3.5), b0: .2, b1: .25, secco: true, nome: appare ? 'sparizione · è apparso' : "sparizione · non c'è più", ev: [[0, () => { A.ritorno(); if (appare) A.archi('stab'); }]] });
+    if (appare) c2.g = { c: v, a: 0, b: c2.d, op: .55, r: .5, pos: { x: x0, y: 0, k: .55 } };
+    tens += .15; return [a, b, c2];
+  },
+  morti() {   // i morti che camminano (Romero): figure lente che avanzano, mani che sfondano, la carne; in bianco e nero
+    const L = [], n = Math.floor(rnd(3, 6));
+    L.push(inquadratura(scegli('lg'), { r: .6, d: rnd(3, 5), b0: .25, b1: .3, nome: 'i morti', ev: [[0, () => A.passiFoglie(12, 0, 1.1)], [.5, () => A.ringhio(4)]] }));
+    for (let k = 0; k < n; k++) { const z = scegli('z'), d = rnd(1.6, 3), sh = inquadratura(z, { r: rnd(.75, 1), d, z0: 1.05 + k * .08, z1: 1.2 + k * .1, mano: Math.random() < .5 ? 1 : 0, nome: 'i morti', ev: [[0, () => Math.random() < .5 ? A.impatto(k) : A.ringhio(d)]] });
+      if (Math.random() < .3) fantasma(sh, 'lg', 0, sh.d, rnd(.25, .4)); L.push(sh); }
+    tens += .15; return L;
+  },
 };
 function pesi() {
   const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7, bimbiOk = stagione() === 'bimbi' && orologio - ultimoAdulti > SEP + 30, adultiOk = stagione() === 'adulti' && orologio - ultimoBimbo > SEP + 30;
   return { attesa: 3 - t, cammino: 2, radura: 1.4 * (1 - t), doppio: 1, contrario: .6 + .4 * t, ripetizione: .5 + 1.3 * t, avvicinamento: t > .5 ? 1.3 * t : 0, intermittenza: .3 + .8 * t, assalto: t > .6 ? .6 : 0, spavento: pronto ? 4 * t : 0, nero: .8,
     gioco: bimbiOk ? 1.4 + .6 * (1 - t) : 0, sabba: adultiOk ? 1 + .5 * t : 0, anatomia: adultiOk ? .7 + .4 * t : 0, streghe: .5 + .8 * t, creature: .8 + .4 * t, urlo: t > .35 && orologio - ultimoUrlo > 30 && orologio - ultimoSpavento > 20 ? 1.4 * t : 0, loop: .5 + .7 * t,
-    schifo: .5 + .5 * t, segni: .6 + .4 * t, azione: .7 + .6 * t, frammenti: .4 + .6 * t, raffica: .5 + 1 * t, sovrimpressione: 1.1, falsoallarme: orologio - ultimoBus > 150 ? .9 + .5 * t : 0, siavvicina: .4 + .7 * t, fuoricampo: .7, yurei: .7, pellicola: .35 + .3 * t, mostro: t > .45 && orologio - ultimoMostro > 60 ? 1.5 * t : 0 };
+    schifo: .5 + .5 * t, segni: .6 + .4 * t, azione: .7 + .6 * t, frammenti: .4 + .6 * t, raffica: .5 + 1 * t, sovrimpressione: 1.1, falsoallarme: orologio - ultimoBus > 150 ? .9 + .5 * t : 0, siavvicina: .4 + .7 * t, fuoricampo: .7, yurei: .7, pellicola: .35 + .3 * t,
+    bomba: .5 + .4 * t, sguardo: .7 + .4 * t, doccia: t > .4 ? .5 * t : 0, impero: .5 + .3 * t, carrozza: .45, ombra: .6, margine: .7 * (1 - t) + .2, sparizione: .5 + .3 * t, morti: POOL.z.length ? .6 + .8 * t : 0, mostro: t > .45 && orologio - ultimoMostro > 60 ? 1.5 * t : 0 };
 }
 let ultimaFig = '';
+/* la catena del folk horror (Scovell): paesaggio, isolamento, credenze distorte, evocazione; ogni atto dura tra due minuti e mezzo e quattro e favorisce le sue figure */
+const ATTI = [['paesaggio', { attesa: 2, radura: 2.2, cammino: 1.6, margine: 2.2, carrozza: 1.5, sovrimpressione: 1.4 }], ['isolamento', { fuoricampo: 2.2, nero: 1.8, yurei: 2, siavvicina: 1.8, sguardo: 1.6, impero: 1.5 }],
+  ['credenze', { segni: 2.2, streghe: 2, pellicola: 1.6, sparizione: 1.8, bomba: 1.6, ombra: 1.8, anatomia: 1.4 }], ['evocazione', { sabba: 2, mostro: 2, morti: 2, assalto: 1.6, raffica: 1.8, urlo: 1.6, doccia: 1.6, spavento: 1.4 }]];
+let atto = { k: 0, fine: rnd(150, 240) };
+const attoOra = () => { while (orologio > atto.fine) { atto.k = (atto.k + 1) % 4; atto.fine += rnd(150, 240); } return ATTI[atto.k]; };
 const FORZA = Q.get('fig'), VEL = Q.has('prova') ? +Q.get('vel') || 1 : 1; if (Q.has('prova')) window.__A = A;   // per le prove: ?fig=nome ripete sempre la stessa figura
 function figura() {
   if (FORZA && FIG[FORZA]) { ultimaFig = FORZA; const L = FIG[FORZA](); tens = clamp(tens, 0, 1); return L; }
-  const P = pesi(); delete P[ultimaFig]; let s = 0; for (const k in P) s += Math.max(0, P[k]); let x = Math.random() * s;
+  const P = pesi(), M = attoOra()[1]; for (const k in M) if (P[k]) P[k] *= M[k]; delete P[ultimaFig]; let s = 0; for (const k in P) s += Math.max(0, P[k]); let x = Math.random() * s;
   for (const k in P) { x -= Math.max(0, P[k]); if (x <= 0) { ultimaFig = k; const L = FIG[k](); tens = clamp(tens, 0, 1); return L; } }
   return FIG.attesa();
 }
@@ -820,18 +943,18 @@ function entra(sh) {
   if (uscente) finisciUscita();
   const diss = sh.diss && !sh.g && !sh.spec && prima && prima.id && prima.h && sh.h && prima.h !== sh.h && !(prima.g && prima.g.h === sh.h) ? sh.diss : 0; sh.dissOn = !!diss;
   if (diss) { uscente = { h: prima.h, d: diss, t: 0 }; prima.h.v.style.zIndex = 9; }
-  for (const h of TESTE) if (h !== sh.h && !(sh.g && sh.g.h === h) && !(uscente && uscente.h === h)) { h.v.style.opacity = 0; h.v.classList.remove('fantasma', 'diff'); if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); }
-  if (sh.id && sh.h) { const v = sh.h.v; v.classList.remove('fantasma', 'diff'); v.style.opacity = diss || (sh.spec && !sh.spec.g) ? 0 : 1; v.style.zIndex = 10; v.loop = false; v.style.webkitMaskImage = v.style.maskImage = ''; v.loop = false; sh.luce = LUCE(sh.c); v.style.filter = (sh.inv ? 'invert(1) ' : '') + sh.luce; sh.invNow = !!sh.inv; v.style.clipPath = ''; v.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; v.playbackRate = sh.r; v.play().catch(() => {}); }
+  for (const h of TESTE) if (h !== sh.h && !(sh.g && sh.g.h === h) && !(uscente && uscente.h === h)) { h.v.style.opacity = 0; h.v.classList.remove('fantasma', 'diff', 'ombra'); if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); }
+  if (sh.id && sh.h) { const v = sh.h.v; v.classList.remove('fantasma', 'diff', 'ombra'); v.style.opacity = diss || (sh.spec && !sh.spec.g) ? 0 : 1; v.style.zIndex = 10; v.loop = false; v.style.webkitMaskImage = v.style.maskImage = ''; v.loop = false; sh.luce = sh.luceX || LUCE(sh.c); v.style.filter = (sh.inv ? 'invert(1) ' : '') + sh.luce; sh.invNow = !!sh.inv; v.style.clipPath = ''; v.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; v.playbackRate = sh.r; v.play().catch(() => {}); }
   fant = sh.g && sh.g.h ? sh.g : null;
-  if (fant) { const v = fant.h.v; v.classList.add('fantasma'); v.loop = true; v.classList.toggle('diff', !!fant.diff); v.style.zIndex = 11; v.style.opacity = 0; v.style.filter = LUCE(fant.c); v.style.clipPath = ''; v.style.transform = 'scale(1.05)'; v.style.transformOrigin = '50% 50%'; v.style.webkitMaskImage = v.style.maskImage = fant.pos ? 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%)' : ''; v.playbackRate = fant.r || .6; v.play().catch(() => {}); }
+  if (fant) { const v = fant.h.v; v.classList.add('fantasma'); v.classList.toggle('ombra', !!fant.ombra); v.loop = true; v.classList.toggle('diff', !!fant.diff); v.style.zIndex = 11; v.style.opacity = 0; v.style.filter = fant.ombra ? 'grayscale(1) invert(1) contrast(5) brightness(1.15)' : LUCE(fant.c); v.style.clipPath = ''; v.style.transform = 'scale(1.05)'; v.style.transformOrigin = '50% 50%'; v.style.webkitMaskImage = v.style.maskImage = fant.pos ? 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%)' : ''; v.playbackRate = fant.r || .6; v.play().catch(() => {}); }
   spc.style.opacity = 0; spc.style.transform = ''; spc.style.filter = ''; spc.style.mixBlendMode = sh.spec && sh.spec.g ? (sh.spec.diff ? 'difference' : 'screen') : 'normal'; if (sh.spec) { sh.spec.lato = Math.random() < .5; sh.spec.q = null; spc.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; }
   sgc.style.opacity = 0; sgc.style.mixBlendMode = sh.segno && sh.segno.diff ? 'difference' : 'screen'; if (sh.segno) sh.segno.q = null;
   A.livNotte = sh.torcia ? 1 : .45;
-  $('modo').textContent = sh.nome + ' · tensione ' + tens.toFixed(2);
+  $('modo').textContent = attoOra()[0] + ' · ' + sh.nome + ' · tensione ' + tens.toFixed(2);
   A.tensione(tens);
   if (!sh.nome.startsWith('spavento') && !sh.nome.startsWith('urlo')) A.ritorno();
 }
-let tPrec = 0, vigTorcia = false;
+let tPrec = 0, vigTorcia = false, sipC = 0;
 const LUCE = c => 'brightness(' + clamp(1.18 + (.4 - (c ? c.l : .4)) * 1.8, 1.08, 1.75).toFixed(2) + ') contrast(1.06)';   // le immagini scure si schiariscono di più
 const ASP = () => Math.max(innerWidth / Math.max(1, innerHeight), innerHeight / Math.max(1, innerWidth));
 const finestra = (curT, a, b, op, secco, fiMax = .6) => { if (curT < a || curT > b) return 0; if (secco) return op; const fi = Math.min(fiMax, (b - a) / 3); return op * clamp(Math.min((curT - a) / fi, (b - curT) / fi), 0, 1); };
@@ -849,6 +972,7 @@ function giro(ora) {
   while (sh.ev && sh.fatti < sh.ev.length && sh.ev[sh.fatti][0] <= curT) { try { sh.ev[sh.fatti][1](); } catch (x) {} sh.fatti++; }
   let b = sh.id ? (sh.b0 + (sh.b1 - sh.b0) * u) * .5 : 1;   // il buio sopra l'immagine, dimezzato: si deve vedere
   if (sh.strobo) b = Math.floor(curT * sh.strobo * 2) % 2 ? 1 : .1;   // al massimo tre volte al secondo
+  if (sh.lampada) { const q = Math.floor(curT * 2.5); if ((q * 7919 + 13) % 11 < 3) b = Math.max(b, .6); }   // una lampada che sfarfalla: due volte e mezzo al secondo al massimo
   if (sh.id && curT < .35 && !sh.secco && !sh.dissOn && !sh.nome.startsWith('assalto') && !sh.nome.startsWith('spavento') && !sh.nome.startsWith('ripetizione')) b = Math.max(b, 1 - curT / .35);   // ogni inquadratura esce dal nero
   $('buio').style.opacity = b.toFixed(3);
   $('lampo').style.opacity = sh.lampo && curT < .07 ? 1 : 0;
@@ -867,10 +991,13 @@ function giro(ora) {
     const rot = sh.rot1 != null ? (sh.rot0 || 0) + (sh.rot1 - (sh.rot0 || 0)) * e : 0;   // l'inquadratura storta
     if (rot) { const a = Math.abs(rot) * Math.PI / 180; z = Math.max(z, Math.cos(a) + ASP() * Math.sin(a) + (sh.mano ? .04 : 0)); }
     bersaglio.style.transform = 'translate(' + tx.toFixed(2) + '%,' + ty.toFixed(2) + '%)' + (rot ? ' rotate(' + rot.toFixed(2) + 'deg)' : '') + ' scale(' + z.toFixed(4) + ')';
-    if (sp) { v.style.opacity = 0; if (v.readyState >= 2) { specchia(v, sh.spec); spc.style.opacity = 1; } }
+    if (sp) { if (sh.spec.modo === 'bolla') sh.spec.K = sh.spec.k0 + (sh.spec.k1 - sh.spec.k0) * ez; v.style.opacity = 0; if (v.readyState >= 2) { specchia(v, sh.spec); spc.style.opacity = 1; } }
     if (sh.iris) { const R = sh.iris === 'in' ? clamp(curT / .9, 0, 1) * 100 : clamp((sh.d - curT) / .9, 0, 1) * 100; v.style.clipPath = 'circle(' + R.toFixed(1) + '% at ' + sh.ox + '% ' + sh.oy + '%)'; }   // l'iride del cinema muto
   }
-  if (sh.torcia && sh.id) { const q = orologio, x = 50 + 14 * Math.sin(q * .9 + sh.s) + 4 * Math.sin(q * 2.7), y = 48 + 9 * Math.sin(q * 1.3 + 2) + 3 * Math.sin(q * 3.1); $('vig').style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(0,0,0,0) 16%, rgba(0,0,0,.38) 38%, rgba(0,0,0,.78) 68%)`; vigTorcia = true; }
+  { const c = !sh.sipario ? 0 : sh.sipario === 'apre' ? 1 - clamp((curT - .3) / 1.1, 0, 1) : clamp((curT - (sh.d - 1.2)) / 1.1, 0, 1), T2 = $('sipario').children;   // il sipario
+    if (c !== sipC) { sipC = c; T2[0].style.transform = 'translateX(' + (-101 + c * 101).toFixed(1) + '%)'; T2[1].style.transform = 'translateX(' + (101 - c * 101).toFixed(1) + '%)'; } }
+  if (sh.occhi != null && sh.id) { $('vig').style.background = 'linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.9) ' + (sh.occhi - 9) + '%, rgba(0,0,0,0) ' + (sh.occhi - 3) + '%, rgba(0,0,0,0) ' + (sh.occhi + 6) + '%, rgba(0,0,0,.88) ' + (sh.occhi + 13) + '%, rgba(0,0,0,.9) 100%)'; vigTorcia = true; }   // la luce solo sugli occhi
+  else if (sh.torcia && sh.id) { const q = orologio, x = 50 + 14 * Math.sin(q * .9 + sh.s) + 4 * Math.sin(q * 2.7), y = 48 + 9 * Math.sin(q * 1.3 + 2) + 3 * Math.sin(q * 3.1); $('vig').style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(0,0,0,0) 16%, rgba(0,0,0,.38) 38%, rgba(0,0,0,.78) 68%)`; vigTorcia = true; }
   else if (vigTorcia) { $('vig').style.background = ''; vigTorcia = false; }
   if (fant) { const g = fant, x = finestra(curT, g.a, g.b, g.op, g.secco);
     if (sh.spec && sh.spec.g) { g.h.v.style.opacity = 0; if (x > 0 && g.h.v.readyState >= 2) specchia(g.h.v, sh.spec); spc.style.opacity = x.toFixed(3); } else g.h.v.style.opacity = x;
