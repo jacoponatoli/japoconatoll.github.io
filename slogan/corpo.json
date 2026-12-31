@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-30",
+  "aggiornato": "2026-12-31",
   "parole": {
     "good": [
       "sanità:fs",
@@ -258,7 +258,10 @@
       "stupore:ms",
       "digressione:fs",
       "balbettii:mp",
-      "stupori:mp"
+      "stupori:mp",
+      "falò:mp",
+      "digressioni:fp",
+      "sorprese:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -576,7 +579,10 @@
       "sfere d'influenza:fp",
       "neocolonialismo:ms",
       "propositi:mp",
-      "sorveglianza:fs"
+      "sorveglianza:fs",
+      "sovrapprezzi:mp",
+      "registrazioni:fp",
+      "agende:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -4091,6 +4097,56 @@
         "Nessuna sveglia il primo gennaio",
         "Insurrezione dei timidi: si comincia sottovoce"
       ]
+    },
+    {
+      "d": "2026-12-31",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "San Silvestro sold-out e QR-code, auguri istituzionali (bene comune, limiti, rispetto reciproco), rincari energetici, prime pagine, Gen Z contro la leva a Leipzig, parole dell'anno 2026; vuoto, goduria, amicizia, poesia, anarchia, simpoiesi, festa",
+      "t": [
+        "Lo spazio vuoto è un bene comune: occupiamolo di niente",
+        "Vi è un limite non valicabile: la nostra pausa",
+        "Parole da dismettere: produttività, performance, target",
+        "Parole da pronunciare: goduria, amici, niente",
+        "Potere senza limiti? Piacere senza orari",
+        "La pace? Subito. Il lavoro? Domani, forse",
+        "Decreto col trucco, festa senza trucco",
+        "Chi ozia spacca",
+        "Senza QR-code si entra nella festa vera",
+        "Doppia festa, zero straordinari",
+        "Bruciamo il Vecchione: dentro c'è l'agenda",
+        "Il petrolio rallenta, il desiderio accelera",
+        "Le bollette salgono, la poesia resta gratis",
+        "Slopaganda no, poesia fatta a mano sì",
+        "Niente mogging: abbracciamoci alla pari",
+        "Goduria-maxxing",
+        "Vuoto-maxxing: massimizziamo il niente",
+        "Parola dell'anno: umano. Del prossimo: insieme",
+        "Contro la beigeificazione, coloriamo il vuoto",
+        "Versioning? La vita non si aggiorna, si festeggia",
+        "Is this AI? No, è un corpo che ride",
+        "Meno Techening, più Gardening",
+        "Doomscrolling no, dolce far niente sì",
+        "Agency? Mutuo appoggio",
+        "Kein Bock auf Krieg, Bock auf Küsse",
+        "Keine Wehrpflicht, keine Feierpflicht: frei!",
+        "Sozialabbau? Freundschaftsaufbau von unten",
+        "Grundsätzlich friedlich, grundsätzlich faul",
+        "Gen Z regelt, Gen Zärtlichkeit auch",
+        "Rispetto reciproco: il mutuo appoggio 2.0",
+        "Anno elettorale, anno elettivo: scegliamo gli amici",
+        "Chiarezza delle intenzioni: vogliamo il vuoto",
+        "Campo largo? Giardino di amici più largo",
+        "Né servi né sold-out",
+        "Sold-out il lavoro, gratis la festa",
+        "31 dicembre: si diserta anche il bilancio",
+        "Il 2027 non si scarica: si inventa insieme",
+        "Nessuno si fa da solo, nemmeno l'anno nuovo",
+        "Autogestiamo la mezzanotte",
+        "Azione diretta: un bacio allo scoccare",
+        "Il botto più forte è il silenzio",
+        "Capodanno: la sveglia va in ferie",
+        "Il pisolino del primo gennaio è legge di natura"
+      ]
     }
   ],
   "letti": [
@@ -6610,6 +6666,44 @@
         "Böllerverbot: Millionen unterzeichnen Petition",
         "Gen Z regelt: Silvester-Demo in Leipzig",
         "Investimenti 2027 e risultati 2026 (bilanci di fine anno)",
+        "IL DISERTORE: nessun post nuovo (ultimo: Giù le mani da Cuba, già letto)"
+      ]
+    },
+    {
+      "d": "2026-12-31",
+      "t": [
+        "La guerra in Iran è un buco nero. L'Italia perde 30 miliardi",
+        "Il petrolio rallenta, il gas accelera",
+        "Per le bollette non si tratta di buone notizie",
+        "San Silvestro verso il sold-out",
+        "Doppia festa",
+        "Senza registrazione e QR-Code non sarà possibile entrare in piazza",
+        "Conto alla rovescia",
+        "Rogo del Vecchione",
+        "L'informazione è un bene comune",
+        "Vi è un limite, non valicabile, di senso di umanità",
+        "Nel rispetto reciproco, nella chiarezza delle intenzioni",
+        "Parole da pronunciare e parole da evitare o da dismettere",
+        "Esercitare un potere senza limiti",
+        "L'anno elettorale sia vissuto nel rispetto reciproco",
+        "La pace? Subito",
+        "Decreto col trucco",
+        "Il Castro largo",
+        "Chi li prende spacca",
+        "Gen Z regelt demonstriert an Silvester erneut in Leipzig",
+        "Kein Bock auf Krieg und Wehrpflicht",
+        "Sozialabbau",
+        "Grundsätzlich friedlicher Verlauf",
+        "Slopaganda (Oxford)",
+        "Mogging (Collins)",
+        "Maxxing (Dictionary.com)",
+        "Human (Cambridge)",
+        "The Techening",
+        "Is this AI?",
+        "Beigeification",
+        "Versioning",
+        "Doomscrolling",
+        "Agency",
         "IL DISERTORE: nessun post nuovo (ultimo: Giù le mani da Cuba, già letto)"
       ]
     }
