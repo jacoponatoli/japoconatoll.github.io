@@ -283,6 +283,25 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
   }
 
   // tempo tra un fotogramma e l'altro, ammorbidito: i piccoli scatti del browser non si vedono
+  // ogni tanto una parola sparisce e riappare subito dalla parte opposta dello schermo
+  var prossimoSalto = performance.now() + 5000 + Math.random() * 6000;
+  function teletrasporto(now) {
+    if (now < prossimoSalto) return;
+    prossimoSalto = now + 6000 + Math.random() * 8000;
+    var cand = items.filter(function (it) { return !it.hold && !it.stopped && !it.spin && !it.salto; });
+    if (!cand.length) return;
+    var it = cand[Math.floor(Math.random() * cand.length)];
+    it.salto = true;
+    it.el.style.transition = "opacity 0.12s";
+    it.el.style.opacity = "0";
+    setTimeout(function () {
+      if (it.mode === "bordo") it.s = (it.s + 0.5) % 1;
+      else if (it.mode === "spirale") it.a += Math.PI;
+      else { it.x = Math.max(0, W - it.w - it.x); it.y = Math.max(0, H - it.h - it.y); if (it.mode === "links") it.capo = null, it.tFase = 0.01; }
+      if (it.mode === "spirale" || it.mode === "bordo") it.rientro = 1;
+      setTimeout(function () { it.el.style.opacity = "1"; setTimeout(function () { it.el.style.transition = ""; it.salto = false; }, 150); }, 40);
+    }, 130);
+  }
   var RIPOSO = 25000, ultimoGesto = performance.now();
   ["mousemove", "pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (ev) {
     addEventListener(ev, function () { ultimoGesto = performance.now(); }, { passive: true });
@@ -298,6 +317,7 @@ window.jnNuovaVisita = window.jnNuovaVisita || function () {
     var dist = VELOCITA * diag * dt;
     // pagina ferma da un po': le parole si mettono in colonna al centro, come un indice
     var fermo = now - ultimoGesto > RIPOSO;
+    if (!fermo) teletrasporto(now);
     if (fermo) {
       var liberi = items.filter(function (it) { return !it.stopped; });
       var tot = liberi.reduce(function (t, it) { return t + it.h; }, 0), gap = Math.min(18, H * 0.02);
