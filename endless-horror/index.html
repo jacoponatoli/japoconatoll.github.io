@@ -48,7 +48,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <button class="x" type="button" id="chiudi" aria-label="Chiudi">×</button>
 <div>
 <h1>Endless Horror</h1>
-<p>Un film dell'orrore senza fine, chiuso in un bosco. Le immagini sono foreste, alberi, nebbia, acqua, vento, notte, da filmati d'archivio di tutto il mondo: documentari forestali, cinegiornali, il primo cinema giapponese (Momijigari, 1899, il demone nella foresta d'autunno) e indiano. Il bosco è abitato: figure e volti del cinema dell'orrore muto, bambini che giocano lontano, qualcuno che opera di notte come una strega, insetti, ragni, larve, uccelli, volti spaventati, cibo da vicinissimo, mani che fanno, segni, esseri fatti di metà riflesse. Non si vede mai tutto: si cammina, si aspetta, si sente.</p>
+<p>Un film dell'orrore senza fine, chiuso in un bosco. Le immagini sono foreste, alberi, nebbia, acqua, vento, notte, da filmati d'archivio di tutto il mondo: documentari forestali, cinegiornali, il primo cinema giapponese (Momijigari, 1899, il demone nella foresta d'autunno) e indiano. Il bosco è abitato: figure e volti del cinema dell'orrore muto, bambini che giocano lontano, qualcuno che opera di notte come una strega, insetti, ragni, larve, uccelli, volti spaventati, cibo da vicinissimo, mani che fanno, segni, esseri fatti di metà riflesse, e i corpi: nudi della pittura antica, streghe, amanti, tavole anatomiche, il corpo aperto. Non si vede mai tutto: si cammina, si aspetta, si sente.</p>
 <p>Il film esiste solo quando qualcuno lo guarda. Il tempo qui sotto è uno solo per tutti: cresce mentre una persona, in qualsiasi posto, ha la pagina aperta davanti.</p>
 <p>Il montaggio segue la retorica della paura: l'attesa e lo spavento improvviso, il fuori campo, il silenzio prima del colpo, il fotogramma subliminale, la ripetizione. Una tensione sale e scende, e decide quale figura arriva.</p>
 <dl>
@@ -62,6 +62,8 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <dt>creature</dt><dd>Insetti, ragni, larve, uccelli: la vita minuta del bosco, troppo vicina. A volte sopra un volto.</dd>
 <dt>schifo</dt><dd>Il cibo da vicinissimo, rallentato, con le larve sopra; bocche che masticano al contrario; un liquido che in negativo sembra sangue; il bosco che marcisce.</dd>
 <dt>segni</dt><dd>Sigilli che non appartengono a nessuna tradizione, come incisi nell'aria o graffiati sulla pellicola; macchie d'inchiostro simmetriche che respirano e cambiano forma.</dd>
+<dt>sabba</dt><dd>Di notte nel bosco i corpi: nudi della pittura antica, streghe, amanti e la Morte, in trasparenza, lenti, uno dentro l'altro, e un coro lontano senza parole.</dd>
+<dt>anatomia</dt><dd>Il corpo aperto delle tavole anatomiche antiche: muscoli, ossa, visceri, a volte a pezzi. Il cuore che batte.</dd>
 <dt>mostro</dt><dd>Tra gli alberi un essere fatto di metà riflesse di volti, insetti, maschere. Si avvicina. Poi è qui.</dd>
 <dt>azione</dt><dd>Mani che fanno, all'improvviso: una sega, una fiamma, un colpo, un'esplosione tra gli alberi.</dd>
 <dt>frammenti</dt><dd>Volti, mani, corpi fatti a pezzi dal montaggio: strisce e tessere che scivolano e si scambiano.</dd>
@@ -77,9 +79,10 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 </dl>
 <p>Tra un'inquadratura e l'altra: la torcia, le dissolvenze, l'iride del cinema muto che si apre e si chiude, il negativo improvviso, le sovrimpressioni, l'inquadratura storta, il loop.</p>
 <p>La colonna sonora è generata dal vivo, senza dialoghi. La notte: grilli, cicale, rane, zanzare, gocce, fruscii, qualcosa che zampetta, un gufo, un ramo, mai due volte uguali. Gli archi, secondo la retorica musicale dell'orrore: il tremolo che cresce e si tronca, i cluster che scivolano alla Penderecki, le pugnalate acute e ripetute di Psycho, gli armonici sottilissimi, il violoncello che sale dal fondo. E frammenti di musica classica di pubblico dominio, lontani, rallentati, a volte al contrario, come un grammofono in una casa nel bosco. E soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
-<p>Contiene spaventi improvvisi, suoni forti, immagini sgradevoli, insetti, operazioni chirurgiche, e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
+<p>Contiene spaventi improvvisi, suoni forti, immagini sgradevoli, insetti, operazioni chirurgiche, nudi e tavole anatomiche, e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
 <p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
 <p class="fonti">Film dall'Internet Archive (Prelinger Archives, National Archives degli Stati Uniti, cinema muto), tutti di pubblico dominio: <span id="fonti"></span></p>
+<p class="fonti">Stampe, dipinti, tavole anatomiche e oggetti dalla Wellcome Collection (pubblico dominio e CC BY).</p>
 <p class="fonti">Musica: registrazioni Musopen di pubblico dominio (CC0) — <span id="musiche"></span></p>
 <p class="fonti">Jacopo Natoli, 2026</p>
 </div>
@@ -89,8 +92,8 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 'use strict';
 const $ = id => document.getElementById(id), box = $('film'), Q = new URLSearchParams(location.search);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const dati = await (await fetch('h.json?v=5')).json(), CL = dati.clip;
-$('fonti').textContent = dati.film.filter(f => f[0]).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
+const dati = await (await fetch('h.json?v=6')).json(), CL = dati.clip;
+$('fonti').textContent = dati.film.filter(f => f[0] && !f[0].startsWith('Wellcome')).map(f => f[0] + (f[1] ? ' (' + f[1] + ')' : '')).join(', ') + '.';
 
 /* ---------- IL TEMPO: uno solo per tutti (come in Endless Movie) ---------- */
 const PASSO = 10, BASE = 'https://abacus.jasoncameron.dev/', CHIAVE = 'jacoponatoli-net/endless-horror';
@@ -368,6 +371,12 @@ A.fiamma = function (dur = 2.5) {   // il fuoco che crepita
   const cg = C.createGain(), hp = nodo('bandpass', 2600, 1.2); cg.gain.value = .6; hp.connect(cg).connect(A.bus);
   for (let i = 0, n = Math.floor(dur * 18); i < n; i++) { const ti = t + Math.random() * dur, b = C.createBufferSource(), e = C.createGain(); b.buffer = A.rumore; e.gain.setValueAtTime(rnd(.1, .6), ti); e.gain.exponentialRampToValueAtTime(.001, ti + rnd(.005, .03)); b.connect(e).connect(hp); b.start(ti, rnd(1.5), .05); }
 };
+A.coro = function (dur = 8) {   // un coro lontano, senza parole: voci basse su una vocale che cambia
+  if (!A.ctx) return; const C = A.ctx, t = A.n() + .05, base = nota(rnd(-26, -19)), g = C.createGain(), f1 = nodo('bandpass', 700, 5), f2 = nodo('bandpass', 1100, 7);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.4, t + dur * .4); g.gain.linearRampToValueAtTime(0, t + dur); f1.connect(g); f2.connect(g); g.connect(A.bus); versoRiverbero(g, 1.2);
+  const V = [[800, 1150], [450, 800], [325, 700], [400, 1600]]; for (let tv = t; tv < t + dur; tv += rnd(1.5, 3)) { const [a, b] = pick(V); f1.frequency.linearRampToValueAtTime(a, tv + 1.5); f2.frequency.linearRampToValueAtTime(b, tv + 1.5); }
+  pick([[0, 3, 7], [0, 3, 7, 10], [0, 1, 7], [0, 6, 12]]).forEach(q => [-5, 5].forEach(c => { const o = C.createOscillator(), vib = C.createOscillator(), vg = C.createGain(); o.type = 'sawtooth'; o.frequency.value = base * Math.pow(2, q / 12); o.detune.value = c + rnd(-6, 6); vib.frequency.value = rnd(4, 5.5); vg.gain.value = 2.5; vib.connect(vg).connect(o.frequency); o.connect(f1); o.connect(f2); [o, vib].forEach(x => { x.start(t); x.stop(t + dur + .2); }); }));
+};
 let ultimoCarillon = 0; A.carillonLibero = () => { if (A.on && tens < .4 && Date.now() - ultimoCarillon > 70000 && Math.random() < .03) { ultimoCarillon = Date.now(); A.carillon(Math.floor(rnd(6, 11))); } };
 
 /* ---------- LE IMMAGINI: il bosco, e quello che ci abita ----------
@@ -430,11 +439,19 @@ const NAT = CL.filter(c => c.n), APP = CL.filter(c => c.f >= 204 && c.f <= 213 &
 /* le presenze del bosco (p): b bambini che giocano, k bambini che guardano, o operazioni (streghe, medici, alambicchi), x creature (insetti, ragni, larve, uccelli),
    s volti spaventati, c cibo, m bocche che mangiano, h mani che fanno (seghe, fiamme, martelli, esplosioni), r liquidi che in negativo sembrano sangue */
 const POOL = { l: [], g: [], c: [], v: APP, f: FIGURE }; NAT.forEach(c => { const k = c.m < .3 ? 'l' : c.m < .7 ? 'g' : 'c'; POOL[k].push(c); if (k !== 'l' && c.l < .25) POOL.l.push(c); });
-'bkoxsCMhR'.split('').forEach(k => POOL[k] = []); CL.forEach(c => { if (c.p) POOL[{ c: 'C', m: 'M', r: 'R' }[c.p] || c.p].push(c); });
+'bkoxsCMhRead'.split('').forEach(k => POOL[k] = []); CL.forEach(c => { if (c.p) POOL[{ c: 'C', m: 'M', r: 'R' }[c.p] || c.p].push(c); });
 const recenti = []; const usa = c => { recenti.push(c.id); if (recenti.length > 90) recenti.shift(); };
+/* i bambini e i corpi adulti (nudi, anatomie, streghe, demoni) non stanno mai vicini: tra gli uni e gli altri passano almeno cinque minuti;
+   il film passa per stagioni: una dei bambini, una vuota di almeno cinque minuti e mezzo, una dei corpi, una vuota, e così via */
+const BIMBI = new Set(['b', 'k']), ADULTI = new Set(['e', 'a', 'd']), SEP = 300; let ultimoBimbo = -1e9, ultimoAdulti = -1e9;
+const GIRO = ['bimbi', 'vuota', 'adulti', 'vuota'], DURATA = { bimbi: [240, 420], adulti: [300, 480], vuota: [330, 400] };
+let zona = { k: Math.floor(Math.random() * 4), fine: 0 }; if (Q.has('prova') && GIRO.includes(Q.get('zona'))) zona.k = GIRO.indexOf(Q.get('zona')); zona.fine = rnd(...DURATA[GIRO[zona.k]]);
+const stagione = () => { while (orologio > zona.fine) { zona.k = (zona.k + 1) % 4; zona.fine += rnd(...DURATA[GIRO[zona.k]]); } return GIRO[zona.k]; };
+const lontano = c => !c.p || (BIMBI.has(c.p) ? stagione() === 'bimbi' && orologio - ultimoAdulti > SEP : ADULTI.has(c.p) ? stagione() === 'adulti' && orologio - ultimoBimbo > SEP : true);
+const marca = c => { if (!c || !c.p) return; if (BIMBI.has(c.p)) ultimoBimbo = orologio; else if (ADULTI.has(c.p)) ultimoAdulti = orologio; };
 function scegli(cat, filtro = () => true) {
-  const cats = cat.split(''); let L = cats.flatMap(k => POOL[k] || []).filter(c => !recenti.includes(c.id) && filtro(c));
-  if (!L.length) L = cats.flatMap(k => POOL[k] || []); if (!L.length) L = NAT; const c = pick(L); usa(c); return c;
+  const tutti = cat.split('').flatMap(k => POOL[k] || []).filter(lontano); let L = tutti.filter(c => !recenti.includes(c.id) && filtro(c));
+  if (!L.length) L = tutti; if (!L.length) L = NAT; const c = pick(L); usa(c); marca(c); return c;
 }
 const buio = (d, nome, ev) => ({ id: null, d, nome, ev: ev || [] });
 function inquadratura(c, o = {}) {   // r: velocità; d: durata; z0, z1: ingrandimento; b0, b1: buio sopra; mano: macchina a mano; torcia; rot0, rot1: inclinazione; diss: dissolvenza in entrata; iris; invW: finestre in negativo; loop
@@ -514,7 +531,7 @@ const FIG = {
   spavento() {   // il bosco tace, poi
     const prima = Math.random() < .6 ? scegli('l', c => c.m < .3) : null, attesa = rnd(1.6, 3.2), L = [];
     L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, torcia: true, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
-    const v = scegli(Math.random() < .3 ? 's' : 'v'), lampo = orologio - ultimoLampo > 40;
+    const v = scegli(pick(['s', 'v', 'v', 'v', 'd'])), lampo = orologio - ultimoLampo > 40;
     const sh = inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, nome: 'spavento', ev: [[0, A.spavento]] });
     if (Math.random() < .25) sh.spec = { modo: SPEC() }; L.push(sh);
     if (lampo) ultimoLampo = orologio;
@@ -547,7 +564,7 @@ const FIG = {
     const L = [], f = scegli('l'), d0 = rnd(4, 7);
     const s0 = inquadratura(f, { r: rnd(.3, .45), d: d0, z0: 1.05, z1: 1.25, b0: .5, b1: .4, torcia: true, nome: 'le streghe', ev: [[0, () => A.archi('tremolo', d0 + 3)], [.5, () => A.sussurro(d0 - 1)]] });
     fantasma(s0, 'o', d0 * .25, d0, rnd(.25, .42)); L.push(s0);
-    for (let k = 0, n = Math.floor(rnd(2, 4)); k < n; k++) { const o = scegli('o'), r = rnd(.35, .6), d = clamp(o.d / r, 1.4, 3.5);
+    for (let k = 0, n = Math.floor(rnd(2, 4)); k < n; k++) { const o = scegli(Math.random() < .25 ? 'da' : 'o'), r = rnd(.35, .6), d = clamp(o.d / r, 1.4, 3.5);
       const sh = inquadratura(o, { r, d, z0: 1.15, z1: 1.45, b0: .3, b1: .35, rot0: rnd(-3, 3), rot1: rnd(-5, 5), inv: Math.random() < .25, nome: 'le streghe', diss: Math.random() < .5 ? .6 : 0 });
       if (Math.random() < .4) { fantasma(sh, 'l', 0, d, rnd(.3, .45)); sh.diss = 0; }
       L.push(sh); }
@@ -604,7 +621,7 @@ const FIG = {
     tens += .1; return L;
   },
   mostro() {   // tra gli alberi un essere: uno specchio di volti, insetti, maschere; si avvicina; poi è qui
-    const L = [], src = pick(['v', 'v', 'x', 's', 'f']), modo = SPEC(), f = scegli('l'), d0 = rnd(3.5, 6);
+    const L = [], src = pick(['v', 'v', 'x', 's', 'f', 'd', 'd']), modo = SPEC(), f = scegli('l'), d0 = rnd(3.5, 6);
     const s0 = inquadratura(f, { r: .35, d: d0, z0: 1.05, z1: 1.2, b0: .5, b1: .45, torcia: true, nome: 'mostro', ev: [[d0 * .4, () => A.ringhio(d0 * .6)]] });
     fantasma(s0, src, d0 * .4, d0, rnd(.3, .45)); s0.spec = { g: 1, modo, diff: Math.random() < .3 }; L.push(s0);
     const c1 = scegli('l'); L.push(inquadratura(c1, { r: .5, d: rnd(1.8, 2.8), z0: 1.3, z1: 1.8, ox: 50, oy: 45, b0: .4, b1: .35, mano: 1, nome: 'mostro', ev: [[0, () => A.cuore(rnd(95, 120), 4)]] }));
@@ -625,21 +642,44 @@ const FIG = {
   },
   frammenti() {   // un volto, un corpo, delle mani fatti a pezzi dal montaggio: strisce e tessere che scivolano
     const L = [], n = Math.floor(rnd(2, 4));
-    for (let k = 0; k < n; k++) { const c = scegli(pick(['s', 'h', 'v', 'o', 'M'])), r = rnd(.4, .8), d = clamp(c.d / r, 1.5, 3.5);
+    for (let k = 0; k < n; k++) { const c = scegli(pick(['s', 'h', 'v', 'o', 'M', 'a', 'a', 'e'])), r = rnd(.4, .8), d = clamp(c.d / r, 1.5, 3.5);
       L.push(inquadratura(c, { r, d, z0: 1.1, z1: 1.35, spec: { modo: 'pezzi', n: Math.floor(rnd(3, 9)), tess: Math.random() < .5 }, secco: true, inv: Math.random() < .2, nome: 'frammenti', ev: [[0, () => A.archi(pick(['psycho', 'tremolo', 'stab']), d)]] }));
       if (k < n - 1 && Math.random() < .5) L.push(buio(rnd(.2, .4), 'frammenti')); }
     L.push(inquadratura(scegli('l'), { r: .35, d: rnd(2, 3.5), b0: .5, b1: .45, diss: .7, nome: 'frammenti' }));
     tens += .12; return L;
   },
+  sabba() {   // di notte, nel bosco, i corpi: nudi della pittura antica, streghe, amanti e la Morte; in trasparenza, lenti, uno dentro l'altro
+    const L = [], f = scegli('l'), d0 = rnd(5, 8);
+    const s0 = inquadratura(f, { r: .35, d: d0, z0: 1.05, z1: 1.25, b0: .5, b1: .45, torcia: true, nome: 'sabba', ev: [[0, () => A.coro(d0 + 8)], [1, () => A.respiro(3)]] });
+    fantasma(s0, 'e', d0 * .25, d0, rnd(.3, .5)); L.push(s0);
+    for (let k = 0, n = Math.floor(rnd(2, 4)); k < n; k++) { const e = scegli(Math.random() < .8 ? 'e' : 'd'), d = rnd(3.5, 6);
+      const sh = inquadratura(e, { r: rnd(.5, .9), d, z0: 1.05, z1: rnd(1.15, 1.4), b0: .25, b1: .3, diss: rnd(1, 2), nome: 'sabba' });
+      if (Math.random() < .5) { fantasma(sh, Math.random() < .6 ? 'e' : 'l', 0, d, rnd(.3, .45)); sh.g.diff = Math.random() < .25; sh.diss = 0; }
+      if (Math.random() < .2) sh.invW = [[d * .6, d]];
+      L.push(sh); }
+    L.push(fantasma(inquadratura(scegli('l'), { r: .35, d: rnd(3, 5), b0: .5, b1: .55, torcia: true, nome: 'sabba', ev: [[0, () => A.sussurro(3)]] }), 'e', 0, 4, rnd(.15, .25)));
+    tens += .1; return L;
+  },
+  anatomia() {   // il corpo aperto: tavole anatomiche, muscoli, ossa, visceri; il cuore che batte
+    const L = [], bpm = rnd(58, 72), n = Math.floor(rnd(3, 5));
+    for (let k = 0; k < n; k++) { const a = scegli('a'), d = rnd(2.2, 4.5), sh = inquadratura(a, { r: rnd(.6, 1), d, z0: 1.05 + k * .08, z1: 1.2 + k * .1, b0: .25, b1: .3, nome: 'anatomia', ev: [[0, () => A.cuore(bpm + k * 8, Math.ceil(d * 1.3))]] });
+      if (Math.random() < .3) { sh.spec = { modo: 'pezzi', n: Math.floor(rnd(3, 8)), tess: Math.random() < .5 }; sh.secco = true; sh.nome = 'anatomia · a pezzi'; }
+      else if (Math.random() < .3) fantasma(sh, 'l', 0, d, rnd(.25, .4));
+      else if (Math.random() < .2) sh.invW = [[0, d]];
+      L.push(sh); }
+    L[0].ev.push([0, () => A.archi(pick(['cello', 'gliss', 'armonici']), 8)]);
+    L.push(inquadratura(scegli('l'), { r: .35, d: rnd(2.5, 4), b0: .5, b1: .5, iris: 'out', nome: 'anatomia' }));
+    tens += .12; return L;
+  },
 };
 function pesi() {
-  const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7;
+  const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7, bimbiOk = stagione() === 'bimbi' && orologio - ultimoAdulti > SEP + 30, adultiOk = stagione() === 'adulti' && orologio - ultimoBimbo > SEP + 30;
   return { attesa: 3 - t, cammino: 2, radura: 1.4 * (1 - t), doppio: 1, contrario: .6 + .4 * t, ripetizione: .5 + 1.3 * t, avvicinamento: t > .5 ? 1.3 * t : 0, intermittenza: .3 + .8 * t, assalto: t > .6 ? .6 : 0, spavento: pronto ? 4 * t : 0, nero: .8,
-    gioco: .8 + .6 * (1 - t), streghe: .5 + .8 * t, creature: .8 + .4 * t, urlo: t > .35 && orologio - ultimoUrlo > 30 && orologio - ultimoSpavento > 20 ? 1.4 * t : 0, loop: .5 + .7 * t,
+    gioco: bimbiOk ? 1.4 + .6 * (1 - t) : 0, sabba: adultiOk ? 1.2 + .6 * t : 0, anatomia: adultiOk ? 1 + .5 * t : 0, streghe: .5 + .8 * t, creature: .8 + .4 * t, urlo: t > .35 && orologio - ultimoUrlo > 30 && orologio - ultimoSpavento > 20 ? 1.4 * t : 0, loop: .5 + .7 * t,
     schifo: .5 + .5 * t, segni: .6 + .4 * t, azione: .7 + .6 * t, frammenti: .4 + .6 * t, mostro: t > .45 && orologio - ultimoMostro > 60 ? 1.5 * t : 0 };
 }
 let ultimaFig = '';
-const FORZA = Q.get('fig'); if (Q.has('prova')) window.__A = A;   // per le prove: ?fig=nome ripete sempre la stessa figura
+const FORZA = Q.get('fig'), VEL = Q.has('prova') ? +Q.get('vel') || 1 : 1; if (Q.has('prova')) window.__A = A;   // per le prove: ?fig=nome ripete sempre la stessa figura
 function figura() {
   if (FORZA && FIG[FORZA]) { ultimaFig = FORZA; const L = FIG[FORZA](); tens = clamp(tens, 0, 1); return L; }
   const P = pesi(); delete P[ultimaFig]; let s = 0; for (const k in P) s += Math.max(0, P[k]); let x = Math.random() * s;
@@ -669,7 +709,7 @@ const pronta = sh => !sh.id || (sh.h && (sh.h.v.readyState >= 2 && !sh.h.v.seeki
 let uscente = null;
 function finisciUscita() { const h = uscente.h; uscente = null; if (!cur || h !== cur.h) { h.v.style.opacity = 0; if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); } }
 function entra(sh) {
-  const prima = cur; cur = sh; curT = 0; sh.fatti = 0; sh.lk = null; A.mLoop = false;
+  const prima = cur; cur = sh; curT = 0; sh.fatti = 0; sh.lk = null; A.mLoop = false; marca(sh.c); if (sh.g) marca(sh.g.c); if (window.__A) (window.__log = window.__log || []).push([+orologio.toFixed(1), stagione() + ' ' + sh.nome, sh.c ? sh.c.p || '' : '', sh.g ? sh.g.c.p || '' : '']);
   if (uscente) finisciUscita();
   const diss = sh.diss && !sh.g && !sh.spec && prima && prima.id && prima.h && sh.h && prima.h !== sh.h && !(prima.g && prima.g.h === sh.h) ? sh.diss : 0; sh.dissOn = !!diss;
   if (diss) { uscente = { h: prima.h, d: diss, t: 0 }; prima.h.v.style.zIndex = 9; }
@@ -688,7 +728,7 @@ let tPrec = 0, vigTorcia = false;
 const ASP = () => Math.max(innerWidth / Math.max(1, innerHeight), innerHeight / Math.max(1, innerWidth));
 const finestra = (curT, a, b, op, secco, fiMax = .6) => { if (curT < a || curT > b) return 0; if (secco) return op; const fi = Math.min(fiMax, (b - a) / 3); return op * clamp(Math.min((curT - a) / fi, (b - curT) / fi), 0, 1); };
 function giro(ora) {
-  requestAnimationFrame(giro); const dt = Math.min(.1, (ora - (tPrec || ora)) / 1000); tPrec = ora; if (document.hidden) return;
+  requestAnimationFrame(giro); const dt = Math.min(.1, (ora - (tPrec || ora)) / 1000) * VEL; tPrec = ora; if (document.hidden) return;
   orologio += dt; T += dt; scrivi(); if (T - contato >= PASSO) { contato = T; conta(); }
   prepara();
   if (!cur || curT >= cur.d) {
