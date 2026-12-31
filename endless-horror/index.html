@@ -18,7 +18,6 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 #film { position: fixed; inset: 0 0 var(--sotto) 0; background: #000; overflow: hidden; }
 #film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity; }
 #film video.fantasma { mix-blend-mode: screen; } #film video.fantasma.ombra { mix-blend-mode: multiply; }
-#sipario { position: absolute; inset: 0; z-index: 49; pointer-events: none; overflow: hidden; } #sipario i { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #0a0a0a 0, #2b2b2b 2.2%, #141414 4%, #050505 6%); transform: translateX(-101%); } #sipario i + i { right: 0; transform: translateX(101%); } #film video.fantasma.diff { mix-blend-mode: difference; }
 #buio, #lampo, #vig, #grana, #spec, #segni { position: absolute; inset: 0; pointer-events: none; }
 #spec, #segni { width: 100%; height: 100%; opacity: 0; } #spec { z-index: 12; object-fit: cover; } #segni { z-index: 13; }
 #buio { background: #000; opacity: 1; z-index: 50; }
@@ -42,7 +41,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 </style>
 </head>
 <body>
-<div id="film" aria-label="Endless Horror"><canvas id="spec" width="480" height="270"></canvas><canvas id="segni" width="640" height="360"></canvas><div id="sipario"><i></i><i></i></div><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="480" height="270"></canvas></div>
+<div id="film" aria-label="Endless Horror"><canvas id="spec" width="480" height="270"></canvas><canvas id="segni" width="640" height="360"></canvas><div id="buio"></div><div id="vig"></div><div id="lampo"></div><canvas id="grana" width="480" height="270"></canvas></div>
 <div id="modo"></div>
 <div id="sotto"><span id="timer">iniziato il 30.12.2026 · <span id="ore">00:00:00</span></span><span id="tasti"><button type="button" id="suono" aria-pressed="false">suono</button><button type="button" id="info">about</button></span></div>
 <section id="su" hidden aria-label="about">
@@ -75,10 +74,12 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <dt>fuori campo</dt><dd>Non si vede niente. Passi che girano intorno, una voce senza parole che chiama, un respiro in un orecchio solo: il pericolo è fuori dal quadro.</dd>
 <dt>yūrei</dt><dd>Una presenza che fluttua piano da una parte all'altra; un legno battuto, poi la pausa.</dd>
 <dt>pellicola</dt><dd>La pellicola stessa entra nel film: salta nel proiettore, si vedono le perforazioni e la colonna sonora ottica (Peter Tscherkassky, Outer Space, 1999); poi la stessa immagine due volte, sfasata.</dd>
+<dt>metamorfosi</dt><dd>Un volto che a poco a poco diventa insetto: non più del tutto umano, non ancora del tutto insetto. (Cronenberg, La mosca.)</dd>
+<dt>carne nuova</dt><dd>Uno schermo che respira, una bocca che lo riempie, la carne che si mescola alle macchine. (Cronenberg, Videodrome.)</dd>
 <dt>la bomba</dt><dd>Prima si vede la minaccia; poi tutto è normale, a lungo, e un orologio batte sempre più in fretta. A volte esplode, a volte no. (Hitchcock: la bomba sotto il tavolo.)</dd>
-<dt>sguardo</dt><dd>Un volto guarda; il bosco; il volto di nuovo, più vicino. La luce solo sugli occhi, niente musica. (Kuleshov, Hitchcock; Dracula, 1931.)</dd>
+<dt>sguardo</dt><dd>Un volto guarda; il bosco; il volto di nuovo, più vicino. Niente musica. (Kuleshov, Hitchcock; Dracula, 1931.)</dd>
 <dt>doccia</dt><dd>Volti, mani, acqua, in pezzi brevissimi e gli archi che pugnalano; poi l'acqua gira nello scarico e diventa un occhio. (Psycho.)</dd>
-<dt>impero</dt><dd>L'elettricità che ronza, una lampada che sfarfalla, una voce che parla al contrario, un sipario; poi un volto si gonfia verso l'obiettivo, sovraesposto. (Lynch: Twin Peaks, Inland Empire.)</dd>
+<dt>impero</dt><dd>L'elettricità che ronza, una lampada che sfarfalla, una voce che parla al contrario; poi un volto si gonfia verso l'obiettivo, sovraesposto. (Lynch: Twin Peaks, Inland Empire.)</dd>
 <dt>carrozza fantasma</dt><dd>Il bosco in negativo, alberi bianchi su cielo nero, a velocità innaturale. (Murnau, Nosferatu.)</dd>
 <dt>ombra</dt><dd>Non la figura: la sua ombra che sale sugli alberi. (Nosferatu.)</dd>
 <dt>il limite del bosco</dt><dd>Ci si avvicina piano al bordo degli alberi, nella luce grigia, con un metallo strofinato. (The Witch.)</dd>
@@ -94,7 +95,7 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: h
 <dt>spavento</dt><dd>Il bosco tace. Poi.</dd>
 <dt>buio</dt><dd>Solo il suono.</dd>
 </dl>
-<p>Tra un'inquadratura e l'altra: la torcia, le dissolvenze, l'iride del cinema muto che si apre e si chiude, il negativo improvviso, le sovrimpressioni, l'inquadratura storta, il loop.</p>
+<p>Tra un'inquadratura e l'altra: la torcia, le dissolvenze, il negativo improvviso, le sovrimpressioni, l'inquadratura storta, il loop.</p>
 <p>La colonna sonora è generata dal vivo, senza dialoghi. La notte: grilli, cicale, rane, zanzare, gocce, fruscii, qualcosa che zampetta, un gufo, un ramo, mai due volte uguali. Gli archi, secondo la retorica musicale dell'orrore: il tremolo che cresce e si tronca, i cluster che scivolano alla Penderecki, le pugnalate acute e ripetute di Psycho, gli armonici sottilissimi, il violoncello che sale dal fondo. E frammenti di musica classica di pubblico dominio, lontani, rallentati, a volte al contrario, come un grammofono in una casa nel bosco. E soprattutto il silenzio. Parte da sola quando il browser lo permette; altrimenti si accende al primo tocco sullo schermo o al primo tasto.</p>
 <p>Contiene spaventi improvvisi, suoni forti, immagini sgradevoli, insetti, operazioni chirurgiche, nudi e tavole anatomiche, e un lampo bianco a ogni spavento. Non lampeggia mai più di tre volte al secondo.</p>
 <p>Tasto I: quale figura è in corso. S: suono. F: schermo intero.</p>
@@ -546,13 +547,14 @@ let zona = { k: Math.floor(Math.random() * 4), fine: 0 }; if (Q.has('prova') && 
 const stagione = () => { while (orologio > zona.fine) { zona.k = (zona.k + 1) % 4; zona.fine += rnd(...DURATA[GIRO[zona.k]]); } return GIRO[zona.k]; };
 const lontano = c => !c.p || (BIMBI.has(c.p) ? stagione() === 'bimbi' && orologio - ultimoAdulti > SEP : ADULTI.has(c.p) ? stagione() === 'adulti' && orologio - ultimoBimbo > SEP : true);
 const marca = c => { if (!c || !c.p) return; if (BIMBI.has(c.p)) ultimoBimbo = orologio; else if (ADULTI.has(c.p)) ultimoAdulti = orologio; };
+const pesca = L => { let t = 0; for (const c of L) t += .2 + (c.m || 0); let x = Math.random() * t; for (const c of L) { x -= .2 + (c.m || 0); if (x <= 0) return c; } return L[L.length - 1]; };   // più si muove, più facilmente è scelta
 function scegli(cat, filtro = () => true) {
   const tutti = cat.split('').flatMap(k => POOL[k] || []).filter(lontano); let L = tutti.filter(c => !recenti.includes(c.id) && filtro(c));
-  if (!L.length) L = tutti; if (!L.length) L = NAT; const c = pick(L); usa(c); marca(c); return c;
+  if (!L.length) L = tutti; if (!L.length) L = NAT; const c = pesca(L); usa(c); marca(c); return c;
 }
 const buio = (d, nome, ev) => ({ id: null, d, nome, ev: ev || [] });
 function inquadratura(c, o = {}) {   // r: velocità; d: durata; z0, z1: ingrandimento; b0, b1: buio sopra; mano: macchina a mano; torcia; rot0, rot1: inclinazione; diss: dissolvenza in entrata; iris; invW: finestre in negativo; loop
-  let r = Math.max(o.r || 1, o.lento ? .25 : .55); if (c.id.startsWith('w_')) r = Math.max(r, rnd(1.1, 1.7));   // le immagini ferme scorrono più svelte
+  let r = Math.max(o.r || 1, o.lento ? .25 : .72); if (c.id.startsWith('w_')) r = Math.max(r, rnd(1.4, 2.1));   // poca moviola; le immagini ferme scorrono svelte   // le immagini ferme scorrono più svelte
   let d = o.d || c.d / r; if (!o.loop && d * r > c.d - (o.s || 0)) d = Math.max(.34, (c.d - (o.s || 0)) / r);
   const s = o.s != null ? o.s : Math.max(0, rnd(0, Math.max(0, c.d - d * r)));
   const sh = Object.assign({ id: c.id + (o.rev ? 'r' : ''), c, s, r, d, z0: 1, z1: 1, ox: rnd(30, 70), oy: rnd(30, 60), b0: 0, b1: 0, ev: [] }, o, { r, d, s });
@@ -570,9 +572,9 @@ function subliminale(sh, p) {   // pochi fotogrammi di un volto, una creatura, u
 const SPEC = () => pick(['v', 'v', 'q', 'h']);
 const FIG = {
   attesa() {   // il bosco fermo, la macchina che si avvicina; qualcosa forse tra gli alberi
-    const c = scegli('l'), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13)), t = notte();
+    const c = scegli('lg'), r = rnd(.3, .55), d = clamp(c.d / r, 5, rnd(8, 13)), t = notte();
     const sh = inquadratura(c, { r, d, z0: 1.04, z1: rnd(1.15, 1.4), b0: rnd(.35, .55), b1: rnd(.2, .4), torcia: t, ev: [[0, () => A.vento(.3 + tens * .4)]] });
-    if (Math.random() < .35) sh.diss = rnd(.8, 1.6); else if (Math.random() < .12) sh.iris = 'in';
+    if (Math.random() < .35) sh.diss = rnd(.8, 1.6);
     if (Math.random() < .3) sh.ev.push([rnd(1, 3), () => A.shepard(d - 1)]);
     if (Math.random() < .35 + tens * .5) { fantasma(sh, 'v', rnd(d * .4, d * .8), 0, rnd(.2, .38)); sh.g.b = sh.g.a + rnd(.15, .45); sh.nome = 'attesa · quasi visto'; sh.ev.push([sh.g.a, () => A.ramo()]); }
     else { if (Math.random() < .5) sh.ev.push([rnd(2, d - 1), () => pick([A.ramo, A.gufo, A.ululato, A.fruscio])()]); if (Math.random() < .45) { fantasma(sh, 'gc', 0, sh.d, rnd(.25, .4)); sh.g.r = rnd(.7, 1); sh.nome = 'attesa · sovrimpressione'; } else subliminale(sh, .15 + tens * .3); }
@@ -593,14 +595,14 @@ const FIG = {
   },
   radura() {   // un paesaggio largo, lunghissimo, il vento
     const c = scegli('lg'), r = rnd(.3, .5), d = clamp(c.d / r, 7, 14);
-    const sh = inquadratura(c, { r, d, z0: rnd(1.25, 1.4), z1: 1.02, b0: .45, b1: .25, nome: 'radura', diss: Math.random() < .5 ? rnd(1.2, 2) : 0, iris: Math.random() < .2 ? 'out' : 0, ev: [[0, () => A.vento(.7)]] });
+    const sh = inquadratura(c, { r, d, z0: rnd(1.25, 1.4), z1: 1.02, b0: .45, b1: .25, nome: 'radura', diss: Math.random() < .5 ? rnd(1.2, 2) : 0, ev: [[0, () => A.vento(.7)]] });
     if (Math.random() < .5) { fantasma(sh, 'f', d * .3, d, rnd(.15, .28)); sh.nome = 'radura · una figura lontana'; } else if (Math.random() < .6) { fantasma(sh, 'gcx', 0, d, rnd(.25, .4)); sh.g.r = rnd(.6, 1); sh.nome = 'radura · sovrimpressione'; }
     if (Math.random() < .4) sh.ev.push([.5, () => A.musica(0, { tipo: 'quieto' }) || A.carillon(Math.floor(rnd(5, 9)))]);
     tens += .05; return [sh];
   },
   doppio() {
-    const c = scegli('l'), r = rnd(.35, .6), d = clamp(c.d / r, 5, 11), sh = fantasma(inquadratura(c, { r, d, z0: 1.02, z1: 1.14, b0: .4, b1: .3, torcia: notte(), nome: 'doppio', ev: [[.5, () => A.sussurro(d * .7)]] }), pick(['f', 'f', 'x', 'k', 'o']), 0, d, rnd(.18, .32));
-    if (Math.random() < .3) sh.g.diff = true; if (Math.random() < .2) { sh.spec = { g: 1, modo: SPEC(), diff: sh.g.diff }; sh.nome = 'doppio · essere'; }
+    const c = scegli('lg'), r = rnd(.35, .6), d = clamp(c.d / r, 5, 11), sh = fantasma(inquadratura(c, { r, d, z0: 1.02, z1: 1.14, b0: .4, b1: .3, torcia: notte(), nome: 'doppio', ev: [[.5, () => A.sussurro(d * .7)]] }), pick(['f', 'f', 'x', 'k', 'o']), 0, d, rnd(.18, .32));
+    if (Math.random() < .3) sh.g.diff = true; if (Math.random() < .07) { sh.spec = { g: 1, modo: SPEC(), diff: sh.g.diff }; sh.nome = 'doppio · essere'; }
     tens += .07; return [sh];
   },
   contrario() {   // il vento che torna indietro, l'acqua che risale
@@ -616,7 +618,7 @@ const FIG = {
   },
   avvicinamento() {   // sempre più dentro il buio del bosco, il cuore che accelera, e in fondo un volto
     const n = Math.floor(rnd(3, 5)), L = [], bpm = rnd(62, 75);
-    for (let k = 0; k < n; k++) { const c = scegli('l'), z = 1 + k * .5; L.push(inquadratura(c, { r: rnd(.4, .6), d: clamp(3.2 - k * .5, 1.1, 4), z0: z, z1: z + .35, ox: 50, oy: 45, b0: .3 + k * .08, b1: .25 + k * .08, mano: 1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 16, 3)]] })); }
+    for (let k = 0; k < n; k++) { const c = scegli('lg'), z = 1 + k * .5; L.push(inquadratura(c, { r: rnd(.4, .6), d: clamp(3.2 - k * .5, 1.1, 4), z0: z, z1: z + .35, ox: 50, oy: 45, b0: .3 + k * .08, b1: .25 + k * .08, mano: 1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + k * 16, 3)]] })); }
     const v = scegli(Math.random() < .25 ? 'k' : 'v'); L.push(inquadratura(v, { r: .5, d: 1.4, z0: 1.4, z1: 1.7, ox: 50, oy: 40, b0: .2, b1: .1, nome: 'avvicinamento', ev: [[0, () => A.cuore(bpm + n * 16 + 10, 2)]] }));
     tens += .2; return L;
   },
@@ -634,7 +636,7 @@ const FIG = {
     L.push(prima ? inquadratura(prima, { r: .3, d: attesa, b0: .55, b1: .5, z1: 1.04, torcia: true, nome: 'spavento', ev: [[0, () => A.silenzio()]] }) : buio(attesa, 'spavento', [[0, () => A.silenzio()]]));
     const v = scegli(pick(['s', 'v', 'v', 'z', 'd'])), lampo = orologio - ultimoLampo > 40;
     const sh = inquadratura(v, { r: rnd(.7, 1), d: rnd(.55, .95), z0: rnd(1.5, 2.2), z1: rnd(1.9, 2.6), ox: 50, oy: 40, inv: Math.random() < .25, lampo, lato: Math.random() < .35 ? pick([-1, 1]) : 0, nome: 'spavento', ev: [[0, A.spavento]] });
-    if (Math.random() < .25) sh.spec = { modo: SPEC() }; L.push(sh);
+    if (Math.random() < .08) sh.spec = { modo: SPEC() }; L.push(sh);
     if (lampo) ultimoLampo = orologio;
     L.push(buio(rnd(1.5, 3), 'spavento', [[.4, () => Math.random() < .5 && A.respiro(1, .3)]]));
     ultimoSpavento = orologio; tens = .08; return L;
@@ -670,7 +672,7 @@ const FIG = {
       if (Math.random() < .4) { fantasma(sh, 'l', 0, d, rnd(.3, .45)); sh.diss = 0; }
       L.push(sh); }
     L[1].ev.push([0, () => A.musica('a', { r: rnd(.5, .65), lp: 1200, rev: .6, dopo: 25 })]);
-    L.push(inquadratura(scegli('l'), { r: .35, d: rnd(2.5, 4), b0: .5, b1: .6, torcia: true, iris: 'out', nome: 'le streghe' }));
+    L.push(inquadratura(scegli('lg'), { r: .35, d: rnd(2.5, 4), b0: .5, b1: .6, torcia: true, nome: 'le streghe' }));
     tens += .14; return L;
   },
   creature() {   // insetti, ragni, larve, uccelli: la vita minuta del bosco, troppo vicina
@@ -680,16 +682,16 @@ const FIG = {
     for (let k = 0, n = Math.floor(rnd(2, 4)); k < n; k++) { const x = scegli('x'), r = rnd(.4, .8), d = clamp(x.d / r, 1.2, 3);
       const sh = inquadratura(x, { rev: !!x.r && Math.random() < .4, r, d, z0: 1.2 + k * .2, z1: 1.5 + k * .25, b0: .2, b1: .3, mano: Math.random() < .4 ? 1 : 0, nome: 'creature', ev: [[0, () => pick([A.ronzio, A.brulichio, A.cicala])(d + 1)]] });
       if (Math.random() < .35) { fantasma(sh, 's', 0, d, rnd(.2, .35)); sh.g.diff = Math.random() < .5; sh.nome = 'creature · sul volto'; }
-      else if (Math.random() < .25) { sh.spec = { modo: SPEC() }; sh.nome = 'creature · essere'; }
+      else if (Math.random() < .08) { sh.spec = { modo: SPEC() }; sh.nome = 'creature · essere'; }
       L.push(sh); }
     if (Math.random() < .5) { const x = scegli('x', c => c.d > 1); L.push(inquadratura(x, { s: 0, r: 1, d: rnd(1.6, 2.6), z0: 1.4, z1: 1.5, loopDa: .3, loop: rnd(.36, .55), loopInv: Math.random() < .5, nome: 'creature · loop' })); }
     tens += .12; return L;
   },
   urlo() {   // un volto spaventato che si spalanca
-    const L = [], f = scegli('l', c => c.m < .3), d0 = rnd(1.8, 3.2), v = scegli(Math.random() < .7 ? 's' : 'v'), d = rnd(1, 1.8);
+    const L = [], f = scegli('lg', c => c.m < .3), d0 = rnd(1.8, 3.2), v = scegli(Math.random() < .7 ? 's' : 'v'), d = rnd(1, 1.8);
     L.push(inquadratura(f, { r: .3, d: d0, b0: .55, b1: .5, z1: 1.06, nome: 'urlo', ev: [[0, () => A.silenzio()]] }));
     L.push(inquadratura(v, { r: rnd(.4, .7), d, z0: 1, z1: rnd(2, 2.8), scatto: rnd(5, 9), ox: 50, oy: 42, rot0: 0, rot1: rnd(-5, 5), secco: true, invW: Math.random() < .3 ? [[d * .6, d * .6 + .4]] : null, nome: 'urlo', ev: [[0, () => { A.ritorno(); A.archi(Math.random() < .6 ? 'psycho' : 'stab'); }]] }));
-    L.push(Math.random() < .5 ? buio(rnd(.8, 1.6), 'urlo') : inquadratura(scegli('l'), { r: .3, d: rnd(2, 3), b0: .5, b1: .6, nome: 'urlo' }));
+    L.push(Math.random() < .5 ? buio(rnd(.8, 1.6), 'urlo') : inquadratura(scegli('lg'), { r: .3, d: rnd(2, 3), b0: .5, b1: .6, nome: 'urlo' }));
     ultimoUrlo = orologio; tens = Math.max(.2, tens - .25); return L;
   },
   loop() {   // all'improvviso un frammento s'incanta: torna quattro, otto volte
@@ -712,20 +714,20 @@ const FIG = {
   segni() {   // segni esoterici tra gli alberi, come incisi nell'aria; poi una macchia informe che respira
     const L = [], f = scegli('lg'), d0 = rnd(5, 8), sg = sigillo();
     const s0 = inquadratura(f, { r: rnd(.3, .45), d: d0, z0: 1.05, z1: 1.2, b0: .45, b1: .4, torcia: notte(), nome: 'segni', ev: [[0, () => A.archi('cello', d0)], [1, () => A.sussurro(d0 - 2)]] });
-    s0.segno = { tipo: 'sigillo', img: sg, a: d0 * rnd(.2, .4), b: d0, op: rnd(.4, .7), graffio: Math.random() < .6, k: rnd(.55, .9), lampeggia: Math.random() < .3 ? rnd(1, 2) : 0, diff: Math.random() < .3 };
+    s0.segno = { tipo: 'sigillo', img: sg, a: d0 * rnd(.2, .4), b: d0, op: rnd(.25, .5), graffio: Math.random() < .6, k: rnd(.55, .9), lampeggia: Math.random() < .3 ? rnd(1, 2) : 0, diff: Math.random() < .3 };
     L.push(s0);
-    if (Math.random() < .65) { const f2 = scegli('l'), d1 = rnd(4, 7), sh = inquadratura(f2, { r: .3, d: d1, z0: 1.1, z1: 1.25, b0: .55, b1: .5, nome: 'segni · informe', ev: [[0, () => A.archi('gliss', d1)]] });
+    if (Math.random() < .65) { const f2 = scegli('lg'), d1 = rnd(4, 7), sh = inquadratura(f2, { r: .3, d: d1, z0: 1.1, z1: 1.25, b0: .55, b1: .5, nome: 'segni · informe', ev: [[0, () => A.archi('gliss', d1)]] });
       sh.segno = { tipo: 'macchia', B: nuovaMacchia(), a: 0, b: d1, op: rnd(.55, .85), k: rnd(.8, 1.15), diff: Math.random() < .5, vel: rnd(.4, 1) };
       if (Math.random() < .4) fantasma(sh, pick(['s', 'v']), 0, d1, rnd(.2, .35));
       L.push(sh); }
-    else L.push(inquadratura(scegli('l'), { r: .3, d: rnd(1.5, 2.5), b0: .5, b1: .5, invW: [[0, 9]], nome: 'segni', ev: [[0, A.colpo]] }));
+    else L.push(inquadratura(scegli('lg'), { r: .3, d: rnd(1.5, 2.5), b0: .5, b1: .5, invW: [[0, 9]], nome: 'segni', ev: [[0, A.colpo]] }));
     tens += .1; return L;
   },
   mostro() {   // tra gli alberi un essere: uno specchio di volti, insetti, maschere; si avvicina; poi è qui
-    const L = [], src = pick(['v', 'v', 'x', 's', 'f', 'd', 'd']), modo = SPEC(), f = scegli('l'), d0 = rnd(3.5, 6);
+    const L = [], src = pick(['v', 'v', 'x', 's', 'f', 'd', 'd']), modo = SPEC(), f = scegli('lg'), d0 = rnd(3.5, 6);
     const s0 = inquadratura(f, { r: .35, d: d0, z0: 1.05, z1: 1.2, b0: .5, b1: .45, torcia: true, nome: 'mostro', ev: [[d0 * .4, () => A.ringhio(d0 * .6)]] });
     fantasma(s0, src, d0 * .4, d0, rnd(.3, .45)); s0.spec = { g: 1, modo, diff: Math.random() < .3 }; L.push(s0);
-    const c1 = scegli('l'); L.push(inquadratura(c1, { r: .5, d: rnd(1.8, 2.8), z0: 1.3, z1: 1.8, ox: 50, oy: 45, b0: .4, b1: .35, mano: 1, nome: 'mostro', ev: [[0, () => A.cuore(rnd(95, 120), 4)]] }));
+    const c1 = scegli('lg'); L.push(inquadratura(c1, { r: .5, d: rnd(1.8, 2.8), z0: 1.3, z1: 1.8, ox: 50, oy: 45, b0: .4, b1: .35, mano: 1, nome: 'mostro', ev: [[0, () => A.cuore(rnd(95, 120), 4)]] }));
     const v = scegli(src), d = rnd(1.8, 3); L.push(inquadratura(v, { r: rnd(.4, .7), d, z0: 1.2, z1: rnd(1.8, 2.4), scatto: Math.random() < .5 ? rnd(2, 4) : 0, ox: 50, oy: 45, inv: Math.random() < .3, secco: true, spec: { modo }, nome: 'mostro · è qui', ev: [[0, () => { A.archi(Math.random() < .5 ? 'gliss' : 'stab', d + 1); A.ringhio(d + .5); if (Math.random() < .4) A.musica('a', { tipo: 'forte', r: .5, lp: 900, att: .5, dopo: 20 }); }]] }));
     L.push(buio(rnd(1.2, 2.2), 'mostro'));
     ultimoMostro = orologio; tens = Math.max(.25, tens - .15); return L;
@@ -736,9 +738,9 @@ const FIG = {
     for (let k = 0, n = Math.floor(rnd(2, 5)); k < n; k++) { const h = scegli('h'), r = rnd(.8, 1.1), d = clamp(h.d / r, .6, 1.6), tg = h.i.concat(h.o).join(' ');
       const suona = /sega/.test(tg) ? () => A.sega(d + .4) : /esplos/.test(tg) ? A.esplosione : /fiamm|sald|fuoco/.test(tg) ? () => A.fiamma(d + .5) : () => A.impatto(k);
       L.push(inquadratura(h, { r, d, z0: 1.15 + k * .1, z1: 1.25 + k * .12, mano: 1, secco: true, nome: 'azione', ev: [[0, suona]] }));
-      if (Math.random() < .4) L.push(inquadratura(scegli('l'), { r: .5, d: rnd(.6, 1.2), b0: .5, b1: .5, secco: true, nome: 'azione' })); }
+      if (Math.random() < .4) L.push(inquadratura(scegli('lg'), { r: .5, d: rnd(.6, 1.2), b0: .5, b1: .5, secco: true, nome: 'azione' })); }
     const u = L[L.length - 1]; if (u.c && Math.random() < .35) { u.loopDa = .2; u.loop = rnd(.36, .5); u.d = u.loopDa + u.loop * Math.floor(rnd(4, 8)); u.nome = 'azione · loop'; }
-    L.push(inquadratura(scegli('l'), { r: .35, d: rnd(2, 3.5), b0: .5, b1: .45, nome: 'azione', ev: [[0, () => A.vento(.6)]] }));
+    L.push(inquadratura(scegli('lg'), { r: .35, d: rnd(2, 3.5), b0: .5, b1: .45, nome: 'azione', ev: [[0, () => A.vento(.6)]] }));
     tens += .12; return L;
   },
   frammenti() {   // un volto, un corpo, delle mani fatti a pezzi dal montaggio: strisce e tessere che scivolano
@@ -746,7 +748,7 @@ const FIG = {
     for (let k = 0; k < n; k++) { const c = scegli(pick(['s', 'h', 'v', 'o', 'M', 'x', 'a'])), r = rnd(.6, 1), d = clamp(c.d / r, 1.5, 3.5);
       L.push(inquadratura(c, { r, d, z0: 1.1, z1: 1.35, spec: { modo: 'pezzi', n: Math.floor(rnd(3, 9)), tess: Math.random() < .5 }, secco: true, inv: Math.random() < .2, nome: 'frammenti', ev: [[0, () => A.archi(pick(['psycho', 'tremolo', 'stab']), d)]] }));
       if (k < n - 1 && Math.random() < .5) L.push(buio(rnd(.2, .4), 'frammenti')); }
-    L.push(inquadratura(scegli('l'), { r: .35, d: rnd(2, 3.5), b0: .5, b1: .45, diss: .7, nome: 'frammenti' }));
+    L.push(inquadratura(scegli('lg'), { r: .35, d: rnd(2, 3.5), b0: .5, b1: .45, diss: .7, nome: 'frammenti' }));
     tens += .12; return L;
   },
   sabba() {   // di notte, nel bosco, i corpi: nudi della pittura antica, streghe, amanti e la Morte, in trasparenza sopra il bosco che si muove, uno dentro l'altro
@@ -754,10 +756,10 @@ const FIG = {
     const s0 = inquadratura(f, { r: rnd(.6, .8), d: d0, z0: 1.05, z1: 1.25, b0: .4, b1: .35, torcia: true, nome: 'sabba', ev: [[0, () => A.coro(d0 + 10)], [1, () => A.respiro(3)]] });
     fantasma(s0, 'e', d0 * .2, d0, rnd(.4, .6)); s0.g.r = 1.3; L.push(s0);
     for (let k = 0, n = Math.floor(rnd(3, 5)); k < n; k++) {
-      if (Math.random() < .3) { const e = scegli(Math.random() < .8 ? 'e' : 'd'), d = rnd(1.3, 2.4), sh = inquadratura(e, { d, z0: 1.05, z1: rnd(1.2, 1.45), b0: .2, b1: .25, nome: 'sabba · corpo' });
+      if (Math.random() < .15) { const e = scegli(Math.random() < .8 ? 'e' : 'd'), d = rnd(1.2, 2), sh = inquadratura(e, { d, z0: 1.05, z1: rnd(1.2, 1.45), b0: .2, b1: .25, nome: 'sabba · corpo' });
         fantasma(sh, 'gcx', 0, d, rnd(.3, .45)); sh.g.r = rnd(.8, 1.1); L.push(sh); continue; }   // un corpo fermo, sopra il movimento
       const m = scegli(pick(['gc', 'gc', 'x', 'o', 'lg'])), d = rnd(2.2, 4), sh = inquadratura(m, { r: rnd(.75, 1), d, z0: 1.05, z1: rnd(1.15, 1.35), b0: .25, b1: .3, nome: 'sabba', diss: Math.random() < .3 ? rnd(.6, 1.2) : 0 });
-      if (!sh.diss) { fantasma(sh, Math.random() < .8 ? 'e' : 'd', 0, d, rnd(.42, .65)); sh.g.r = 1.3; sh.g.diff = Math.random() < .2; if (Math.random() < .15) sh.spec = { g: 1, modo: SPEC(), diff: sh.g.diff }; }
+      if (!sh.diss) { fantasma(sh, Math.random() < .8 ? 'e' : 'd', 0, d, rnd(.42, .65)); sh.g.r = 1.3; sh.g.diff = Math.random() < .2; }
       L.push(sh); }
     L.push(fantasma(inquadratura(scegli('lg'), { r: .7, d: rnd(3, 5), b0: .4, b1: .45, torcia: true, nome: 'sabba', ev: [[0, () => A.sussurro(3)]] }), 'e', 0, 4, rnd(.25, .4)));
     tens += .1; return L;
@@ -765,7 +767,7 @@ const FIG = {
   anatomia() {   // il corpo aperto: tavole anatomiche, alternate a operazioni, larve, mani che fanno; il cuore che batte
     const L = [], bpm = rnd(58, 72), n = Math.floor(rnd(4, 7));
     for (let k = 0; k < n; k++) {
-      const ferma = k % 2 === 0 || Math.random() < .25, c = scegli(ferma ? 'a' : pick(['o', 'o', 'x', 'h', 'M'])), d = ferma ? rnd(1.2, 2.4) : rnd(1.6, 3.2);
+      const ferma = k % 3 === 0, c = scegli(ferma ? 'a' : pick(['o', 'o', 'x', 'h', 'M'])), d = ferma ? rnd(1.2, 2.4) : rnd(1.6, 3.2);
       const sh = inquadratura(c, { r: ferma ? 1 : rnd(.75, 1), d, z0: 1.05 + k * .06, z1: 1.2 + k * .08, b0: .2, b1: .25, mano: ferma ? 0 : 1, nome: 'anatomia', ev: [[0, () => A.cuore(bpm + k * 8, Math.ceil(d * 1.3))]] });
       if (Math.random() < .3) { sh.spec = { modo: 'pezzi', n: Math.floor(rnd(3, 8)), tess: Math.random() < .5 }; sh.secco = true; sh.nome = 'anatomia · a pezzi'; }
       else if (ferma && Math.random() < .6) { fantasma(sh, pick(['o', 'x', 'gc']), 0, d, rnd(.3, .45)); sh.g.r = rnd(.8, 1); }
@@ -773,7 +775,7 @@ const FIG = {
       else if (Math.random() < .2) sh.invW = [[0, d]];
       L.push(sh); }
     L[0].ev.push([0, () => A.archi(pick(['cello', 'gliss', 'armonici']), 8)]);
-    L.push(inquadratura(scegli('lg'), { r: .65, d: rnd(2.5, 4), b0: .4, b1: .4, iris: 'out', nome: 'anatomia' }));
+    L.push(inquadratura(scegli('lg'), { r: .65, d: rnd(2.5, 4), b0: .4, b1: .4, nome: 'anatomia' }));
     tens += .12; return L;
   },
   raffica() {   // una raffica: immagini una dopo l'altra, velocissime, mai più di tre stacchi al secondo
@@ -786,13 +788,13 @@ const FIG = {
   sovrimpressione() {   // due immagini in movimento una dentro l'altra, a lungo: il bosco e ciò che lo abita
     const L = [], n = Math.floor(rnd(2, 4));
     for (let k = 0; k < n; k++) { const c = scegli(pick(['gc', 'lg', 'x', 'o'])), d = rnd(3.5, 6.5), sh = inquadratura(c, { r: rnd(.65, 1), d, z0: 1.05, z1: rnd(1.15, 1.4), b0: .2, b1: .25, mano: Math.random() < .4 ? 1 : 0, nome: 'sovrimpressione' });
-      fantasma(sh, pick(['gc', 'x', 's', 'o', 'h', 'f', 'v', 'e']), 0, d, rnd(.4, .62)); sh.g.r = rnd(.6, 1.1); sh.g.diff = Math.random() < .3; if (Math.random() < .2) sh.spec = { g: 1, modo: SPEC(), diff: sh.g.diff };
+      fantasma(sh, pick(['gc', 'x', 's', 'o', 'h', 'f', 'v', 'e']), 0, d, rnd(.4, .62)); sh.g.r = rnd(.6, 1.1); sh.g.diff = Math.random() < .3;
       if (k === 0) sh.ev.push([0, () => A.archi(pick(['armonici', 'cello', 'tremolo']), n * 5)]);
       L.push(sh); }
     tens += .08; return L;
   },
   falsoallarme() {   // il "bus" di Lewton: la tensione sale, i passi si fermano, silenzio... ed è solo uno stormo che si alza. Ci si rilassa. Ed è allora che
-    const L = [], a = scegli('l'), d0 = rnd(5, 8), B = CL.filter(c => c.i.concat(c.o).includes('uccelli') && !c.p);
+    const L = [], a = scegli('lg'), d0 = rnd(5, 8), B = CL.filter(c => c.i.concat(c.o).includes('uccelli') && !c.p);
     L.push(inquadratura(a, { r: .55, d: d0, z0: 1.05, z1: 1.3, b0: .3, b1: .35, torcia: notte(), nome: 'falso allarme', ev: [[.3, () => A.passiFoglie(Math.floor(d0 * 1.2), 0, .7)], [d0 * .62, () => A.silenzio()]] }));
     const st = B.length ? pick(B) : scegli('c'); L.push(inquadratura(st, { r: 1, d: rnd(.9, 1.4), z0: 1.15, z1: 1.3, secco: true, nome: 'falso allarme · uno stormo', ev: [[0, () => { A.ritorno(); A.frullo(); A.impatto(0); }]] }));
     const q = scegli('lg'), dq = rnd(4, 7); L.push(inquadratura(q, { r: .7, d: dq, b0: .15, b1: .2, nome: 'falso allarme · niente', ev: [[0, () => A.vento(.3)], [.6, () => A.grillo()]] }));
@@ -802,7 +804,7 @@ const FIG = {
   },
   siavvicina() {   // una figura piccola in un angolo del bosco, nello spazio vuoto; a ogni inquadratura è più vicina, e nessuno la indica
     const v = scegli(pick(['f', 'f', 'v', 'd', 's'])), lato = pick([-1, 1]), n = Math.floor(rnd(4, 7)), L = [], x0 = lato * rnd(18, 32), y0 = rnd(-8, 6);
-    for (let k = 0; k < n; k++) { const c = scegli('l'), d = rnd(2.4, 3.8), u = k / (n - 1), sh = inquadratura(c, { r: .6, d, z0: 1.03, z1: 1.08, b0: .25, b1: .3, nome: 'si avvicina', ev: [[.2, () => A.passiFoglie(Math.floor(d * 1.5), 0, .8 - u * .3)]] });
+    for (let k = 0; k < n; k++) { const c = scegli('lg'), d = rnd(2.4, 3.8), u = k / (n - 1), sh = inquadratura(c, { r: .6, d, z0: 1.03, z1: 1.08, b0: .25, b1: .3, nome: 'si avvicina', ev: [[.2, () => A.passiFoglie(Math.floor(d * 1.5), 0, .8 - u * .3)]] });
       sh.g = { c: v, a: 0, b: d, op: .32 + u * .3, r: .5, pos: { x: x0 * (1 - u * .7), y: y0 + u * 6, k: .22 + u * .45, dx: -lato * 2 } }; L.push(sh); }
     L[0].ev.push([0, () => A.archi('armonici', n * 3)]);
     if (Math.random() < .5) L.push(inquadratura(v, { r: .7, d: rnd(.8, 1.3), z0: 1.3, z1: 1.6, secco: true, nome: 'si avvicina · è qui', ev: [[0, () => A.archi('stab')]] }));
@@ -810,12 +812,12 @@ const FIG = {
   },
   fuoricampo() {   // non si vede niente: il pericolo è fuori dal quadro, si sente soltanto
     const L = [], n = Math.floor(rnd(1, 3));
-    for (let k = 0; k < n; k++) { const c = scegli('l'), d = rnd(5, 8); L.push(inquadratura(c, { r: .55, d, z0: 1.02, z1: 1.1, b0: .3, b1: .35, torcia: notte(), nome: 'fuori campo', ev: [[.3, () => A.giroPassi(d - .5)], [rnd(1.5, d - 1.5), () => pick([A.chiamata, A.fiatoOrecchio, A.ramo])()]] })); }
+    for (let k = 0; k < n; k++) { const c = scegli('lg'), d = rnd(5, 8); L.push(inquadratura(c, { r: .55, d, z0: 1.02, z1: 1.1, b0: .3, b1: .35, torcia: notte(), nome: 'fuori campo', ev: [[.3, () => A.giroPassi(d - .5)], [rnd(1.5, d - 1.5), () => pick([A.chiamata, A.fiatoOrecchio, A.ramo])()]] })); }
     const u = L[L.length - 1]; u.ev.push([u.d - 1, () => A.chiamata()]);
     tens += .14; return L;
   },
   yurei() {   // una presenza che fluttua piano da una parte all'altra; un legno battuto, poi quasi niente: la pausa carica
-    const c = scegli('l'), d = rnd(7, 11), lato = pick([-1, 1]), v = scegli(pick(['f', 'v', 'd', 'e']));
+    const c = scegli('lg'), d = rnd(7, 11), lato = pick([-1, 1]), v = scegli(pick(['f', 'v', 'd', 'e']));
     const sh = inquadratura(c, { r: .55, d, z0: 1.02, z1: 1.12, b0: .3, b1: .35, nome: 'yūrei', ev: [[0, () => A.legno()], [.5, () => A.archi('armonici', d)], [d - .6, () => Math.random() < .5 && A.legno()]] });
     sh.g = { c: v, a: sh.d * .15, b: sh.d * .85, op: rnd(.35, .5), r: .3, pos: { x: lato * 38, y: rnd(-6, 4), k: rnd(.4, .65), dx: -lato * rnd(55, 75), dy: rnd(-4, 2) } };
     tens += .1; return [sh];
@@ -833,17 +835,17 @@ const FIG = {
     for (let k = 0; k < n; k++) { const c = scegli(pick(['lg', 'g', 'b', 'gc'])), sh = inquadratura(c, { r: rnd(.7, .9), d: rnd(2.4, 3.8), b0: .1, b1: .15, nome: 'la bomba · tutto normale' }); if (!k) sh.ev.push([0, () => A.tictac(n * 3.6 + 2, 56, 132)]); L.push(sh);
       if (k && Math.random() < .5) L.push(inquadratura(m, { r: .7, d: rnd(.4, .6), z0: 1.3 + k * .1, z1: 1.4 + k * .1, secco: true, nome: 'la bomba · ancora lì' })); }
     if (Math.random() < .65) { const lampo = orologio - ultimoLampo > 40; L.push(buio(.25, 'la bomba', [[0, () => A.silenzio()]])); L.push(inquadratura(m, { r: 1, d: rnd(.7, 1.1), z0: 1.6, z1: 2.2, scatto: 7, secco: true, lampo, nome: 'la bomba · boom', ev: [[0, () => { A.ritorno(); A.spavento(); A.esplosione(); }]] })); if (lampo) ultimoLampo = orologio; ultimoSpavento = orologio; tens = .1; L.push(buio(rnd(1.5, 2.5), 'la bomba')); }
-    else { L.push(inquadratura(scegli('l'), { r: .55, d: rnd(3, 5), b0: .2, b1: .3, nome: 'la bomba · non esplode', ev: [[0, () => A.silenzio()], [.8, () => A.ritorno()]] })); tens += .2; }
+    else { L.push(inquadratura(scegli('lg'), { r: .55, d: rnd(3, 5), b0: .2, b1: .3, nome: 'la bomba · non esplode', ev: [[0, () => A.silenzio()], [.8, () => A.ritorno()]] })); tens += .2; }
     return L;
   },
-  sguardo() {   // lo sguardo e ciò che vede (Kuleshov, Hitchcock): un volto guarda, il bosco, il volto di nuovo, più vicino; la luce solo sugli occhi, e niente musica (Dracula, 1931)
+  sguardo() {   // lo sguardo e ciò che vede (Kuleshov, Hitchcock): un volto guarda, il bosco, il volto di nuovo, più vicino; e niente musica (Dracula, 1931)
     const v = scegli(pick(['s', 's', 'v'])), n = Math.floor(rnd(2, 4)), L = [], y = rnd(30, 42);
     for (let k = 0; k < n; k++) {
-      L.push(inquadratura(v, { r: .6, d: rnd(1.4, 2.2), z0: 1.2 + k * .25, z1: 1.35 + k * .3, ox: 50, oy: y + 3, occhi: y, nome: 'sguardo', ev: k ? [] : [[0, () => { A.musicaVia(.5); A.silenzio(); }], [.6, () => A.ritorno()]] }));
-      const c = scegli('l'), sh = inquadratura(c, { r: .6, d: rnd(1.8, 3), z0: 1.05, z1: 1.2 + k * .1, mano: 1, nome: 'sguardo · ciò che vede', ev: [[0, () => pick([A.ramo, A.fruscio, A.gufo])()]] });
+      L.push(inquadratura(v, { r: .6, d: rnd(1.4, 2.2), z0: 1.2 + k * .25, z1: 1.35 + k * .3, ox: 50, oy: y + 3, nome: 'sguardo', ev: k ? [] : [[0, () => { A.musicaVia(.5); A.silenzio(); }], [.6, () => A.ritorno()]] }));
+      const c = scegli('lg'), sh = inquadratura(c, { r: .6, d: rnd(1.8, 3), z0: 1.05, z1: 1.2 + k * .1, mano: 1, nome: 'sguardo · ciò che vede', ev: [[0, () => pick([A.ramo, A.fruscio, A.gufo])()]] });
       if (k === n - 1 || Math.random() < .3) fantasma(sh, pick(['f', 'v', 'd', 'z']), sh.d * .4, sh.d, rnd(.2, .35));
       L.push(sh); }
-    L.push(inquadratura(v, { r: .7, d: rnd(1, 1.6), z0: 1.8, z1: 2.4, scatto: 5, ox: 50, oy: y + 3, occhi: y, secco: true, nome: 'sguardo · la reazione', ev: [[0, () => A.archi(pick(['stab', 'psycho']))]] }));
+    L.push(inquadratura(v, { r: .7, d: rnd(1, 1.6), z0: 1.8, z1: 2.4, scatto: 5, ox: 50, oy: y + 3, secco: true, nome: 'sguardo · la reazione', ev: [[0, () => A.archi(pick(['stab', 'psycho']))]] }));
     tens += .15; return L;
   },
   doccia() {   // la doccia di Psycho: tanti pezzi brevissimi di volti, mani, acqua (mai più di tre stacchi al secondo); poi l'acqua che gira nello scarico diventa un occhio
@@ -855,17 +857,17 @@ const FIG = {
     tens = Math.max(tens, .5); return L;
   },
   impero() {   // Lynch: il bosco buio, l'elettricità che ronza, una lampada che sfarfalla, una voce che parla al contrario; poi un volto si gonfia verso l'obiettivo, sovraesposto (Inland Empire)
-    const L = [], c = scegli('l'), d0 = rnd(5, 8), v = scegli(pick(['s', 's', 'v'])), d = rnd(1.8, 3);
+    const L = [], c = scegli('lg'), d0 = rnd(5, 8), v = scegli(pick(['s', 's', 'v'])), d = rnd(1.8, 3);
     const s0 = inquadratura(c, { r: .55, d: d0, z0: 1.05, z1: 1.35, b0: .3, b1: .35, lampada: 1, ox: 50, oy: 50, nome: 'impero', ev: [[0, () => A.elettrico(d0 + 2)], [rnd(1, 2.5), () => A.parlataInversa(rnd(2, 3.5))]] });
-    if (Math.random() < .45) s0.sipario = 'apre'; L.push(s0);
+    L.push(s0);
     L.push(inquadratura(v, { r: .8, d, z0: 1.1, z1: 1.3, ox: 50, oy: 45, secco: true, luceX: 'brightness(1.7) contrast(1.35)', spec: { modo: 'bolla', k0: .05, k1: rnd(.7, 1) }, scatto: Math.random() < .5 ? 4 : 0, nome: 'impero · il volto', ev: [[0, () => A.archi(pick(['stab', 'gliss']), d + 1)], [d * .6, () => Math.random() < .5 && A.parlataInversa(1.5)]] }));
-    L.push(inquadratura(scegli('l'), { r: .55, d: rnd(2, 3.5), b0: .3, b1: .4, sipario: Math.random() < .5 ? 'chiude' : 0, lampada: 1, nome: 'impero', ev: [[0, () => A.elettrico(3)]] }));
+    L.push(inquadratura(scegli('lg'), { r: .55, d: rnd(2, 3.5), b0: .3, b1: .4, lampada: 1, nome: 'impero', ev: [[0, () => A.elettrico(3)]] }));
     tens += .15; return L;
   },
   carrozza() {   // la carrozza fantasma di Murnau: il bosco in negativo, alberi bianchi su cielo nero, a velocità innaturale
     const n = Math.floor(rnd(3, 6)), L = [];
     for (let k = 0; k < n; k++) { const c = scegli('gc', x => x.m > .4); L.push(inquadratura(c, { r: rnd(2, 2.6), d: rnd(1, 1.8), z0: 1.1, z1: 1.25, inv: true, mano: 1, nome: 'carrozza fantasma', ev: k ? [] : [[0, () => A.zoccoli(n * 1.5)], [0, () => A.vento(.8)]] })); }
-    L.push(inquadratura(scegli('l'), { r: .55, d: rnd(2.5, 4), b0: .3, b1: .4, iris: 'out', nome: 'carrozza fantasma' }));
+    L.push(inquadratura(scegli('lg'), { r: .55, d: rnd(2.5, 4), b0: .3, b1: .4, nome: 'carrozza fantasma' }));
     tens += .1; return L;
   },
   ombra() {   // l'ombra di Nosferatu: non la figura, la sua ombra che sale sugli alberi
@@ -881,7 +883,7 @@ const FIG = {
     tens += .1; return [sh];
   },
   sparizione() {   // il cucù (The Witch): mani sugli occhi, e quando si riaprono qualcosa non c'è più, o c'è
-    const c = scegli('l', x => x.d > 3), d1 = rnd(2.5, 3.5), s0 = Math.max(0, rnd(0, Math.max(0, c.d - 3.8))), v = scegli(pick(['f', 'v', 'd', 'z'])), copre = CL.filter(x => ['a455', 'a1354', 'a1398', 'b401'].includes(x.id)), appare = Math.random() < .5, x0 = rnd(-25, 25);
+    const c = scegli('lg', x => x.d > 3), d1 = rnd(2.5, 3.5), s0 = Math.max(0, rnd(0, Math.max(0, c.d - 3.8))), v = scegli(pick(['f', 'v', 'd', 'z'])), copre = CL.filter(x => ['a455', 'a1354', 'a1398', 'b401'].includes(x.id)), appare = Math.random() < .5, x0 = rnd(-25, 25);
     const a = inquadratura(c, { s: s0, r: .6, d: d1, b0: .2, b1: .25, nome: 'sparizione' }); if (!appare) a.g = { c: v, a: 0, b: a.d, op: .45, r: .5, pos: { x: x0, y: 0, k: .45 } };
     const b = inquadratura(copre.length ? pick(copre) : scegli('s'), { r: .7, d: rnd(.9, 1.3), z0: 1.2, z1: 1.3, secco: true, nome: 'sparizione · gli occhi coperti', ev: [[0, () => A.silenzio()]] });
     const c2 = inquadratura(c, { s: Math.min(c.d - .5, s0 + a.d * .6 + .2), r: .6, d: rnd(2.5, 3.5), b0: .2, b1: .25, secco: true, nome: appare ? 'sparizione · è apparso' : "sparizione · non c'è più", ev: [[0, () => { A.ritorno(); if (appare) A.archi('stab'); }]] });
@@ -895,18 +897,36 @@ const FIG = {
       if (Math.random() < .3) fantasma(sh, 'lg', 0, sh.d, rnd(.25, .4)); L.push(sh); }
     tens += .15; return L;
   },
+  metamorfosi() {   // la mosca (Cronenberg): non una trasformazione istantanea ma graduale; un volto che a poco a poco diventa insetto, non più del tutto umano, non ancora del tutto insetto
+    const v = scegli('s'), x = scegli('x'), n = Math.floor(rnd(3, 5)), L = [];
+    for (let k = 0; k < n; k++) { const u = k / (n - 1), faccia = u < .7, c = faccia ? v : x, d = rnd(2, 3.2);
+      const sh = inquadratura(c, { r: rnd(.8, 1), d, z0: 1.1 + k * .08, z1: 1.25 + k * .1, ox: 50, oy: 45, nome: 'metamorfosi', ev: [[0, () => k % 2 ? A.ronzio(d) : A.viscido(d)]] });
+      sh.g = { c: faccia ? x : v, a: 0, b: sh.d, op: faccia ? .12 + u * .6 : .45 - u * .2, r: rnd(.8, 1.1), diff: Math.random() < .35 }; L.push(sh); }
+    L[0].ev.push([0, () => A.archi('cello', n * 3)], [n, () => A.archi('gliss', n * 2)]);
+    tens += .14; return L;
+  },
+  carnenuova() {   // Videodrome: lo schermo che respira, una bocca che lo riempie; la carne che si mescola alle macchine
+    const L = [], tv = CL.filter(c => !c.p && c.i.concat(c.o).includes('schermo')), t0 = tv.length ? pick(tv) : scegli('h'), d0 = rnd(3, 5);
+    const s0 = inquadratura(t0, { r: .9, d: d0, z0: 1.1, z1: 1.35, ox: 50, oy: 50, spec: { modo: 'bolla', k0: .12, k1: .12, respira: rnd(.12, .22) }, nome: 'carne nuova · lo schermo respira', ev: [[0, () => A.elettrico(d0 + 1)], [.5, () => A.respiro(2)]] });
+    s0.g = { c: scegli(pick(['M', 's'])), a: d0 * .3, b: d0, op: .5, r: .9 }; L.push(s0);
+    const m = scegli(pick(['M', 's'])), d1 = rnd(2, 3); L.push(inquadratura(m, { r: .9, d: d1, z0: 1.3, z1: 1.7, ox: 50, oy: 55, spec: { modo: 'bolla', k0: .15, k1: .15, respira: rnd(.15, .28) }, nome: 'carne nuova · la bocca', ev: [[0, () => A.viscido(d1)]] }));
+    for (let k = 0, n = Math.floor(rnd(2, 4)); k < n; k++) { const h = scegli('h'), d = rnd(1.6, 2.6), sh = inquadratura(h, { r: 1, d, z0: 1.15, z1: 1.35, mano: 1, nome: 'carne nuova · carne e macchine', ev: [[0, () => A.impatto(k)]] });
+      sh.g = { c: scegli(pick(['a', 'o', 'x'])), a: 0, b: sh.d, op: rnd(.4, .6), r: 1.2, diff: Math.random() < .5 }; L.push(sh); }
+    L[0].ev.push([0, () => A.archi('cello', 8)]);
+    tens += .14; return L;
+  },
 };
 function pesi() {
   const t = tens, pronto = orologio - ultimoSpavento > 45 && t > .7, bimbiOk = stagione() === 'bimbi' && orologio - ultimoAdulti > SEP + 30, adultiOk = stagione() === 'adulti' && orologio - ultimoBimbo > SEP + 30;
   return { attesa: 3 - t, cammino: 2, radura: 1.4 * (1 - t), doppio: 1, contrario: .6 + .4 * t, ripetizione: .5 + 1.3 * t, avvicinamento: t > .5 ? 1.3 * t : 0, intermittenza: .3 + .8 * t, assalto: t > .6 ? .6 : 0, spavento: pronto ? 4 * t : 0, nero: .8,
     gioco: bimbiOk ? 1.4 + .6 * (1 - t) : 0, sabba: adultiOk ? 1 + .5 * t : 0, anatomia: adultiOk ? .7 + .4 * t : 0, streghe: .5 + .8 * t, creature: .8 + .4 * t, urlo: t > .35 && orologio - ultimoUrlo > 30 && orologio - ultimoSpavento > 20 ? 1.4 * t : 0, loop: .5 + .7 * t,
-    schifo: .5 + .5 * t, segni: .6 + .4 * t, azione: .7 + .6 * t, frammenti: .4 + .6 * t, raffica: .5 + 1 * t, sovrimpressione: 1.1, falsoallarme: orologio - ultimoBus > 150 ? .9 + .5 * t : 0, siavvicina: .4 + .7 * t, fuoricampo: .7, yurei: .7, pellicola: .35 + .3 * t,
-    bomba: .5 + .4 * t, sguardo: .7 + .4 * t, doccia: t > .4 ? .5 * t : 0, impero: .5 + .3 * t, carrozza: .45, ombra: .6, margine: .7 * (1 - t) + .2, sparizione: .5 + .3 * t, morti: POOL.z.length ? .6 + .8 * t : 0, mostro: t > .45 && orologio - ultimoMostro > 60 ? 1.5 * t : 0 };
+    schifo: .5 + .5 * t, segni: .3 + .3 * t, azione: .7 + .6 * t, frammenti: .4 + .6 * t, raffica: .5 + 1 * t, sovrimpressione: 1.1, falsoallarme: orologio - ultimoBus > 150 ? .9 + .5 * t : 0, siavvicina: .4 + .7 * t, fuoricampo: .7, yurei: .7, pellicola: .15 + .2 * t,
+    bomba: .5 + .4 * t, sguardo: .7 + .4 * t, doccia: t > .4 ? .5 * t : 0, impero: .5 + .3 * t, carrozza: .45, ombra: .6, margine: .7 * (1 - t) + .2, sparizione: .5 + .3 * t, morti: POOL.z.length ? .6 + .8 * t : 0, metamorfosi: .6 + .5 * t, carnenuova: .4 + .4 * t, mostro: t > .45 && orologio - ultimoMostro > 60 ? 1.5 * t : 0 };
 }
 let ultimaFig = '';
 /* la catena del folk horror (Scovell): paesaggio, isolamento, credenze distorte, evocazione; ogni atto dura tra due minuti e mezzo e quattro e favorisce le sue figure */
 const ATTI = [['paesaggio', { attesa: 2, radura: 2.2, cammino: 1.6, margine: 2.2, carrozza: 1.5, sovrimpressione: 1.4 }], ['isolamento', { fuoricampo: 2.2, nero: 1.8, yurei: 2, siavvicina: 1.8, sguardo: 1.6, impero: 1.5 }],
-  ['credenze', { segni: 2.2, streghe: 2, pellicola: 1.6, sparizione: 1.8, bomba: 1.6, ombra: 1.8, anatomia: 1.4 }], ['evocazione', { sabba: 2, mostro: 2, morti: 2, assalto: 1.6, raffica: 1.8, urlo: 1.6, doccia: 1.6, spavento: 1.4 }]];
+  ['credenze', { metamorfosi: 1.8, carnenuova: 1.6, segni: 2.2, streghe: 2, pellicola: 1.6, sparizione: 1.8, bomba: 1.6, ombra: 1.8, anatomia: 1.4 }], ['evocazione', { sabba: 2, mostro: 2, morti: 2, assalto: 1.6, raffica: 1.8, urlo: 1.6, doccia: 1.6, spavento: 1.4 }]];
 let atto = { k: 0, fine: rnd(150, 240) };
 const attoOra = () => { while (orologio > atto.fine) { atto.k = (atto.k + 1) % 4; atto.fine += rnd(150, 240); } return ATTI[atto.k]; };
 const FORZA = Q.get('fig'), VEL = Q.has('prova') ? +Q.get('vel') || 1 : 1; if (Q.has('prova')) window.__A = A;   // per le prove: ?fig=nome ripete sempre la stessa figura
@@ -939,14 +959,16 @@ const pronta = sh => !sh.id || (sh.h && (sh.h.v.readyState >= 2 && !sh.h.v.seeki
 let uscente = null;
 function finisciUscita() { const h = uscente.h; uscente = null; if (!cur || h !== cur.h) { h.v.style.opacity = 0; if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); } }
 function entra(sh) {
-  const prima = cur; cur = sh; curT = 0; sh.fatti = 0; sh.lk = null; A.mLoop = false; marca(sh.c); if (sh.g) marca(sh.g.c); if (window.__A) (window.__log = window.__log || []).push([+orologio.toFixed(1), stagione() + ' ' + sh.nome, sh.c ? sh.c.p || '' : '', sh.g ? sh.g.c.p || '' : '', +sh.d.toFixed(2), sh.c && sh.c.id.startsWith('w_') ? 1 : 0, sh.g ? 1 : 0, sh.id ? 1 : 0]);
+  const prima = cur; cur = sh; curT = 0; sh.fatti = 0; sh.lk = null; A.mLoop = false; marca(sh.c); if (sh.g) marca(sh.g.c); if (window.__A && prima && prima.h && prima.id && prima.tv0 != null) (window.__mov = window.__mov || []).push([prima.nome, prima.c.id, +(prima.h.v.currentTime - prima.tv0).toFixed(2), +(prima.d * prima.r).toFixed(2), prima.h.v.paused ? 1 : 0, prima.h.v.readyState]);
+  if (sh.h) sh.tv0 = sh.h.v.currentTime;
+  if (window.__A) (window.__log = window.__log || []).push([+orologio.toFixed(1), stagione() + ' ' + sh.nome, sh.c ? sh.c.p || '' : '', sh.g ? sh.g.c.p || '' : '', +sh.d.toFixed(2), sh.c && sh.c.id.startsWith('w_') ? 1 : 0, sh.g ? 1 : 0, sh.id ? 1 : 0]);
   if (uscente) finisciUscita();
   const diss = sh.diss && !sh.g && !sh.spec && prima && prima.id && prima.h && sh.h && prima.h !== sh.h && !(prima.g && prima.g.h === sh.h) ? sh.diss : 0; sh.dissOn = !!diss;
   if (diss) { uscente = { h: prima.h, d: diss, t: 0 }; prima.h.v.style.zIndex = 9; }
   for (const h of TESTE) if (h !== sh.h && !(sh.g && sh.g.h === h) && !(uscente && uscente.h === h)) { h.v.style.opacity = 0; h.v.classList.remove('fantasma', 'diff', 'ombra'); if (!coda.some(s => s.h === h || (s.g && s.g.h === h))) h.v.pause(); }
-  if (sh.id && sh.h) { const v = sh.h.v; v.classList.remove('fantasma', 'diff', 'ombra'); v.style.opacity = diss || (sh.spec && !sh.spec.g) ? 0 : 1; v.style.zIndex = 10; v.loop = false; v.style.webkitMaskImage = v.style.maskImage = ''; v.loop = false; sh.luce = sh.luceX || LUCE(sh.c); v.style.filter = (sh.inv ? 'invert(1) ' : '') + sh.luce; sh.invNow = !!sh.inv; v.style.clipPath = ''; v.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; v.playbackRate = sh.r; v.play().catch(() => {}); }
+  if (sh.id && sh.h) { const v = sh.h.v; v.classList.remove('fantasma', 'diff', 'ombra'); v.style.opacity = diss || (sh.spec && !sh.spec.g) ? 0 : 1; v.style.zIndex = 10; v.loop = false; v.style.webkitMaskImage = v.style.maskImage = ''; v.loop = false; sh.luce = leggera ? '' : sh.luceX || LUCE(sh.c); if (leggera && sh.spec && sh.spec.modo !== 'pezzi' && !sh.spec.g) sh.spec = null; v.style.filter = (sh.inv ? 'invert(1) ' : '') + sh.luce; sh.invNow = !!sh.inv; v.style.clipPath = ''; v.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; v.playbackRate = sh.r; v.play().catch(() => {}); }
   fant = sh.g && sh.g.h ? sh.g : null;
-  if (fant) { const v = fant.h.v; v.classList.add('fantasma'); v.classList.toggle('ombra', !!fant.ombra); v.loop = true; v.classList.toggle('diff', !!fant.diff); v.style.zIndex = 11; v.style.opacity = 0; v.style.filter = fant.ombra ? 'grayscale(1) invert(1) contrast(5) brightness(1.15)' : LUCE(fant.c); v.style.clipPath = ''; v.style.transform = 'scale(1.05)'; v.style.transformOrigin = '50% 50%'; v.style.webkitMaskImage = v.style.maskImage = fant.pos ? 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%)' : ''; v.playbackRate = fant.r || .6; v.play().catch(() => {}); }
+  if (fant) { const v = fant.h.v; v.classList.add('fantasma'); v.classList.toggle('ombra', !!fant.ombra); v.loop = true; v.classList.toggle('diff', !!fant.diff); v.style.zIndex = 11; v.style.opacity = 0; v.style.filter = fant.ombra ? 'grayscale(1) invert(1) contrast(5) brightness(1.15)' : leggera ? '' : LUCE(fant.c); v.style.clipPath = ''; v.style.transform = 'scale(1.05)'; v.style.transformOrigin = '50% 50%'; v.style.webkitMaskImage = v.style.maskImage = fant.pos ? 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%)' : ''; v.playbackRate = fant.r || .6; v.play().catch(() => {}); }
   spc.style.opacity = 0; spc.style.transform = ''; spc.style.filter = ''; spc.style.mixBlendMode = sh.spec && sh.spec.g ? (sh.spec.diff ? 'difference' : 'screen') : 'normal'; if (sh.spec) { sh.spec.lato = Math.random() < .5; sh.spec.q = null; spc.style.transformOrigin = sh.ox + '% ' + sh.oy + '%'; }
   sgc.style.opacity = 0; sgc.style.mixBlendMode = sh.segno && sh.segno.diff ? 'difference' : 'screen'; if (sh.segno) sh.segno.q = null;
   A.livNotte = sh.torcia ? 1 : .45;
@@ -954,12 +976,13 @@ function entra(sh) {
   A.tensione(tens);
   if (!sh.nome.startsWith('spavento') && !sh.nome.startsWith('urlo')) A.ritorno();
 }
-let tPrec = 0, vigTorcia = false, sipC = 0;
+let tPrec = 0, vigTorcia = false, leggera = Q.has('leggero'), fmT = 0, fmN = 0, fmLenti = 0;
 const LUCE = c => 'brightness(' + clamp(1.18 + (.4 - (c ? c.l : .4)) * 1.8, 1.08, 1.75).toFixed(2) + ') contrast(1.06)';   // le immagini scure si schiariscono di più
 const ASP = () => Math.max(innerWidth / Math.max(1, innerHeight), innerHeight / Math.max(1, innerWidth));
 const finestra = (curT, a, b, op, secco, fiMax = .6) => { if (curT < a || curT > b) return 0; if (secco) return op; const fi = Math.min(fiMax, (b - a) / 3); return op * clamp(Math.min((curT - a) / fi, (b - curT) / fi), 0, 1); };
 function giro(ora) {
-  requestAnimationFrame(giro); const dt = Math.min(.1, (ora - (tPrec || ora)) / 1000) * VEL; tPrec = ora; if (document.hidden) return;
+  requestAnimationFrame(giro); const dv = Math.min(.25, (ora - (tPrec || ora)) / 1000), dt = Math.min(.1, dv) * VEL; tPrec = ora; if (document.hidden) return;
+  fmT += dv; fmN++; if (fmT > 3) { if (fmT / fmN > .036) { if (++fmLenti >= 2) leggera = true; } else fmLenti = 0; fmT = fmN = 0; }   // se va sotto i 28 fotogrammi al secondo per sei secondi, la pagina si alleggerisce
   orologio += dt; T += dt; scrivi(); if (T - contato >= PASSO) { contato = T; conta(); }
   prepara();
   if (!cur || curT >= cur.d) {
@@ -991,13 +1014,9 @@ function giro(ora) {
     const rot = sh.rot1 != null ? (sh.rot0 || 0) + (sh.rot1 - (sh.rot0 || 0)) * e : 0;   // l'inquadratura storta
     if (rot) { const a = Math.abs(rot) * Math.PI / 180; z = Math.max(z, Math.cos(a) + ASP() * Math.sin(a) + (sh.mano ? .04 : 0)); }
     bersaglio.style.transform = 'translate(' + tx.toFixed(2) + '%,' + ty.toFixed(2) + '%)' + (rot ? ' rotate(' + rot.toFixed(2) + 'deg)' : '') + ' scale(' + z.toFixed(4) + ')';
-    if (sp) { if (sh.spec.modo === 'bolla') sh.spec.K = sh.spec.k0 + (sh.spec.k1 - sh.spec.k0) * ez; v.style.opacity = 0; if (v.readyState >= 2) { specchia(v, sh.spec); spc.style.opacity = 1; } }
-    if (sh.iris) { const R = sh.iris === 'in' ? clamp(curT / .9, 0, 1) * 100 : clamp((sh.d - curT) / .9, 0, 1) * 100; v.style.clipPath = 'circle(' + R.toFixed(1) + '% at ' + sh.ox + '% ' + sh.oy + '%)'; }   // l'iride del cinema muto
+    if (sp) { if (sh.spec.modo === 'bolla') sh.spec.K = sh.spec.respira ? sh.spec.k0 + sh.spec.respira * (.5 + .5 * Math.sin(curT * 1.7)) : sh.spec.k0 + (sh.spec.k1 - sh.spec.k0) * ez; v.style.opacity = 0; if (v.readyState >= 2) { specchia(v, sh.spec); spc.style.opacity = 1; } }
   }
-  { const c = !sh.sipario ? 0 : sh.sipario === 'apre' ? 1 - clamp((curT - .3) / 1.1, 0, 1) : clamp((curT - (sh.d - 1.2)) / 1.1, 0, 1), T2 = $('sipario').children;   // il sipario
-    if (c !== sipC) { sipC = c; T2[0].style.transform = 'translateX(' + (-101 + c * 101).toFixed(1) + '%)'; T2[1].style.transform = 'translateX(' + (101 - c * 101).toFixed(1) + '%)'; } }
-  if (sh.occhi != null && sh.id) { $('vig').style.background = 'linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.9) ' + (sh.occhi - 9) + '%, rgba(0,0,0,0) ' + (sh.occhi - 3) + '%, rgba(0,0,0,0) ' + (sh.occhi + 6) + '%, rgba(0,0,0,.88) ' + (sh.occhi + 13) + '%, rgba(0,0,0,.9) 100%)'; vigTorcia = true; }   // la luce solo sugli occhi
-  else if (sh.torcia && sh.id) { const q = orologio, x = 50 + 14 * Math.sin(q * .9 + sh.s) + 4 * Math.sin(q * 2.7), y = 48 + 9 * Math.sin(q * 1.3 + 2) + 3 * Math.sin(q * 3.1); $('vig').style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(0,0,0,0) 16%, rgba(0,0,0,.38) 38%, rgba(0,0,0,.78) 68%)`; vigTorcia = true; }
+  if (sh.torcia && sh.id) { const q = orologio, x = 50 + 14 * Math.sin(q * .9 + sh.s) + 4 * Math.sin(q * 2.7), y = 48 + 9 * Math.sin(q * 1.3 + 2) + 3 * Math.sin(q * 3.1); $('vig').style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(0,0,0,0) 16%, rgba(0,0,0,.38) 38%, rgba(0,0,0,.78) 68%)`; vigTorcia = true; }
   else if (vigTorcia) { $('vig').style.background = ''; vigTorcia = false; }
   if (fant) { const g = fant, x = finestra(curT, g.a, g.b, g.op, g.secco);
     if (sh.spec && sh.spec.g) { g.h.v.style.opacity = 0; if (x > 0 && g.h.v.readyState >= 2) specchia(g.h.v, sh.spec); spc.style.opacity = x.toFixed(3); } else g.h.v.style.opacity = x;
@@ -1008,7 +1027,7 @@ function giro(ora) {
 /* ---------- la grana ---------- */
 /* una grana fine e morbida, come quella della pellicola: otto fotogrammi preparati all'inizio, che girano a 24 al secondo */
 const gc = $('grana').getContext('2d'), GR = Array.from({ length: 8 }, () => { const im = gc.createImageData(480, 270), d = im.data; for (let i = 0; i < d.length; i += 4) { const x = 128 + (Math.random() + Math.random() + Math.random() - 1.5) * 70; d[i] = d[i + 1] = d[i + 2] = x; d[i + 3] = 255; } return im; });
-let gk = 0; setInterval(() => { if (document.hidden) return; gk = (gk + 1 + (Math.random() * 6 | 0)) % GR.length; gc.putImageData(GR[gk], 0, 0); }, 42);
+let gk = 0, gq = 0; setInterval(() => { if (document.hidden || (leggera && gq++ % 3)) return; gk = (gk + 1 + (Math.random() * 6 | 0)) % GR.length; gc.putImageData(GR[gk], 0, 0); }, 42);
 
 /* ---------- i comandi ---------- */
 const etichetta = () => { const s = A.on && A.ctx && A.ctx.state === 'running'; $('suono').setAttribute('aria-pressed', s); $('suono').textContent = s ? 'muto' : 'suono'; };
