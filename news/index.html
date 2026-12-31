@@ -59,7 +59,7 @@ a.t:focus-visible { outline: none; }
 </head>
 <body>
 <a class="close disp" href="../" aria-label="Torna alla home">×</a>
-<header><h1 class="disp">News</h1><span id="mese"></span><span id="hint">passa sopra i riquadri per aprirli</span><nav class="arch" id="arch" aria-label="Archivio delle news"></nav></header>
+<header><h1 class="disp">News</h1><span id="mese"></span><nav class="arch" id="arch" aria-label="Archivio delle news"></nav></header>
 <main id="grid"></main>
 <script>
 // Le news stanno in news/mesi/: un file per mese (es. 2026-12.js) ed elenco.js con tutti i mesi.
@@ -106,25 +106,25 @@ window.NEWS_MESI = {};
     }).join("");
     // finestrelle: colori diversi a ogni visita (la stessa sequenza di colori del resto del sito)
     var colore = window.jnNextColor || function () { return "hsl(" + Math.floor(Math.random() * 360) + ", 100%, 58%)"; };
-    var aperte = 0, tot = g.children.length, hint = document.getElementById("hint");
-    Array.prototype.forEach.call(g.children, function (t) {
+    // all'inizio sono tutte chiuse; poi, da sole e in ordine casuale, una alla volta sfarfallano e girano, finché non sono tutte aperte
+    var tiles = Array.prototype.slice.call(g.children);
+    function apri(t, poi) {
+      if (t.classList.contains("open") || t.dataset.gira) { if (poi) poi(); return; }
+      t.dataset.gira = "1";
+      var n = 0, flick = setInterval(function () {
+        t.style.setProperty("--fc", colore());
+        if (++n >= 8) { clearInterval(flick); t.classList.add("open"); delete t.dataset.gira; if (poi) setTimeout(poi, 420); }
+      }, 65);
+    }
+    tiles.forEach(function (t) {
       t.style.setProperty("--fc", colore());
-      function apri() {
-        if (t.classList.contains("open") || t.dataset.gira) return;
-        t.dataset.gira = "1";
-        var n = 0, flick = setInterval(function () {
-          t.style.setProperty("--fc", colore());
-          if (++n >= 8) { clearInterval(flick); t.classList.add("open"); delete t.dataset.gira; if (++aperte === tot) hint.textContent = ""; }
-        }, 65);
-      }
-      t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") apri(); });
-      t.addEventListener("focus", apri);
-      t.addEventListener("click", function (e) {
-        // finché è chiusa, il primo clic (o tocco) la apre soltanto
-        if (!t.classList.contains("open")) { e.preventDefault(); apri(); }
-      });
+      t.addEventListener("focus", function () { apri(t); });
+      // un clic su una finestrella ancora chiusa la apre subito (senza seguire il link)
+      t.addEventListener("click", function (e) { if (!t.classList.contains("open")) { e.preventDefault(); apri(t); } });
     });
-    if (matchMedia("(hover: none)").matches) hint.textContent = "tocca i riquadri per aprirli";
+    var coda = tiles.slice().sort(function () { return Math.random() - 0.5; });
+    function prossima() { var t = coda.shift(); if (t) apri(t, prossima); }
+    setTimeout(prossima, 900);
     // ogni riquadro: il testo più grande possibile che ci stia senza uscire
     function fit() {
       Array.prototype.forEach.call(g.querySelectorAll(".bk"), function (t) {
