@@ -113,9 +113,11 @@ window.NEWS_MESI = {};
       t.dataset.gira = "1";
       var n = 0, flick = setInterval(function () {
         t.style.setProperty("--fc", colore());
-        if (++n >= 8) { clearInterval(flick); t.classList.add("open"); delete t.dataset.gira; if (poi) setTimeout(poi, 420); }
+        if (++n >= 8) { clearInterval(flick); t.classList.add("open"); delete t.dataset.gira; if (poi) setTimeout(poi, lettura(t)); }
       }, 65);
     }
+    // tempo per leggere prima che parta la prossima: di più se il testo è lungo (da 2 a 5 secondi circa)
+    function lettura(t) { var c = t.textContent.length; return Math.min(5000, 1800 + c * 30); }
     tiles.forEach(function (t) {
       t.style.setProperty("--fc", colore());
       t.addEventListener("focus", function () { apri(t); });
