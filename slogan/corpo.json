@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2026-12-31",
+  "aggiornato": "2027-01-01",
   "parole": {
     "good": [
       "sanità:fs",
@@ -261,7 +261,11 @@
       "stupori:mp",
       "falò:mp",
       "digressioni:fp",
-      "sorprese:fp"
+      "sorprese:fp",
+      "solidarietà:fs",
+      "luce:fs",
+      "eclissi:fs",
+      "proiezioni:fp"
     ],
     "bad": [
       "riarmo:ms",
@@ -582,7 +586,11 @@
       "sorveglianza:fs",
       "sovrapprezzi:mp",
       "registrazioni:fp",
-      "agende:fp"
+      "agende:fp",
+      "cannoniere:fp",
+      "colonialismo:ms",
+      "robotica:fs",
+      "macerie:fp"
     ],
     "subj": [
       "liceali:mp",
@@ -698,7 +706,9 @@
       "pirati:mp",
       "educatori:mp",
       "festaioli:mp",
-      "vicini:mp"
+      "vicini:mp",
+      "cantautori:mp",
+      "rapper:mp"
     ],
     "place": [
       "licei:mp",
@@ -795,7 +805,9 @@
       "vie meticce:fp",
       "radure:fp",
       "isole:fp",
-      "terrazzi:mp"
+      "terrazzi:mp",
+      "riviere:fp",
+      "circhi:mp"
     ]
   },
   "slogan": [
@@ -4147,6 +4159,53 @@
         "Capodanno: la sveglia va in ferie",
         "Il pisolino del primo gennaio è legge di natura"
       ]
+    },
+    {
+      "d": "2027-01-01",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "discorso di fine anno (IA che compila, pace come diritto, odio e solidarietà, libertà non in dono), il mondo saluta il 2027 tra fuochi e speranze di pace, divieti di botti e piazze blindate, concerti di Capodanno, eclissi e Star Wars; vuoto, goduria, poesia, festa, amicizia, anarchia, simpoiesi, diserzione",
+      "t": [
+        "L'IA è addestrata a compilare, noi a desiderare",
+        "Un lunedì è un falso: privo d'anima",
+        "Il vuoto è il primo diritto dei popoli",
+        "La goduria non è un concetto astratto",
+        "Contro la politica delle cannoniere, la politica delle carezze",
+        "Il lavoro divide e distrugge, l'ozio unisce e difende",
+        "Dopo il buio dell'ufficio arriva sempre la luce del niente",
+        "Il tempo libero non si riceve in dono: si prende",
+        "Il mondo ha bisogno delle vostre irripetibili pigrizie",
+        "La nostra condivisa goduria",
+        "Buon 2027, pessimo straordinario",
+        "Fuochi d'artificio e speranze di ozio",
+        "Adieu, sayonara, adiós: goodbye padroni",
+        "Un 2027 pacifico e pigro",
+        "The situation is challenging: let's dance",
+        "Guardiamo all'anno nuovo con poesia e sfiducia",
+        "IA e robot per il futuro, poesia per il presente",
+        "Divieto di botti, obbligo di abbracci",
+        "Rinunciare al lavoro non è un capriccio: è un'urgenza certificata dal desiderio",
+        "Blindano le piazze, noi liberiamo i vuoti",
+        "Sostituire la polvere da sparo con la poesia",
+        "Il 2027 senza paura e senza padroni",
+        "Una grande festa collettiva, anche nei giorni feriali",
+        "Il Capodanno più lungo del mondo: tutto l'anno",
+        "Random: una vita a caso!",
+        "L'anno che verrà lo autogestiamo noi",
+        "Minuto per minuto, il tempo è nostro",
+        "Eclissi totale del lavoro: il 2 agosto e poi sempre",
+        "Che la forza-lavoro non sia con te",
+        "È sempre stato così? Allora si cambia",
+        "Nessuno brinda da solo: simpoiesi",
+        "Irripetibili personalità, contagiose allegrie",
+        "Primo gennaio: prima diserzione dell'anno",
+        "La pace è il primo diritto, il pisolino il secondo",
+        "Né cannoniere né caserme: giardini di amici",
+        "Ogni silenzio è un fuoco d'artificio",
+        "Disertiamo le guerre, non le feste",
+        "Die Lage ist herausfordernd: wir fordern Müßiggang",
+        "Nuovo colonialismo? Nuova libera associazione",
+        "La solidarietà è la nostra intelligenza non artificiale"
+      ]
     }
   ],
   "letti": [
@@ -6705,6 +6764,42 @@
         "Doomscrolling",
         "Agency",
         "IL DISERTORE: nessun post nuovo (ultimo: Giù le mani da Cuba, già letto)"
+      ]
+    },
+    {
+      "d": "2027-01-01",
+      "t": [
+        "L'intelligenza artificiale è ben addestrata a compilare",
+        "Sarebbe stato un falso perché privo d'anima",
+        "La pace è il primo diritto dei popoli",
+        "Non è un concetto astratto",
+        "La politica delle cannoniere e forme di nuovo colonialismo",
+        "L'odio divide e distrugge, la solidarietà unisce e difende",
+        "Dopo il buio della notte arriva sempre la luce del giorno",
+        "La libertà non si riceve in dono",
+        "Il mondo ha bisogno delle vostre irripetibili personalità",
+        "La nostra condivisa umanità",
+        "Auguri! Buon 2027!",
+        "World welcomes 2027 with fireworks and hopes for peace",
+        "Bid adieu, sayonara, adios and goodbye to 2026",
+        "A peaceful and prosperous 2027",
+        "The situation in the world is challenging",
+        "Look forward to the coming year with hope and confidence",
+        "What AI and robotics could mean for humanity's future",
+        "A total solar eclipse on August 2",
+        "50 years since the first Star Wars",
+        "It's fun, it's tradition, it's always been that way",
+        "Capodanno 2027 senza botti: anche Roma firma il divieto",
+        "Blindando piazze e centri storici",
+        "Rinunciare ai botti non è un capriccio, ma un'urgenza certificata dai numeri",
+        "Sostituire la polvere da sparo con musica, proiezioni e giochi di luce",
+        "Iniziare il 2027 senza paura e senza macerie",
+        "Una grande festa collettiva",
+        "Rimini ospita il Capodanno più lungo del mondo",
+        "Tutto il Capodanno minuto per minuto",
+        "L'anno che verrà",
+        "Random - una festa a caso!",
+        "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, sito non raggiungibile)"
       ]
     }
   ]
