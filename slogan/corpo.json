@@ -1,6 +1,6 @@
 {
   "nota": "SLOGAN — il corpo che cresce. 'parole' allarga il lessico del generatore (formato parola:genere+numero, es. sogno:ms, rose:fp). 'slogan' sono slogan inventati: dopo aver letto quelli veri del momento, oppure deturnando le notizie del giorno, i titoli dei giornali, i claim della pubblicità e delle istituzioni, gli slogan storici (anche 'aggiornandoli': 2.0, nuova versione). 'letti' sono gli slogan veri e i titoli letti (non compaiono in pagina). Ogni aggiornamento AGGIUNGE un blocco con la data, non cancella mai. Un blocco può avere 'di' (chi l'ha inventato) e 'tipo'.",
-  "aggiornato": "2027-01-01",
+  "aggiornato": "2027-01-02",
   "parole": {
     "good": [
       "sanità:fs",
@@ -265,7 +265,11 @@
       "solidarietà:fs",
       "luce:fs",
       "eclissi:fs",
-      "proiezioni:fp"
+      "proiezioni:fp",
+      "dolcezza:fs",
+      "intenzioni:fp",
+      "benessere:ms",
+      "calma:fs"
     ],
     "bad": [
       "riarmo:ms",
@@ -590,7 +594,12 @@
       "cannoniere:fp",
       "colonialismo:ms",
       "robotica:fs",
-      "macerie:fp"
+      "macerie:fp",
+      "malessere:ms",
+      "abbonamenti:mp",
+      "rientro:ms",
+      "tecnocrazia:fs",
+      "fatturati:mp"
     ],
     "subj": [
       "liceali:mp",
@@ -708,7 +717,9 @@
       "festaioli:mp",
       "vicini:mp",
       "cantautori:mp",
-      "rapper:mp"
+      "rapper:mp",
+      "marciatori:mp",
+      "rientranti:mp"
     ],
     "place": [
       "licei:mp",
@@ -807,7 +818,8 @@
       "isole:fp",
       "terrazzi:mp",
       "riviere:fp",
-      "circhi:mp"
+      "circhi:mp",
+      "cattedrali:fp"
     ]
   },
   "slogan": [
@@ -4206,6 +4218,52 @@
         "Nuovo colonialismo? Nuova libera associazione",
         "La solidarietà è la nostra intelligenza non artificiale"
       ]
+    },
+    {
+      "d": "2027-01-02",
+      "tipo": "deturnamento delle notizie del giorno",
+      "nota": "messaggio per la Giornata della Pace (disarmare la tecnica), marce della pace del 1° gennaio, buoni propositi e intenzioni profonde, parole del 2026 (malessere, aura, flexare), sfide 2027, demo tedesche contro il Rechtsruck; ozio, goduria, vuoto, silenzio, amicizia, anarchia, simpoiesi, poesia",
+      "t": [
+        "Disarmare la tecnica, servire l'ozio",
+        "Disarmare il lavoro, servire la goduria",
+        "Non tutto ciò che il mercato rende possibile è desiderabile",
+        "Ciò che è desiderabile non è mai in vendita",
+        "Deleghiamo all'IA le riunioni, teniamoci i baci",
+        "Nuovo anno, nuova me? Nuovo anno, nuovi noi",
+        "Nuovo anno, stesso niente: finalmente",
+        "Piccoli passi quotidiani verso il nulla",
+        "Piccoli ozi quotidiani, grandi rivolte",
+        "Priorità alla salute mentale: licenziamo l'agenda",
+        "Quietude-Closing: chiudiamo l'ufficio in silenzio",
+        "Quiet quitting 2.0: quiet living",
+        "Comincia con dolcezza, prosegui con disobbedienza",
+        "Fai spazio al 2027: lascialo vuoto",
+        "Scegli una sola parola per il 2027: basta",
+        "L'80% dei propositi svanisce a febbraio, il desiderio no",
+        "Basta malesseri da ufficio, benesseri da piazza",
+        "Malessere è il lavoro, benessere è il vuoto",
+        "Aura 2.0: il carisma di chi non fa niente",
+        "Flexare l'ozio, non il fatturato",
+        "Stabilità emotiva, instabilità dei padroni",
+        "Obiettivi verificabili: zero straordinari, mille carezze",
+        "Il futuro non è una successione di contratti, ma di feste",
+        "Dalle promesse ai risultati: dalla carriera alla goduria",
+        "La poesia non può aspettare altri 63 anni",
+        "Fermiamo tutte le guerre, e anche le call",
+        "Via i governi della guerra, avanti i giardini di amici",
+        "Carovita? Caro vivere insieme",
+        "Meno riarmo, più riamo",
+        "Gegen Menschenhass: Menschenspaß",
+        "Kein Rechtsruck: nur Rückenwind für die Faulen",
+        "New year, new me? New year, no boss",
+        "Il mutuo appoggio è il miglior buon proposito",
+        "Autogestione del calendario: sette domeniche",
+        "L'intenzione più profonda è il silenzio",
+        "Né palestra né padroni",
+        "Simpoiesi: i propositi si fanno in tanti",
+        "Il 2 gennaio si rientra? Nel letto",
+        "Cuscino a mezzogiorno, nessun padrone a mezzanotte"
+      ]
     }
   ],
   "letti": [
@@ -6800,6 +6858,34 @@
         "L'anno che verrà",
         "Random - una festa a caso!",
         "IL DISERTORE: nessun post nuovo trovato (Gmail vuoto, sito non raggiungibile)"
+      ]
+    },
+    {
+      "d": "2027-01-02",
+      "t": [
+        "Disarmare la tecnica, servire la pace. La politica come responsabilità preventiva",
+        "Non tutto ciò che la tecnica rende possibile è lecito o desiderabile",
+        "Delegare sempre più decisioni all'intelligenza artificiale",
+        "Marcia per la Pace: Fermiamo tutte le guerre",
+        "Via i governi della guerra",
+        "Carovita e riarmo",
+        "Nuovo anno, nuova me",
+        "Puntare su piccoli passi quotidiani",
+        "Dare priorità alla salute mentale nel 2027",
+        "Quietude-Closing",
+        "Comincia con dolcezza. Prosegui nella calma. Fai spazio al 2027 a modo tuo",
+        "Scegli una sola parola per il 2027",
+        "L'80% dei propositi svanisce entro metà febbraio",
+        "Basta malesseri: buoni propositi per l'anno nuovo",
+        "Aura, flexare, malessere (parole del 2026)",
+        "Trovare affascinante anche la stabilità emotiva",
+        "Obiettivi verificabili",
+        "Il futuro non può essere una successione di contratti precari",
+        "Passare dalle promesse ai risultati",
+        "La parità non può aspettare altri 63 anni",
+        "Demos gegen Menschenhass und Rechtsruck",
+        "Niente abbonamento in palestra",
+        "IL DISERTORE: nessun post nuovo (Gmail vuoto, ricerca senza esiti recenti)"
       ]
     }
   ]
