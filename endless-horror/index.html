@@ -1860,11 +1860,11 @@ function tingi(fig, forza) {   // sceglie il viraggio della scena: mai lo stesso
 const TESTE = Array.from({ length: 4 }, () => { const v = document.createElement('video'); v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.disablePictureInPicture = true; box.prepend(v); return { v, src: '', sh: null }; });
 const coda = []; let cur = null, curT = 0, fant = null, attesa = 0;
 function testaLibera(eccetto) { return TESTE.find(h => !eccetto.includes(h) && !coda.slice(0, 4).some(s => s.h === h || (s.g && s.g.h === h))) || null; }
-const VIDEO = /^(localhost|127\.)/.test(location.hostname) ? 'c/' : 'https://jacoponatoli.github.io/eh-video/c/'; const VIDEO2 = /^(localhost|127\.)/.test(location.hostname) ? 'c/' : 'c2/';   // gli spezzoni stanno in un secondo sito, per restare sotto il limite di GitHub Pages
+const VIDEO = /^(localhost|127\.)/.test(location.hostname) ? 'c/' : 'https://jacoponatoli.github.io/eh-video/c/'; const VIDEO2 = /^(localhost|127\.)/.test(location.hostname) ? 'c/' : 'https://jacoponatoli.github.io/eh-video-2/c/';   // la seconda parte degli spezzoni, in un terzo sito   // gli spezzoni stanno in un secondo sito, per restare sotto il limite di GitHub Pages
 function carica(h, id, s) {
   const src = (OSPITI.has(id) ? VIDEO2 : VIDEO) + id + '.mp4'; h.v.pause();
   if (h.src !== src) { h.src = src; h.v.src = src; h.v.load(); h.v.onloadedmetadata = () => { try { h.v.currentTime = s; } catch (e) {} };
-    h.v.onerror = () => { if (h.v.src.startsWith('https://jacoponatoli.github.io/')) { h.v.src = 'c/' + id + '.mp4'; h.v.load(); } }; }   // se il secondo sito non risponde, la copia vecchia
+    h.v.onerror = () => { if (h.v.src.startsWith('https://jacoponatoli.github.io/')) { h.v.src = (OSPITI.has(id) ? 'c2/' : 'c/') + id + '.mp4'; h.v.load(); } }; }   // se l'altro sito non risponde, la copia nel sito principale
   else { try { h.v.currentTime = s; } catch (e) {} }
 }
 function prepara() {
